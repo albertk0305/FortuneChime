@@ -1,0 +1,306 @@
+# Fortune Chime 데이터·API 명세
+
+2026년 12월 26일 · MVP 기준
+
+[기술 설계서](기술-설계서.md)의 결정을 바탕으로 한다. 확정된 기획 규칙 외의 테이블, 주소, 필드 이름은 제안이다.
+
+## 1. 규칙과 막는 곳
+
+| 규칙 | 막는 방법 |
+|---|---|
+| 종류별 하루 1회, 한국 시간 자정 초기화 | DB: 사용자 + 종류 + 날짜 중복 금지 |
+| 묶기, 보관, 닫기 중 하나 | 서버: 선택이 비어 있을 때만 저장 |
+| 선택 없이 나가면 닫기 | 결과를 다시 주는 API가 없음 |
+| 보관 10칸 | DB: 칸 번호 1~10, 같은 칸 중복 금지 |
+| 가득 차면 골라서 교체 | 서버: 고른 운세의 칸에 새 운세 저장 |
+| 새해 첫 운세는 종류별 1회 | DB: 사용자 + 종류 + 연도 중복 금지 |
+| 번호별 확률 동일 | 서버: 1~20 중 하나를 같은 확률로 선택 |
+| 묶인 운세는 익명 | API: 사용자 정보를 보내지 않음 |
+
+## 2. 공통 값
+
+**종류**
+
+| 값 | `general` | `love` | `work` | `money` | `health` | `study` |
+|---|---|---|---|---|---|---|
+| 이름 | 종합 | 연애 | 일 | 재물 | 건강 | 학업 |
+
+**등급** (종류마다 번호 20개)
+
+| 값 | `daikichi` | `kichi` | `chukichi` | `shokichi` | `suekichi` | `kyo` | `daikyo` |
+|---|---|---|---|---|---|---|---|
+| 이름 | 대길 | 길 | 중길 | 소길 | 말길 | 흉 | 대흉 |
+| 번호 수 | 3 | 5 | 3 | 3 | 2 | 3 | 1 |
+
+**시간:** DB에는 UTC 밀리초 정수로 저장한다. 날짜(`draw_date`)만 한국 시간 `YYYY-MM-DD`로 저장한다.
+
+## 3. 운세 문구 파일
+
+`content/fortunes/{종류}.json`에 20개씩 둔다. 아래 문구는 형식을 보여주는 예시다.
+
+```json
+[
+  {
+    "number": 1,
+    "grade": "daikichi",
+    "summary": "맑은 종소리처럼 좋은 소식이 온다",
+    "detail": "기다리던 일이 풀리기 시작합니다. 먼저 인사를 건네 보세요. 작은 인연이 큰 도움이 됩니다."
+  }
+]
+```
+
+- `summary`는 짧은 한 줄 평, `detail`은 두세 문장의 풀이다.
+- 서버가 켜질 때 번호 1~20이 모두 있는지, 등급별 개수가 맞는지 검사한다. 틀리면 실행하지 않는다.
+- **공개한 뒤에는 번호의 등급을 바꾸지 않는다.** DB에는 종류와 번호만 저장하므로 등급을 바꾸면 과거 기록도 달라진다. 오타 같은 문구 수정은 괜찮고, 이미 보관한 운세에도 반영된다.
+
+## 4. 테이블
+
+```mermaid
+erDiagram
+  users ||--o{ browsers : "브라우저 연결"
+  users ||--o{ draws : "뽑기"
+  users ||--o{ keeps : "보관함"
+  draws ||--o| keeps : "보관된 운세"
+```
+
+`migrations/001_init.sql`
+
+```sql
+CREATE TABLE users (
+  id         INTEGER PRIMARY KEY,
+  created_at INTEGER NOT NULL
+) STRICT;
+
+-- 쿠키 토큰의 SHA-256 해시. 원래 토큰은 저장하지 않는다.
+CREATE TABLE browsers (
+  token_hash BLOB PRIMARY KEY CHECK (length(token_hash) = 32),
+  user_id    INTEGER NOT NULL REFERENCES users(id),
+  created_at INTEGER NOT NULL
+) STRICT, WITHOUT ROWID;
+
+-- 모든 뽑기 기록. 묶기와 통계도 이 테이블을 쓴다.
+CREATE TABLE draws (
+  id         TEXT PRIMARY KEY,
+  user_id    INTEGER NOT NULL REFERENCES users(id),
+  request_id TEXT NOT NULL,
+  category   TEXT NOT NULL
+             CHECK (category IN ('general','love','work','money','health','study')),
+  number     INTEGER NOT NULL CHECK (number BETWEEN 1 AND 20),
+  draw_date  TEXT NOT NULL,
+  drawn_at   INTEGER NOT NULL,
+  new_year   INTEGER,          -- 새해 첫 운세면 연도(2027), 아니면 NULL
+  choice     TEXT CHECK (choice IN ('tie','keep','close')),
+  chosen_at  INTEGER,
+  CHECK ((choice IS NULL) = (chosen_at IS NULL)),
+  UNIQUE (user_id, category, draw_date),
+  UNIQUE (user_id, request_id)
+) STRICT;
+
+CREATE UNIQUE INDEX draws_new_year
+  ON draws (user_id, category, new_year) WHERE new_year IS NOT NULL;
+
+CREATE INDEX draws_tied
+  ON draws (chosen_at DESC) WHERE choice = 'tie';
+
+-- 현재 보관함. 한 사람당 1~10번 칸.
+CREATE TABLE keeps (
+  user_id INTEGER NOT NULL REFERENCES users(id),
+  slot    INTEGER NOT NULL CHECK (slot BETWEEN 1 AND 10),
+  draw_id TEXT NOT NULL UNIQUE REFERENCES draws(id),
+  kept_at INTEGER NOT NULL,
+  PRIMARY KEY (user_id, slot)
+) STRICT, WITHOUT ROWID;
+```
+
+- 연결할 때마다 `PRAGMA journal_mode = WAL`과 `PRAGMA foreign_keys = ON`을 실행한다.
+- 적용한 마이그레이션 번호는 `PRAGMA user_version`에 저장한다.
+- 보관함에서 뺀 운세는 `keeps`에서만 지운다. `draws`에는 남아 통계와 도감에 집계된다.
+- 시험 데이터 2만 건을 넣었을 때 인덱스를 포함해 한 건에 약 270바이트였다. 100만 건이면 약 270MB다.
+- 선택 없이 나간 뽑기는 `choice`가 `NULL`이고, 통계에서는 닫기와 같게 센다.
+
+### 주요 조회
+
+묶인 운세 최신 20개:
+
+```sql
+SELECT id, category, number FROM draws
+WHERE choice = 'tie' ORDER BY chosen_at DESC LIMIT 20;
+```
+
+일주일간 묶인 수(`:since`는 현재 시각에서 7일을 뺀 값):
+
+```sql
+SELECT count(*) AS weekly_count FROM draws
+WHERE choice = 'tie' AND chosen_at > :since;
+```
+
+목록은 기간과 상관없이 최신 20개다. 한 주 동안 묶인 것이 적으면 일주일간 묶인 수가 화면에 보이는 개수보다 작을 수 있다.
+
+## 5. API 공통
+
+- 주소는 모두 `/api`로 시작하고 JSON을 주고받는다. 응답에는 `Cache-Control: no-store`를 붙인다.
+- 사용자는 쿠키로 구분한다. 화면이 사용자 ID를 보내지 않는다.
+- POST는 `Content-Type: application/json`과 올바른 `Origin`이 있어야 한다.
+
+| 요청 | 하는 일 |
+|---|---|
+| `GET /api/state` | 쿠키 발급, 오늘 뽑은 종류 확인 |
+| `POST /api/draws` | 운세 뽑기 |
+| `POST /api/draws/{id}/choice` | 묶기, 보관, 닫기 |
+| `GET /api/keeps` | 내 보관함 |
+| `GET /api/tied` | 묶인 운세와 일주일간 묶인 수 |
+| `GET /api/health` | 서버 상태 확인 |
+
+**오류 형식**
+
+```json
+{ "error": { "code": "ALREADY_DRAWN", "message": "오늘은 이미 뽑았어요." } }
+```
+
+화면은 `code`로 상황을 구분한다. 안내 문구는 [화면 흐름](화면-흐름.md)을 따른다.
+
+| 상태 | `code` | 뜻 | 화면 처리 |
+|---|---|---|---|
+| 400 | `INVALID_REQUEST` | 요청 형식이 틀림 | 일반 오류 안내 |
+| 401 | `NO_TOKEN` | 쿠키가 없음 | `state`를 한 번 다시 부르고, 또 실패하면 쿠키 허용 안내 |
+| 403 | `BAD_ORIGIN` | 다른 사이트에서 보냄 | 일반 오류 안내 |
+| 404 | `DRAW_NOT_FOUND` | 없는 운세이거나 내 것이 아님 | 메인으로 |
+| 409 | `ALREADY_DRAWN` | 오늘 이미 뽑은 종류 | `state`를 다시 받아 "오늘 뽑음" 표시 |
+| 409 | `ALREADY_CHOSEN` | 이미 다른 선택을 함 | "이미 선택한 운세예요" 안내 후 메인으로 |
+| 409 | `KEEP_FULL` | 보관함이 가득 참 | 뺄 운세를 고르는 화면 |
+| 409 | `KEEP_CHANGED` | 빼려던 운세가 보관함에 없음 | 보관함을 다시 받아 고르게 함 |
+| 429 | `RATE_LIMITED` | 요청이 너무 많음 | "잠시 후 다시" |
+| 500 | `INTERNAL` | 서버 오류 | "잠시 후 다시" |
+| 503 | `BUSY` | 서버가 붐빔 | "잠시 후 다시" |
+
+## 6. API 상세
+
+### `GET /api/state`
+
+쿠키가 없으면 새로 발급하고, 있으면 유효기간을 연장한다.
+
+```json
+{
+  "today": "2027-01-01",
+  "nextResetAt": 1798815600000,
+  "drawnToday": ["general", "love"]
+}
+```
+
+`nextResetAt`은 다음 한국 시간 자정이다. 그 시각이 지나거나 화면으로 돌아왔을 때 다시 부른다.
+
+### `POST /api/draws`
+
+```json
+{ "category": "love", "requestId": "0b9f6a1e-6d0c-4a53-9f0e-2f1b7c1f4a10" }
+```
+
+`requestId`는 화면이 뽑을 때마다 새로 만드는 UUID다. 재시도할 때만 같은 값을 다시 쓴다.
+
+새로 뽑으면 `201`, 같은 `requestId`의 재시도면 `200`이고 내용은 같다.
+
+```json
+{
+  "draw": {
+    "id": "5f0c2f0e-93d1-4c0e-8f57-0a4b8d3e6c21",
+    "category": "love",
+    "number": 7,
+    "grade": "kichi",
+    "summary": "한 줄 평",
+    "detail": "두세 문장의 풀이",
+    "drawDate": "2027-01-01",
+    "newYear": true
+  }
+}
+```
+
+**처리 순서** (트랜잭션 하나)
+
+1. 쿠키가 없으면 `NO_TOKEN`. 처음 보는 토큰이면 `users`와 `browsers`에 추가한다.
+2. 같은 `requestId`의 기록이 있으면 날짜와 관계없이 그 결과를 돌려준다. 자정 직전에 뽑고 자정 뒤에 재시도해도 같은 결과가 나온다.
+3. 오늘 같은 종류의 기록이 있으면 `ALREADY_DRAWN`.
+4. 번호를 정하고, 새해 첫 운세인지 확인해 저장한다.
+
+### `POST /api/draws/{id}/choice`
+
+```json
+{ "choice": "keep", "replaceDrawId": "c1b6..." }
+```
+
+- `choice`는 `tie`, `keep`, `close` 중 하나다.
+- `replaceDrawId`는 보관함이 가득 찼을 때만 보내는, 뺄 운세의 ID다. 빈칸이 있으면 무시한다.
+
+```json
+{ "choice": "keep", "slot": 3 }
+```
+
+`slot`은 보관했을 때만 있다.
+
+**처리 순서** (트랜잭션 하나)
+
+1. 내 운세가 아니면 `DRAW_NOT_FOUND`.
+2. 이미 같은 선택을 했으면 성공으로 답하고, 보관이면 현재 칸 번호도 준다. 응답이 끊겨 다시 눌러도 안전하다. 다른 선택을 했으면 `ALREADY_CHOSEN`.
+3. 보관이면 칸을 정한다.
+   - 빈칸이 있으면 번호가 가장 작은 칸에 넣는다.
+   - 가득 찼고 `replaceDrawId`가 없으면 `KEEP_FULL`.
+   - `replaceDrawId`가 보관함에 없으면 `KEEP_CHANGED`.
+   - 있으면 그 운세를 빼고 같은 칸에 새 운세를 넣는다.
+4. 선택을 저장한다.
+
+3번에서 오류가 나면 선택은 비어 있는 상태로 남는다. 사용자는 취소하고 묶기나 닫기를 고를 수 있다. 칸 번호 대신 운세 ID를 받는 이유는, 다른 탭에서 보관함이 바뀌었을 때 엉뚱한 운세를 지우지 않기 위해서다.
+
+### `GET /api/keeps`
+
+```json
+{
+  "max": 10,
+  "items": [
+    {
+      "slot": 1,
+      "draw": {
+        "id": "5f0c2f0e-93d1-4c0e-8f57-0a4b8d3e6c21",
+        "category": "love",
+        "number": 7,
+        "grade": "kichi",
+        "summary": "한 줄 평",
+        "detail": "두세 문장의 풀이",
+        "drawDate": "2027-01-01",
+        "newYear": true
+      }
+    }
+  ]
+}
+```
+
+칸 번호 순서로 준다. 아직 뽑은 적이 없는 사용자에게는 빈 목록을 준다.
+
+### `GET /api/tied`
+
+```json
+{
+  "items": [
+    {
+      "id": "a7d9e3b2-1c4f-4e8a-b6d5-3f2e1a0c9b87",
+      "category": "work",
+      "grade": "kyo",
+      "summary": "한 줄 평",
+      "detail": "두세 문장의 풀이"
+    }
+  ],
+  "weeklyCount": 128
+}
+```
+
+- 최신순으로 최대 20개다. 문구도 함께 보내 눌렀을 때 바로 보여준다.
+- 누가 언제 묶었는지는 보내지 않는다. 새해 첫 운세 표시도 넣지 않는다.
+- `id`를 알아도 남의 운세는 바꿀 수 없다.
+
+### `GET /api/health`
+
+DB를 읽을 수 있으면 `200`과 `{ "ok": true }`, 아니면 `503`을 준다.
+
+## 7. MVP에 넣지 않은 것
+
+- 보관함에서 빼기만 하는 기능. 지금 기획에는 가득 찼을 때의 교체만 있다.
+- 내 과거 뽑기 목록. 1월 도감에서 추가한다.
+- 통계, 공유, 로그인 API. 1월에 이 문서에 추가한다.
