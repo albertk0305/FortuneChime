@@ -29,6 +29,20 @@ jobs:
             echo "::notice::art-ref.txt가 없어 임시 그림으로 만듭니다."
           fi
 
+      # 공개 이미지에 그림을 넣으면 누구나 받을 수 있다. 로그인 없이 받아지는 저장소면 멈춘다.
+      - name: 이미지 저장소가 비공개인지 확인
+        if: steps.art.outputs.ref != ''
+        env:
+          PACKAGE: ${{ github.repository_owner }}/fortune-chime
+        run: |
+          token="$(curl -s "https://ghcr.io/token?service=ghcr.io&scope=repository:$PACKAGE:pull" | jq -r '.token // empty')"
+          status="$(curl -s -o /dev/null -w '%{http_code}' -H "Authorization: Bearer $token" "https://ghcr.io/v2/$PACKAGE/tags/list")"
+          case "$status" in
+            401|403|404) echo "비공개입니다." ;;
+            200) echo "::error::$PACKAGE 이미지가 공개 상태라 그림을 넣을 수 없습니다."; exit 1 ;;
+            *) echo "::error::공개 여부를 확인하지 못했습니다. (HTTP $status)"; exit 1 ;;
+          esac
+
       - name: 비공개 레포에서 그림 가져오기
         if: steps.art.outputs.ref != ''
         uses: actions/checkout@v7
