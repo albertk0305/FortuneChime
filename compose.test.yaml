@@ -1,0 +1,37 @@
+# 공개 전 시험용. 집 안에서는 http://나스IP:8080, 휴대폰에서는 Cloudflare 임시 주소로 접속한다.
+# 공유기에서 8080 포트를 열지 않는다.
+name: fortune-chime
+
+services:
+  app:
+    image: ghcr.io/albertk0305/fortune-chime:${APP_VERSION:?.env에 APP_VERSION을 적어주세요}
+    restart: unless-stopped
+    user: "${APP_UID:?.env에 APP_UID를 적어주세요}:${APP_GID:?.env에 APP_GID를 적어주세요}"
+    environment:
+      # 집 안 주소는 HTTP라서 Secure 쿠키를 쓸 수 없다.
+      COOKIE_SECURE: "false"
+      LANGUAGES: ${LANGUAGES:-ko}
+    ports:
+      - "8080:3000"
+    volumes:
+      - ./data:/data
+      - ./backup:/backup
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+
+  cloudflared:
+    image: cloudflare/cloudflared:2026.12.2
+    restart: unless-stopped
+    command: tunnel --no-autoupdate --url http://app:3000
+    depends_on:
+      - app
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true

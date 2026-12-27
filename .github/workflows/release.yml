@@ -1,0 +1,65 @@
+name: 나스용 이미지 만들기
+
+# v0.1.0 같은 버전 태그를 올리면 나스에서 받을 이미지를 만든다.
+on:
+  push:
+    tags: ["v*.*.*"]
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: 사용할 그림의 버전 확인
+        id: art
+        run: |
+          if [ -f art-ref.txt ]; then
+            ref="$(tr -d '[:space:]' < art-ref.txt)"
+            if ! [[ "$ref" =~ ^[0-9a-f]{40}$ ]]; then
+              echo "::error::art-ref.txt에는 FortuneChime-art의 커밋 값 40자를 적어야 합니다."
+              exit 1
+            fi
+            echo "ref=$ref" >> "$GITHUB_OUTPUT"
+          else
+            echo "::notice::art-ref.txt가 없어 임시 그림으로 만듭니다."
+          fi
+
+      - name: 비공개 레포에서 그림 가져오기
+        if: steps.art.outputs.ref != ''
+        uses: actions/checkout@v7
+        with:
+          repository: ${{ github.repository_owner }}/FortuneChime-art
+          ref: ${{ steps.art.outputs.ref }}
+          ssh-key: ${{ secrets.ART_DEPLOY_KEY }}
+          persist-credentials: false
+          path: .art
+
+      - name: 그림 넣기
+        if: steps.art.outputs.ref != ''
+        run: |
+          mkdir -p src/web/art
+          cp .art/web/* src/web/art/
+          rm -rf .art
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - name: 빠진 그림 확인
+        run: node scripts/check-art.ts
+
+      # 레포가 공개라서 빌드 캐시나 기록을 올리지 않는다. 그림이 새어 나갈 수 있다.
+      - name: 이미지를 만들어 올리기
+        env:
+          IMAGE: ghcr.io/${{ github.repository_owner }}/fortune-chime:${{ github.ref_name }}
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          echo "$TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          docker buildx build --platform linux/arm64 --provenance=false --tag "$IMAGE" --push .

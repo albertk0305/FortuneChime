@@ -1,0 +1,48 @@
+# 공개용. 앱은 바깥에서 직접 접속할 수 없고 Cloudflare Tunnel로만 들어온다.
+name: fortune-chime
+
+services:
+  app:
+    image: ghcr.io/albertk0305/fortune-chime:${APP_VERSION:?.env에 APP_VERSION을 적어주세요}
+    restart: unless-stopped
+    user: "${APP_UID:?.env에 APP_UID를 적어주세요}:${APP_GID:?.env에 APP_GID를 적어주세요}"
+    environment:
+      PUBLIC_ORIGIN: ${PUBLIC_ORIGIN:?.env에 PUBLIC_ORIGIN을 적어주세요}
+      COOKIE_SECURE: "true"
+      LANGUAGES: ${LANGUAGES:-ko}
+      # MAX_REQUESTS_PER_SECOND는 부하 테스트로 값을 정한 뒤 여기에 추가한다.
+    volumes:
+      - ./data:/data
+      - ./backup:/backup
+    networks:
+      - inside
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+
+  cloudflared:
+    image: cloudflare/cloudflared:2026.12.2
+    restart: unless-stopped
+    command: tunnel --no-autoupdate run
+    environment:
+      TUNNEL_TOKEN: ${TUNNEL_TOKEN:?.env에 TUNNEL_TOKEN을 적어주세요}
+    networks:
+      - inside
+      - outside
+    depends_on:
+      - app
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+
+networks:
+  # 인터넷과 끊긴 네트워크. 앱은 여기에만 있다.
+  inside:
+    internal: true
+  outside:

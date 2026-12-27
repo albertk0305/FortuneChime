@@ -25,12 +25,13 @@ function setup({
   at = "2027-01-10T12:00:00",
   number = 7,
   maxRequestsPerSecond = undefined as number | undefined,
+  publicOrigin = ORIGIN as string | undefined,
 } = {}) {
   const clock = { now: kst(at) };
   const db = openTestDb();
   const app = createApp({
     config: {
-      publicOrigin: ORIGIN,
+      publicOrigin,
       cookieSecure: true,
       languages: ["ko"],
       newYear: { start: "2027-01-01", end: "2027-02-28" },
@@ -360,6 +361,21 @@ describe("요청 제한", () => {
     for (let i = 0; i < 3; i++) statuses.push((await app.request("/api/tied")).status);
     expect(statuses).toEqual([200, 200, 503]);
     expect((await app.request("/api/health")).status).toBe(200);
+  });
+});
+
+describe("공개 주소를 정하지 않은 시험 환경", () => {
+  it("접속한 주소에서 보낸 요청만 받는다", async () => {
+    // 매개변수 기본값은 undefined를 막으므로 빈 값으로 넘긴다.
+    const { post } = setup({ publicOrigin: "" });
+    const send = (Origin: string) =>
+      post(
+        { category: "love", requestId: crypto.randomUUID() },
+        { Cookie: `__Host-fc_token=${"a".repeat(43)}`, Host: "trial.test", Origin },
+      );
+    expect(await codeOf(await send("https://other.test"))).toBe("BAD_ORIGIN");
+    expect(await codeOf(await send("null"))).toBe("BAD_ORIGIN");
+    expect((await send("https://trial.test")).status).toBe(201);
   });
 });
 

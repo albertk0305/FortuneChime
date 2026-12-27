@@ -88,6 +88,12 @@ export function createApp({
   const perVisitor = createRateLimiter(REQUESTS_PER_VISITOR_PER_MINUTE, MINUTE_MS);
   const drawsPerIp = createRateLimiter(DRAWS_PER_IP_PER_MINUTE, MINUTE_MS);
 
+  function isAllowedOrigin(origin: string | undefined, host: string | undefined): boolean {
+    if (config.publicOrigin) return origin === config.publicOrigin;
+    // 공개 주소가 없는 개발, 시험 환경. 임시 터널 주소는 켤 때마다 바뀌므로 접속한 주소와 같은지만 본다.
+    return origin !== undefined && host !== undefined && URL.parse(origin)?.host === host;
+  }
+
   /** 한도를 넘었으면 거절하는 응답을 돌려준다. */
   function reject(c: Context, status: 429 | 503, retryAfter: number | undefined) {
     if (retryAfter === undefined) return undefined;
@@ -109,9 +115,7 @@ export function createApp({
   });
 
   app.post("/api/*", async (c, next) => {
-    // 공개 주소를 정하지 않은 개발 환경에서는 접속한 주소와 같은지만 본다.
-    const expected = config.publicOrigin ?? `http://${c.req.header("Host")}`;
-    if (c.req.header("Origin") !== expected) {
+    if (!isAllowedOrigin(c.req.header("Origin"), c.req.header("Host"))) {
       return fail(c, 403, "BAD_ORIGIN", "허용하지 않은 주소에서 보낸 요청입니다.");
     }
     const type = c.req.header("Content-Type")?.split(";")[0]?.trim().toLowerCase();
