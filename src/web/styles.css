@@ -1,0 +1,413 @@
+:root {
+  --ink: #26354d;
+  --ink-soft: #55647a;
+  --vermilion: #b93a2a;
+  --paper: #fdfcf9;
+  --panel: rgb(253 252 249 / 0.88);
+  --line: #b8c4d0;
+  font-family:
+    system-ui, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
+  color: var(--ink);
+  background: #dfe5ea;
+  line-height: 1.5;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  -webkit-text-size-adjust: 100%;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body,
+h1,
+p {
+  margin: 0;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+:focus-visible {
+  outline: 3px solid var(--vermilion);
+  outline-offset: 3px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.art {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  user-select: none;
+}
+
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+}
+
+.backdrop > * {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* 넓은 화면에서도 휴대폰과 같은 구성을 가운데에 둔다. */
+.screen {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  max-width: 440px;
+  min-height: 100dvh;
+  margin: 0 auto;
+  padding: max(16px, env(safe-area-inset-top)) 16px max(16px, env(safe-area-inset-bottom));
+}
+
+.button {
+  min-height: 44px;
+  padding: 8px 20px;
+  border: 1px solid var(--ink);
+  border-radius: 8px;
+  background: var(--paper);
+  font-weight: 600;
+}
+
+.button.primary {
+  width: 100%;
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.language-switch {
+  position: fixed;
+  top: max(8px, env(safe-area-inset-top));
+  right: 8px;
+  z-index: 1;
+  display: flex;
+}
+
+.language-switch button {
+  min-height: 44px;
+  padding: 0 8px;
+  border: 0;
+  background: none;
+  font-size: 0.875rem;
+}
+
+.language-switch [aria-pressed="true"] {
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.language-switch + .screen {
+  padding-top: 60px;
+}
+
+/* 연결 전 */
+.offline {
+  justify-content: center;
+  gap: 16px;
+}
+
+/* 메인 */
+.main {
+  justify-content: center;
+  gap: 12px;
+}
+
+.bubble {
+  max-width: 100%;
+  padding: 10px 16px;
+  border-radius: 16px;
+  background: var(--paper);
+  text-align: center;
+}
+
+.mascot {
+  height: clamp(84px, 22dvh, 220px);
+  margin-bottom: -12px;
+}
+
+.categories {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  width: 100%;
+}
+
+.category {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 52px;
+  padding: 4px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel);
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.category small {
+  font-size: 0.75rem;
+  font-weight: 400;
+}
+
+.category.drawn {
+  border-style: dashed;
+  color: var(--ink-soft);
+}
+
+.category[aria-pressed="true"] {
+  border: 1px solid var(--ink);
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.category.drawn[aria-pressed="true"] {
+  background: var(--ink-soft);
+}
+
+.tube {
+  height: clamp(110px, 27dvh, 260px);
+  aspect-ratio: 2 / 3;
+  padding: 0;
+  border: 0;
+  border-radius: 12px;
+  background: none;
+  transition: transform 0.15s;
+}
+
+.tube:not(:disabled):hover {
+  transform: rotate(-3deg);
+}
+
+.tube:not(:disabled):active {
+  transform: rotate(4deg);
+}
+
+.tube:disabled {
+  cursor: default;
+  filter: grayscale(0.8);
+  opacity: 0.5;
+}
+
+.hint {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px 12px;
+  min-height: 44px;
+  text-align: center;
+}
+
+/* 뽑기 연출 */
+.drawing {
+  justify-content: center;
+  max-width: none;
+  border: 0;
+  background: rgb(38 53 77 / 0.55);
+  color: var(--paper);
+}
+
+.stage {
+  position: relative;
+  height: min(42dvh, 380px);
+  aspect-ratio: 2 / 3;
+  margin-top: 20dvh;
+}
+
+.shaker {
+  position: absolute;
+  inset: 0;
+}
+
+.shaking {
+  animation: shake 0.3s ease-in-out infinite;
+}
+
+.stick {
+  position: absolute;
+  left: 40%;
+  bottom: 6%;
+  width: 20%;
+  height: 84%;
+  animation: rise 0.5s cubic-bezier(0.2, 0.9, 0.3, 1.15) both;
+}
+
+.stick-art {
+  position: relative;
+  height: 100%;
+}
+
+.stick-art span {
+  position: absolute;
+  top: 15%;
+  left: 0;
+  width: 100%;
+  color: var(--ink);
+  font-family: "Gowun Batang", serif;
+  font-size: 1.75rem;
+  font-weight: 700;
+  line-height: 1;
+  text-align: center;
+}
+
+.skip {
+  margin-top: 24px;
+}
+
+@keyframes shake {
+  0%,
+  100% {
+    transform: rotate(-9deg) translateX(-6px);
+  }
+  50% {
+    transform: rotate(9deg) translateX(6px) translateY(-8px);
+  }
+}
+
+@keyframes rise {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-62%);
+  }
+}
+
+/* 결과 */
+.result {
+  padding-bottom: 0;
+}
+
+.paper {
+  position: relative;
+  display: grid;
+  width: 100%;
+  max-width: 380px;
+  min-height: min(570px, 68dvh);
+  margin: auto;
+}
+
+/* 풀이가 길면 종이가 글자에 맞춰 늘어난다. */
+.paper > * {
+  grid-area: 1 / 1;
+}
+
+.paper > .art {
+  position: absolute;
+  inset: 0;
+  object-fit: fill;
+}
+
+.paper-fallback {
+  border: 1px solid var(--line);
+  background: var(--paper);
+  box-shadow: inset 0 0 0 7px var(--paper), inset 0 0 0 8px var(--line);
+}
+
+.paper-text {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 36px 32px;
+  font-family: "Gowun Batang", serif;
+  text-align: center;
+}
+
+.paper-kind {
+  color: var(--ink-soft);
+}
+
+.grade {
+  font-size: 3.5rem;
+  line-height: 1.15;
+  color: var(--ink);
+}
+
+.grade:lang(en) {
+  font-size: 2.5rem;
+}
+
+.grade:focus {
+  outline: none;
+}
+
+.grade.daikichi,
+.grade.kichi,
+.grade.chukichi {
+  color: var(--vermilion);
+}
+
+.grade.kyo,
+.grade.daikyo {
+  color: #4b5a86;
+}
+
+.summary {
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+.detail {
+  line-height: 1.8;
+}
+
+.actions {
+  position: sticky;
+  bottom: 0;
+  display: grid;
+  gap: 8px;
+  width: calc(100% + 32px);
+  margin-top: 12px;
+  padding: 12px 16px max(16px, env(safe-area-inset-bottom));
+  border-radius: 12px 12px 0 0;
+  background: var(--paper);
+  text-align: center;
+}
+
+.actions p {
+  font-size: 0.875rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shaking,
+  .stick {
+    animation: none;
+  }
+
+  .stick {
+    transform: translateY(-62%);
+  }
+
+  .tube {
+    transition: none;
+  }
+}

@@ -181,6 +181,7 @@ WHERE choice = 'tie' AND chosen_at > :since;
 | 401 | `NO_TOKEN` | 쿠키가 없음 | `state`를 한 번 다시 부르고, 또 실패하면 쿠키 허용 안내 |
 | 403 | `BAD_ORIGIN` | 다른 사이트에서 보냄 | 일반 오류 안내 |
 | 404 | `DRAW_NOT_FOUND` | 없는 운세이거나 내 것이 아님 | 메인으로 |
+| 404 | `NOT_FOUND` | 없는 API 주소 | 일반 오류 안내 |
 | 409 | `ALREADY_DRAWN` | 오늘 이미 뽑은 종류 | `state`를 다시 받아 "오늘 뽑음" 표시 |
 | 409 | `ALREADY_CHOSEN` | 이미 다른 선택을 함 | "이미 선택한 운세예요" 안내 후 메인으로 |
 | 409 | `KEEP_FULL` | 보관함이 가득 참 | 뺄 운세를 고르는 화면 |

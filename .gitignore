@@ -1,2 +1,10 @@
 # 비공개 레포 FortuneChime-art에서 가져오는 그림
 src/web/art/
+
+node_modules/
+dist/
+
+# 비밀값, DB, 백업
+.env
+data/
+backup/

@@ -1,0 +1,77 @@
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+import { z } from "zod";
+import {
+  CATEGORIES,
+  FORTUNES_PER_CATEGORY,
+  GRADE_COUNTS,
+  GRADES,
+  type Category,
+  type Grade,
+  type Language,
+  type LocalizedText,
+} from "../shared/fortune.ts";
+
+export interface Fortune {
+  grade: Grade;
+  text: LocalizedText;
+}
+
+export type Fortunes = Record<Category, ReadonlyMap<number, Fortune>>;
+
+const textSchema = z.strictObject({
+  summary: z.string().trim().min(1),
+  detail: z.string().trim().min(1),
+});
+
+const fileSchema = z.array(
+  z.strictObject({
+    number: z.int().min(1).max(FORTUNES_PER_CATEGORY),
+    grade: z.enum(GRADES),
+    text: z.strictObject({ ko: textSchema.optional(), en: textSchema.optional() }),
+  }),
+);
+
+/** 문구 파일을 읽고 검사한다. 하나라도 틀리면 예외를 던져 서버가 켜지지 않게 한다. */
+export function loadFortunes(dir: string, languages: readonly Language[]): Fortunes {
+  const entries = CATEGORIES.map((category) => {
+    const path = join(dir, `${category}.json`);
+    return [category, parseFortunes(JSON.parse(readFileSync(path, "utf8")), languages, path)];
+  });
+  return Object.fromEntries(entries) as Fortunes;
+}
+
+export function parseFortunes(
+  json: unknown,
+  languages: readonly Language[],
+  source: string,
+): ReadonlyMap<number, Fortune> {
+  const parsed = fileSchema.safeParse(json);
+  if (!parsed.success) {
+    throw new Error(`${source}: 형식이 틀렸습니다.\n${z.prettifyError(parsed.error)}`);
+  }
+
+  const fortunes = new Map<number, Fortune>();
+  for (const { number, grade, text } of parsed.data) {
+    if (fortunes.has(number)) throw new Error(`${source}: ${number}번이 두 번 나옵니다.`);
+
+    const enabled: LocalizedText = {};
+    for (const language of languages) {
+      const localized = text[language];
+      if (!localized) throw new Error(`${source}: ${number}번에 ${language} 문구가 없습니다.`);
+      enabled[language] = localized;
+    }
+    fortunes.set(number, { grade, text: enabled });
+  }
+
+  if (fortunes.size !== FORTUNES_PER_CATEGORY) {
+    throw new Error(`${source}: 문구가 ${fortunes.size}개입니다. ${FORTUNES_PER_CATEGORY}개여야 합니다.`);
+  }
+  for (const grade of GRADES) {
+    const count = [...fortunes.values()].filter((fortune) => fortune.grade === grade).length;
+    if (count !== GRADE_COUNTS[grade]) {
+      throw new Error(`${source}: ${grade}가 ${count}개입니다. ${GRADE_COUNTS[grade]}개여야 합니다.`);
+    }
+  }
+  return fortunes;
+}
