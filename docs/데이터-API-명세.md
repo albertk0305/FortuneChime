@@ -23,14 +23,20 @@
 
 | 값 | `general` | `love` | `work` | `money` | `health` | `study` |
 |---|---|---|---|---|---|---|
-| 이름 | 종합 | 연애 | 일 | 재물 | 건강 | 학업 |
+| 한국어 | 종합 | 연애 | 일 | 재물 | 건강 | 학업 |
+| 영어 (제안) | General | Love | Work | Money | Health | Study |
 
 **등급** (종류마다 번호 20개)
 
 | 값 | `daikichi` | `kichi` | `chukichi` | `shokichi` | `suekichi` | `kyo` | `daikyo` |
 |---|---|---|---|---|---|---|---|
-| 이름 | 대길 | 길 | 중길 | 소길 | 말길 | 흉 | 대흉 |
+| 한국어 | 대길 | 길 | 중길 | 소길 | 말길 | 흉 | 대흉 |
+| 영어 (제안) | Great Luck | Good Luck | Fair Luck | Small Luck | Late Luck | Bad Luck | Worst Luck |
 | 번호 수 | 3 | 5 | 3 | 3 | 2 | 3 | 1 |
+
+영어 등급은 묶인 운세지처럼 좁은 곳에서 첫 단어(Great, Bad)만 쓴다. 종류와 등급의 이름은 화면이 언어에 맞춰 표시하고, API는 위의 값만 보낸다.
+
+**언어:** `ko`, `en`. 켜 둔 언어는 서버 설정 `LANGUAGES`로 정한다.
 
 **시간:** DB에는 UTC 밀리초 정수로 저장한다. 날짜(`draw_date`)만 한국 시간 `YYYY-MM-DD`로 저장한다.
 
@@ -43,14 +49,23 @@
   {
     "number": 1,
     "grade": "daikichi",
-    "summary": "맑은 종소리처럼 좋은 소식이 온다",
-    "detail": "기다리던 일이 풀리기 시작합니다. 먼저 인사를 건네 보세요. 작은 인연이 큰 도움이 됩니다."
+    "text": {
+      "ko": {
+        "summary": "맑은 종소리처럼 좋은 소식이 온다",
+        "detail": "기다리던 일이 풀리기 시작합니다. 먼저 인사를 건네 보세요. 작은 인연이 큰 도움이 됩니다."
+      },
+      "en": {
+        "summary": "Good news rings clear as a bell",
+        "detail": "Something you have been waiting for begins to move. Be the first to say hello. A small connection will turn into real help."
+      }
+    }
   }
 ]
 ```
 
+- 두 언어를 한곳에 두어 나란히 검토한다. `en`은 영어를 켜기 전까지 비워 둘 수 있다.
 - `summary`는 짧은 한 줄 평, `detail`은 두세 문장의 풀이다.
-- 서버가 켜질 때 번호 1~20이 모두 있는지, 등급별 개수가 맞는지 검사한다. 틀리면 실행하지 않는다.
+- 서버가 켜질 때 번호 1~20이 모두 있는지, 등급별 개수가 맞는지, 켜 둔 언어의 문구가 모두 있는지 검사한다. 하나라도 틀리면 실행하지 않는다.
 - **공개한 뒤에는 번호의 등급을 바꾸지 않는다.** DB에는 종류와 번호만 저장하므로 등급을 바꾸면 과거 기록도 달라진다. 오타 같은 문구 수정은 괜찮고, 이미 보관한 운세에도 반영된다.
 
 ## 4. 테이블
@@ -138,6 +153,7 @@ WHERE choice = 'tie' AND chosen_at > :since;
 
 ## 5. API 공통
 
+- 운세가 들어간 응답의 `text`에는 켜 둔 언어의 문구를 모두 담는다. 화면이 언어를 바꿀 때 다시 요청하지 않는다.
 - 주소는 모두 `/api`로 시작하고 JSON을 주고받는다. 응답에는 `Cache-Control: no-store`를 붙인다.
 - 사용자는 쿠키로 구분한다. 화면이 사용자 ID를 보내지 않는다.
 - POST는 `Content-Type: application/json`과 올바른 `Origin`이 있어야 한다.
@@ -157,7 +173,7 @@ WHERE choice = 'tie' AND chosen_at > :since;
 { "error": { "code": "ALREADY_DRAWN", "message": "오늘은 이미 뽑았어요." } }
 ```
 
-화면은 `code`로 상황을 구분한다. 안내 문구는 [화면 흐름](화면-흐름.md)을 따른다.
+화면은 `code`로 상황을 구분하고 언어에 맞는 문구를 보여준다. `message`는 개발할 때 확인하는 용도다. 안내 문구는 [화면 흐름](화면-흐름.md)을 따른다.
 
 | 상태 | `code` | 뜻 | 화면 처리 |
 |---|---|---|---|
@@ -183,11 +199,12 @@ WHERE choice = 'tie' AND chosen_at > :since;
 {
   "today": "2027-01-01",
   "nextResetAt": 1798815600000,
-  "drawnToday": ["general", "love"]
+  "drawnToday": ["general", "love"],
+  "languages": ["ko", "en"]
 }
 ```
 
-`nextResetAt`은 다음 한국 시간 자정이다. 그 시각이 지나거나 화면으로 돌아왔을 때 다시 부른다.
+`languages`는 켜 둔 언어다. 하나뿐이면 언어 버튼을 숨긴다. `nextResetAt`은 다음 한국 시간 자정이다. 그 시각이 지나거나 화면으로 돌아왔을 때 다시 부른다.
 
 ### `POST /api/draws`
 
@@ -206,8 +223,10 @@ WHERE choice = 'tie' AND chosen_at > :since;
     "category": "love",
     "number": 7,
     "grade": "kichi",
-    "summary": "한 줄 평",
-    "detail": "두세 문장의 풀이",
+    "text": {
+      "ko": { "summary": "한 줄 평", "detail": "두세 문장의 풀이" },
+      "en": { "summary": "One-line summary", "detail": "Two or three sentences" }
+    },
     "drawDate": "2027-01-01",
     "newYear": true
   }
@@ -262,8 +281,10 @@ WHERE choice = 'tie' AND chosen_at > :since;
         "category": "love",
         "number": 7,
         "grade": "kichi",
-        "summary": "한 줄 평",
-        "detail": "두세 문장의 풀이",
+        "text": {
+          "ko": { "summary": "한 줄 평", "detail": "두세 문장의 풀이" },
+          "en": { "summary": "One-line summary", "detail": "Two or three sentences" }
+        },
         "drawDate": "2027-01-01",
         "newYear": true
       }
@@ -283,8 +304,10 @@ WHERE choice = 'tie' AND chosen_at > :since;
       "id": "a7d9e3b2-1c4f-4e8a-b6d5-3f2e1a0c9b87",
       "category": "work",
       "grade": "kyo",
-      "summary": "한 줄 평",
-      "detail": "두세 문장의 풀이"
+      "text": {
+        "ko": { "summary": "한 줄 평", "detail": "두세 문장의 풀이" },
+        "en": { "summary": "One-line summary", "detail": "Two or three sentences" }
+      }
     }
   ],
   "weeklyCount": 128
