@@ -16,9 +16,36 @@ export const ko = {
     kyo: "흉",
     daikyo: "대흉",
   },
+  /** 묶인 운세지처럼 좁은 곳에서 쓴다. */
+  gradesShort: {
+    daikichi: "대길",
+    kichi: "길",
+    chukichi: "중길",
+    shokichi: "소길",
+    suekichi: "말길",
+    kyo: "흉",
+    daikyo: "대흉",
+  },
   number: (n: number) => `${n}번`,
+  newYear: "새해 첫 운세",
+  // 마스코트의 성격과 말투를 정하기 전의 임시 대사다.
   mascot: {
-    greeting: "어서 오세요. 오늘은 어떤 운세가 궁금하세요?",
+    greetings: [
+      "어서 오세요. 오늘은 어떤 운세가 궁금하세요?",
+      "반가워요. 천천히 둘러보고 가세요.",
+      "오셨군요. 운세통이 기다리고 있었어요.",
+    ],
+    comments: {
+      good: [
+        "와, 정말 좋은 운세예요! 간직해 두면 어떨까요?",
+        "축하해요! 오늘은 좋은 일이 생기겠어요.",
+      ],
+      normal: ["잔잔하고 편안한 운세네요.", "서두르지 않으면 잘 풀릴 거예요."],
+      bad: [
+        "괜찮아요. 여기에 묶어 두고 가면 돼요.",
+        "너무 걱정 마세요. 나쁜 운은 묶어 두고 가요.",
+      ],
+    },
     allDrawn: "오늘 운세는 모두 뽑으셨네요. 내일 또 만나요.",
   },
   main: {
@@ -28,20 +55,47 @@ export const ko = {
     tomorrow: "내일 다시",
     drawnHint: "이 운세는 오늘 이미 뽑았어요",
     allDrawnHint: "한국 시간 자정에 다시 뽑을 수 있어요",
-    retry: "다시 시도",
   },
   drawing: {
     shaking: "운세통을 흔드는 중",
     skip: "화면을 누르면 건너뛰어요",
   },
   result: {
-    notice: "닫으면 이 운세를 다시 볼 수 없어요",
+    notice: "선택하지 않고 나가면 운세가 사라져요",
+    tie: "묶기",
+    keep: "보관",
     close: "닫기",
   },
+  replace: {
+    title: "뺄 운세를 골라주세요",
+    full: "보관함 10칸이 가득 찼어요",
+    warning: "빼낸 운세는 되돌릴 수 없어요",
+    confirm: "이 운세를 빼고 보관하기",
+    cancel: "결과로 돌아가기",
+  },
+  tied: {
+    title: "묶는 곳",
+    weeklyCount: (n: number) => `일주일간 묶인 수 ${n.toLocaleString("ko")}`,
+    empty: "아직 묶인 운세가 없어요",
+    mine: "내가 방금 묶은 운세",
+  },
+  keeps: {
+    title: "보관함",
+    notice: "이 브라우저에서만 볼 수 있어요. 쿠키를 지우면 사라져요",
+    empty: "아직 보관한 운세가 없어요",
+    emptySlot: (slot: number) => `${slot}번 칸, 비어 있음`,
+  },
+  toMain: "메인으로",
+  goDraw: "운세 뽑으러 가기",
+  closeDialog: "닫기",
+  retry: "다시 시도",
   errors: {
     offline: "신사가 잠시 문을 닫았어요",
     reload: "새로 고침",
     busy: "잠시 후 다시 시도해 주세요",
+    alreadyChosen: "이미 선택한 운세예요",
+    drawNotFound: "운세를 찾을 수 없어요",
+    keepChanged: "보관함이 바뀌었어요. 다시 골라주세요",
     alreadyDrawn: "오늘은 이미 뽑았어요",
     cookies: "쿠키를 허용하면 운세를 뽑을 수 있어요",
   },

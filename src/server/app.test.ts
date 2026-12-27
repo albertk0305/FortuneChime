@@ -1,22 +1,40 @@
 import { describe, expect, it } from "vitest";
-import type { DrawResponse, ErrorResponse, StateResponse } from "../shared/api.ts";
+import type {
+  ChoiceRequest,
+  DrawResponse,
+  ErrorResponse,
+  KeepsResponse,
+  StateResponse,
+  TiedResponse,
+} from "../shared/api.ts";
 import { CATEGORIES, type Category } from "../shared/fortune.ts";
 import { createApp } from "./app.ts";
 import { loadFortunes } from "./content.ts";
-import { openDb } from "./db.ts";
+import { migrate, openDb } from "./db.ts";
 
 const ORIGIN = "https://fortune.test";
 const kst = (text: string) => Date.parse(`${text}+09:00`);
 
-function setup({ at = "2027-01-10T12:00:00", number = 7 } = {}) {
+function openTestDb() {
+  const db = openDb(":memory:");
+  migrate(db, "migrations");
+  return db;
+}
+
+function setup({
+  at = "2027-01-10T12:00:00",
+  number = 7,
+  maxRequestsPerSecond = undefined as number | undefined,
+} = {}) {
   const clock = { now: kst(at) };
-  const db = openDb(":memory:", "migrations");
+  const db = openTestDb();
   const app = createApp({
     config: {
       publicOrigin: ORIGIN,
       cookieSecure: true,
       languages: ["ko"],
       newYear: { start: "2027-01-01", end: "2027-02-28" },
+      maxRequestsPerSecond,
     },
     db,
     fortunes: loadFortunes("content/fortunes", ["ko"]),
@@ -32,20 +50,26 @@ function setup({ at = "2027-01-10T12:00:00", number = 7 } = {}) {
         (await (await app.request("/api/state", { headers: { Cookie: cookie } })).json()) as StateResponse,
       draw: (category: Category, requestId: string = crypto.randomUUID()) =>
         post({ category, requestId }, { Cookie: cookie }),
+      choose: (id: string, body: ChoiceRequest) =>
+        post(body, { Cookie: cookie }, `/api/draws/${id}/choice`),
+      keeps: async () =>
+        (await (await app.request("/api/keeps", { headers: { Cookie: cookie } })).json()) as KeepsResponse,
     };
   }
 
-  const post = (body: unknown, headers: Record<string, string> = {}) =>
-    app.request("/api/draws", {
+  const post = (body: unknown, headers: Record<string, string> = {}, path = "/api/draws") =>
+    app.request(path, {
       method: "POST",
       headers: { "Content-Type": "application/json", Origin: ORIGIN, ...headers },
       body: JSON.stringify(body),
     });
 
+  const tied = async () => (await (await app.request("/api/tied")).json()) as TiedResponse;
+
   const count = (table: string) =>
     (db.prepare(`SELECT count(*) AS n FROM ${table}`).get() as { n: number }).n;
 
-  return { app, clock, count, db, post, visitor };
+  return { app, clock, count, db, post, tied, visitor };
 }
 
 const drawOf = async (response: Response) => ((await response.json()) as DrawResponse).draw;
@@ -183,9 +207,165 @@ describe("POST /api/draws", () => {
   });
 });
 
+describe("POST /api/draws/{id}/choice", () => {
+  type Visitor = Awaited<ReturnType<ReturnType<typeof setup>["visitor"]>>;
+  const DAY_MS = 24 * 60 * 60 * 1000;
+
+  /** 하루에 하나씩 뽑아 보관함을 채운다. */
+  async function fillKeeps(me: Visitor, clock: { now: number }, count = 10) {
+    const ids: string[] = [];
+    for (let i = 0; i < count; i++) {
+      const { id } = await drawOf(await me.draw("love"));
+      const response = await me.choose(id, { choice: "keep" });
+      expect(await response.json()).toEqual({ choice: "keep", slot: i + 1 });
+      ids.push(id);
+      clock.now += DAY_MS;
+    }
+    return ids;
+  }
+
+  it("하나만 고를 수 있고, 같은 선택을 다시 보내면 성공으로 답한다", async () => {
+    const { visitor } = setup();
+    const me = await visitor();
+    const { id } = await drawOf(await me.draw("love"));
+
+    expect(await (await me.choose(id, { choice: "keep" })).json()).toEqual({ choice: "keep", slot: 1 });
+    expect(await (await me.choose(id, { choice: "keep" })).json()).toEqual({ choice: "keep", slot: 1 });
+    for (const choice of ["tie", "close"] as const) {
+      expect(await codeOf(await me.choose(id, { choice }))).toBe("ALREADY_CHOSEN");
+    }
+    expect((await me.keeps()).items).toHaveLength(1);
+  });
+
+  it("다른 사람의 운세나 없는 운세는 고를 수 없다", async () => {
+    const { tied, visitor } = setup();
+    const [me, other] = [await visitor(), await visitor()];
+    const { id } = await drawOf(await other.draw("love"));
+    await me.draw("love");
+
+    expect(await codeOf(await me.choose(id, { choice: "tie" }))).toBe("DRAW_NOT_FOUND");
+    expect(await codeOf(await me.choose("none", { choice: "tie" }))).toBe("DRAW_NOT_FOUND");
+    expect((await tied()).items).toEqual([]);
+  });
+
+  it("보관함이 가득 차면 고른 칸만 바꾼다", async () => {
+    const { clock, count, visitor } = setup();
+    const me = await visitor();
+    const ids = await fillKeeps(me, clock);
+    const { id } = await drawOf(await me.draw("love"));
+
+    expect(await codeOf(await me.choose(id, { choice: "keep" }))).toBe("KEEP_FULL");
+    expect(await codeOf(await me.choose(id, { choice: "keep", replaceDrawId: "none" }))).toBe("KEEP_CHANGED");
+    const replaced = await me.choose(id, { choice: "keep", replaceDrawId: ids[3] });
+    expect(await replaced.json()).toEqual({ choice: "keep", slot: 4 });
+
+    const expected = ids.with(3, id);
+    expect((await me.keeps()).items.map((item) => item.draw.id)).toEqual(expected);
+    expect(count("draws")).toBe(11);
+  });
+
+  it("보관함이 가득 차서 못 넣은 운세는 묶을 수 있다", async () => {
+    const { clock, tied, visitor } = setup();
+    const me = await visitor();
+    await fillKeeps(me, clock);
+    const { id } = await drawOf(await me.draw("love"));
+    await me.choose(id, { choice: "keep" });
+    expect((await me.choose(id, { choice: "tie" })).status).toBe(200);
+    expect((await tied()).items.map((item) => item.id)).toEqual([id]);
+  });
+
+  it("빈칸이 있으면 뺄 운세를 보내도 빼지 않는다", async () => {
+    const { clock, visitor } = setup();
+    const me = await visitor();
+    const [first] = await fillKeeps(me, clock, 1);
+    const { id } = await drawOf(await me.draw("love"));
+    await me.choose(id, { choice: "keep", replaceDrawId: first });
+    expect((await me.keeps()).items.map((item) => item.draw.id)).toEqual([first, id]);
+  });
+
+  it("보관함은 본인 것만 보인다", async () => {
+    const { clock, visitor } = setup();
+    await fillKeeps(await visitor(), clock, 2);
+    expect(await (await visitor()).keeps()).toEqual({ max: 10, items: [] });
+  });
+});
+
+describe("GET /api/tied", () => {
+  it("최신 20개와 최근 7일의 수를 주고 묶은 사람의 정보는 주지 않는다", async () => {
+    const { clock, tied, visitor } = setup();
+    const start = clock.now;
+    const ids: string[] = [];
+    for (let i = 0; i < 25; i++) {
+      const me = await visitor();
+      const { id } = await drawOf(await me.draw("love"));
+      await me.choose(id, { choice: "tie" });
+      ids.unshift(id);
+      clock.now += 1000;
+    }
+
+    const { items, weeklyCount } = await tied();
+    expect(items.map((item) => item.id)).toEqual(ids.slice(0, 20));
+    expect(Object.keys(items[0]!).sort()).toEqual(["category", "grade", "id", "text"]);
+    expect(weeklyCount).toBe(25);
+
+    // 첫 운세를 묶은 지 정확히 7일이 되면 하나가 빠진다. 목록은 그대로다.
+    clock.now = start + 7 * 24 * 60 * 60 * 1000;
+    expect(await tied()).toEqual({ items, weeklyCount: 24 });
+  });
+
+  it("보관하거나 닫은 운세는 나오지 않는다", async () => {
+    const { tied, visitor } = setup();
+    const me = await visitor();
+    await me.choose((await drawOf(await me.draw("love"))).id, { choice: "keep" });
+    await me.choose((await drawOf(await me.draw("work"))).id, { choice: "close" });
+    await me.draw("money");
+    expect(await tied()).toEqual({ items: [], weeklyCount: 0 });
+  });
+});
+
+describe("요청 제한", () => {
+  it("한 사람이 1분에 60번을 넘기면 거절하고, 다음 1분에 풀린다", async () => {
+    const { app, clock } = setup();
+    const headers = { Cookie: `__Host-fc_token=${"a".repeat(43)}` };
+    for (let i = 0; i < 60; i++) {
+      expect((await app.request("/api/tied", { headers })).status).toBe(200);
+    }
+    clock.now += 15_000;
+    const rejected = await app.request("/api/tied", { headers });
+    expect(rejected.status).toBe(429);
+    expect(rejected.headers.get("Retry-After")).toBe("45");
+    expect(await codeOf(rejected)).toBe("RATE_LIMITED");
+    expect((await app.request("/api/tied")).status).toBe(200);
+
+    clock.now += 45_000;
+    expect((await app.request("/api/tied", { headers })).status).toBe(200);
+  });
+
+  it("IP 하나에서 1분에 120번 넘게 뽑으면 거절한다", async () => {
+    const { count, post } = setup();
+    const draw = (visitor: number, ip: string) =>
+      post(
+        { category: "love", requestId: crypto.randomUUID() },
+        { Cookie: `__Host-fc_token=${String(visitor).padStart(43, "0")}`, "CF-Connecting-IP": ip },
+      );
+    for (let i = 0; i < 120; i++) expect((await draw(i, "192.0.2.1")).status).toBe(201);
+    expect((await draw(120, "192.0.2.1")).status).toBe(429);
+    expect((await draw(120, "192.0.2.2")).status).toBe(201);
+    expect(count("draws")).toBe(121);
+  });
+
+  it("서버 전체 한도를 넘으면 503을 주지만 상태 확인에는 답한다", async () => {
+    const { app } = setup({ maxRequestsPerSecond: 2 });
+    const statuses = [];
+    for (let i = 0; i < 3; i++) statuses.push((await app.request("/api/tied")).status);
+    expect(statuses).toEqual([200, 200, 503]);
+    expect((await app.request("/api/health")).status).toBe(200);
+  });
+});
+
 describe("번호 뽑기", () => {
   it("1부터 20까지만, 모두 나온다", async () => {
-    const db = openDb(":memory:", "migrations");
+    const db = openTestDb();
     const app = createApp({
       config: {
         publicOrigin: ORIGIN,

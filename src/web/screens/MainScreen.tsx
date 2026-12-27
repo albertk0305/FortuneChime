@@ -1,35 +1,42 @@
 import { CATEGORIES, type Category } from "../../shared/fortune.ts";
 import type { ApiErrorCode } from "../api.ts";
 import { Mascot, Tube } from "../Art.tsx";
-import { type Messages, useMessages } from "../i18n/index.ts";
-
-export interface DrawFailure {
-  category: Category;
-  code: ApiErrorCode;
-}
+import { errorText } from "../errors.ts";
+import { useMessages } from "../i18n/index.ts";
+import { useRandomPick } from "../random.ts";
 
 interface Props {
   category: Category;
   drawn: readonly Category[];
-  failure: DrawFailure | undefined;
+  /** 뽑기나 선택이 실패한 이유 */
+  failure: ApiErrorCode | undefined;
+  cookiesBlocked: boolean;
   onSelect: (category: Category) => void;
   onDraw: () => void;
+  onOpen: (place: "tied" | "keeps") => void;
 }
 
-function failureText(code: ApiErrorCode, t: Messages): string {
-  if (code === "NO_TOKEN") return t.errors.cookies;
-  if (code === "ALREADY_DRAWN") return t.errors.alreadyDrawn;
-  if (code === "NETWORK") return t.errors.offline;
-  return t.errors.busy;
-}
+/** 다시 뽑아도 소용없는 실패. 안내만 하고 다시 시도 버튼은 보여주지 않는다. */
+const finalFailures: readonly ApiErrorCode[] = ["ALREADY_DRAWN", "ALREADY_CHOSEN", "DRAW_NOT_FOUND"];
 
-export function MainScreen({ category, drawn, failure, onSelect, onDraw }: Props) {
+export function MainScreen({
+  category,
+  drawn,
+  failure,
+  cookiesBlocked,
+  onSelect,
+  onDraw,
+  onOpen,
+}: Props) {
   const t = useMessages();
   const allDrawn = drawn.length === CATEGORIES.length;
   const isDrawn = drawn.includes(category);
-  const cookiesBlocked = failure?.code === "NO_TOKEN";
+  const canRetry = failure && !finalFailures.includes(failure) && !isDrawn && !cookiesBlocked;
+  const pick = useRandomPick();
 
   function hint(): string {
+    if (cookiesBlocked) return t.errors.cookies;
+    if (failure) return errorText(failure, t);
     if (allDrawn) return t.main.allDrawnHint;
     return isDrawn ? t.main.drawnHint : t.main.hint;
   }
@@ -37,9 +44,9 @@ export function MainScreen({ category, drawn, failure, onSelect, onDraw }: Props
   return (
     <main className="screen main">
       <h1 className="visually-hidden">Fortune Chime</h1>
-      <p className="bubble">{allDrawn ? t.mascot.allDrawn : t.mascot.greeting}</p>
+      <p className="bubble">{allDrawn ? t.mascot.allDrawn : pick(t.mascot.greetings)}</p>
       <div className="mascot">
-        <Mascot />
+        <Mascot expression="default" />
       </div>
 
       <div className="categories" role="group" aria-label={t.main.chooseCategory}>
@@ -68,13 +75,22 @@ export function MainScreen({ category, drawn, failure, onSelect, onDraw }: Props
       </button>
 
       <div className="hint" role="status">
-        {failure ? failureText(failure.code, t) : hint()}
-        {failure && !isDrawn && !cookiesBlocked && (
+        {hint()}
+        {canRetry && (
           <button type="button" className="button" onClick={onDraw}>
-            {t.main.retry}
+            {t.retry}
           </button>
         )}
       </div>
+
+      <nav className="places">
+        <button type="button" className="button" onClick={() => onOpen("tied")}>
+          {t.tied.title}
+        </button>
+        <button type="button" className="button" onClick={() => onOpen("keeps")}>
+          {t.keeps.title}
+        </button>
+      </nav>
     </main>
   );
 }

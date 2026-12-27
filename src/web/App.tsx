@@ -1,27 +1,38 @@
 import { useEffect, useRef, useState } from "react";
-import type { Draw } from "../shared/api.ts";
+import type { Choice, Draw } from "../shared/api.ts";
 import type { Category, Language } from "../shared/fortune.ts";
-import { ApiError, createRequestId, postDraw } from "./api.ts";
+import { type ApiErrorCode, createRequestId, errorCode, postChoice, postDraw } from "./api.ts";
 import { Backdrop } from "./Art.tsx";
 import { chooseLanguage, LanguageProvider, loadSavedLanguage, saveLanguage } from "./i18n/index.ts";
 import { LanguageSwitch } from "./LanguageSwitch.tsx";
 import { DrawingScreen } from "./screens/DrawingScreen.tsx";
-import { type DrawFailure, MainScreen } from "./screens/MainScreen.tsx";
+import { KeepsScreen } from "./screens/KeepsScreen.tsx";
+import { MainScreen } from "./screens/MainScreen.tsx";
 import { OfflineScreen } from "./screens/OfflineScreen.tsx";
+import { ReplaceScreen } from "./screens/ReplaceScreen.tsx";
 import { ResultScreen } from "./screens/ResultScreen.tsx";
+import { TiedScreen } from "./screens/TiedScreen.tsx";
 import { useToday } from "./useToday.ts";
 
 type Screen =
   | { name: "main" }
   | { name: "drawing"; draw?: Draw }
   // 결과는 여기에만 있다. 새로고침하면 사라지고, 그러면 닫기로 처리된다.
-  | { name: "result"; draw: Draw };
+  | { name: "result" | "replace"; draw: Draw }
+  | { name: "tied"; justTiedId?: string }
+  | { name: "keeps" };
+
+/** 묶는 곳과 보관함만 방문 기록에 남겨 휴대폰의 뒤로 가기로 메인에 돌아오게 한다. */
+function screenFromHistory(): Screen {
+  const place: unknown = history.state?.place;
+  return place === "tied" || place === "keeps" ? { name: place } : { name: "main" };
+}
 
 export function App() {
-  const { today, failed, refresh } = useToday();
-  const [screen, setScreen] = useState<Screen>({ name: "main" });
+  const { today, error, refresh } = useToday();
+  const [screen, setScreen] = useState(screenFromHistory);
   const [category, setCategory] = useState<Category>("general");
-  const [failure, setFailure] = useState<DrawFailure>();
+  const [failure, setFailure] = useState<ApiErrorCode>();
   const [savedLanguage, setSavedLanguage] = useState(loadSavedLanguage);
   /** 결과를 받지 못한 요청. 같은 ID로 다시 보내야 서버가 뽑은 결과를 받을 수 있다. */
   const unanswered = useRef(new Map<Category, string>());
@@ -32,6 +43,28 @@ export function App() {
   useEffect(() => {
     document.documentElement.lang = language;
   }, [language]);
+
+  useEffect(() => {
+    const onPopState = () => {
+      setScreen(screenFromHistory());
+      setFailure(undefined);
+      void refresh();
+    };
+    window.addEventListener("popstate", onPopState);
+    return () => window.removeEventListener("popstate", onPopState);
+  }, [refresh]);
+
+  function openPlace(next: Extract<Screen, { name: "tied" | "keeps" }>) {
+    history.pushState({ place: next.name }, "");
+    setScreen(next);
+    window.scrollTo(0, 0);
+  }
+
+  function returnToMain(reason?: ApiErrorCode) {
+    setFailure(reason);
+    setScreen({ name: "main" });
+    void refresh();
+  }
 
   function changeLanguage(next: Language) {
     saveLanguage(next);
@@ -53,19 +86,42 @@ export function App() {
       const draw = await postDraw({ category, requestId });
       unanswered.current.delete(category);
       setScreen({ name: "drawing", draw });
-    } catch (error) {
-      const code = error instanceof ApiError ? error.code : "NETWORK";
+    } catch (caught) {
+      const code = errorCode(caught);
       // 이 두 가지만 서버가 뽑았는지 알 수 없다. 나머지는 뽑지 않은 것이 확실하다.
       if (code !== "NETWORK" && code !== "INTERNAL") unanswered.current.delete(category);
-      setFailure({ category, code });
-      setScreen({ name: "main" });
-      void refresh();
+      returnToMain(code);
     }
   }
 
-  function closeResult() {
-    setScreen({ name: "main" });
-    void refresh();
+  /** 저장에 실패해 화면에 남아야 하면 이유를 돌려준다. */
+  async function choose(
+    draw: Draw,
+    choice: Choice,
+    replaceDrawId?: string,
+  ): Promise<ApiErrorCode | undefined> {
+    if (choice === "close") {
+      // 저장하지 못해도 서버는 선택이 없는 운세를 닫기로 센다.
+      postChoice(draw.id, { choice }).catch(() => {});
+      returnToMain();
+      return undefined;
+    }
+    try {
+      await postChoice(draw.id, { choice, replaceDrawId });
+    } catch (caught) {
+      const code = errorCode(caught);
+      if (code === "KEEP_FULL") {
+        setScreen({ name: "replace", draw });
+        return undefined;
+      }
+      if (code === "ALREADY_CHOSEN" || code === "DRAW_NOT_FOUND") {
+        returnToMain(code);
+        return undefined;
+      }
+      return code;
+    }
+    openPlace(choice === "tie" ? { name: "tied", justTiedId: draw.id } : { name: "keeps" });
+    return undefined;
   }
 
   function renderScreen() {
@@ -77,23 +133,39 @@ export function App() {
         />
       );
     }
-    if (screen.name === "result") return <ResultScreen draw={screen.draw} onClose={closeResult} />;
-    if (!today) return <OfflineScreen loading={!failed} onReload={() => void refresh()} />;
+    if (screen.name === "result") {
+      return <ResultScreen draw={screen.draw} onChoose={(choice) => choose(screen.draw, choice)} />;
+    }
+    if (screen.name === "replace") {
+      return (
+        <ReplaceScreen
+          onReplace={(removed) => choose(screen.draw, "keep", removed.id)}
+          onCancel={() => setScreen({ name: "result", draw: screen.draw })}
+        />
+      );
+    }
+    if (screen.name === "tied") {
+      return <TiedScreen justTiedId={screen.justTiedId} onMain={() => history.back()} />;
+    }
+    if (screen.name === "keeps") return <KeepsScreen onMain={() => history.back()} />;
+    if (!today) return <OfflineScreen error={error} onReload={() => void refresh()} />;
     return (
       <MainScreen
         category={category}
         drawn={today.drawnToday.filter((item) => !unanswered.current.has(item))}
         failure={failure}
+        cookiesBlocked={failure === "NO_TOKEN" || !navigator.cookieEnabled}
         onSelect={selectCategory}
         onDraw={() => void startDraw()}
+        onOpen={(name) => openPlace({ name })}
       />
     );
   }
 
   return (
     <LanguageProvider value={language}>
-      <Backdrop />
-      {languages.length > 1 && screen.name !== "drawing" && (
+      <Backdrop place={screen.name === "tied" ? "tie" : "main"} />
+      {languages.length > 1 && (screen.name === "main" || screen.name === "result") && (
         <LanguageSwitch languages={languages} onChange={changeLanguage} />
       )}
       {renderScreen()}

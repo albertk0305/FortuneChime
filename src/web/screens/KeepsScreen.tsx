@@ -1,0 +1,40 @@
+import { useEffect, useRef, useState } from "react";
+import type { Draw } from "../../shared/api.ts";
+import { fetchKeeps } from "../api.ts";
+import { FortuneDialog } from "../FortuneDialog.tsx";
+import { useMessages } from "../i18n/index.ts";
+import { KeepSlots } from "../KeepSlots.tsx";
+import { LoadError } from "../LoadError.tsx";
+import { useLoad } from "../useLoad.ts";
+
+export function KeepsScreen({ onMain }: { onMain: () => void }) {
+  const t = useMessages();
+  const { data, error, reload } = useLoad(fetchKeeps);
+  const [selected, setSelected] = useState<Draw>();
+  const heading = useRef<HTMLHeadingElement>(null);
+
+  useEffect(() => heading.current?.focus(), []);
+
+  return (
+    <main className="screen keeps" aria-busy={!data && !error}>
+      <h1 ref={heading} tabIndex={-1} className="screen-title">
+        {t.keeps.title}
+      </h1>
+      {data && <KeepSlots keeps={data} onSelect={setSelected} />}
+      {error && <LoadError code={error} onRetry={() => void reload()} />}
+      {data?.items.length === 0 && (
+        <div className="notice">
+          <p>{t.keeps.empty}</p>
+          <button type="button" className="button" onClick={onMain}>
+            {t.goDraw}
+          </button>
+        </div>
+      )}
+      <p className="hint-text">{t.keeps.notice}</p>
+      <button type="button" className="button" onClick={onMain}>
+        {t.toMain}
+      </button>
+      {selected && <FortuneDialog fortune={selected} onClose={() => setSelected(undefined)} />}
+    </main>
+  );
+}

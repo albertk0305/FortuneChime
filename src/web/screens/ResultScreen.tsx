@@ -1,40 +1,73 @@
-import { useEffect, useRef } from "react";
-import type { Draw } from "../../shared/api.ts";
-import { Paper } from "../Art.tsx";
-import { localize, useLanguage, useMessages } from "../i18n/index.ts";
+import { useEffect, useRef, useState } from "react";
+import type { Choice, Draw } from "../../shared/api.ts";
+import type { Grade } from "../../shared/fortune.ts";
+import type { ApiErrorCode } from "../api.ts";
+import { type Expression, Mascot } from "../Art.tsx";
+import { errorText } from "../errors.ts";
+import { FortunePaper } from "../FortunePaper.tsx";
+import { useMessages } from "../i18n/index.ts";
+import { useRandomPick } from "../random.ts";
+
+type Mood = "good" | "normal" | "bad";
+
+const moods: Record<Grade, Mood> = {
+  daikichi: "good",
+  kichi: "good",
+  chukichi: "good",
+  shokichi: "normal",
+  suekichi: "normal",
+  kyo: "bad",
+  daikyo: "bad",
+};
+
+const expressions: Record<Mood, Expression> = { good: "happy", normal: "default", bad: "comfort" };
 
 interface Props {
   draw: Draw;
-  onClose: () => void;
+  /** 저장에 실패하면 이유를 돌려준다. 이 화면에 남아 다시 고를 수 있다. */
+  onChoose: (choice: Choice) => Promise<ApiErrorCode | undefined>;
 }
 
-export function ResultScreen({ draw, onClose }: Props) {
+export function ResultScreen({ draw, onChoose }: Props) {
   const t = useMessages();
-  const { summary, detail } = localize(draw.text, useLanguage());
+  const pick = useRandomPick();
+  const [saving, setSaving] = useState(false);
+  const [error, setError] = useState<ApiErrorCode>();
   const heading = useRef<HTMLHeadingElement>(null);
+  const mood = moods[draw.grade];
 
   useEffect(() => heading.current?.focus(), []);
 
+  async function choose(choice: Choice) {
+    setSaving(true);
+    setError(await onChoose(choice));
+    setSaving(false);
+  }
+
   return (
     <main className="screen result">
-      <article className="paper">
-        <Paper />
-        <div className="paper-text">
-          <p className="paper-kind">
-            {t.categories[draw.category]} · {t.number(draw.number)}
-          </p>
-          <h1 ref={heading} tabIndex={-1} className={`grade ${draw.grade}`}>
-            {t.grades[draw.grade]}
-          </h1>
-          <p className="summary">{summary}</p>
-          <p className="detail">{detail}</p>
+      <FortunePaper fortune={draw} headingRef={heading} />
+      <div className="comment">
+        <div className="face">
+          <Mascot expression={expressions[mood]} />
         </div>
-      </article>
+        <p className="bubble">{pick(t.mascot.comments[mood])}</p>
+      </div>
       <footer className="actions">
-        <p>{t.result.notice}</p>
-        <button type="button" className="button primary" onClick={onClose}>
-          {t.result.close}
-        </button>
+        <p role="status">{error ? errorText(error, t) : t.result.notice}</p>
+        <div className="choices">
+          {(["tie", "keep", "close"] as const).map((choice) => (
+            <button
+              key={choice}
+              type="button"
+              className="button"
+              disabled={saving}
+              onClick={() => void choose(choice)}
+            >
+              {t.result[choice]}
+            </button>
+          ))}
+        </div>
       </footer>
     </main>
   );

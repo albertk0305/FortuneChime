@@ -1,24 +1,18 @@
+import type { ApiErrorCode } from "../api.ts";
 import { useMessages } from "../i18n/index.ts";
+import { LoadError } from "../LoadError.tsx";
 
 interface Props {
-  loading: boolean;
+  /** 비어 있으면 아직 불러오는 중이다. */
+  error: ApiErrorCode | undefined;
   onReload: () => void;
 }
 
-export function OfflineScreen({ loading, onReload }: Props) {
+export function OfflineScreen({ error, onReload }: Props) {
   const t = useMessages();
   return (
-    <main className="screen offline" aria-busy={loading}>
-      {loading ? (
-        <p>{t.loading}</p>
-      ) : (
-        <>
-          <p role="alert">{t.errors.offline}</p>
-          <button type="button" className="button" onClick={onReload}>
-            {t.errors.reload}
-          </button>
-        </>
-      )}
+    <main className="screen offline" aria-busy={!error}>
+      {error ? <LoadError code={error} onRetry={onReload} /> : <p>{t.loading}</p>}
     </main>
   );
 }

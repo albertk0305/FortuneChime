@@ -3,17 +3,28 @@ import { type Context, Hono } from "hono";
 import { bodyLimit } from "hono/body-limit";
 import { secureHeaders } from "hono/secure-headers";
 import { z } from "zod";
-import type { DrawResponse, ErrorCode, ErrorResponse, StateResponse } from "../shared/api.ts";
+import {
+  CHOICES,
+  type ChoiceResponse,
+  type DrawResponse,
+  type ErrorCode,
+  type ErrorResponse,
+  type KeepsResponse,
+  type StateResponse,
+  type TiedResponse,
+} from "../shared/api.ts";
 import { CATEGORIES, FORTUNES_PER_CATEGORY } from "../shared/fortune.ts";
 import type { Config } from "./config.ts";
 import type { Fortunes } from "./content.ts";
 import type { Db } from "./db.ts";
-import { createDrawStore } from "./draws.ts";
+import { type ChoiceResult, createDrawStore } from "./draws.ts";
 import { kstDate, nextKstMidnight } from "./kst.ts";
+import { clientIp, createRateLimiter } from "./rate-limit.ts";
 import { createToken, hashToken, readToken, writeToken } from "./token.ts";
 
 interface Options {
-  config: Pick<Config, "publicOrigin" | "cookieSecure" | "languages" | "newYear">;
+  config: Pick<Config, "publicOrigin" | "cookieSecure" | "languages" | "newYear"> &
+    Partial<Pick<Config, "maxRequestsPerSecond">>;
   db: Db;
   fortunes: Fortunes;
   /** 테스트에서 시각과 번호를 고정할 때 쓴다. */
@@ -23,16 +34,35 @@ interface Options {
 
 const MAX_BODY_BYTES = 4 * 1024;
 
+const MINUTE_MS = 60_000;
+const DRAWS_PER_IP_PER_MINUTE = 120;
+const REQUESTS_PER_VISITOR_PER_MINUTE = 60;
+
+const choiceRequestSchema = z.object({
+  choice: z.enum(CHOICES),
+  replaceDrawId: z.string().max(64).optional(),
+});
+
 const drawRequestSchema = z.object({
   category: z.enum(CATEGORIES),
   requestId: z.uuid(),
 });
 
-type ErrorStatus = 400 | 401 | 403 | 404 | 409 | 500;
+type ErrorStatus = 400 | 401 | 403 | 404 | 409 | 429 | 500 | 503;
 
 function fail(c: Context, status: ErrorStatus, code: ErrorCode, message: string) {
   return c.json({ error: { code, message } } satisfies ErrorResponse, status);
 }
+
+const choiceErrors: Record<
+  Exclude<ChoiceResult["status"], "chosen">,
+  [status: ErrorStatus, code: ErrorCode, message: string]
+> = {
+  "not-found": [404, "DRAW_NOT_FOUND", "없는 운세입니다."],
+  "already-chosen": [409, "ALREADY_CHOSEN", "이미 선택한 운세예요."],
+  "keep-full": [409, "KEEP_FULL", "보관함이 가득 찼어요."],
+  "keep-changed": [409, "KEEP_CHANGED", "빼려던 운세가 보관함에 없어요."],
+};
 
 export function createApp({
   config,
@@ -49,6 +79,33 @@ export function createApp({
   app.use("/api/*", async (c, next) => {
     await next();
     c.header("Cache-Control", "no-store");
+  });
+
+  const perServer =
+    config.maxRequestsPerSecond === undefined
+      ? undefined
+      : createRateLimiter(config.maxRequestsPerSecond, 1000);
+  const perVisitor = createRateLimiter(REQUESTS_PER_VISITOR_PER_MINUTE, MINUTE_MS);
+  const drawsPerIp = createRateLimiter(DRAWS_PER_IP_PER_MINUTE, MINUTE_MS);
+
+  /** 한도를 넘었으면 거절하는 응답을 돌려준다. */
+  function reject(c: Context, status: 429 | 503, retryAfter: number | undefined) {
+    if (retryAfter === undefined) return undefined;
+    c.header("Retry-After", String(retryAfter));
+    return status === 429
+      ? fail(c, 429, "RATE_LIMITED", "요청이 너무 많습니다.")
+      : fail(c, 503, "BUSY", "서버가 붐빕니다.");
+  }
+
+  app.use("/api/*", async (c, next) => {
+    // 서버가 붐벼도 외부 감시에는 살아 있다고 답해야 한다.
+    if (c.req.path === "/api/health") return next();
+    const time = now();
+    const token = readToken(c, config.cookieSecure);
+    const rejected =
+      reject(c, 503, perServer?.hit("all", time)) ??
+      (token ? reject(c, 429, perVisitor.hit(token, time)) : undefined);
+    return rejected ?? next();
   });
 
   app.post("/api/*", async (c, next) => {
@@ -98,6 +155,10 @@ export function createApp({
     const token = readToken(c, config.cookieSecure);
     if (!token) return fail(c, 401, "NO_TOKEN", "쿠키가 없습니다.");
 
+    const ip = clientIp(c);
+    const rejected = ip === undefined ? undefined : reject(c, 429, drawsPerIp.hit(ip, now()));
+    if (rejected) return rejected;
+
     const body = drawRequestSchema.safeParse(await c.req.json().catch(() => null));
     if (!body.success) return fail(c, 400, "INVALID_REQUEST", "요청 형식이 틀렸습니다.");
 
@@ -110,6 +171,26 @@ export function createApp({
       result.status === "created" ? 201 : 200,
     );
   });
+
+  app.post("/api/draws/:id/choice", async (c) => {
+    const token = readToken(c, config.cookieSecure);
+    if (!token) return fail(c, 401, "NO_TOKEN", "쿠키가 없습니다.");
+
+    const body = choiceRequestSchema.safeParse(await c.req.json().catch(() => null));
+    if (!body.success) return fail(c, 400, "INVALID_REQUEST", "요청 형식이 틀렸습니다.");
+
+    const result = store.choose(hashToken(token), c.req.param("id"), body.data, now());
+    if (result.status !== "chosen") return fail(c, ...choiceErrors[result.status]);
+    return c.json({ choice: body.data.choice, slot: result.slot } satisfies ChoiceResponse);
+  });
+
+  app.get("/api/keeps", (c) => {
+    // 쿠키가 없으면 뽑은 적도 없으므로 빈 보관함과 같다.
+    const token = readToken(c, config.cookieSecure) ?? "";
+    return c.json(store.keeps(hashToken(token)) satisfies KeepsResponse);
+  });
+
+  app.get("/api/tied", (c) => c.json(store.tied(now()) satisfies TiedResponse));
 
   app.all("/api/*", (c) => fail(c, 404, "NOT_FOUND", "없는 주소입니다."));
 

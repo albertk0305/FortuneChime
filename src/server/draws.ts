@@ -1,5 +1,13 @@
 import { randomUUID } from "node:crypto";
-import type { Draw, DrawRequest } from "../shared/api.ts";
+import {
+  type Choice,
+  type ChoiceRequest,
+  type Draw,
+  type DrawRequest,
+  KEEP_SLOTS,
+  type KeepsResponse,
+  type TiedResponse,
+} from "../shared/api.ts";
 import type { Category } from "../shared/fortune.ts";
 import type { Config } from "./config.ts";
 import type { Fortunes } from "./content.ts";
@@ -13,6 +21,13 @@ interface DrawRow {
   draw_date: string;
   new_year: number | null;
 }
+
+const TIED_LIMIT = 20;
+const WEEK_MS = 7 * 24 * 60 * 60 * 1000;
+
+export type ChoiceResult =
+  | { status: "chosen"; slot?: number }
+  | { status: "not-found" | "already-chosen" | "keep-full" | "keep-changed" };
 
 export type DrawResult =
   | { status: "created" | "repeated"; draw: Draw }
@@ -54,6 +69,34 @@ export function createDrawStore({ db, fortunes, newYear, pickNumber }: Dependenc
      VALUES (@id, @userId, @requestId, @category, @number, @draw_date, @drawnAt, @new_year)`,
   );
 
+  const selectChoice = db.prepare<[string, Buffer], { user_id: number; choice: Choice | null }>(
+    `SELECT user_id, choice FROM draws
+     WHERE id = ? AND user_id = (SELECT user_id FROM browsers WHERE token_hash = ?)`,
+  );
+  const updateChoice = db.prepare<[Choice, number, string]>(
+    "UPDATE draws SET choice = ?, chosen_at = ? WHERE id = ?",
+  );
+  const selectSlots = db.prepare<[number], { slot: number; draw_id: string }>(
+    "SELECT slot, draw_id FROM keeps WHERE user_id = ?",
+  );
+  const deleteKeep = db.prepare<[number, number]>("DELETE FROM keeps WHERE user_id = ? AND slot = ?");
+  const insertKeep = db.prepare<[number, number, string, number]>(
+    "INSERT INTO keeps (user_id, slot, draw_id, kept_at) VALUES (?, ?, ?, ?)",
+  );
+  const selectKeeps = db.prepare<[Buffer], DrawRow & { slot: number }>(
+    `SELECT keeps.slot, draws.id, draws.category, draws.number, draws.draw_date, draws.new_year
+     FROM keeps JOIN draws ON draws.id = keeps.draw_id
+     WHERE keeps.user_id = (SELECT user_id FROM browsers WHERE token_hash = ?)
+     ORDER BY keeps.slot`,
+  );
+  const selectTied = db.prepare<[number], Pick<DrawRow, "id" | "category" | "number">>(
+    `SELECT id, category, number FROM draws
+     WHERE choice = 'tie' ORDER BY chosen_at DESC LIMIT ?`,
+  );
+  const countTied = db.prepare<[number], { count: number }>(
+    "SELECT count(*) AS count FROM draws WHERE choice = 'tie' AND chosen_at > ?",
+  );
+
   function findOrCreateUser(tokenHash: Buffer, now: number): number | bigint {
     const existing = selectUser.get(tokenHash);
     if (existing) return existing.user_id;
@@ -69,9 +112,14 @@ export function createDrawStore({ db, fortunes, newYear, pickNumber }: Dependenc
     return selectByNewYear.get(userId, category, year) ? null : year;
   }
 
+  function fortuneOf({ category, number }: Pick<DrawRow, "category" | "number">) {
+    const fortune = fortunes[category].get(number);
+    if (!fortune) throw new Error(`문구가 없습니다: ${category} ${number}번`);
+    return fortune;
+  }
+
   function toDraw(row: DrawRow): Draw {
-    const fortune = fortunes[row.category].get(row.number);
-    if (!fortune) throw new Error(`문구가 없습니다: ${row.category} ${row.number}번`);
+    const fortune = fortuneOf(row);
     return {
       id: row.id,
       category: row.category,
@@ -106,10 +154,58 @@ export function createDrawStore({ db, fortunes, newYear, pickNumber }: Dependenc
     },
   );
 
+  const choose = db.transaction(
+    (tokenHash: Buffer, drawId: string, request: ChoiceRequest, now: number): ChoiceResult => {
+      const target = selectChoice.get(drawId, tokenHash);
+      if (!target) return { status: "not-found" };
+
+      const slots = selectSlots.all(target.user_id);
+      if (target.choice !== null) {
+        if (target.choice !== request.choice) return { status: "already-chosen" };
+        return { status: "chosen", slot: slots.find((item) => item.draw_id === drawId)?.slot };
+      }
+
+      let slot: number | undefined;
+      if (request.choice === "keep") {
+        slot = firstEmptySlot(slots.map((item) => item.slot));
+        if (slot === undefined) {
+          if (!request.replaceDrawId) return { status: "keep-full" };
+          slot = slots.find((item) => item.draw_id === request.replaceDrawId)?.slot;
+          if (slot === undefined) return { status: "keep-changed" };
+          deleteKeep.run(target.user_id, slot);
+        }
+        insertKeep.run(target.user_id, slot, drawId, now);
+      }
+      updateChoice.run(request.choice, now, drawId);
+      return { status: "chosen", slot };
+    },
+  );
+
   return {
+    choose: (tokenHash: Buffer, drawId: string, request: ChoiceRequest, now: number): ChoiceResult =>
+      choose.immediate(tokenHash, drawId, request, now),
+    keeps: (tokenHash: Buffer): KeepsResponse => ({
+      max: KEEP_SLOTS,
+      items: selectKeeps.all(tokenHash).map((row) => ({ slot: row.slot, draw: toDraw(row) })),
+    }),
+    tied: (now: number): TiedResponse => ({
+      items: selectTied.all(TIED_LIMIT).map((row) => ({
+        id: row.id,
+        category: row.category,
+        ...fortuneOf(row),
+      })),
+      weeklyCount: countTied.get(now - WEEK_MS)?.count ?? 0,
+    }),
     drawnCategories: (tokenHash: Buffer, now: number): Category[] =>
       selectDrawnCategories.all(tokenHash, kstDate(now)).map((row) => row.category),
     draw: (tokenHash: Buffer, request: DrawRequest, now: number): DrawResult =>
       draw.immediate(tokenHash, request, now),
   };
+}
+
+function firstEmptySlot(used: readonly number[]): number | undefined {
+  for (let slot = 1; slot <= KEEP_SLOTS; slot++) {
+    if (!used.includes(slot)) return slot;
+  }
+  return undefined;
 }

@@ -23,7 +23,9 @@
 
 body,
 h1,
-p {
+h2,
+p,
+ol {
   margin: 0;
 }
 
@@ -309,7 +311,7 @@ button {
   display: grid;
   width: 100%;
   max-width: 380px;
-  min-height: min(570px, 68dvh);
+  min-height: min(520px, 58dvh);
   margin: auto;
 }
 
@@ -349,7 +351,6 @@ button {
 .grade {
   font-size: 3.5rem;
   line-height: 1.15;
-  color: var(--ink);
 }
 
 .grade:lang(en) {
@@ -360,14 +361,14 @@ button {
   outline: none;
 }
 
-.grade.daikichi,
-.grade.kichi,
-.grade.chukichi {
+.daikichi,
+.kichi,
+.chukichi {
   color: var(--vermilion);
 }
 
-.grade.kyo,
-.grade.daikyo {
+.kyo,
+.daikyo {
   color: #4b5a86;
 }
 
@@ -397,9 +398,276 @@ button {
   font-size: 0.875rem;
 }
 
+.comment {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  max-width: 380px;
+  margin-top: 12px;
+}
+
+.comment .bubble {
+  flex: 1;
+  text-align: left;
+}
+
+/* 상반신 그림에서 얼굴 부분만 보여준다. */
+.face {
+  flex: none;
+  width: 72px;
+  height: 72px;
+  overflow: hidden;
+  border-radius: 50%;
+  background: #cfdae4;
+}
+
+.face .art {
+  height: auto;
+}
+
+.choices {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.choices .button {
+  padding-inline: 4px;
+}
+
+.button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.new-year-label {
+  color: var(--vermilion);
+  font-weight: 700;
+}
+
+.new-year-frame {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.new-year-frame .art {
+  object-fit: fill;
+}
+
+.new-year-fallback {
+  position: absolute;
+  inset: 0;
+  border: 8px double #c79a3b;
+  outline: 5px solid var(--vermilion);
+  outline-offset: -5px;
+}
+
+/* 메인의 이동 버튼 */
+.places {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  width: 100%;
+}
+
+/* 묶는 곳, 보관함 */
+.screen-title {
+  font-family: "Gowun Batang", serif;
+  font-size: 1.5rem;
+}
+
+.screen-title:focus {
+  outline: none;
+}
+
+.notice {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  text-align: center;
+}
+
+.backdrop.dim::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgb(38 53 77 / 0.62);
+}
+
+.tied {
+  gap: 20px;
+  color: var(--paper);
+}
+
+.tied .button {
+  color: var(--ink);
+}
+
+.ropes {
+  display: grid;
+  flex: 1;
+  width: 100%;
+  max-height: 560px;
+}
+
+.rope-row {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  align-items: start;
+  gap: 6px;
+  min-height: 104px;
+  padding: 0 4px;
+}
+
+.rope {
+  position: absolute;
+  inset: 4px -16px auto;
+  height: 14px;
+}
+
+.rope .art {
+  object-fit: fill;
+}
+
+.rope-fallback {
+  height: 8px;
+  border-radius: 4px;
+  background: repeating-linear-gradient(115deg, #d9bf8c 0 7px, #b99a62 7px 10px);
+}
+
+.knot {
+  position: relative;
+  aspect-ratio: 3 / 4;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: none;
+  color: var(--ink);
+  font-size: 0.875rem;
+  line-height: 1.25;
+}
+
+.knot:lang(en) {
+  font-size: clamp(0.6875rem, 3.2vw, 0.875rem);
+}
+
+.knot .art {
+  position: absolute;
+  inset: 0;
+}
+
+.knot-text {
+  position: relative;
+  display: grid;
+  padding-top: 10px;
+}
+
+.knot.mine {
+  outline: 3px solid #f0c25a;
+  outline-offset: 2px;
+  animation: settle 0.6s ease-out, fade-outline 1s 5s forwards;
+}
+
+@keyframes settle {
+  from {
+    transform: translateY(-24px) rotate(-8deg);
+    opacity: 0;
+  }
+}
+
+@keyframes fade-outline {
+  to {
+    outline-color: transparent;
+  }
+}
+
+.tied-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+}
+
+.keeps {
+  gap: 16px;
+  text-align: center;
+}
+
+.slots {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  width: 100%;
+  padding: 0;
+  list-style: none;
+}
+
+.slot {
+  display: grid;
+  align-content: center;
+  width: 100%;
+  min-height: 92px;
+  padding: 8px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--paper);
+  font-size: 0.875rem;
+}
+
+.slot strong {
+  font-family: "Gowun Batang", serif;
+  font-size: 1.25rem;
+  line-height: 1.3;
+}
+
+.slot.empty {
+  border-style: dashed;
+  border-color: var(--ink-soft);
+  background: rgb(253 252 249 / 0.35);
+}
+
+.slot.new-year {
+  border: 4px double #c79a3b;
+  box-shadow: 0 0 0 2px var(--vermilion);
+}
+
+.hint-text {
+  font-size: 0.875rem;
+}
+
+.fortune-dialog {
+  width: min(400px, calc(100vw - 24px));
+  max-height: calc(100dvh - 24px);
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.fortune-dialog::backdrop {
+  background: rgb(38 53 77 / 0.65);
+}
+
+.dialog-body {
+  display: grid;
+  gap: 10px;
+  padding: 12px;
+  text-align: center;
+}
+
+.fortune-dialog .paper {
+  min-height: min(400px, 50dvh);
+}
+
 @media (prefers-reduced-motion: reduce) {
   .shaking,
-  .stick {
+  .stick,
+  .knot.mine {
     animation: none;
   }
 

@@ -1,10 +1,14 @@
 import type {
+  ChoiceRequest,
+  ChoiceResponse,
   Draw,
   DrawRequest,
   DrawResponse,
   ErrorCode,
   ErrorResponse,
+  KeepsResponse,
   StateResponse,
+  TiedResponse,
 } from "../shared/api.ts";
 
 const TIMEOUT_MS = 10_000;
@@ -19,6 +23,10 @@ export class ApiError extends Error {
     super(code);
     this.code = code;
   }
+}
+
+export function errorCode(error: unknown): ApiErrorCode {
+  return error instanceof ApiError ? error.code : "NETWORK";
 }
 
 async function request<T>(path: string, init?: RequestInit): Promise<T> {
@@ -46,13 +54,23 @@ export function fetchState(): Promise<StateResponse> {
   return pendingState;
 }
 
+function post<T>(path: string, body: unknown): Promise<T> {
+  return request<T>(path, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(body),
+  });
+}
+
+export const fetchTied = () => request<TiedResponse>("/api/tied");
+export const fetchKeeps = () => request<KeepsResponse>("/api/keeps");
+
+export function postChoice(drawId: string, body: ChoiceRequest): Promise<ChoiceResponse> {
+  return post(`/api/draws/${encodeURIComponent(drawId)}/choice`, body);
+}
+
 export async function postDraw(body: DrawRequest): Promise<Draw> {
-  const send = () =>
-    request<DrawResponse>("/api/draws", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(body),
-    });
+  const send = () => post<DrawResponse>("/api/draws", body);
   try {
     return (await send()).draw;
   } catch (error) {

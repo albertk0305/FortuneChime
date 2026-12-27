@@ -15,6 +15,9 @@ const envSchema = z
       .default("ko")
       .transform((value) => value.split(",").map((part) => part.trim()))
       .pipe(z.array(z.enum(LANGUAGES)).min(1)),
+    BACKUP_DIR: z.string().min(1).default("./backup"),
+    /** 서버 전체가 1초에 받는 API 요청 수. 부하 테스트로 정하기 전에는 비워 두고 제한하지 않는다. */
+    MAX_REQUESTS_PER_SECOND: z.coerce.number().int().min(1).optional(),
     NEW_YEAR_START: z.iso.date().default("2027-01-01"),
     NEW_YEAR_END: z.iso.date().default("2027-02-28"),
   })
@@ -35,6 +38,8 @@ export function loadConfig(env: Record<string, string | undefined>) {
     publicOrigin: values.PUBLIC_ORIGIN && new URL(values.PUBLIC_ORIGIN).origin,
     cookieSecure: values.COOKIE_SECURE,
     languages: values.LANGUAGES,
+    backupDir: values.BACKUP_DIR,
+    maxRequestsPerSecond: values.MAX_REQUESTS_PER_SECOND,
     /** 새해 첫 운세 기간. 한국 시간 날짜이고 양 끝을 포함한다. */
     newYear: { start: values.NEW_YEAR_START, end: values.NEW_YEAR_END },
   };

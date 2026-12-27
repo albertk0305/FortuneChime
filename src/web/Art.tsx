@@ -17,9 +17,18 @@ function Art({ name, fallback }: { name: string; fallback: ReactNode }) {
   return src ? <img className="art" src={src} alt="" draggable={false} /> : fallback;
 }
 
-export function Backdrop() {
+export function Backdrop({ place }: { place: "main" | "tie" }) {
+  // 묶는 곳 배경이 없으면 메인 배경을 어둡게 해서 함께 쓴다.
+  const tieArt = place === "tie" ? findArt("bg-tie") : undefined;
+  if (tieArt) {
+    return (
+      <div className="backdrop" aria-hidden="true">
+        <img src={tieArt} alt="" />
+      </div>
+    );
+  }
   return (
-    <div className="backdrop" aria-hidden="true">
+    <div className={place === "tie" ? "backdrop dim" : "backdrop"} aria-hidden="true">
       <Art
         name="bg-main"
         fallback={
@@ -42,10 +51,19 @@ export function Backdrop() {
   );
 }
 
-export function Mascot() {
+export type Expression = "default" | "happy" | "comfort";
+
+const faces: Record<Expression, { eyes: string; mouth: string }> = {
+  default: { eyes: "M92 126 h1 M147 126 h1", mouth: "M108 148 Q120 158 132 148" },
+  happy: { eyes: "M88 130 Q96 116 104 130 M136 130 Q144 116 152 130", mouth: "M104 144 Q120 168 136 144" },
+  comfort: { eyes: "M88 122 Q96 132 104 122 M136 122 Q144 132 152 122", mouth: "M112 152 Q120 156 128 152" },
+};
+
+export function Mascot({ expression }: { expression: Expression }) {
+  const face = faces[expression];
   return (
     <Art
-      name="mascot-default"
+      name={`mascot-${expression}`}
       fallback={
         <svg className="art" viewBox="0 0 240 300" aria-hidden="true">
           <path d="M20 300 Q24 190 120 186 Q216 190 220 300Z" fill="#fbfaf7" />
@@ -53,9 +71,10 @@ export function Mascot() {
           <circle cx="120" cy="106" r="82" fill="#33435c" />
           <ellipse cx="120" cy="122" rx="62" ry="58" fill="#f8e6da" />
           <path d="M58 112 Q120 50 182 112 Q150 84 120 84 Q90 84 58 112Z" fill="#33435c" />
-          <circle cx="98" cy="126" r="6" fill="#26354d" />
-          <circle cx="142" cy="126" r="6" fill="#26354d" />
-          <path d="M108 148 Q120 158 132 148" fill="none" stroke="#26354d" strokeWidth="4" strokeLinecap="round" />
+          <g fill="none" stroke="#26354d" strokeLinecap="round">
+            <path d={face.eyes} strokeWidth={expression === "default" ? 12 : 5} />
+            <path d={face.mouth} strokeWidth="4" />
+          </g>
         </svg>
       }
     />
@@ -100,4 +119,30 @@ export function Stick({ number }: { number: number }) {
 
 export function Paper() {
   return <Art name="paper" fallback={<div className="paper-fallback" />} />;
+}
+
+export function NewYearFrame() {
+  return (
+    <div className="new-year-frame" aria-hidden="true">
+      <Art name="frame-newyear" fallback={<div className="new-year-fallback" />} />
+    </div>
+  );
+}
+
+export function Knot() {
+  return (
+    <Art
+      name="knot"
+      fallback={
+        <svg className="art" viewBox="0 0 60 80" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M8 6 L52 2 L56 74 L46 78 L6 74Z" fill="#fdfcf9" />
+          <path d="M8 6 L52 2 L50 13 L10 16Z" fill="#dcd9d0" />
+        </svg>
+      }
+    />
+  );
+}
+
+export function Rope() {
+  return <Art name="rope" fallback={<div className="rope-fallback" />} />;
 }
