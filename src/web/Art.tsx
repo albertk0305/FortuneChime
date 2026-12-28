@@ -1,10 +1,10 @@
 import type { ReactNode } from "react";
-import bgMainUrl from "./assets/bg-main.jpg";
-import bgTieUrl from "./assets/bg-tie.jpg";
-import mascotComfortUrl from "./assets/mascot-comfort.png";
-import mascotDefaultUrl from "./assets/mascot-default.png";
-import mascotHappyUrl from "./assets/mascot-happy.png";
-import tubeUrl from "./assets/tube.png";
+import bgMainUrl from "./assets/bg-main.webp";
+import bgTieUrl from "./assets/bg-tie.webp";
+import mascotComfortUrl from "./assets/mascot-comfort.webp";
+import mascotDefaultUrl from "./assets/mascot-default.webp";
+import mascotHappyUrl from "./assets/mascot-happy.webp";
+import tubeUrl from "./assets/tube.webp";
 
 // art 폴더는 비공개 레포에서 가져온다. 파일이 없으면 수채화·먹선 스타일 기본 아트를 보여준다.
 const files = import.meta.glob<string>("./art/*.{png,webp,avif}", {

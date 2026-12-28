@@ -1,6 +1,6 @@
 import { type CSSProperties, useEffect, useRef, useState } from "react";
-import introBgUrl from "./assets/intro-bg.jpg";
-import introSuzuoUrl from "./assets/intro-suzuo.png";
+import introBgUrl from "./assets/intro-bg.webp";
+import introSuzuoUrl from "./assets/intro-suzuo.webp";
 import { useMessages } from "./i18n/index.ts";
 
 const INTRO_DURATION_MS = 2700;
