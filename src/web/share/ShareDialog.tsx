@@ -29,6 +29,18 @@ function readAsDataUrl(blob: Blob): Promise<string> {
   });
 }
 
+/**
+ * PC에서는 공유 창 대신 이미지를 바로 복사한다.
+ * Windows 공유 창은 카카오톡 등에 파일만 복사해 주는데, 채팅창에 붙여넣어지지 않는다.
+ */
+function canCopyImage(): boolean {
+  return (
+    window.matchMedia("(pointer: fine)").matches &&
+    typeof ClipboardItem !== "undefined" &&
+    navigator.clipboard?.write !== undefined
+  );
+}
+
 export function ShareDialog({ draw, luckyItem, notice, onClose }: Props) {
   const t = useMessages();
   const language = useLanguage();
@@ -36,6 +48,7 @@ export function ShareDialog({ draw, luckyItem, notice, onClose }: Props) {
   const [message, setMessage] = useState<string>();
   const [failed, setFailed] = useState(false);
   const inApp = isInAppBrowser(navigator.userAgent);
+  const canCopy = !inApp && canCopyImage();
   const canShare = card !== undefined && navigator.canShare?.({ files: [card.file] }) === true;
 
   const content = useMemo(
@@ -82,6 +95,16 @@ export function ShareDialog({ draw, luckyItem, notice, onClose }: Props) {
     }
   }
 
+  async function copyImage(file: File) {
+    setMessage(undefined);
+    try {
+      await navigator.clipboard.write([new ClipboardItem({ [file.type]: file })]);
+      setMessage(t.share.imageCopied);
+    } catch {
+      setMessage(t.share.copyFailed);
+    }
+  }
+
   async function copyLink() {
     try {
       await navigator.clipboard.writeText(location.origin);
@@ -113,7 +136,12 @@ export function ShareDialog({ draw, luckyItem, notice, onClose }: Props) {
       <p role="status" className="hint-text">
         {status()}
       </p>
-      {card && canShare && (
+      {card && canCopy && (
+        <button type="button" className="button primary" onClick={() => void copyImage(card.file)}>
+          {t.share.copyImage}
+        </button>
+      )}
+      {card && canShare && !canCopy && (
         <button type="button" className="button primary" onClick={() => void share(card.file)}>
           {t.share.send}
         </button>
