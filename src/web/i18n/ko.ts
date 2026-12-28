@@ -35,9 +35,14 @@ export const ko = {
   // 마스코트의 성격과 말투를 정하기 전의 임시 대사다.
   mascot: {
     greetings: [
-      "어서 오세요. 오늘은 어떤 운세가 궁금하세요?",
-      "반가워요. 천천히 둘러보고 가세요.",
-      "오셨군요. 운세통이 기다리고 있었어요.",
+      "어서 오세요! 오늘은 어떤 운세를 뽑아 보실래요?",
+      "반가워요. 궁금한 운세 종류를 골라 주세요!",
+      "오셨군요! 오늘은 어떤 운세가 가장 궁금하신가요?",
+    ],
+    ready: [
+      (category: string) => `${category} 운세군요! 과연 어떤 운세가 나올까요?`,
+      (category: string) => `두근두근하네요. ${category} 운세통을 흔들어 보세요!`,
+      (category: string) => `${category} 운세에는 어떤 이야기가 담겨 있을까요? 궁금해요!`,
     ],
     comments: {
       good: [
@@ -59,12 +64,18 @@ export const ko = {
     drawnCount: (n: number) => `오늘 뽑힌 운세 ${n.toLocaleString("ko")}개`,
     lastWeekTop: (category: string) => `지난주 인기 ${category}`,
     hint: "운세통을 눌러 주세요",
+    changeCategory: "다른 운세 고르기",
+    selectedCategory: (category: string) => `${category} 운세`,
     tomorrow: "내일 다시",
     drawnHint: "이 운세는 오늘 이미 뽑았어요",
     allDrawnHint: "한국 시간 자정에 다시 뽑을 수 있어요",
   },
   drawing: {
     shaking: "운세통을 흔드는 중",
+    skip: "화면을 누르면 건너뛰어요",
+  },
+  intro: {
+    label: "신사 종을 울리며 입장하는 중",
     skip: "화면을 누르면 건너뛰어요",
   },
   result: {

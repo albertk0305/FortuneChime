@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import type { CollectedFortune } from "../../shared/api.ts";
 import { CATEGORIES, type Category, FORTUNES_PER_CATEGORY } from "../../shared/fortune.ts";
 import { fetchCollection } from "../api.ts";
+import { CategoryIcon } from "../Icons.tsx";
 import { pickLanguage, useLanguage, useMessages } from "../i18n/index.ts";
 import { LoadError } from "../LoadError.tsx";
 import { useLoad } from "../useLoad.ts";
@@ -33,6 +34,7 @@ export function CollectionScreen({ onMain }: { onMain: () => void }) {
     found.filter((item) => item.category === category).map((item) => [item.number, item]),
   );
   const chosen = selected === undefined ? undefined : byNumber.get(selected);
+  const progressRatio = Math.min(100, Math.round((found.length / TOTAL) * 100));
 
   return (
     <main className="screen collection" aria-busy={!data && !error}>
@@ -43,7 +45,12 @@ export function CollectionScreen({ onMain }: { onMain: () => void }) {
       {data && (
         <>
           <div className="collection-top">
-            <p>{t.collection.progress(found.length, TOTAL)}</p>
+            <div className="collection-progress">
+              <p>{t.collection.progress(found.length, TOTAL)}</p>
+              <div className="progress-track" aria-hidden="true">
+                <div className="progress-fill" style={{ width: `${progressRatio}%` }} />
+              </div>
+            </div>
             <select
               aria-label={t.collection.period}
               value={month}
@@ -69,7 +76,10 @@ export function CollectionScreen({ onMain }: { onMain: () => void }) {
                   setSelected(undefined);
                 }}
               >
-                {t.categories[item]}
+                <span className="category-label">
+                  <CategoryIcon category={item} className="icon category-icon" />
+                  <span>{t.categories[item]}</span>
+                </span>
               </button>
             ))}
           </div>
@@ -87,7 +97,7 @@ export function CollectionScreen({ onMain }: { onMain: () => void }) {
                     >
                       <span>{t.number(number)}</span>
                       <strong className={item.grade}>{t.gradesShort[item.grade]}</strong>
-                      <span>{t.collection.count(countIn(item, month))}</span>
+                      <span className="cell-count">{t.collection.count(countIn(item, month))}</span>
                     </button>
                   ) : (
                     <div className="cell empty" role="img" aria-label={t.collection.notFound(number)}>
@@ -102,7 +112,7 @@ export function CollectionScreen({ onMain }: { onMain: () => void }) {
           <div className="collected" role="status">
             {chosen ? (
               <>
-                <span>
+                <span className="collected-meta">
                   {t.number(chosen.number)} · {t.grades[chosen.grade]}
                 </span>
                 <strong>{pickLanguage(chosen.summary, language)}</strong>

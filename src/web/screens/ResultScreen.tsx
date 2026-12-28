@@ -5,6 +5,7 @@ import type { ApiErrorCode } from "../api.ts";
 import { type Expression, Mascot } from "../Art.tsx";
 import { errorText } from "../errors.ts";
 import { FortunePaper } from "../FortunePaper.tsx";
+import { ActionIcon } from "../Icons.tsx";
 import { useMessages } from "../i18n/index.ts";
 import { useRandomPick } from "../random.ts";
 import { ShareDialog } from "../share/ShareDialog.tsx";
@@ -36,6 +37,7 @@ export function ResultScreen({ draw, luckyItem, onChoose }: Props) {
   const [sharing, setSharing] = useState(false);
   const heading = useRef<HTMLHeadingElement>(null);
   const mood = moods[draw.grade];
+  const recommended: Choice = mood === "bad" ? "tie" : "keep";
 
   useEffect(() => heading.current?.focus(), []);
 
@@ -52,13 +54,14 @@ export function ResultScreen({ draw, luckyItem, onChoose }: Props) {
         <div className="face">
           <Mascot expression={expressions[mood]} />
         </div>
-        <p className="bubble">{pick(t.mascot.comments[mood])}</p>
+        <p className="bubble comment-bubble">{pick(t.mascot.comments[mood])}</p>
       </div>
       <footer className="actions">
         <div className="actions-top">
           <p role="status">{error ? errorText(error, t) : t.result.notice}</p>
-          <button type="button" className="button" onClick={() => setSharing(true)}>
-            {t.share.open}
+          <button type="button" className="button share-open" onClick={() => setSharing(true)}>
+            <ActionIcon action="share" className="icon" />
+            <span>{t.share.open}</span>
           </button>
         </div>
         <div className="choices">
@@ -66,11 +69,12 @@ export function ResultScreen({ draw, luckyItem, onChoose }: Props) {
             <button
               key={choice}
               type="button"
-              className="button"
+              className={choice === recommended ? "button choice-btn primary" : "button choice-btn"}
               disabled={saving}
               onClick={() => void choose(choice)}
             >
-              {t.result[choice]}
+              <ActionIcon action={choice} className="icon" />
+              <span>{t.result[choice]}</span>
             </button>
           ))}
         </div>

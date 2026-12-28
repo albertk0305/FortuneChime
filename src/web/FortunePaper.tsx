@@ -2,6 +2,7 @@ import type { Ref } from "react";
 import type { Draw, TiedFortune } from "../shared/api.ts";
 import type { LuckyItem } from "../shared/fortune.ts";
 import { NewYearFrame, Paper } from "./Art.tsx";
+import { ActionIcon } from "./Icons.tsx";
 import { localize, pickLanguage, useLanguage, useMessages } from "./i18n/index.ts";
 
 interface Props {
@@ -25,15 +26,23 @@ export function FortunePaper({ fortune, luckyItem, headingRef }: Props) {
       <div className="paper-text">
         {fortune.newYear && <p className="new-year-label">{t.newYear}</p>}
         <p className="paper-kind">{kind.join(" · ")}</p>
-        <h2 ref={headingRef} tabIndex={-1} className={`grade ${fortune.grade}`}>
-          {t.grades[fortune.grade]}
-        </h2>
+        <div className="grade-band">
+          <h2 ref={headingRef} tabIndex={-1} className={`grade ${fortune.grade}`}>
+            {t.grades[fortune.grade]}
+          </h2>
+        </div>
+        <div className="paper-divider" aria-hidden="true">
+          <span />
+        </div>
         <p className="summary">{summary}</p>
         {source && <p className="source">{source}</p>}
         <p className="detail">{detail}</p>
         {luckyItem && (
           <p className="lucky">
-            {t.luckyItem.label} <strong>{pickLanguage(luckyItem, language)}</strong>
+            <ActionIcon action="chime" className="icon lucky-icon" />
+            <span>
+              {t.luckyItem.label} <strong>{pickLanguage(luckyItem, language)}</strong>
+            </span>
           </p>
         )}
       </div>

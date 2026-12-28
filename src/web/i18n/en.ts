@@ -36,9 +36,14 @@ export const en: Messages = {
   },
   mascot: {
     greetings: [
-      "Welcome. What would you like to ask about today?",
-      "Good to see you. Take your time.",
-      "There you are. The fortune box has been waiting.",
+      "Welcome! Which fortune would you like to draw today?",
+      "Good to see you! Pick a fortune type to begin.",
+      "There you are! What are you curious about today?",
+    ],
+    ready: [
+      (category: string) => `${category} fortune! I wonder what will come out?`,
+      (category: string) => `How exciting! Go ahead and tap the ${category} box.`,
+      (category: string) => `What story awaits in your ${category} fortune? Let's see!`,
     ],
     comments: {
       good: ["Wow, that is a good one! Why not keep it?", "Congratulations! Something nice is coming."],
@@ -54,12 +59,18 @@ export const en: Messages = {
     drawnCount: (n) => `Drawn today: ${n.toLocaleString("en")}`,
     lastWeekTop: (category) => `Last week's favorite: ${category}`,
     hint: "Tap the fortune box",
+    changeCategory: "Choose another",
+    selectedCategory: (category: string) => `${category} fortune`,
     tomorrow: "Tomorrow",
     drawnHint: "You already drew this one today",
     allDrawnHint: "You can draw again at midnight KST",
   },
   drawing: {
     shaking: "Shaking the fortune box",
+    skip: "Tap anywhere to skip",
+  },
+  intro: {
+    label: "Ringing the shrine bell to enter",
     skip: "Tap anywhere to skip",
   },
   result: {

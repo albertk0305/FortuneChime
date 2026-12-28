@@ -15,7 +15,15 @@ export function KeepSlots({ keeps, onSelect }: Props) {
     <ol className="slots">
       {slots.map((slot) => {
         const draw = bySlot.get(slot);
-        if (!draw) return <li key={slot} className="slot empty" aria-label={t.keeps.emptySlot(slot)} />;
+        if (!draw) {
+          return (
+            <li key={slot} className="slot empty" aria-label={t.keeps.emptySlot(slot)}>
+              <span className="slot-index" aria-hidden="true">
+                {String(slot).padStart(2, "0")}
+              </span>
+            </li>
+          );
+        }
         return (
           <li key={slot}>
             <button
@@ -23,7 +31,7 @@ export function KeepSlots({ keeps, onSelect }: Props) {
               className={draw.newYear ? "slot new-year" : "slot"}
               onClick={() => onSelect(draw)}
             >
-              <span>{t.categories[draw.category]}</span>
+              <span className="slot-category">{t.categories[draw.category]}</span>
               <strong className={`grade-text ${draw.grade}`}>{t.grades[draw.grade]}</strong>
               <time dateTime={draw.drawDate}>{draw.drawDate.replaceAll("-", ".")}</time>
               {draw.newYear && <span className="visually-hidden">{t.newYear}</span>}

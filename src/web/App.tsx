@@ -4,6 +4,7 @@ import type { Category, Language } from "../shared/fortune.ts";
 import { type ApiErrorCode, createRequestId, errorCode, postChoice, postDraw } from "./api.ts";
 import { Backdrop } from "./Art.tsx";
 import { chooseLanguage, LanguageProvider, loadSavedLanguage, saveLanguage } from "./i18n/index.ts";
+import { IntroOverlay } from "./IntroOverlay.tsx";
 import { LanguageSwitch } from "./LanguageSwitch.tsx";
 import { CollectionScreen } from "./screens/CollectionScreen.tsx";
 import { DrawingScreen } from "./screens/DrawingScreen.tsx";
@@ -34,6 +35,11 @@ function screenFromHistory(): Screen {
 export function App() {
   const { today, error, refresh } = useToday();
   const [screen, setScreen] = useState(screenFromHistory);
+  const [showIntro, setShowIntro] = useState(
+    () =>
+      screenFromHistory().name === "main" &&
+      !window.matchMedia("(prefers-reduced-motion: reduce)").matches,
+  );
   const [category, setCategory] = useState<Category>("general");
   const [failure, setFailure] = useState<ApiErrorCode>();
   const [savedLanguage, setSavedLanguage] = useState(loadSavedLanguage);
@@ -178,6 +184,7 @@ export function App() {
         <LanguageSwitch languages={languages} onChange={changeLanguage} />
       )}
       {renderScreen()}
+      {showIntro && <IntroOverlay onDone={() => setShowIntro(false)} />}
     </LanguageProvider>
   );
 }

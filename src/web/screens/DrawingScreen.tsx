@@ -43,6 +43,13 @@ export function DrawingScreen({ draw, onFinish }: Props) {
         {showStick ? t.number(draw.number) : t.drawing.shaking}
       </span>
       <span className="stage" aria-hidden="true">
+        <span className={showStick ? "stage-glow reveal" : "stage-glow"} />
+        {!showStick && (
+          <span className="chime-ripples">
+            <span />
+            <span />
+          </span>
+        )}
         {showStick && (
           <span className="stick">
             <Stick number={draw.number} />

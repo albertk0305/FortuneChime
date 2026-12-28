@@ -1,8 +1,10 @@
+import { useState } from "react";
 import { CATEGORIES, type Category, type LuckyItem } from "../../shared/fortune.ts";
 import type { Stats } from "../../shared/api.ts";
 import type { ApiErrorCode } from "../api.ts";
 import { Mascot, Tube } from "../Art.tsx";
 import { errorText } from "../errors.ts";
+import { ActionIcon, CategoryIcon, PlaceIcon, ToriiMark } from "../Icons.tsx";
 import { pickLanguage, useLanguage, useMessages } from "../i18n/index.ts";
 import { useRandomPick } from "../random.ts";
 
@@ -42,6 +44,14 @@ export function MainScreen({
   const pick = useRandomPick();
   const lucky = luckyItem && pickLanguage(luckyItem, language);
 
+  // 1단계: 운세 종류 고르기("choose") -> 2단계: 운세통 뽑기("ready")
+  const [step, setStep] = useState<"choose" | "ready">(() =>
+    failure && !finalFailures.includes(failure) && !drawn.includes(category) ? "ready" : "choose",
+  );
+  const [pickedDrawn, setPickedDrawn] = useState(false);
+
+  const inReadyStep = step === "ready" && !isDrawn && !cookiesBlocked && !allDrawn;
+
   const statsLine = [
     stats.today > 0 && t.main.drawnCount(stats.today),
     stats.lastWeekTopCategory && t.main.lastWeekTop(t.categories[stats.lastWeekTopCategory]),
@@ -49,71 +59,154 @@ export function MainScreen({
     .filter(Boolean)
     .join(" · ");
 
-  function hint(): string {
+  function chooseHint(): string | undefined {
     if (cookiesBlocked) return t.errors.cookies;
     if (failure) return errorText(failure, t);
     if (allDrawn) return t.main.allDrawnHint;
-    return isDrawn ? t.main.drawnHint : t.main.hint;
+    if (pickedDrawn && isDrawn) return t.main.drawnHint;
+    return undefined;
   }
+
+  function readyHint(): string {
+    if (failure) return errorText(failure, t);
+    return t.main.hint;
+  }
+
+  function handleCategoryClick(item: Category) {
+    onSelect(item);
+    if (drawn.includes(item)) {
+      setPickedDrawn(true);
+      setStep("choose");
+      return;
+    }
+    setPickedDrawn(false);
+    if (!cookiesBlocked) {
+      setStep("ready");
+    }
+  }
+
+  const chooseStatus = chooseHint();
 
   return (
     <main className="screen main">
-      <h1 className="visually-hidden">Fortune Chime</h1>
-      <div className="bubble">
-        {allDrawn && <p>{t.mascot.allDrawn}</p>}
-        <p>{lucky ? t.luckyItem.today(lucky) : !allDrawn && pick(t.mascot.greetings)}</p>
-      </div>
-      <div className="mascot">
-        <Mascot expression="default" />
-      </div>
+      <header className="shrine-brand">
+        <ToriiMark className="torii-mark" />
+        <h1>Fortune Chime</h1>
+      </header>
 
-      <div className="categories" role="group" aria-label={t.main.chooseCategory}>
-        {CATEGORIES.map((item) => (
-          <button
-            key={item}
-            type="button"
-            className={drawn.includes(item) ? "category drawn" : "category"}
-            aria-pressed={item === category}
-            onClick={() => onSelect(item)}
-          >
-            {t.categories[item]}
-            {drawn.includes(item) && <small>{t.main.tomorrow}</small>}
-          </button>
-        ))}
-      </div>
-
-      <button
-        type="button"
-        className="tube"
-        aria-label={t.main.draw(t.categories[category])}
-        disabled={isDrawn || cookiesBlocked}
-        onClick={onDraw}
-      >
-        <Tube />
-      </button>
-
-      <div className="hint" role="status">
-        {hint()}
-        {canRetry && (
-          <button type="button" className="button" onClick={onDraw}>
-            {t.retry}
-          </button>
+      <div className="bubble main-bubble" role="status">
+        {inReadyStep ? (
+          <p>{pick(t.mascot.ready)(t.categories[category])}</p>
+        ) : (
+          <>
+            <p>{allDrawn ? t.mascot.allDrawn : pick(t.mascot.greetings)}</p>
+            {lucky && (
+              <p className="bubble-lucky">
+                <ActionIcon action="chime" className="icon lucky-icon" />
+                <span>{t.luckyItem.today(lucky)}</span>
+              </p>
+            )}
+          </>
         )}
       </div>
 
+      <section className="main-stage">
+        <div className="stage-left">
+          {inReadyStep ? (
+            <div className="tube-panel">
+              <div className="selected-badge">
+                <CategoryIcon category={category} className="icon category-icon" />
+                <span>{t.main.selectedCategory(t.categories[category])}</span>
+              </div>
+
+              <button
+                type="button"
+                className="tube"
+                aria-label={t.main.draw(t.categories[category])}
+                disabled={isDrawn || cookiesBlocked}
+                onClick={onDraw}
+              >
+                <span className="tube-aura" aria-hidden="true" />
+                <Tube />
+              </button>
+
+              <div className="hint" role="status">
+                <span className="hint-pill">{readyHint()}</span>
+                {canRetry && (
+                  <button type="button" className="button" onClick={onDraw}>
+                    {t.retry}
+                  </button>
+                )}
+              </div>
+
+              <button
+                type="button"
+                className="back-category"
+                onClick={() => {
+                  setStep("choose");
+                  setPickedDrawn(false);
+                }}
+              >
+                ‹ {t.main.changeCategory}
+              </button>
+            </div>
+          ) : (
+            <div className="choose-panel">
+              <div className="categories" role="group" aria-label={t.main.chooseCategory}>
+                {CATEGORIES.map((item) => {
+                  const itemDrawn = drawn.includes(item);
+                  return (
+                    <button
+                      key={item}
+                      type="button"
+                      className={itemDrawn ? "category drawn" : "category"}
+                      aria-pressed={pickedDrawn && item === category}
+                      onClick={() => handleCategoryClick(item)}
+                    >
+                      <span className="category-label">
+                        <CategoryIcon category={item} className="icon category-icon" />
+                        <span>{t.categories[item]}</span>
+                      </span>
+                      {itemDrawn && <small>{t.main.tomorrow}</small>}
+                    </button>
+                  );
+                })}
+              </div>
+
+              {chooseStatus && (
+                <div className="hint" role="status">
+                  <span className="hint-pill">{chooseStatus}</span>
+                </div>
+              )}
+            </div>
+          )}
+        </div>
+
+        <div className={inReadyStep ? "stage-right ready" : "stage-right"}>
+          <div className="mascot">
+            <Mascot expression="default" />
+          </div>
+        </div>
+      </section>
+
       <nav className="places">
-        <button type="button" className="button" onClick={() => onOpen("tied")}>
-          {t.tied.title}
+        <button type="button" className="button place-button" onClick={() => onOpen("tied")}>
+          <PlaceIcon place="tied" className="icon place-icon" />
+          <span>{t.tied.title}</span>
         </button>
-        <button type="button" className="button" onClick={() => onOpen("keeps")}>
-          {t.keeps.title}
+        <button type="button" className="button place-button" onClick={() => onOpen("keeps")}>
+          <PlaceIcon place="keeps" className="icon place-icon" />
+          <span>{t.keeps.title}</span>
         </button>
-        <button type="button" className="button" onClick={() => onOpen("collection")}>
-          {t.collection.title}
+        <button type="button" className="button place-button" onClick={() => onOpen("collection")}>
+          <PlaceIcon place="collection" className="icon place-icon" />
+          <span>{t.collection.title}</span>
         </button>
       </nav>
-      {statsLine && <p className="small-note">{statsLine}</p>}
-      <p className="small-note">{t.main.cookies}</p>
+      <div className="main-notes">
+        {statsLine && <p className="small-note stats-note">{statsLine}</p>}
+        <p className="small-note">{t.main.cookies}</p>
+      </div>
     </main>
   );
 }

@@ -37,17 +37,19 @@ export function TiedScreen({ justTiedId, onMain }: Props) {
             <div className="rope">
               <Rope />
             </div>
-            {items.slice(rope * KNOTS_PER_ROPE, (rope + 1) * KNOTS_PER_ROPE).map((item) => (
+            {items.slice(rope * KNOTS_PER_ROPE, (rope + 1) * KNOTS_PER_ROPE).map((item, index) => (
               <button
                 key={item.id}
                 type="button"
                 className={item.id === justTiedId ? "knot mine" : "knot"}
                 onClick={() => setSelected(item)}
               >
-                <Knot />
                 <span className="knot-text">
                   <span>{t.categories[item.category]}</span>
                   <strong className={`grade-text ${item.grade}`}>{t.gradesShort[item.grade]}</strong>
+                </span>
+                <span className="knot-visual">
+                  <Knot variant={rope * KNOTS_PER_ROPE + index} />
                 </span>
                 {item.id === justTiedId && <span className="visually-hidden">{t.tied.mine}</span>}
               </button>
@@ -60,7 +62,7 @@ export function TiedScreen({ justTiedId, onMain }: Props) {
       {data && items.length === 0 && (
         <div className="notice">
           <p>{t.tied.empty}</p>
-          <button type="button" className="button" onClick={onMain}>
+          <button type="button" className="button primary" onClick={onMain}>
             {t.goDraw}
           </button>
         </div>
@@ -70,7 +72,7 @@ export function TiedScreen({ justTiedId, onMain }: Props) {
         <button type="button" className="button" onClick={onMain}>
           {t.toMain}
         </button>
-        {data && <p>{t.tied.weeklyCount(data.weeklyCount)}</p>}
+        {data && <p className="tied-count">{t.tied.weeklyCount(data.weeklyCount)}</p>}
       </div>
 
       {selected && <FortuneDialog fortune={selected} onClose={() => setSelected(undefined)} />}
