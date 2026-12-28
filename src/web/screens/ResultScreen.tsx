@@ -7,6 +7,7 @@ import { errorText } from "../errors.ts";
 import { FortunePaper } from "../FortunePaper.tsx";
 import { useMessages } from "../i18n/index.ts";
 import { useRandomPick } from "../random.ts";
+import { ShareDialog } from "../share/ShareDialog.tsx";
 
 type Mood = "good" | "normal" | "bad";
 
@@ -33,6 +34,7 @@ export function ResultScreen({ draw, onChoose }: Props) {
   const pick = useRandomPick();
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<ApiErrorCode>();
+  const [sharing, setSharing] = useState(false);
   const heading = useRef<HTMLHeadingElement>(null);
   const mood = moods[draw.grade];
 
@@ -54,7 +56,12 @@ export function ResultScreen({ draw, onChoose }: Props) {
         <p className="bubble">{pick(t.mascot.comments[mood])}</p>
       </div>
       <footer className="actions">
-        <p role="status">{error ? errorText(error, t) : t.result.notice}</p>
+        <div className="actions-top">
+          <p role="status">{error ? errorText(error, t) : t.result.notice}</p>
+          <button type="button" className="button" onClick={() => setSharing(true)}>
+            {t.share.open}
+          </button>
+        </div>
         <div className="choices">
           {(["tie", "keep", "close"] as const).map((choice) => (
             <button
@@ -69,6 +76,9 @@ export function ResultScreen({ draw, onChoose }: Props) {
           ))}
         </div>
       </footer>
+      {sharing && (
+        <ShareDialog draw={draw} notice={t.share.notice} onClose={() => setSharing(false)} />
+      )}
     </main>
   );
 }

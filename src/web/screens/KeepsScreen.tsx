@@ -5,12 +5,14 @@ import { FortuneDialog } from "../FortuneDialog.tsx";
 import { useMessages } from "../i18n/index.ts";
 import { KeepSlots } from "../KeepSlots.tsx";
 import { LoadError } from "../LoadError.tsx";
+import { ShareDialog } from "../share/ShareDialog.tsx";
 import { useLoad } from "../useLoad.ts";
 
 export function KeepsScreen({ onMain }: { onMain: () => void }) {
   const t = useMessages();
   const { data, error, reload } = useLoad(fetchKeeps);
   const [selected, setSelected] = useState<Draw>();
+  const [sharing, setSharing] = useState<Draw>();
   const heading = useRef<HTMLHeadingElement>(null);
 
   useEffect(() => heading.current?.focus(), []);
@@ -34,7 +36,14 @@ export function KeepsScreen({ onMain }: { onMain: () => void }) {
       <button type="button" className="button" onClick={onMain}>
         {t.toMain}
       </button>
-      {selected && <FortuneDialog fortune={selected} onClose={() => setSelected(undefined)} />}
+      {selected && (
+        <FortuneDialog fortune={selected} onClose={() => setSelected(undefined)}>
+          <button type="button" className="button primary" onClick={() => setSharing(selected)}>
+            {t.share.open}
+          </button>
+        </FortuneDialog>
+      )}
+      {sharing && <ShareDialog draw={sharing} onClose={() => setSharing(undefined)} />}
     </main>
   );
 }

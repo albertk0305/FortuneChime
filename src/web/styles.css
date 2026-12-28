@@ -404,6 +404,18 @@ button {
   font-size: 0.875rem;
 }
 
+.actions-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  text-align: left;
+}
+
+.actions-top .button {
+  flex: none;
+}
+
 .comment {
   display: flex;
   align-items: center;
@@ -672,6 +684,32 @@ button {
 
 .fortune-dialog .paper {
   min-height: min(400px, 50dvh);
+}
+
+/* 공유 */
+.share-card {
+  aspect-ratio: 4 / 5;
+  max-height: 58dvh;
+  margin: 0 auto;
+}
+
+.share-card img {
+  display: block;
+  height: 100%;
+}
+
+.share-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.share-actions .button {
+  display: grid;
+  flex: 1;
+  place-items: center;
+  padding-inline: 4px;
+  color: inherit;
+  text-decoration: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
