@@ -91,6 +91,7 @@ export function MainScreen({
           {t.keeps.title}
         </button>
       </nav>
+      <p className="cookie-note">{t.main.cookies}</p>
     </main>
   );
 }

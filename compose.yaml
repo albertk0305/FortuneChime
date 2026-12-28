@@ -10,7 +10,8 @@ services:
       PUBLIC_ORIGIN: ${PUBLIC_ORIGIN:?.env에 PUBLIC_ORIGIN을 적어주세요}
       COOKIE_SECURE: "true"
       LANGUAGES: ${LANGUAGES:-ko}
-      # MAX_REQUESTS_PER_SECOND는 부하 테스트로 값을 정한 뒤 여기에 추가한다.
+      # 부하 테스트로 정한 값을 .env에 적는다. 비워 두면 제한하지 않는다.
+      MAX_REQUESTS_PER_SECOND: ${MAX_REQUESTS_PER_SECOND:-}
     volumes:
       - ./data:/data
       - ./backup:/backup

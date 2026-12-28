@@ -45,6 +45,7 @@ export const en: Messages = {
   },
   main: {
     chooseCategory: "Fortune type",
+    cookies: "We use a cookie to remember your fortunes",
     draw: (category) => `Draw a ${category} fortune`,
     hint: "Tap the fortune box",
     tomorrow: "Tomorrow",

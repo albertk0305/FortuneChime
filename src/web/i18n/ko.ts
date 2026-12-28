@@ -50,6 +50,7 @@ export const ko = {
   },
   main: {
     chooseCategory: "운세 종류",
+    cookies: "뽑은 운세를 기억하려고 쿠키를 사용해요",
     draw: (category: string) => `${category} 운세 뽑기`,
     hint: "운세통을 눌러 주세요",
     tomorrow: "내일 다시",

@@ -17,7 +17,11 @@ const envSchema = z
       .pipe(z.array(z.enum(LANGUAGES)).min(1)),
     BACKUP_DIR: z.string().min(1).default("./backup"),
     /** 서버 전체가 1초에 받는 API 요청 수. 부하 테스트로 정하기 전에는 비워 두고 제한하지 않는다. */
-    MAX_REQUESTS_PER_SECOND: z.coerce.number().int().min(1).optional(),
+    MAX_REQUESTS_PER_SECOND: z.preprocess(
+      // compose.yaml은 정하지 않은 값을 빈 문자열로 넘긴다.
+      (value) => (value === "" ? undefined : value),
+      z.coerce.number().int().min(1).optional(),
+    ),
     NEW_YEAR_START: z.iso.date().default("2027-01-01"),
     NEW_YEAR_END: z.iso.date().default("2027-02-28"),
   })
