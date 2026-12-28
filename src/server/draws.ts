@@ -1,19 +1,22 @@
 import { randomUUID } from "node:crypto";
 import {
   type Choice,
+  type CollectedFortune,
   type ChoiceRequest,
+  type CollectionResponse,
   type Draw,
   type DrawRequest,
   KEEP_SLOTS,
   type KeepsResponse,
   type TiedResponse,
 } from "../shared/api.ts";
-import type { Category, LuckyItem } from "../shared/fortune.ts";
+import type { Category, Language, LuckyItem } from "../shared/fortune.ts";
 import type { Config } from "./config.ts";
 import type { Fortunes } from "./content.ts";
 import type { Db } from "./db.ts";
 import { kstDate } from "./kst.ts";
 import { pickLuckyItem } from "./lucky.ts";
+import { createStats } from "./stats.ts";
 
 interface DrawRow {
   id: string;
@@ -44,6 +47,8 @@ interface Dependencies {
 }
 
 export function createDrawStore({ db, fortunes, luckyItems, newYear, pickNumber }: Dependencies) {
+  const stats = createStats(db);
+
   const selectUser = db.prepare<[Buffer], { user_id: number }>(
     "SELECT user_id FROM browsers WHERE token_hash = ?",
   );
@@ -90,6 +95,14 @@ export function createDrawStore({ db, fortunes, luckyItems, newYear, pickNumber 
      FROM keeps JOIN draws ON draws.id = keeps.draw_id
      WHERE keeps.user_id = (SELECT user_id FROM browsers WHERE token_hash = ?)
      ORDER BY keeps.slot`,
+  );
+  const selectCollection = db.prepare<
+    [Buffer],
+    { category: Category; number: number; month: string; count: number }
+  >(
+    `SELECT category, number, substr(draw_date, 1, 7) AS month, count(*) AS count FROM draws
+     WHERE user_id = (SELECT user_id FROM browsers WHERE token_hash = ?)
+     GROUP BY category, number, month ORDER BY category, number, month`,
   );
   const selectTied = db.prepare<[number], Pick<DrawRow, "id" | "category" | "number">>(
     `SELECT id, category, number FROM draws
@@ -192,7 +205,28 @@ export function createDrawStore({ db, fortunes, luckyItems, newYear, pickNumber 
     },
   );
 
+  function collection(tokenHash: Buffer): CollectionResponse {
+    const items = new Map<string, CollectedFortune>();
+    for (const { category, number, month, count } of selectCollection.all(tokenHash)) {
+      const key = `${category}-${number}`;
+      let item = items.get(key);
+      if (!item) {
+        const { grade, text } = fortuneOf({ category, number });
+        const summary: CollectedFortune["summary"] = {};
+        for (const [language, { summary: line }] of Object.entries(text)) {
+          summary[language as Language] = line;
+        }
+        item = { category, number, grade, summary, counts: {} };
+        items.set(key, item);
+      }
+      item.counts[month] = count;
+    }
+    return { items: [...items.values()] };
+  }
+
   return {
+    collection,
+    stats: (now: number) => stats.read(kstDate(now)),
     choose: (tokenHash: Buffer, drawId: string, request: ChoiceRequest, now: number): ChoiceResult =>
       choose.immediate(tokenHash, drawId, request, now),
     keeps: (tokenHash: Buffer): KeepsResponse => ({
@@ -213,8 +247,11 @@ export function createDrawStore({ db, fortunes, luckyItems, newYear, pickNumber 
       const user = selectUser.get(tokenHash);
       return user && luckyItemOf(user.user_id, kstDate(now));
     },
-    draw: (tokenHash: Buffer, request: DrawRequest, now: number): DrawResult =>
-      draw.immediate(tokenHash, request, now),
+    draw: (tokenHash: Buffer, request: DrawRequest, now: number): DrawResult => {
+      const result = draw.immediate(tokenHash, request, now);
+      if (result.status === "created") stats.add(result.draw.drawDate);
+      return result;
+    },
   };
 }
 

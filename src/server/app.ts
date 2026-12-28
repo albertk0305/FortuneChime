@@ -6,6 +6,7 @@ import { z } from "zod";
 import {
   CHOICES,
   type ChoiceResponse,
+  type CollectionResponse,
   type DrawResponse,
   type ErrorCode,
   type ErrorResponse,
@@ -163,6 +164,7 @@ export function createApp({
       drawnToday,
       languages: config.languages,
       luckyItem: drawnToday.length > 0 ? store.luckyItem(tokenHash, time) : undefined,
+      stats: store.stats(time),
     } satisfies StateResponse);
   });
 
@@ -203,6 +205,11 @@ export function createApp({
     // 쿠키가 없으면 뽑은 적도 없으므로 빈 보관함과 같다.
     const token = readToken(c, config.cookieSecure) ?? "";
     return c.json(store.keeps(hashToken(token)) satisfies KeepsResponse);
+  });
+
+  app.get("/api/collection", (c) => {
+    const token = readToken(c, config.cookieSecure) ?? "";
+    return c.json(store.collection(hashToken(token)) satisfies CollectionResponse);
   });
 
   app.get("/api/tied", (c) => c.json(store.tied(now()) satisfies TiedResponse));

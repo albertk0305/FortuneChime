@@ -1,5 +1,13 @@
 import type { Category, Grade, Language, LocalizedText, LuckyItem } from "./fortune.ts";
 
+/** 모두가 뽑은 기록의 통계 */
+export interface Stats {
+  /** 오늘 뽑힌 수 */
+  today: number;
+  /** 지난주 월요일부터 일요일까지 가장 많이 뽑힌 종류. 기록이 없으면 없다. */
+  lastWeekTopCategory?: Category;
+}
+
 export interface StateResponse {
   /** 한국 시간 날짜, YYYY-MM-DD */
   today: string;
@@ -9,6 +17,7 @@ export interface StateResponse {
   languages: Language[];
   /** 오늘의 행운 아이템. 오늘 하나라도 뽑은 사람에게만 있다. */
   luckyItem?: LuckyItem;
+  stats: Stats;
 }
 
 export interface DrawRequest {
@@ -52,6 +61,21 @@ export const KEEP_SLOTS = 10;
 export interface KeepsResponse {
   max: number;
   items: { slot: number; draw: Draw }[];
+}
+
+/** 도감의 한 칸. 한 번이라도 뽑은 운세만 있다. */
+export interface CollectedFortune {
+  category: Category;
+  number: number;
+  grade: Grade;
+  /** 짧은 문구만 담는다. 풀이까지 다시 보려면 보관해야 한다. */
+  summary: Partial<Record<Language, string>>;
+  /** 달(YYYY-MM)마다 뽑은 횟수 */
+  counts: Record<string, number>;
+}
+
+export interface CollectionResponse {
+  items: CollectedFortune[];
 }
 
 /** 누가 언제 묶었는지는 담지 않는다. */

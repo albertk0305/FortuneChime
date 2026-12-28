@@ -132,6 +132,12 @@ CREATE TABLE keeps (
 ) STRICT, WITHOUT ROWID;
 ```
 
+`migrations/002_draws_date.sql`
+
+```sql
+CREATE INDEX draws_date ON draws (draw_date, category);
+```
+
 - 연결할 때마다 `PRAGMA journal_mode = WAL`과 `PRAGMA foreign_keys = ON`을 실행한다.
 - 적용한 마이그레이션 번호는 `PRAGMA user_version`에 저장한다.
 - 보관함에서 뺀 운세는 `keeps`에서만 지운다. `draws`에는 남아 통계와 도감에 집계된다.
@@ -169,6 +175,7 @@ WHERE choice = 'tie' AND chosen_at > :since;
 | `POST /api/draws` | 운세 뽑기 |
 | `POST /api/draws/{id}/choice` | 묶기, 보관, 닫기 |
 | `GET /api/keeps` | 내 보관함 |
+| `GET /api/collection` | 내 도감 |
 | `GET /api/tied` | 묶인 운세와 일주일간 묶인 수 |
 | `GET /api/health` | 서버 상태 확인 |
 
@@ -207,9 +214,12 @@ WHERE choice = 'tie' AND chosen_at > :since;
   "nextResetAt": 1798815600000,
   "drawnToday": ["general", "love"],
   "languages": ["ko", "en"],
-  "luckyItem": { "ko": "노란 우산", "en": "Yellow umbrella" }
+  "luckyItem": { "ko": "노란 우산", "en": "Yellow umbrella" },
+  "stats": { "today": 128, "lastWeekTopCategory": "love" }
 }
 ```
+
+`stats`는 모두가 뽑은 기록의 통계다. 지난주에 뽑힌 운세가 없으면 `lastWeekTopCategory`가 없다.
 
 `luckyItem`은 오늘의 행운 아이템이다. 오늘 하나라도 뽑은 사람에게만 준다.
 
@@ -307,6 +317,26 @@ WHERE choice = 'tie' AND chosen_at > :since;
 
 칸 번호 순서로 준다. 아직 뽑은 적이 없는 사용자에게는 빈 목록을 준다.
 
+### `GET /api/collection`
+
+```json
+{
+  "items": [
+    {
+      "category": "love",
+      "number": 7,
+      "grade": "kichi",
+      "summary": { "ko": "짧은 문구 한 줄", "en": "One-line summary" },
+      "counts": { "2027-01": 3, "2027-02": 1 }
+    }
+  ]
+}
+```
+
+- 한 번이라도 뽑은 운세만 준다. `counts`는 한국 시간 달마다 뽑은 횟수다.
+- 묶기, 보관, 닫기 중 무엇을 골랐는지와 관계없이 센다.
+- 풀이는 주지 않는다. 풀이까지 다시 보려면 보관해야 한다.
+
 ### `GET /api/tied`
 
 ```json
@@ -337,5 +367,4 @@ DB를 읽을 수 있으면 `200`과 `{ "ok": true }`, 아니면 `503`을 준다.
 ## 7. MVP에 넣지 않은 것
 
 - 보관함에서 빼기만 하는 기능. 지금 기획에는 가득 찼을 때의 교체만 있다.
-- 내 과거 뽑기 목록. 1월 도감에서 추가한다.
-- 통계, 로그인 API. 1월에 이 문서에 추가한다. 공유는 화면에서만 처리해 API가 없다.
+- 로그인 API. 1월에 이 문서에 추가한다. 공유는 화면에서만 처리해 API가 없다.

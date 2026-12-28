@@ -5,6 +5,7 @@ import { type ApiErrorCode, createRequestId, errorCode, postChoice, postDraw } f
 import { Backdrop } from "./Art.tsx";
 import { chooseLanguage, LanguageProvider, loadSavedLanguage, saveLanguage } from "./i18n/index.ts";
 import { LanguageSwitch } from "./LanguageSwitch.tsx";
+import { CollectionScreen } from "./screens/CollectionScreen.tsx";
 import { DrawingScreen } from "./screens/DrawingScreen.tsx";
 import { KeepsScreen } from "./screens/KeepsScreen.tsx";
 import { MainScreen } from "./screens/MainScreen.tsx";
@@ -20,12 +21,14 @@ type Screen =
   // 결과는 여기에만 있다. 새로고침하면 사라지고, 그러면 닫기로 처리된다.
   | { name: "result" | "replace"; drawn: DrawResponse }
   | { name: "tied"; justTiedId?: string }
-  | { name: "keeps" };
+  | { name: "keeps" | "collection" };
 
-/** 묶는 곳과 보관함만 방문 기록에 남겨 휴대폰의 뒤로 가기로 메인에 돌아오게 한다. */
+/** 묶는 곳, 보관함, 도감만 방문 기록에 남겨 휴대폰의 뒤로 가기로 메인에 돌아오게 한다. */
 function screenFromHistory(): Screen {
   const place: unknown = history.state?.place;
-  return place === "tied" || place === "keeps" ? { name: place } : { name: "main" };
+  return place === "tied" || place === "keeps" || place === "collection"
+    ? { name: place }
+    : { name: "main" };
 }
 
 export function App() {
@@ -54,7 +57,7 @@ export function App() {
     return () => window.removeEventListener("popstate", onPopState);
   }, [refresh]);
 
-  function openPlace(next: Extract<Screen, { name: "tied" | "keeps" }>) {
+  function openPlace(next: Extract<Screen, { name: "tied" | "keeps" | "collection" }>) {
     history.pushState({ place: next.name }, "");
     setScreen(next);
     window.scrollTo(0, 0);
@@ -151,12 +154,14 @@ export function App() {
       return <TiedScreen justTiedId={screen.justTiedId} onMain={() => history.back()} />;
     }
     if (screen.name === "keeps") return <KeepsScreen onMain={() => history.back()} />;
+    if (screen.name === "collection") return <CollectionScreen onMain={() => history.back()} />;
     if (!today) return <OfflineScreen error={error} onReload={() => void refresh()} />;
     return (
       <MainScreen
         category={category}
         drawn={today.drawnToday.filter((item) => !unanswered.current.has(item))}
         luckyItem={today.luckyItem}
+        stats={today.stats}
         failure={failure}
         cookiesBlocked={failure === "NO_TOKEN" || !navigator.cookieEnabled}
         onSelect={selectCategory}

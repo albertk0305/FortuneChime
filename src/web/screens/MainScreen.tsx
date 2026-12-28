@@ -1,4 +1,5 @@
 import { CATEGORIES, type Category, type LuckyItem } from "../../shared/fortune.ts";
+import type { Stats } from "../../shared/api.ts";
 import type { ApiErrorCode } from "../api.ts";
 import { Mascot, Tube } from "../Art.tsx";
 import { errorText } from "../errors.ts";
@@ -10,12 +11,13 @@ interface Props {
   drawn: readonly Category[];
   /** 오늘 하나라도 뽑은 뒤에만 있다. */
   luckyItem: LuckyItem | undefined;
+  stats: Stats;
   /** 뽑기나 선택이 실패한 이유 */
   failure: ApiErrorCode | undefined;
   cookiesBlocked: boolean;
   onSelect: (category: Category) => void;
   onDraw: () => void;
-  onOpen: (place: "tied" | "keeps") => void;
+  onOpen: (place: "tied" | "keeps" | "collection") => void;
 }
 
 /** 다시 뽑아도 소용없는 실패. 안내만 하고 다시 시도 버튼은 보여주지 않는다. */
@@ -25,6 +27,7 @@ export function MainScreen({
   category,
   drawn,
   luckyItem,
+  stats,
   failure,
   cookiesBlocked,
   onSelect,
@@ -38,6 +41,13 @@ export function MainScreen({
   const canRetry = failure && !finalFailures.includes(failure) && !isDrawn && !cookiesBlocked;
   const pick = useRandomPick();
   const lucky = luckyItem && pickLanguage(luckyItem, language);
+
+  const statsLine = [
+    stats.today > 0 && t.main.drawnCount(stats.today),
+    stats.lastWeekTopCategory && t.main.lastWeekTop(t.categories[stats.lastWeekTopCategory]),
+  ]
+    .filter(Boolean)
+    .join(" · ");
 
   function hint(): string {
     if (cookiesBlocked) return t.errors.cookies;
@@ -98,8 +108,12 @@ export function MainScreen({
         <button type="button" className="button" onClick={() => onOpen("keeps")}>
           {t.keeps.title}
         </button>
+        <button type="button" className="button" onClick={() => onOpen("collection")}>
+          {t.collection.title}
+        </button>
       </nav>
-      <p className="cookie-note">{t.main.cookies}</p>
+      {statsLine && <p className="small-note">{statsLine}</p>}
+      <p className="small-note">{t.main.cookies}</p>
     </main>
   );
 }

@@ -1,6 +1,7 @@
 import type {
   ChoiceRequest,
   ChoiceResponse,
+  CollectionResponse,
   DrawRequest,
   DrawResponse,
   ErrorCode,
@@ -62,6 +63,7 @@ function post<T>(path: string, body: unknown): Promise<T> {
 }
 
 export const fetchTied = () => request<TiedResponse>("/api/tied");
+export const fetchCollection = () => request<CollectionResponse>("/api/collection");
 export const fetchKeeps = () => request<KeepsResponse>("/api/keeps");
 
 export function postChoice(drawId: string, body: ChoiceRequest): Promise<ChoiceResponse> {

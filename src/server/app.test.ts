@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import type {
   ChoiceRequest,
+  CollectionResponse,
   DrawResponse,
   ErrorResponse,
   KeepsResponse,
@@ -56,6 +57,10 @@ function setup({
         post(body, { Cookie: cookie }, `/api/draws/${id}/choice`),
       keeps: async () =>
         (await (await app.request("/api/keeps", { headers: { Cookie: cookie } })).json()) as KeepsResponse,
+      collection: async () =>
+        (await (
+          await app.request("/api/collection", { headers: { Cookie: cookie } })
+        ).json()) as CollectionResponse,
     };
   }
 
@@ -93,6 +98,7 @@ describe("GET /api/state", () => {
       nextResetAt: kst("2027-01-11T00:00:00"),
       drawnToday: [],
       languages: ["ko"],
+      stats: { today: 0 },
     });
     expect(count("users")).toBe(0);
   });
@@ -344,6 +350,66 @@ describe("GET /api/tied", () => {
     await me.choose((await drawOf(await me.draw("work"))).id, { choice: "close" });
     await me.draw("money");
     expect(await tied()).toEqual({ items: [], weeklyCount: 0 });
+  });
+});
+
+describe("통계", () => {
+  it("오늘 뽑힌 수를 세고 다시 보낸 요청은 세지 않는다", async () => {
+    const { clock, visitor } = setup({ at: "2027-01-10T23:59:59" });
+    const [me, other] = [await visitor(), await visitor()];
+    const requestId = crypto.randomUUID();
+    await me.draw("love");
+    expect((await me.state()).stats.today).toBe(1);
+    await me.draw("work", requestId);
+    await me.draw("work", requestId);
+    await me.draw("work");
+    await other.draw("love");
+    expect((await me.state()).stats.today).toBe(3);
+
+    clock.now += 1000;
+    expect((await me.state()).stats.today).toBe(0);
+    await me.draw("love");
+    expect((await other.state()).stats.today).toBe(1);
+  });
+
+  it("지난주에 가장 많이 뽑힌 종류를 주 단위로 알려준다", async () => {
+    const { clock, visitor } = setup({ at: "2027-01-10T12:00:00" }); // 일요일
+    const [me, other] = [await visitor(), await visitor()];
+    await me.draw("general");
+    await me.draw("money");
+    await other.draw("money");
+    expect((await me.state()).stats.lastWeekTopCategory).toBeUndefined();
+
+    clock.now = kst("2027-01-11T00:00:00");
+    expect((await me.state()).stats.lastWeekTopCategory).toBe("money");
+    clock.now = kst("2027-01-18T00:00:00");
+    expect((await me.state()).stats.lastWeekTopCategory).toBeUndefined();
+  });
+});
+
+describe("GET /api/collection", () => {
+  it("내가 뽑은 운세만 달마다 센다", async () => {
+    const { clock, visitor } = setup({ at: "2027-01-31T12:00:00" });
+    const [me, other] = [await visitor(), await visitor()];
+    expect((await me.collection()).items).toEqual([]);
+
+    const draw = await drawOf(await me.draw("love"));
+    await me.choose(draw.id, { choice: "close" });
+    clock.now = kst("2027-02-01T12:00:00");
+    await me.draw("love");
+    clock.now = kst("2027-02-02T12:00:00");
+    await me.draw("love");
+    await other.draw("work");
+
+    expect((await me.collection()).items).toEqual([
+      {
+        category: "love",
+        number: 7,
+        grade: draw.grade,
+        summary: { ko: draw.text.ko!.summary },
+        counts: { "2027-01": 1, "2027-02": 2 },
+      },
+    ]);
   });
 });
 
