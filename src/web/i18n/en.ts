@@ -30,6 +30,10 @@ export const en: Messages = {
   },
   number: (n) => `No. ${n}`,
   newYear: "First fortune of the year",
+  luckyItem: {
+    label: "Lucky item",
+    today: (item) => `Today's lucky item: ${item}`,
+  },
   mascot: {
     greetings: [
       "Welcome. What would you like to ask about today?",

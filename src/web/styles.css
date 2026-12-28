@@ -387,6 +387,14 @@ button {
   line-height: 1.8;
 }
 
+.lucky {
+  font-size: 0.95rem;
+}
+
+.lucky strong {
+  color: var(--vermilion);
+}
+
 .actions {
   position: sticky;
   bottom: 0;
@@ -688,14 +696,14 @@ button {
 
 /* 공유 */
 .share-card {
+  width: min(100%, 46dvh);
   aspect-ratio: 4 / 5;
-  max-height: 58dvh;
   margin: 0 auto;
 }
 
 .share-card img {
   display: block;
-  height: 100%;
+  width: 100%;
 }
 
 .share-actions {

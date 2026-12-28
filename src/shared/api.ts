@@ -1,4 +1,4 @@
-import type { Category, Grade, Language, LocalizedText } from "./fortune.ts";
+import type { Category, Grade, Language, LocalizedText, LuckyItem } from "./fortune.ts";
 
 export interface StateResponse {
   /** 한국 시간 날짜, YYYY-MM-DD */
@@ -7,6 +7,8 @@ export interface StateResponse {
   nextResetAt: number;
   drawnToday: Category[];
   languages: Language[];
+  /** 오늘의 행운 아이템. 오늘 하나라도 뽑은 사람에게만 있다. */
+  luckyItem?: LuckyItem;
 }
 
 export interface DrawRequest {
@@ -26,6 +28,8 @@ export interface Draw {
 
 export interface DrawResponse {
   draw: Draw;
+  /** 뽑은 날의 행운 아이템 */
+  luckyItem: LuckyItem;
 }
 
 export const CHOICES = ["tie", "keep", "close"] as const;

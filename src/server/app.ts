@@ -13,7 +13,7 @@ import {
   type StateResponse,
   type TiedResponse,
 } from "../shared/api.ts";
-import { CATEGORIES, FORTUNES_PER_CATEGORY } from "../shared/fortune.ts";
+import { CATEGORIES, FORTUNES_PER_CATEGORY, type LuckyItem } from "../shared/fortune.ts";
 import type { Config } from "./config.ts";
 import type { Fortunes } from "./content.ts";
 import type { Db } from "./db.ts";
@@ -27,6 +27,7 @@ interface Options {
     Partial<Pick<Config, "maxRequestsPerSecond">>;
   db: Db;
   fortunes: Fortunes;
+  luckyItems: readonly LuckyItem[];
   /** 테스트에서 시각과 번호를 고정할 때 쓴다. */
   now?: () => number;
   pickNumber?: () => number;
@@ -68,10 +69,17 @@ export function createApp({
   config,
   db,
   fortunes,
+  luckyItems,
   now = Date.now,
   pickNumber = () => randomInt(1, FORTUNES_PER_CATEGORY + 1),
 }: Options) {
-  const store = createDrawStore({ db, fortunes, newYear: config.newYear, pickNumber });
+  const store = createDrawStore({
+    db,
+    fortunes,
+    luckyItems,
+    newYear: config.newYear,
+    pickNumber,
+  });
   const app = new Hono();
 
   app.use(secureHeaders());
@@ -147,11 +155,14 @@ export function createApp({
     writeToken(c, config.cookieSecure, token);
 
     const time = now();
+    const tokenHash = hashToken(token);
+    const drawnToday = store.drawnCategories(tokenHash, time);
     return c.json({
       today: kstDate(time),
       nextResetAt: nextKstMidnight(time),
-      drawnToday: store.drawnCategories(hashToken(token), time),
+      drawnToday,
       languages: config.languages,
+      luckyItem: drawnToday.length > 0 ? store.luckyItem(tokenHash, time) : undefined,
     } satisfies StateResponse);
   });
 
@@ -171,7 +182,7 @@ export function createApp({
       return fail(c, 409, "ALREADY_DRAWN", "오늘은 이미 뽑았어요.");
     }
     return c.json(
-      { draw: result.draw } satisfies DrawResponse,
+      { draw: result.draw, luckyItem: result.luckyItem } satisfies DrawResponse,
       result.status === "created" ? 201 : 200,
     );
   });

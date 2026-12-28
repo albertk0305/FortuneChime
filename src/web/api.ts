@@ -1,7 +1,6 @@
 import type {
   ChoiceRequest,
   ChoiceResponse,
-  Draw,
   DrawRequest,
   DrawResponse,
   ErrorCode,
@@ -69,15 +68,15 @@ export function postChoice(drawId: string, body: ChoiceRequest): Promise<ChoiceR
   return post(`/api/draws/${encodeURIComponent(drawId)}/choice`, body);
 }
 
-export async function postDraw(body: DrawRequest): Promise<Draw> {
+export async function postDraw(body: DrawRequest): Promise<DrawResponse> {
   const send = () => post<DrawResponse>("/api/draws", body);
   try {
-    return (await send()).draw;
+    return await send();
   } catch (error) {
     if (!(error instanceof ApiError) || error.code !== "NO_TOKEN") throw error;
     // 화면을 켜 둔 사이 쿠키가 지워졌을 수 있다. 다시 받아 한 번만 더 보낸다.
     await fetchState();
-    return (await send()).draw;
+    return await send();
   }
 }
 

@@ -46,6 +46,11 @@ export function saveLanguage(language: Language): void {
   }
 }
 
+/** 고른 언어로 된 것이 없으면 있는 것을 쓴다. */
+export function pickLanguage<T>(texts: Partial<Record<Language, T>>, language: Language) {
+  return texts[language] ?? Object.values<T | undefined>(texts)[0];
+}
+
 export function localize(text: LocalizedText, language: Language): FortuneText {
-  return text[language] ?? Object.values(text)[0] ?? { summary: "", detail: "" };
+  return pickLanguage(text, language) ?? { summary: "", detail: "" };
 }

@@ -8,11 +8,12 @@ import {
   type KeepsResponse,
   type TiedResponse,
 } from "../shared/api.ts";
-import type { Category } from "../shared/fortune.ts";
+import type { Category, LuckyItem } from "../shared/fortune.ts";
 import type { Config } from "./config.ts";
 import type { Fortunes } from "./content.ts";
 import type { Db } from "./db.ts";
 import { kstDate } from "./kst.ts";
+import { pickLuckyItem } from "./lucky.ts";
 
 interface DrawRow {
   id: string;
@@ -30,18 +31,19 @@ export type ChoiceResult =
   | { status: "not-found" | "already-chosen" | "keep-full" | "keep-changed" };
 
 export type DrawResult =
-  | { status: "created" | "repeated"; draw: Draw }
+  | { status: "created" | "repeated"; draw: Draw; luckyItem: LuckyItem }
   | { status: "already-drawn" };
 
 interface Dependencies {
   db: Db;
   fortunes: Fortunes;
+  luckyItems: readonly LuckyItem[];
   newYear: Config["newYear"];
   /** 1~20 중 하나를 같은 확률로 돌려준다. */
   pickNumber: () => number;
 }
 
-export function createDrawStore({ db, fortunes, newYear, pickNumber }: Dependencies) {
+export function createDrawStore({ db, fortunes, luckyItems, newYear, pickNumber }: Dependencies) {
   const selectUser = db.prepare<[Buffer], { user_id: number }>(
     "SELECT user_id FROM browsers WHERE token_hash = ?",
   );
@@ -131,13 +133,22 @@ export function createDrawStore({ db, fortunes, newYear, pickNumber }: Dependenc
     };
   }
 
+  const luckyItemOf = (userId: number | bigint, date: string) =>
+    pickLuckyItem(luckyItems, Number(userId), date);
+
   const draw = db.transaction(
     (tokenHash: Buffer, request: DrawRequest, now: number): DrawResult => {
       const userId = findOrCreateUser(tokenHash, now);
 
       // 응답이 끊겨 다시 보낸 요청. 그사이 자정이 지났어도 처음 결과를 돌려준다.
       const repeated = selectByRequest.get(userId, request.requestId);
-      if (repeated) return { status: "repeated", draw: toDraw(repeated) };
+      if (repeated) {
+        return {
+          status: "repeated",
+          draw: toDraw(repeated),
+          luckyItem: luckyItemOf(userId, repeated.draw_date),
+        };
+      }
 
       const date = kstDate(now);
       if (selectByDate.get(userId, request.category, date)) return { status: "already-drawn" };
@@ -150,7 +161,7 @@ export function createDrawStore({ db, fortunes, newYear, pickNumber }: Dependenc
         new_year: newYearMark(userId, request.category, date),
       };
       insertDraw.run({ ...row, userId, requestId: request.requestId, drawnAt: now });
-      return { status: "created", draw: toDraw(row) };
+      return { status: "created", draw: toDraw(row), luckyItem: luckyItemOf(userId, date) };
     },
   );
 
@@ -198,6 +209,10 @@ export function createDrawStore({ db, fortunes, newYear, pickNumber }: Dependenc
     }),
     drawnCategories: (tokenHash: Buffer, now: number): Category[] =>
       selectDrawnCategories.all(tokenHash, kstDate(now)).map((row) => row.category),
+    luckyItem: (tokenHash: Buffer, now: number): LuckyItem | undefined => {
+      const user = selectUser.get(tokenHash);
+      return user && luckyItemOf(user.user_id, kstDate(now));
+    },
     draw: (tokenHash: Buffer, request: DrawRequest, now: number): DrawResult =>
       draw.immediate(tokenHash, request, now),
   };

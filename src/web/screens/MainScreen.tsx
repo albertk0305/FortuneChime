@@ -1,13 +1,15 @@
-import { CATEGORIES, type Category } from "../../shared/fortune.ts";
+import { CATEGORIES, type Category, type LuckyItem } from "../../shared/fortune.ts";
 import type { ApiErrorCode } from "../api.ts";
 import { Mascot, Tube } from "../Art.tsx";
 import { errorText } from "../errors.ts";
-import { useMessages } from "../i18n/index.ts";
+import { pickLanguage, useLanguage, useMessages } from "../i18n/index.ts";
 import { useRandomPick } from "../random.ts";
 
 interface Props {
   category: Category;
   drawn: readonly Category[];
+  /** 오늘 하나라도 뽑은 뒤에만 있다. */
+  luckyItem: LuckyItem | undefined;
   /** 뽑기나 선택이 실패한 이유 */
   failure: ApiErrorCode | undefined;
   cookiesBlocked: boolean;
@@ -22,6 +24,7 @@ const finalFailures: readonly ApiErrorCode[] = ["ALREADY_DRAWN", "ALREADY_CHOSEN
 export function MainScreen({
   category,
   drawn,
+  luckyItem,
   failure,
   cookiesBlocked,
   onSelect,
@@ -29,10 +32,12 @@ export function MainScreen({
   onOpen,
 }: Props) {
   const t = useMessages();
+  const language = useLanguage();
   const allDrawn = drawn.length === CATEGORIES.length;
   const isDrawn = drawn.includes(category);
   const canRetry = failure && !finalFailures.includes(failure) && !isDrawn && !cookiesBlocked;
   const pick = useRandomPick();
+  const lucky = luckyItem && pickLanguage(luckyItem, language);
 
   function hint(): string {
     if (cookiesBlocked) return t.errors.cookies;
@@ -44,7 +49,10 @@ export function MainScreen({
   return (
     <main className="screen main">
       <h1 className="visually-hidden">Fortune Chime</h1>
-      <p className="bubble">{allDrawn ? t.mascot.allDrawn : pick(t.mascot.greetings)}</p>
+      <div className="bubble">
+        {allDrawn && <p>{t.mascot.allDrawn}</p>}
+        <p>{lucky ? t.luckyItem.today(lucky) : !allDrawn && pick(t.mascot.greetings)}</p>
+      </div>
       <div className="mascot">
         <Mascot expression="default" />
       </div>

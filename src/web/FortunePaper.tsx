@@ -1,17 +1,21 @@
 import type { Ref } from "react";
 import type { Draw, TiedFortune } from "../shared/api.ts";
+import type { LuckyItem } from "../shared/fortune.ts";
 import { NewYearFrame, Paper } from "./Art.tsx";
-import { localize, useLanguage, useMessages } from "./i18n/index.ts";
+import { localize, pickLanguage, useLanguage, useMessages } from "./i18n/index.ts";
 
 interface Props {
   /** 묶인 운세에는 번호와 날짜, 새해 표시가 없다. */
   fortune: TiedFortune & Partial<Draw>;
+  /** 뽑은 직후에만 보여준다. */
+  luckyItem?: LuckyItem;
   headingRef?: Ref<HTMLHeadingElement>;
 }
 
-export function FortunePaper({ fortune, headingRef }: Props) {
+export function FortunePaper({ fortune, luckyItem, headingRef }: Props) {
   const t = useMessages();
-  const { summary, source, detail } = localize(fortune.text, useLanguage());
+  const language = useLanguage();
+  const { summary, source, detail } = localize(fortune.text, language);
   const kind = [t.categories[fortune.category]];
   if (fortune.number !== undefined) kind.push(t.number(fortune.number));
 
@@ -27,6 +31,11 @@ export function FortunePaper({ fortune, headingRef }: Props) {
         <p className="summary">{summary}</p>
         {source && <p className="source">{source}</p>}
         <p className="detail">{detail}</p>
+        {luckyItem && (
+          <p className="lucky">
+            {t.luckyItem.label} <strong>{pickLanguage(luckyItem, language)}</strong>
+          </p>
+        )}
       </div>
       {fortune.newYear && <NewYearFrame />}
     </article>

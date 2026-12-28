@@ -9,7 +9,7 @@ import type {
 } from "../shared/api.ts";
 import { CATEGORIES, type Category } from "../shared/fortune.ts";
 import { createApp } from "./app.ts";
-import { loadFortunes } from "./content.ts";
+import { loadFortunes, loadLuckyItems } from "./content.ts";
 import { migrate, openDb } from "./db.ts";
 
 const ORIGIN = "https://fortune.test";
@@ -39,6 +39,7 @@ function setup({
     },
     db,
     fortunes: loadFortunes("content/fortunes", ["ko"]),
+    luckyItems: loadLuckyItems("content/lucky-items.json", ["ko"]),
     now: () => clock.now,
     pickNumber: () => number,
   });
@@ -101,6 +102,28 @@ describe("GET /api/state", () => {
     const cookie = `__Host-fc_token=${"a".repeat(43)}`;
     const response = await app.request("/api/state", { headers: { Cookie: cookie } });
     expect(response.headers.get("Set-Cookie")).toContain(`${cookie};`);
+  });
+});
+
+describe("행운 아이템", () => {
+  it("하나라도 뽑은 날에만 주고, 같은 날에는 같다", async () => {
+    const { clock, visitor } = setup({ at: "2027-01-10T23:59:59" });
+    const me = await visitor();
+    expect((await me.state()).luckyItem).toBeUndefined();
+
+    const requestId = crypto.randomUUID();
+    const { luckyItem } = (await (await me.draw("love", requestId)).json()) as DrawResponse;
+    expect(luckyItem.ko).toBeTruthy();
+    expect(((await (await me.draw("work")).json()) as DrawResponse).luckyItem).toEqual(luckyItem);
+    expect((await me.state()).luckyItem).toEqual(luckyItem);
+
+    clock.now += 1000;
+    expect((await me.state()).luckyItem).toBeUndefined();
+    // 자정이 지나 다시 보낸 요청에는 뽑은 날의 것을 준다.
+    const repeated = (await (await me.draw("love", requestId)).json()) as DrawResponse;
+    expect(repeated.luckyItem).toEqual(luckyItem);
+    const next = (await (await me.draw("study")).json()) as DrawResponse;
+    expect(next.luckyItem).not.toEqual(luckyItem);
   });
 });
 
@@ -391,6 +414,7 @@ describe("번호 뽑기", () => {
       },
       db,
       fortunes: loadFortunes("content/fortunes", ["ko"]),
+    luckyItems: loadLuckyItems("content/lucky-items.json", ["ko"]),
     });
     const seen = new Set<number>();
     for (let i = 0; i < 1000; i++) {

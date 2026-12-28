@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import type { Choice, Draw } from "../../shared/api.ts";
+import type { Choice, DrawResponse } from "../../shared/api.ts";
 import type { Grade } from "../../shared/fortune.ts";
 import type { ApiErrorCode } from "../api.ts";
 import { type Expression, Mascot } from "../Art.tsx";
@@ -23,13 +23,12 @@ const moods: Record<Grade, Mood> = {
 
 const expressions: Record<Mood, Expression> = { good: "happy", normal: "default", bad: "comfort" };
 
-interface Props {
-  draw: Draw;
+interface Props extends DrawResponse {
   /** 저장에 실패하면 이유를 돌려준다. 이 화면에 남아 다시 고를 수 있다. */
   onChoose: (choice: Choice) => Promise<ApiErrorCode | undefined>;
 }
 
-export function ResultScreen({ draw, onChoose }: Props) {
+export function ResultScreen({ draw, luckyItem, onChoose }: Props) {
   const t = useMessages();
   const pick = useRandomPick();
   const [saving, setSaving] = useState(false);
@@ -48,7 +47,7 @@ export function ResultScreen({ draw, onChoose }: Props) {
 
   return (
     <main className="screen result">
-      <FortunePaper fortune={draw} headingRef={heading} />
+      <FortunePaper fortune={draw} luckyItem={luckyItem} headingRef={heading} />
       <div className="comment">
         <div className="face">
           <Mascot expression={expressions[mood]} />
@@ -77,7 +76,12 @@ export function ResultScreen({ draw, onChoose }: Props) {
         </div>
       </footer>
       {sharing && (
-        <ShareDialog draw={draw} notice={t.share.notice} onClose={() => setSharing(false)} />
+        <ShareDialog
+          draw={draw}
+          luckyItem={luckyItem}
+          notice={t.share.notice}
+          onClose={() => setSharing(false)}
+        />
       )}
     </main>
   );

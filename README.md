@@ -14,7 +14,7 @@ npm run dev
 브라우저에서 http://localhost:5173 을 연다. 끝낼 때는 터미널에서 `Ctrl+C`를 누른다.
 
 - 기록은 `data/` 폴더에 남는다. 서버를 끄고 이 폴더를 지우면 오늘 뽑은 운세도 처음부터 다시 뽑을 수 있다.
-- 운세 문구는 `content/fortunes/`에 있다. 고친 뒤에는 서버를 다시 켜야 반영된다.
+- 운세 문구는 `content/fortunes/`, 행운 아이템은 `content/lucky-items.json`에 있다. 고친 뒤에는 서버를 다시 켜야 반영된다.
 
 ## 검사
 

@@ -206,9 +206,12 @@ WHERE choice = 'tie' AND chosen_at > :since;
   "today": "2027-01-01",
   "nextResetAt": 1798815600000,
   "drawnToday": ["general", "love"],
-  "languages": ["ko", "en"]
+  "languages": ["ko", "en"],
+  "luckyItem": { "ko": "노란 우산", "en": "Yellow umbrella" }
 }
 ```
+
+`luckyItem`은 오늘의 행운 아이템이다. 오늘 하나라도 뽑은 사람에게만 준다.
 
 `languages`는 켜 둔 언어다. 하나뿐이면 언어 버튼을 숨긴다. `nextResetAt`은 다음 한국 시간 자정이다. 그 시각이 지나거나 화면으로 돌아왔을 때 다시 부른다.
 
@@ -235,9 +238,12 @@ WHERE choice = 'tie' AND chosen_at > :since;
     },
     "drawDate": "2027-01-01",
     "newYear": true
-  }
+  },
+  "luckyItem": { "ko": "노란 우산", "en": "Yellow umbrella" }
 }
 ```
+
+`luckyItem`은 뽑은 날의 행운 아이템이다. 같은 날에는 어떤 종류를 뽑아도 같다. 보관함에는 주지 않는다.
 
 **처리 순서** (트랜잭션 하나)
 
@@ -332,4 +338,4 @@ DB를 읽을 수 있으면 `200`과 `{ "ok": true }`, 아니면 `503`을 준다.
 
 - 보관함에서 빼기만 하는 기능. 지금 기획에는 가득 찼을 때의 교체만 있다.
 - 내 과거 뽑기 목록. 1월 도감에서 추가한다.
-- 통계, 공유, 로그인 API. 1월에 이 문서에 추가한다.
+- 통계, 로그인 API. 1월에 이 문서에 추가한다. 공유는 화면에서만 처리해 API가 없다.

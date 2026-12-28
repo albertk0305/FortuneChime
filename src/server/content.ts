@@ -10,6 +10,7 @@ import {
   type Grade,
   type Language,
   type LocalizedText,
+  type LuckyItem,
 } from "../shared/fortune.ts";
 
 export interface Fortune {
@@ -32,6 +33,28 @@ const fileSchema = z.array(
     text: z.strictObject({ ko: textSchema.optional(), en: textSchema.optional() }),
   }),
 );
+
+const nameSchema = z.string().trim().min(1);
+const luckyItemsSchema = z
+  .array(z.strictObject({ ko: nameSchema.optional(), en: nameSchema.optional() }))
+  .min(1);
+
+/** 행운 아이템 목록을 읽고 검사한다. 켜 둔 언어의 이름이 빠져 있으면 예외를 던진다. */
+export function loadLuckyItems(path: string, languages: readonly Language[]): LuckyItem[] {
+  const parsed = luckyItemsSchema.safeParse(JSON.parse(readFileSync(path, "utf8")));
+  if (!parsed.success) {
+    throw new Error(`${path}: 형식이 틀렸습니다.\n${z.prettifyError(parsed.error)}`);
+  }
+  return parsed.data.map((names, index) => {
+    const enabled: LuckyItem = {};
+    for (const language of languages) {
+      const name = names[language];
+      if (!name) throw new Error(`${path}: ${index + 1}번째에 ${language} 이름이 없습니다.`);
+      enabled[language] = name;
+    }
+    return enabled;
+  });
+}
 
 /** 문구 파일을 읽고 검사한다. 하나라도 틀리면 예외를 던져 서버가 켜지지 않게 한다. */
 export function loadFortunes(dir: string, languages: readonly Language[]): Fortunes {

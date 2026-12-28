@@ -5,19 +5,20 @@ import { serveStatic } from "@hono/node-server/serve-static";
 import { createApp } from "./app.ts";
 import { backupBeforeMigration, startBackups } from "./backup.ts";
 import { loadConfig } from "./config.ts";
-import { loadFortunes } from "./content.ts";
+import { loadFortunes, loadLuckyItems } from "./content.ts";
 import { migrate, openDb } from "./db.ts";
 
 const fromRoot = (path: string) => fileURLToPath(new URL(`../../${path}`, import.meta.url));
 
 const config = loadConfig(process.env);
 const fortunes = loadFortunes(fromRoot("content/fortunes"), config.languages);
+const luckyItems = loadLuckyItems(fromRoot("content/lucky-items.json"), config.languages);
 const migrationsDir = fromRoot("migrations");
 const db = openDb(config.dbPath);
 await backupBeforeMigration(db, config.backupDir, migrationsDir);
 migrate(db, migrationsDir);
 const stopBackups = startBackups(db, config.backupDir);
-const app = createApp({ config, db, fortunes });
+const app = createApp({ config, db, fortunes, luckyItems });
 
 // 개발할 때는 Vite가 화면을 내보내므로 빌드한 파일이 없어도 된다.
 const webDir = fromRoot("dist/web");

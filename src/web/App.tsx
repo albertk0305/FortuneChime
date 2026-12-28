@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import type { Choice, Draw } from "../shared/api.ts";
+import type { Choice, DrawResponse } from "../shared/api.ts";
 import type { Category, Language } from "../shared/fortune.ts";
 import { type ApiErrorCode, createRequestId, errorCode, postChoice, postDraw } from "./api.ts";
 import { Backdrop } from "./Art.tsx";
@@ -16,9 +16,9 @@ import { useToday } from "./useToday.ts";
 
 type Screen =
   | { name: "main" }
-  | { name: "drawing"; draw?: Draw }
+  | { name: "drawing"; drawn?: DrawResponse }
   // 결과는 여기에만 있다. 새로고침하면 사라지고, 그러면 닫기로 처리된다.
-  | { name: "result" | "replace"; draw: Draw }
+  | { name: "result" | "replace"; drawn: DrawResponse }
   | { name: "tied"; justTiedId?: string }
   | { name: "keeps" };
 
@@ -83,9 +83,9 @@ export function App() {
     setScreen({ name: "drawing" });
 
     try {
-      const draw = await postDraw({ category, requestId });
+      const drawn = await postDraw({ category, requestId });
       unanswered.current.delete(category);
-      setScreen({ name: "drawing", draw });
+      setScreen({ name: "drawing", drawn });
     } catch (caught) {
       const code = errorCode(caught);
       // 이 두 가지만 서버가 뽑았는지 알 수 없다. 나머지는 뽑지 않은 것이 확실하다.
@@ -96,10 +96,11 @@ export function App() {
 
   /** 저장에 실패해 화면에 남아야 하면 이유를 돌려준다. */
   async function choose(
-    draw: Draw,
+    drawn: DrawResponse,
     choice: Choice,
     replaceDrawId?: string,
   ): Promise<ApiErrorCode | undefined> {
+    const { draw } = drawn;
     if (choice === "close") {
       // 저장하지 못해도 서버는 선택이 없는 운세를 닫기로 센다.
       postChoice(draw.id, { choice }).catch(() => {});
@@ -111,7 +112,7 @@ export function App() {
     } catch (caught) {
       const code = errorCode(caught);
       if (code === "KEEP_FULL") {
-        setScreen({ name: "replace", draw });
+        setScreen({ name: "replace", drawn });
         return undefined;
       }
       if (code === "ALREADY_CHOSEN" || code === "DRAW_NOT_FOUND") {
@@ -126,21 +127,23 @@ export function App() {
 
   function renderScreen() {
     if (screen.name === "drawing") {
+      const { drawn } = screen;
       return (
         <DrawingScreen
-          draw={screen.draw}
-          onFinish={(draw) => setScreen({ name: "result", draw })}
+          draw={drawn?.draw}
+          onFinish={() => drawn && setScreen({ name: "result", drawn })}
         />
       );
     }
     if (screen.name === "result") {
-      return <ResultScreen draw={screen.draw} onChoose={(choice) => choose(screen.draw, choice)} />;
+      const { drawn } = screen;
+      return <ResultScreen {...drawn} onChoose={(choice) => choose(drawn, choice)} />;
     }
     if (screen.name === "replace") {
       return (
         <ReplaceScreen
-          onReplace={(removed) => choose(screen.draw, "keep", removed.id)}
-          onCancel={() => setScreen({ name: "result", draw: screen.draw })}
+          onReplace={(removed) => choose(screen.drawn, "keep", removed.id)}
+          onCancel={() => setScreen({ name: "result", drawn: screen.drawn })}
         />
       );
     }
@@ -153,6 +156,7 @@ export function App() {
       <MainScreen
         category={category}
         drawn={today.drawnToday.filter((item) => !unanswered.current.has(item))}
+        luckyItem={today.luckyItem}
         failure={failure}
         cookiesBlocked={failure === "NO_TOKEN" || !navigator.cookieEnabled}
         onSelect={selectCategory}

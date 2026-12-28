@@ -28,6 +28,10 @@ export const ko = {
   },
   number: (n: number) => `${n}번`,
   newYear: "새해 첫 운세",
+  luckyItem: {
+    label: "행운 아이템",
+    today: (item: string) => `오늘의 행운 아이템: ${item}`,
+  },
   // 마스코트의 성격과 말투를 정하기 전의 임시 대사다.
   mascot: {
     greetings: [

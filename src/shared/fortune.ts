@@ -35,5 +35,8 @@ export interface FortuneText {
   detail: string;
 }
 
+/** 행운 아이템의 이름. 켜 둔 언어만 들어 있다. */
+export type LuckyItem = Partial<Record<Language, string>>;
+
 /** 켜 둔 언어의 문구만 들어 있다. */
 export type LocalizedText = Partial<Record<Language, FortuneText>>;
