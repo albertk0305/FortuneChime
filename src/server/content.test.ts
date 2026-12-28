@@ -30,6 +30,18 @@ describe("운세 문구 파일", () => {
     expect(() => parseFortunes(entries, ["ko", "en"], "love")).toThrow("en 문구가 없습니다");
   });
 
+  it("출처는 있을 때만 싣고, 빈 출처는 거절한다", () => {
+    const entries = love();
+    entries[0]!.text.ko = { summary: "s", detail: "d" };
+    entries[1]!.text.ko = { summary: "s", source: "『논어』", detail: "d" };
+    const fortunes = parseFortunes(entries, ["ko"], "love");
+    expect(fortunes.get(1)!.text.ko).not.toHaveProperty("source");
+    expect(fortunes.get(2)!.text.ko).toHaveProperty("source", "『논어』");
+
+    entries[1]!.text.ko = { summary: "s", source: " ", detail: "d" };
+    expect(() => parseFortunes(entries, ["ko"], "love")).toThrow("형식이 틀렸습니다");
+  });
+
   it("꺼 둔 언어의 문구는 내보내지 않는다", () => {
     const entries = love();
     for (const entry of entries) entry.text.en = { summary: "s", detail: "d" };

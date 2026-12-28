@@ -11,7 +11,7 @@ interface Props {
 
 export function FortunePaper({ fortune, headingRef }: Props) {
   const t = useMessages();
-  const { summary, detail } = localize(fortune.text, useLanguage());
+  const { summary, source, detail } = localize(fortune.text, useLanguage());
   const kind = [t.categories[fortune.category]];
   if (fortune.number !== undefined) kind.push(t.number(fortune.number));
 
@@ -25,6 +25,7 @@ export function FortunePaper({ fortune, headingRef }: Props) {
           {t.grades[fortune.grade]}
         </h2>
         <p className="summary">{summary}</p>
+        {source && <p className="source">{source}</p>}
         <p className="detail">{detail}</p>
       </div>
       {fortune.newYear && <NewYearFrame />}

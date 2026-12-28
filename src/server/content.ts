@@ -21,6 +21,7 @@ export type Fortunes = Record<Category, ReadonlyMap<number, Fortune>>;
 
 const textSchema = z.strictObject({
   summary: z.string().trim().min(1),
+  source: z.string().trim().min(1).optional(),
   detail: z.string().trim().min(1),
 });
 

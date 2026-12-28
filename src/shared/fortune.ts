@@ -30,6 +30,8 @@ export type Language = (typeof LANGUAGES)[number];
 
 export interface FortuneText {
   summary: string;
+  /** 옛 격언의 출처. 속담과 새로 지은 문구에는 없다. */
+  source?: string;
   detail: string;
 }
 

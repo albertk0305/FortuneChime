@@ -377,6 +377,12 @@ button {
   font-weight: 700;
 }
 
+.source {
+  margin-top: -8px;
+  color: var(--ink-soft);
+  font-size: 0.8rem;
+}
+
 .detail {
   line-height: 1.8;
 }
