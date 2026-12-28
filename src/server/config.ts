@@ -18,7 +18,7 @@ const envSchema = z
     BACKUP_DIR: z.string().min(1).default("./backup"),
     /** 서버 전체가 1초에 받는 API 요청 수. 부하 테스트로 정하기 전에는 비워 두고 제한하지 않는다. */
     MAX_REQUESTS_PER_SECOND: z.preprocess(
-      // compose.yaml은 정하지 않은 값을 빈 문자열로 넘긴다.
+      // 환경 변수를 빈 값으로 두어도 정하지 않은 것으로 본다.
       (value) => (value === "" ? undefined : value),
       z.coerce.number().int().min(1).optional(),
     ),
