@@ -1,0 +1,144 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+  <title>우엉 (Burdock Root / Ueong)</title>
+  <defs>
+    <linearGradient id="burdock-skin-1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#A88766"/>
+      <stop offset="50%" stop-color="#846548"/>
+      <stop offset="100%" stop-color="#5B422C"/>
+    </linearGradient>
+    <linearGradient id="burdock-skin-2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#B99A78"/>
+      <stop offset="52%" stop-color="#927253"/>
+      <stop offset="100%" stop-color="#664B33"/>
+    </linearGradient>
+    <radialGradient id="burdock-slice-1" cx="44%" cy="40%" r="60%">
+      <stop offset="0%" stop-color="#FFFBF0"/>
+      <stop offset="62%" stop-color="#EFE2C6"/>
+      <stop offset="92%" stop-color="#D7C39D"/>
+      <stop offset="100%" stop-color="#9D7D59"/>
+    </radialGradient>
+    <radialGradient id="burdock-slice-2" cx="46%" cy="42%" r="60%">
+      <stop offset="0%" stop-color="#FAF3E2"/>
+      <stop offset="65%" stop-color="#E6D5B4"/>
+      <stop offset="94%" stop-color="#CBB38B"/>
+      <stop offset="100%" stop-color="#8B6B4A"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Subtle ground shadow -->
+  <ellipse cx="101" cy="171" rx="60" ry="8" fill="#3D2E24" opacity="0.08"/>
+
+  <!-- Slender earthy-brown burdock root 1 (upper diagonal stalk) -->
+  <g stroke="#3D2E24" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M138,26
+             C144,24 152,29 154,36
+             L60,136
+             C53,140 43,135 41,127
+             L138,26 Z"
+          fill="url(#burdock-skin-1)" stroke-width="2.5"/>
+    <!-- Oblique creamy cut end at upper right -->
+    <ellipse cx="146" cy="31" rx="9" ry="4.8" transform="rotate(42 146 31)"
+             fill="url(#burdock-slice-2)" stroke-width="2.0"/>
+    <!-- Characteristic burdock horizontal soil-creases & tiny rootlet nodes -->
+    <g fill="none" stroke="#3D2E24" opacity="0.52">
+      <path d="M126,43 C130,45 135,48 139,51" stroke-width="1.3"/>
+      <path d="M108,62 C113,64 118,67 122,71" stroke-width="1.3"/>
+      <path d="M90,81 C95,84 100,87 104,90" stroke-width="1.3"/>
+      <path d="M72,100 C77,103 82,106 86,109" stroke-width="1.3"/>
+      <path d="M119,53 L64,112" stroke-width="1.0" opacity="0.45"/>
+    </g>
+    <path d="M131,39 L53,121" fill="none" stroke="#FFFDF7" stroke-width="2.0" opacity="0.28"/>
+  </g>
+
+  <!-- Slender earthy-brown burdock root 2 (longer parallel front stalk with tapered tail) -->
+  <g stroke="#3D2E24" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M161,46
+             C168,45 175,51 176,58
+             L69,157
+             C58,165 44,171 33,172
+             C29,172 28,169 31,165
+             C38,156 47,147 56,138
+             L161,46 Z"
+          fill="url(#burdock-skin-2)" stroke-width="2.6"/>
+    <!-- Subtle lower shadow edge -->
+    <path d="M174,58 L69,156 C59,164 47,169 37,171 C49,165 60,156 69,147 L170,54 Z"
+          fill="#4A3320" opacity="0.3" stroke="none"/>
+    <!-- Oblique creamy cut face at top-right -->
+    <ellipse cx="168" cy="52" rx="9.8" ry="5.2" transform="rotate(42 168 52)"
+             fill="url(#burdock-slice-1)" stroke-width="2.1"/>
+    <ellipse cx="168" cy="52" rx="6" ry="3.0" transform="rotate(42 168 52)"
+             fill="none" stroke="#B69970" stroke-width="1.0" opacity="0.6"/>
+    <!-- Horizontal earthy root rings & subtle lengthwise creases -->
+    <g fill="none" stroke="#3D2E24" opacity="0.54">
+      <path d="M148,62 C152,65 156,69 160,72" stroke-width="1.4"/>
+      <path d="M132,76 C137,80 141,83 145,87" stroke-width="1.4"/>
+      <path d="M115,91 C120,95 124,99 128,103" stroke-width="1.4"/>
+      <path d="M98,106 C103,110 107,114 111,117" stroke-width="1.3"/>
+      <path d="M81,121 C86,125 90,129 94,132" stroke-width="1.3"/>
+      <path d="M64,136 C68,140 72,143 76,146" stroke-width="1.2"/>
+      <path d="M150,65 L75,135" stroke-width="1.1" opacity="0.45"/>
+    </g>
+    <!-- Soft highlight ridge -->
+    <path d="M154,57 L64,138" fill="none" stroke="#FFFDF7" stroke-width="2.2" opacity="0.32"/>
+    <!-- Tiny wispy rootlets near tapered end -->
+    <path d="M51,147 C43,146 37,147 32,150" fill="none" stroke-width="1.3" opacity="0.65"/>
+    <path d="M66,158 C65,164 63,169 60,173" fill="none" stroke-width="1.3" opacity="0.62"/>
+  </g>
+
+  <!-- Crisp diagonal creamy-ivory Korean burdock slices (우엉 차용 어슷썰기 절편) -->
+  <!-- Slice 1 (upper right) -->
+  <g stroke="#3D2E24" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M126,121 C128,128 139,134 152,134 C165,134 174,128 175,121 L175,116 C174,123 165,129 152,129 C139,129 128,123 126,116 Z"
+          fill="url(#burdock-skin-1)" stroke-width="2.2"/>
+    <ellipse cx="151" cy="116" rx="25" ry="12.5" transform="rotate(-8 151 116)"
+             fill="url(#burdock-slice-2)" stroke-width="2.3"/>
+    <ellipse cx="151" cy="116" rx="18" ry="8.5" transform="rotate(-8 151 116)"
+             fill="none" stroke="#BBA177" stroke-width="1.3" opacity="0.7"/>
+    <ellipse cx="151" cy="116" rx="9" ry="4.2" transform="rotate(-8 151 116)"
+             fill="none" stroke="#CBB38A" stroke-width="1.0" opacity="0.55" stroke-dasharray="4 3"/>
+    <path d="M135,111 C141,107 151,106 161,107" fill="none" stroke="#FFFDF7" stroke-width="2.0" opacity="0.55"/>
+  </g>
+
+  <!-- Slice 2 (hero center-right foreground slice) -->
+  <g stroke="#3D2E24" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Earthy brown peel edge thickness -->
+    <path d="M97,149 C99,158 113,164 130,164 C147,164 160,157 161,148 L161,142 C160,151 147,158 130,158 C113,158 99,152 97,143 Z"
+          fill="url(#burdock-skin-1)" stroke-width="2.4"/>
+    <!-- Creamy ivory oblique slice face -->
+    <ellipse cx="129" cy="143" rx="32" ry="15.5" transform="rotate(-11 129 143)"
+             fill="url(#burdock-slice-1)" stroke-width="2.5"/>
+    <!-- Distinct burdock cambium cortex ring & spongy pith texture -->
+    <ellipse cx="129" cy="143" rx="23.5" ry="11" transform="rotate(-11 129 143)"
+             fill="none" stroke="#B6996E" stroke-width="1.4" opacity="0.72"/>
+    <ellipse cx="129" cy="143" rx="12" ry="5.5" transform="rotate(-11 129 143)"
+             fill="#E8D8B8" stroke="#C4A97E" stroke-width="1.0" opacity="0.65"/>
+    <g fill="#A6875D" stroke="none" opacity="0.5">
+      <circle cx="122" cy="143" r="1.0"/>
+      <circle cx="131" cy="141" r="1.1"/>
+      <circle cx="136" cy="144" r="1.0"/>
+      <circle cx="127" cy="146" r="0.9"/>
+    </g>
+    <path d="M108,137 C116,132 128,130 140,131" fill="none" stroke="#FFFDF7" stroke-width="2.3" opacity="0.62"/>
+  </g>
+
+  <!-- Slice 3 (foreground lower-center tilted slice) -->
+  <g stroke="#3D2E24" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M62,160 C64,168 75,173 89,172 C102,171 112,165 113,157 L113,152 C112,160 102,166 89,167 C75,168 64,163 62,155 Z"
+          fill="url(#burdock-skin-1)" stroke-width="2.3"/>
+    <ellipse cx="87" cy="154" rx="25.5" ry="12.5" transform="rotate(-5 87 154)"
+             fill="url(#burdock-slice-1)" stroke-width="2.4"/>
+    <ellipse cx="87" cy="154" rx="18" ry="8.5" transform="rotate(-5 87 154)"
+             fill="none" stroke="#B6996E" stroke-width="1.3" opacity="0.7"/>
+    <ellipse cx="87" cy="154" rx="9" ry="4.2" transform="rotate(-5 87 154)"
+             fill="#E8D8B8" stroke="#C4A97E" stroke-width="0.9" opacity="0.6"/>
+    <path d="M71,149 C78,145 88,144 98,145" fill="none" stroke="#FFFDF7" stroke-width="2.0" opacity="0.58"/>
+  </g>
+
+  <!-- Slice 4 (small resting chip at far right) -->
+  <g stroke="#3D2E24" stroke-linecap="round" stroke-linejoin="round">
+    <ellipse cx="163" cy="161" rx="14" ry="7.8" transform="rotate(12 163 161)"
+             fill="url(#burdock-slice-2)" stroke-width="2.1"/>
+    <ellipse cx="163" cy="161" rx="9" ry="4.8" transform="rotate(12 163 161)"
+             fill="none" stroke="#B6996E" stroke-width="1.1" opacity="0.65"/>
+  </g>
+</svg>

@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+  <title>백차 — White Tea Silver Needle Buds (Baihao Yinzhen)</title>
+  <defs>
+    <linearGradient id="white-tea-bud-1" x1="15%" y1="95%" x2="85%" y2="5%">
+      <stop offset="0%" stop-color="#8FA687"/>
+      <stop offset="35%" stop-color="#B9CBB2"/>
+      <stop offset="72%" stop-color="#DDE6D6"/>
+      <stop offset="100%" stop-color="#F6F8F2"/>
+    </linearGradient>
+    <linearGradient id="white-tea-bud-2" x1="10%" y1="90%" x2="90%" y2="10%">
+      <stop offset="0%" stop-color="#7F987A"/>
+      <stop offset="45%" stop-color="#AEBFAA"/>
+      <stop offset="82%" stop-color="#D5E0CF"/>
+      <stop offset="100%" stop-color="#F2F5EC"/>
+    </linearGradient>
+    <linearGradient id="white-tea-bud-3" x1="20%" y1="100%" x2="80%" y2="0%">
+      <stop offset="0%" stop-color="#99AE90"/>
+      <stop offset="50%" stop-color="#C8D6C0"/>
+      <stop offset="100%" stop-color="#F7F9F4"/>
+    </linearGradient>
+    <linearGradient id="white-tea-leaf" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#89A383"/>
+      <stop offset="60%" stop-color="#B8C9B1"/>
+      <stop offset="100%" stop-color="#DEE7D8"/>
+    </linearGradient>
+    <linearGradient id="white-tea-sheath" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#8E9E7E"/>
+      <stop offset="100%" stop-color="#C4D2B9"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Airy soft shadow below floating cluster -->
+  <ellipse cx="98" cy="171" rx="46" ry="7" fill="#3D2E24" opacity="0.06"/>
+
+  <!-- Small pale unfurling celadon baby leaf peeking behind on left -->
+  <g>
+    <path d="M74 140 C56 126, 44 103, 41 78 C54 83, 68 97, 76 116 C79 124, 79 133, 74 140 Z"
+          fill="url(#white-tea-leaf)" stroke="#3D2E24" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M72 135 C63 118, 53 101, 43 82" fill="none" stroke="#3D2E24" stroke-width="1.2" opacity="0.48" stroke-linecap="round"/>
+    <path d="M48 92 C55 96, 61 103, 66 112" fill="none" stroke="#FFFDF7" stroke-width="1.3" opacity="0.6" stroke-linecap="round"/>
+  </g>
+
+  <!-- Slender bud #1 (far left angled) -->
+  <g>
+    <path d="M71 155 C66 144, 62 133, 58 122" fill="none" stroke="#3D2E24" stroke-width="2.4" stroke-linecap="round"/>
+    <path d="M62 130 C52 111, 46 88, 48 64 C49 54, 52 46, 56 41 C61 52, 67 68, 70 86 C72 103, 71 119, 66 131 Z"
+          fill="url(#white-tea-bud-2)" stroke="#3D2E24" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M63 125 C58 103, 55 81, 56 48" fill="none" stroke="#3D2E24" stroke-width="1.2" opacity="0.45" stroke-linecap="round"/>
+    <path d="M51 89 C50 74, 52 60, 56 47 C54 62, 54 76, 55 90 Z" fill="#FFFDF7" opacity="0.58"/>
+  </g>
+
+  <!-- Slender bud #2 (right angled) -->
+  <g>
+    <path d="M107 158 C114 147, 122 137, 130 125" fill="none" stroke="#3D2E24" stroke-width="2.4" stroke-linecap="round"/>
+    <path d="M122 133 C128 112, 139 91, 155 72 C161 65, 166 59, 171 56 C168 69, 163 85, 153 102 C144 117, 134 128, 125 135 Z"
+          fill="url(#white-tea-bud-2)" stroke="#3D2E24" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M125 130 C137 111, 150 91, 167 62" fill="none" stroke="#3D2E24" stroke-width="1.2" opacity="0.45" stroke-linecap="round"/>
+    <path d="M137 104 C145 91, 155 77, 166 63 C156 79, 148 93, 140 107 Z" fill="#FFFDF7" opacity="0.62"/>
+  </g>
+
+  <!-- Center-left tall silvery needle bud #3 -->
+  <g>
+    <path d="M84 166 C85 151, 86 138, 88 124" fill="none" stroke="#3D2E24" stroke-width="2.6" stroke-linecap="round"/>
+    <path d="M85 132 C76 112, 74 86, 80 57 C82 44, 86 34, 92 27 C97 38, 102 55, 103 75 C104 97, 98 117, 90 133 Z"
+          fill="url(#white-tea-bud-1)" stroke="#3D2E24" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Overlapping outer bud sheath at base -->
+    <path d="M84 131 C80 118, 79 104, 83 90 C87 103, 91 116, 90 132 Z"
+          fill="url(#white-tea-sheath)" stroke="#3D2E24" stroke-width="1.5" opacity="0.85" stroke-linejoin="round"/>
+    <!-- Central fold crease -->
+    <path d="M88 126 C87 100, 88 72, 92 34" fill="none" stroke="#3D2E24" stroke-width="1.3" opacity="0.48" stroke-linecap="round"/>
+    <!-- Pearlescent shimmer -->
+    <path d="M80 94 C79 75, 82 54, 90 34 C86 55, 84 75, 85 95 Z" fill="#FFFDF7" opacity="0.68"/>
+  </g>
+
+  <!-- Center-right hero silvery needle bud #4 -->
+  <g>
+    <path d="M97 167 C101 153, 106 140, 111 127" fill="none" stroke="#3D2E24" stroke-width="2.6" stroke-linecap="round"/>
+    <path d="M105 136 C103 114, 108 88, 121 60 C126 48, 132 39, 139 33 C140 46, 140 64, 134 84 C128 106, 119 124, 109 138 Z"
+          fill="url(#white-tea-bud-3)" stroke="#3D2E24" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Outer overlapping leaf sheath -->
+    <path d="M105 135 C105 121, 109 107, 116 95 C116 110, 114 124, 109 137 Z"
+          fill="url(#white-tea-sheath)" stroke="#3D2E24" stroke-width="1.5" opacity="0.85" stroke-linejoin="round"/>
+    <path d="M109 131 C116 106, 125 78, 137 40" fill="none" stroke="#3D2E24" stroke-width="1.3" opacity="0.48" stroke-linecap="round"/>
+    <path d="M111 97 C115 79, 123 60, 135 41 C126 62, 120 81, 115 99 Z" fill="#FFFDF7" opacity="0.7"/>
+  </g>
+
+  <!-- Foreground petite curved silver needle bud #5 resting gently across lower stems -->
+  <g>
+    <path d="M68 154 C84 150, 102 145, 119 139 C130 135, 139 131, 146 127 C137 137, 125 147, 110 153 C95 159, 80 160, 68 156 Z"
+          fill="url(#white-tea-bud-1)" stroke="#3D2E24" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M74 154 C95 150, 117 143, 141 131" fill="none" stroke="#3D2E24" stroke-width="1.2" opacity="0.46" stroke-linecap="round"/>
+    <path d="M84 151 C100 147, 115 142, 132 134" fill="none" stroke="#FFFDF7" stroke-width="1.5" opacity="0.65" stroke-linecap="round"/>
+  </g>
+
+  <!-- Signature fine white downy hairs (백호 / baihao) catching soft light along bud silhouettes -->
+  <g stroke="#FFFDF7" stroke-width="1.3" stroke-linecap="round" opacity="0.85">
+    <path d="M80 62 L75 58"/>
+    <path d="M82 48 L78 44"/>
+    <path d="M87 35 L84 30"/>
+    <path d="M98 42 L102 38"/>
+    <path d="M102 58 L107 55"/>
+    <path d="M120 62 L116 57"/>
+    <path d="M128 48 L125 43"/>
+    <path d="M139 50 L144 47"/>
+    <path d="M136 68 L141 66"/>
+    <path d="M49 66 L44 63"/>
+    <path d="M52 52 L48 48"/>
+    <path d="M153 75 L150 70"/>
+    <path d="M164 78 L169 76"/>
+  </g>
+  <!-- Subtle warm outline fuzz accents so downy tips read clearly on light backgrounds -->
+  <g stroke="#8A9C82" stroke-width="1.05" stroke-linecap="round" opacity="0.65">
+    <path d="M79 65 L75 62"/>
+    <path d="M83 45 L79 41"/>
+    <path d="M100 46 L104 43"/>
+    <path d="M122 57 L119 52"/>
+    <path d="M138 56 L143 54"/>
+    <path d="M160 66 L158 61"/>
+    <path d="M50 58 L45 55"/>
+  </g>
+</svg>

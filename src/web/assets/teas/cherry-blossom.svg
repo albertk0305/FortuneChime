@@ -1,0 +1,137 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+  <title>벚꽃 (Cherry Blossom)</title>
+  <defs>
+    <radialGradient id="cherry-blossom-petal" cx="50%" cy="82%" r="72%">
+      <stop offset="0%" stop-color="#E88CA0"/>
+      <stop offset="35%" stop-color="#F7C7D2"/>
+      <stop offset="80%" stop-color="#FCE4EA"/>
+      <stop offset="100%" stop-color="#FFF5F7"/>
+    </radialGradient>
+    <radialGradient id="cherry-blossom-petal-soft" cx="50%" cy="75%" r="70%">
+      <stop offset="0%" stop-color="#E58398"/>
+      <stop offset="45%" stop-color="#F5BCC9"/>
+      <stop offset="100%" stop-color="#FDE9EE"/>
+    </radialGradient>
+    <radialGradient id="cherry-blossom-center" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#C44D67"/>
+      <stop offset="100%" stop-color="#DF758B"/>
+    </radialGradient>
+    <linearGradient id="cherry-blossom-twig" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#8A6351"/>
+      <stop offset="55%" stop-color="#6B4A3B"/>
+      <stop offset="100%" stop-color="#52372B"/>
+    </linearGradient>
+    <linearGradient id="cherry-blossom-leaf" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#9BB676"/>
+      <stop offset="100%" stop-color="#6D8B4F"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Gnarled graceful cherry twig -->
+  <g stroke="#3D2E24" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M26 154 C54 140 82 128 112 110 C134 96 155 77 173 56" fill="none" stroke="url(#cherry-blossom-twig)" stroke-width="6"/>
+    <path d="M26 154 C54 140 82 128 112 110 C134 96 155 77 173 56" fill="none" stroke="#3D2E24" stroke-width="2.5"/>
+    <!-- Twig fork & pedicels -->
+    <path d="M74 132 C80 116 83 102 86 92" fill="none" stroke="#7A5646" stroke-width="2.6"/>
+    <path d="M126 100 C134 108 140 116 144 124" fill="none" stroke="#7A5646" stroke-width="2.4"/>
+    <path d="M148 82 C152 72 153 63 153 56" fill="none" stroke="#7A5646" stroke-width="2.2"/>
+    <!-- Subtle bark lenticels -->
+    <path d="M44 144 L50 141 M96 119 L102 116" stroke="#3D2E24" stroke-width="1.2" opacity="0.5"/>
+  </g>
+
+  <!-- Young bronze-green cherry leaf -->
+  <g stroke="#3D2E24" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M114 109 C109 124 100 138 89 149 C98 152 111 148 121 138 C128 130 128 119 114 109 Z" fill="url(#cherry-blossom-leaf)" stroke-width="2.3"/>
+    <path d="M114 111 C108 124 100 136 91 147" fill="none" stroke="#3D2E24" stroke-width="1.2" opacity="0.6"/>
+    <path d="M108 123 C113 125 117 127 120 129 M102 133 C107 135 111 137 114 138 M107 124 C103 124 100 125 97 127" fill="none" stroke="#3D2E24" stroke-width="1.1" opacity="0.45"/>
+  </g>
+
+  <!-- Small pink cherry bud at top right -->
+  <g stroke="#3D2E24" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M153 56 C149 48 150 38 157 34 C163 39 164 49 158 56 Z" fill="#F29EB1" stroke-width="2.3"/>
+    <path d="M150 56 C153 60 158 60 160 56 C158 53 153 53 150 56 Z" fill="#8A5E52" stroke-width="2.1"/>
+    <path d="M155 40 C156 38 158 38 159 41" fill="none" stroke="#FFFDF7" stroke-width="1.2" opacity="0.6"/>
+  </g>
+
+  <!-- Secondary half-bloom cherry blossom (lower right) -->
+  <g transform="translate(147, 132) rotate(18)" stroke="#3D2E24" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Sepals -->
+    <path d="M-8 -10 C-4 -14 4 -14 8 -10 L0 0 Z" fill="#7D5A4C" stroke-width="2"/>
+    <!-- Cupped petals with signature cherry notch -->
+    <path d="M0 0 C-14 -4 -26 -14 -24 -25 C-22 -31 -14 -31 -10 -25 C-7 -30 0 -30 4 -24 C8 -16 6 -6 0 0 Z" fill="url(#cherry-blossom-petal-soft)" stroke-width="2.3"/>
+    <path d="M0 0 C6 -11 19 -20 27 -13 C31 -8 27 0 21 3 C25 8 22 15 15 15 C7 15 2 8 0 0 Z" fill="url(#cherry-blossom-petal)" stroke-width="2.3"/>
+    <path d="M0 0 C-8 9 -18 20 -10 26 C-5 29 1 25 3 20 C7 24 14 23 15 16 C16 8 8 3 0 0 Z" fill="url(#cherry-blossom-petal)" stroke-width="2.3"/>
+    <path d="M0 0 C-14 2 -28 11 -26 20 C-24 25 -17 24 -13 20 C-10 24 -4 23 -1 17 C2 10 2 4 0 0 Z" fill="url(#cherry-blossom-petal-soft)" stroke-width="2.3"/>
+    <!-- Center & stamens -->
+    <circle cx="0" cy="0" r="4.5" fill="url(#cherry-blossom-center)" stroke="none"/>
+    <path d="M0 0 L-7 -12 M0 0 L4 -14 M0 0 L11 -6 M0 0 L10 6 M0 0 L-3 12 M0 0 L-11 6" stroke="#3D2E24" stroke-width="1.2" opacity="0.65"/>
+    <circle cx="-7" cy="-12" r="2" fill="#E8B952" stroke-width="1.2"/>
+    <circle cx="4" cy="-14" r="2" fill="#E8B952" stroke-width="1.2"/>
+    <circle cx="11" cy="-6" r="2" fill="#E8B952" stroke-width="1.2"/>
+    <circle cx="10" cy="6" r="2" fill="#E8B952" stroke-width="1.2"/>
+    <circle cx="-3" cy="12" r="2" fill="#E8B952" stroke-width="1.2"/>
+    <circle cx="-11" cy="6" r="2" fill="#E8B952" stroke-width="1.2"/>
+  </g>
+
+  <!-- Primary full 5-notched cherry blossom (hero, centered upper-left) -->
+  <g transform="translate(86, 82) rotate(-10)" stroke="#3D2E24" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Petal 1 (top) with iconic V-notch at tip -->
+    <path d="M0 0 C-15 -14 -24 -36 -14 -48 C-9 -53 -3 -48 0 -42 C3 -48 9 -53 14 -48 C24 -36 15 -14 0 0 Z" fill="url(#cherry-blossom-petal)" stroke-width="2.6"/>
+    <!-- Petal 2 (top-right) -->
+    <g transform="rotate(72)">
+      <path d="M0 0 C-15 -14 -24 -36 -14 -48 C-9 -53 -3 -48 0 -42 C3 -48 9 -53 14 -48 C24 -36 15 -14 0 0 Z" fill="url(#cherry-blossom-petal)" stroke-width="2.6"/>
+    </g>
+    <!-- Petal 3 (bottom-right) -->
+    <g transform="rotate(144)">
+      <path d="M0 0 C-15 -14 -24 -36 -14 -48 C-9 -53 -3 -48 0 -42 C3 -48 9 -53 14 -48 C24 -36 15 -14 0 0 Z" fill="url(#cherry-blossom-petal)" stroke-width="2.6"/>
+    </g>
+    <!-- Petal 4 (bottom-left) -->
+    <g transform="rotate(216)">
+      <path d="M0 0 C-15 -14 -24 -36 -14 -48 C-9 -53 -3 -48 0 -42 C3 -48 9 -53 14 -48 C24 -36 15 -14 0 0 Z" fill="url(#cherry-blossom-petal)" stroke-width="2.6"/>
+    </g>
+    <!-- Petal 5 (top-left) -->
+    <g transform="rotate(288)">
+      <path d="M0 0 C-15 -14 -24 -36 -14 -48 C-9 -53 -3 -48 0 -42 C3 -48 9 -53 14 -48 C24 -36 15 -14 0 0 Z" fill="url(#cherry-blossom-petal)" stroke-width="2.6"/>
+    </g>
+
+    <!-- Delicate radial petal veins & cream sheen -->
+    <g stroke="#C7677E" stroke-width="1.1" opacity="0.45" fill="none">
+      <path d="M0 -8 C-2 -18 -3 -28 -5 -36 M0 -8 C2 -18 3 -28 5 -36"/>
+      <path d="M7 -3 C17 -7 26 -10 34 -14 M7 -1 C17 -2 27 -2 35 -3"/>
+      <path d="M5 7 C11 15 17 23 23 30 M3 7 C7 17 12 25 16 33"/>
+      <path d="M-5 7 C-11 15 -17 23 -23 30 M-3 7 C-7 17 -12 25 -16 33"/>
+      <path d="M-7 -3 C-17 -7 -26 -10 -34 -14 M-7 -1 C-17 -2 -27 -2 -35 -3"/>
+    </g>
+    <path d="M-11 -39 C-8 -44 -5 -45 -2 -42 M33 -19 C38 -17 40 -14 38 -10 M24 27 C27 32 25 36 20 36" fill="none" stroke="#FFFDF7" stroke-width="1.5" opacity="0.6"/>
+
+    <!-- Warm rosy center & golden-tipped stamens -->
+    <circle cx="0" cy="0" r="8" fill="url(#cherry-blossom-center)" stroke="none"/>
+    <g stroke="#7A3647" stroke-width="1.25">
+      <path d="M0 0 C-4 -9 -7 -16 -9 -22"/>
+      <path d="M0 0 C2 -10 3 -17 5 -23"/>
+      <path d="M0 0 C10 -7 16 -11 22 -14"/>
+      <path d="M0 0 C12 2 18 4 23 7"/>
+      <path d="M0 0 C7 10 11 16 14 22"/>
+      <path d="M0 0 C-2 11 -4 17 -6 23"/>
+      <path d="M0 0 C-10 8 -16 12 -22 15"/>
+      <path d="M0 0 C-12 -2 -18 -5 -23 -8"/>
+      <path d="M0 0 C-2 -8 -1 -14 0 -18"/>
+      <path d="M0 0 C8 6 12 9 16 13"/>
+    </g>
+    <!-- Golden anthers -->
+    <g fill="#EFC25B" stroke="#3D2E24" stroke-width="1.3">
+      <ellipse cx="-9" cy="-22" rx="2.6" ry="2" transform="rotate(-20 -9 -22)"/>
+      <ellipse cx="5" cy="-23" rx="2.6" ry="2" transform="rotate(15 5 -23)"/>
+      <ellipse cx="22" cy="-14" rx="2.6" ry="2" transform="rotate(55 22 -14)"/>
+      <ellipse cx="23" cy="7" rx="2.6" ry="2" transform="rotate(105 23 7)"/>
+      <ellipse cx="14" cy="22" rx="2.6" ry="2" transform="rotate(140 14 22)"/>
+      <ellipse cx="-6" cy="23" rx="2.6" ry="2" transform="rotate(-160 -6 23)"/>
+      <ellipse cx="-22" cy="15" rx="2.6" ry="2" transform="rotate(-120 -22 15)"/>
+      <ellipse cx="-23" cy="-8" rx="2.6" ry="2" transform="rotate(-70 -23 -8)"/>
+      <circle cx="0" cy="-18" r="2"/>
+      <circle cx="16" cy="13" r="2"/>
+    </g>
+    <!-- Central pistil -->
+    <circle cx="0" cy="0" r="3" fill="#B5D17D" stroke="#3D2E24" stroke-width="1.4"/>
+  </g>
+</svg>

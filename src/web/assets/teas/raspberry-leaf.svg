@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+  <title>라즈베리잎 (Raspberry Leaf)</title>
+  <defs>
+    <linearGradient id="raspberry-leaf-stem" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#8C4E49"/>
+      <stop offset="55%" stop-color="#A66558"/>
+      <stop offset="100%" stop-color="#769251"/>
+    </linearGradient>
+    <linearGradient id="raspberry-leaf-main" x1="10%" y1="10%" x2="90%" y2="95%">
+      <stop offset="0%" stop-color="#8CB85E"/>
+      <stop offset="50%" stop-color="#5D8E45"/>
+      <stop offset="100%" stop-color="#376131"/>
+    </linearGradient>
+    <linearGradient id="raspberry-leaf-side" x1="0%" y1="10%" x2="100%" y2="90%">
+      <stop offset="0%" stop-color="#9AC36B"/>
+      <stop offset="55%" stop-color="#699A4D"/>
+      <stop offset="100%" stop-color="#416D37"/>
+    </linearGradient>
+    <linearGradient id="raspberry-leaf-under" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#DCE4CF"/>
+      <stop offset="100%" stop-color="#B1C49F"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Delicate reddish-green compound petiole & rachis -->
+  <g stroke="#3D2E24" stroke-linecap="round" fill="none">
+    <path d="M96 176 C97 156 98 134 100 116 C100 108 101 100 101 94" stroke-width="5.2"/>
+    <path d="M96 176 C97 156 98 134 100 116 C100 108 101 100 101 94" stroke="url(#raspberry-leaf-stem)" stroke-width="2.6"/>
+    <!-- Tiny linear stipules & subtle raspberry prickle near base -->
+    <path d="M96 154 L88 147" stroke-width="2"/>
+    <path d="M98 153 L106 146" stroke-width="2"/>
+    <path d="M97 136 L93 133" stroke-width="1.8"/>
+    <!-- Lateral leaflet short petiolules -->
+    <path d="M99 116 L90 118" stroke-width="3.4"/>
+    <path d="M101 116 L110 118" stroke-width="3.4"/>
+  </g>
+
+  <!-- LEFT LATERAL LEAFLET (asymmetric, sharply serrated, pleated veins) -->
+  <g>
+    <path d="M93 118
+             C86 108 77 100 66 96 L64 100 L54 95 L52 99 L42 96 L41 100 L31 100 L32 105 L24 109
+             L31 116 L28 121 L36 127 L34 132 L44 136 L43 141 L54 143 L55 147 L66 146 L69 149 L80 144
+             C88 139 93 129 93 118 Z"
+          fill="url(#raspberry-leaf-side)" stroke="#3D2E24" stroke-width="2.4" stroke-linejoin="round"/>
+    <!-- Lower half shadow -->
+    <path d="M91 119 C69 116 46 113 26 109 C34 131 54 147 75 144 C85 142 92 131 91 119 Z"
+          fill="#254723" opacity="0.2"/>
+    <!-- Fine pleated parallel lateral veins -->
+    <g stroke="#3D2E24" stroke-width="1.25" opacity="0.58" stroke-linecap="round" fill="none">
+      <path d="M91 119 Q60 115 28 109"/>
+      <path d="M80 117 Q74 107 66 100"/>
+      <path d="M69 116 Q63 105 54 99"/>
+      <path d="M58 114 Q52 105 44 100"/>
+      <path d="M47 112 Q42 106 35 103"/>
+      <path d="M78 118 Q72 130 64 141"/>
+      <path d="M67 116 Q60 128 52 138"/>
+      <path d="M56 115 Q49 125 42 132"/>
+      <path d="M45 113 Q40 120 34 125"/>
+    </g>
+    <path d="M79 112 Q60 107 41 105" fill="none" stroke="#FFFDF7" stroke-width="1.2" opacity="0.4" stroke-linecap="round"/>
+  </g>
+
+  <!-- RIGHT LATERAL LEAFLET (asymmetric, sharply serrated + subtle silvery underside curl) -->
+  <g>
+    <path d="M107 118
+             C114 108 123 100 134 96 L136 100 L146 95 L148 99 L158 96 L159 100 L169 100 L168 105 L176 109
+             L169 116 L172 121 L164 127 L166 132 L156 136 L157 141 L146 143 L145 147 L134 146 L131 149 L120 144
+             C112 139 107 129 107 118 Z"
+          fill="url(#raspberry-leaf-main)" stroke="#3D2E24" stroke-width="2.4" stroke-linejoin="round"/>
+    <!-- Subtle pale silvery-green underside fold peeking along bottom edge -->
+    <path d="M126 146 Q142 145 157 139 Q149 148 134 147 Z"
+          fill="url(#raspberry-leaf-under)" stroke="#3D2E24" stroke-width="1.5" stroke-linejoin="round"/>
+    <!-- Lower half shadow -->
+    <path d="M109 119 C131 116 154 113 174 109 C166 131 146 147 125 144 C115 142 108 131 109 119 Z"
+          fill="#254723" opacity="0.2"/>
+    <!-- Fine pleated parallel lateral veins -->
+    <g stroke="#3D2E24" stroke-width="1.25" opacity="0.58" stroke-linecap="round" fill="none">
+      <path d="M109 119 Q140 115 172 109"/>
+      <path d="M120 117 Q126 107 134 100"/>
+      <path d="M131 116 Q137 105 146 99"/>
+      <path d="M142 114 Q148 105 156 100"/>
+      <path d="M153 112 Q158 106 165 103"/>
+      <path d="M122 118 Q128 130 136 141"/>
+      <path d="M133 116 Q140 128 148 138"/>
+      <path d="M144 115 Q151 125 158 132"/>
+      <path d="M155 113 Q160 120 166 125"/>
+    </g>
+    <path d="M121 112 Q140 107 159 105" fill="none" stroke="#FFFDF7" stroke-width="1.2" opacity="0.38" stroke-linecap="round"/>
+  </g>
+
+  <!-- TERMINAL TOP LEAFLET (largest, sharply doubly-serrated, pointed apex) -->
+  <g>
+    <path d="M101 102
+             C89 101 79 94 74 84 L77 80 L70 72 L75 68 L70 59 L76 56 L74 47 L80 45 L80 37 L87 37 L90 29 L95 31 L101 23
+             L107 31 L112 29 L115 37 L122 37 L122 45 L128 47 L126 56 L132 59 L127 68 L132 72 L125 80 L128 84
+             C123 94 113 101 101 102 Z"
+          fill="url(#raspberry-leaf-main)" stroke="#3D2E24" stroke-width="2.6" stroke-linejoin="round"/>
+    <!-- Right half depth shading -->
+    <path d="M101 101 L101 25 C115 35 129 56 129 76 C127 92 115 101 101 101 Z"
+          fill="#254723" opacity="0.18"/>
+    <!-- Crisp closely-spaced pleated veins -->
+    <g stroke="#3D2E24" stroke-width="1.3" opacity="0.62" stroke-linecap="round" fill="none">
+      <path d="M101 100 L101 27"/>
+      <!-- Left pleats -->
+      <path d="M101 89 Q88 83 78 75"/>
+      <path d="M101 77 Q86 70 75 61"/>
+      <path d="M101 65 Q87 58 78 49"/>
+      <path d="M101 53 Q90 47 83 39"/>
+      <path d="M101 41 Q94 37 90 32"/>
+      <!-- Right pleats -->
+      <path d="M101 89 Q114 83 124 75"/>
+      <path d="M101 77 Q116 70 127 61"/>
+      <path d="M101 65 Q115 58 124 49"/>
+      <path d="M101 53 Q112 47 119 39"/>
+      <path d="M101 41 Q108 37 112 32"/>
+    </g>
+    <!-- Soft pleated ridge highlights on left side -->
+    <g stroke="#FFFDF7" stroke-width="1.4" opacity="0.4" stroke-linecap="round" fill="none">
+      <path d="M97 82 Q88 77 81 70"/>
+      <path d="M97 70 Q88 64 81 56"/>
+      <path d="M97 58 Q89 53 84 46"/>
+    </g>
+  </g>
+</svg>

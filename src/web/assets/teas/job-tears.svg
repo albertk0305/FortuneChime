@@ -1,0 +1,125 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+  <title>율무 (Job's Tears / Adlay)</title>
+  <defs>
+    <radialGradient id="job-tears-ivory-1" cx="34%" cy="28%" r="72%">
+      <stop offset="0%" stop-color="#FFFDF8"/>
+      <stop offset="52%" stop-color="#F1E5CF"/>
+      <stop offset="100%" stop-color="#D2BC9A"/>
+    </radialGradient>
+    <radialGradient id="job-tears-ivory-2" cx="38%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#FAF4E8"/>
+      <stop offset="55%" stop-color="#E7D7BC"/>
+      <stop offset="100%" stop-color="#C4AB86"/>
+    </radialGradient>
+    <linearGradient id="job-tears-groove" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#9A6C43"/>
+      <stop offset="50%" stop-color="#6B4426"/>
+      <stop offset="100%" stop-color="#A67A50"/>
+    </linearGradient>
+    <linearGradient id="job-tears-leaf" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#7B9654"/>
+      <stop offset="55%" stop-color="#ACC47D"/>
+      <stop offset="100%" stop-color="#D3E0A3"/>
+    </linearGradient>
+    <radialGradient id="job-tears-shell" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#E5E2D6"/>
+      <stop offset="55%" stop-color="#B9B5A7"/>
+      <stop offset="100%" stop-color="#878479"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Soft ground shadow beneath pearl grain cluster -->
+  <ellipse cx="105" cy="164" rx="60" ry="10.5" fill="#3D2E24" opacity="0.09"/>
+
+  <!-- Delicate arching Job's tears grass sprig & natural gray-pearl bead behind upper-left -->
+  <g>
+    <path d="M 60 112 C 50 86, 52 58, 70 36 C 75 30, 81 26, 87 24"
+          fill="none" stroke="#8CA360" stroke-width="2.6" stroke-linecap="round"/>
+    <path d="M 60 112 C 50 86, 52 58, 70 36 C 75 30, 81 26, 87 24"
+          fill="none" stroke="#3D2E24" stroke-width="1.6" stroke-linecap="round"/>
+    <!-- Narrow grass blade curving left -->
+    <path d="M 55 96 C 42 78, 30 66, 23 54 C 37 59, 49 71, 58 86 Z"
+          fill="url(#job-tears-leaf)" stroke="#3D2E24" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 32 61 C 41 69, 49 78, 55 88" fill="none" stroke="#3D2E24" stroke-width="1.1" opacity="0.45" stroke-linecap="round"/>
+    <!-- Narrow grass blade curving right -->
+    <path d="M 60 66 C 76 54, 96 46, 115 44 C 98 54, 80 64, 64 74 Z"
+          fill="url(#job-tears-leaf)" stroke="#3D2E24" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M 69 66 C 82 58, 96 52, 108 47" fill="none" stroke="#3D2E24" stroke-width="1.1" opacity="0.45" stroke-linecap="round"/>
+    <!-- Natural unhulled tear-shaped pearl-grey Job's tears bead on stalk -->
+    <path d="M 86 27 C 89 33, 91 41, 86 47 C 81 51, 73 49, 71 43 C 69 36, 76 30, 86 27 Z"
+          fill="url(#job-tears-shell)" stroke="#3D2E24" stroke-width="2.1" stroke-linejoin="round"/>
+    <ellipse cx="78" cy="39" rx="3.2" ry="5.2" transform="rotate(20 78 39)" fill="#FFFDF7" opacity="0.5"/>
+  </g>
+
+  <!-- CLUSTER OF PLUMP PEARL-IVORY TEARDROP YULMU GRAINS WITH SIGNATURE BROWN VERTICAL CREASE -->
+
+  <!-- Grain 1 (back-left) -->
+  <g transform="translate(82 96) rotate(-24)">
+    <path d="M 0 -22 C 11 -16, 18 -4, 17 9 C 16 19, 8 24, 0 24 C -8 24, -16 19, -17 9 C -18 -4, -11 -16, 0 -22 Z"
+          fill="url(#job-tears-ivory-2)" stroke="#3D2E24" stroke-width="2.3" stroke-linejoin="round"/>
+    <!-- Warm brown central crease -->
+    <path d="M 0 -18 C -2.8 -7, -2.8 7, 0 20 C 2.6 7, 2.6 -7, 0 -18 Z" fill="url(#job-tears-groove)"/>
+    <path d="M 0 -17 C -0.8 -5, -0.8 6, 0 19" fill="none" stroke="#3D2E24" stroke-width="1.35" stroke-linecap="round"/>
+    <ellipse cx="-8" cy="-1" rx="4" ry="8" transform="rotate(-10 -8 -1)" fill="#FFFDF7" opacity="0.5"/>
+  </g>
+
+  <!-- Grain 2 (back-right, smooth plump back side) -->
+  <g transform="translate(132 95) rotate(28)">
+    <path d="M 0 -21 C 11 -15, 17 -3, 16 9 C 15 18.5, 7.5 23, 0 23 C -7.5 23, -15 18.5, -16 9 C -17 -3, -11 -15, 0 -21 Z"
+          fill="url(#job-tears-ivory-1)" stroke="#3D2E24" stroke-width="2.3" stroke-linejoin="round"/>
+    <path d="M 1 -14 C 3 -4, 3 6, 1 15" fill="none" stroke="#C0A27A" stroke-width="1.2" opacity="0.55" stroke-linecap="round"/>
+    <ellipse cx="-6.5" cy="-2" rx="5" ry="9" transform="rotate(-12 -6.5 -2)" fill="#FFFDF7" opacity="0.58"/>
+  </g>
+
+  <!-- Grain 3 (mid-left leaning) -->
+  <g transform="translate(60 130) rotate(-42)">
+    <path d="M 0 -23 C 12 -16, 19 -3, 18 10 C 17 20, 8.5 25, 0 25 C -8.5 25, -17 20, -18 10 C -19 -3, -12 -16, 0 -23 Z"
+          fill="url(#job-tears-ivory-1)" stroke="#3D2E24" stroke-width="2.4" stroke-linejoin="round"/>
+    <path d="M 0 -19 C -3.2 -7, -3.2 7, 0 21 C 3 7, 3 -7, 0 -19 Z" fill="url(#job-tears-groove)"/>
+    <path d="M 0 -18 C -0.6 -5, -0.6 6, 0 20" fill="none" stroke="#3D2E24" stroke-width="1.4" stroke-linecap="round"/>
+    <ellipse cx="-8.5" cy="-1" rx="4.2" ry="8.5" transform="rotate(-12 -8.5 -1)" fill="#FFFDF7" opacity="0.55"/>
+  </g>
+
+  <!-- Grain 4 (mid-right leaning) -->
+  <g transform="translate(151 128) rotate(36)">
+    <path d="M 0 -22 C 11.5 -15.5, 18.5 -3, 17.5 9.5 C 16.5 19.5, 8 24, 0 24 C -8 24, -16.5 19.5, -17.5 9.5 C -18.5 -3, -11.5 -15.5, 0 -22 Z"
+          fill="url(#job-tears-ivory-2)" stroke="#3D2E24" stroke-width="2.4" stroke-linejoin="round"/>
+    <path d="M 0 -18 C -3 -6.5, -3 6.5, 0 20 C 2.8 6.5, 2.8 -6.5, 0 -18 Z" fill="url(#job-tears-groove)"/>
+    <path d="M 0 -17 C 0.5 -5, 0.5 6, 0 19" fill="none" stroke="#3D2E24" stroke-width="1.4" stroke-linecap="round"/>
+    <ellipse cx="-8" cy="-1" rx="4" ry="8" transform="rotate(-10 -8 -1)" fill="#FFFDF7" opacity="0.52"/>
+  </g>
+
+  <!-- Grain 5 (center-back) -->
+  <g transform="translate(109 114) rotate(8)">
+    <path d="M 0 -24 C 12.5 -17, 20 -3, 19 10 C 18 21, 9 26, 0 26 C -9 26, -18 21, -19 10 C -20 -3, -12.5 -17, 0 -24 Z"
+          fill="url(#job-tears-ivory-1)" stroke="#3D2E24" stroke-width="2.5" stroke-linejoin="round"/>
+    <path d="M 0 -20 C -3.6 -8, -3.6 8, 0 22 C 3.4 8, 3.4 -8, 0 -20 Z" fill="url(#job-tears-groove)"/>
+    <path d="M 0 -19 C -0.4 -6, -0.4 6, 0 21" fill="none" stroke="#3D2E24" stroke-width="1.5" stroke-linecap="round"/>
+    <!-- Subtle warm-tan halo beside groove -->
+    <path d="M -5 -12 C -6 -2, -6 6, -4 14 M 5 -12 C 6 -2, 6 6, 4 14" fill="none" stroke="#BA9264" stroke-width="1.1" opacity="0.45" stroke-linecap="round"/>
+    <ellipse cx="-9.5" cy="-1" rx="4.5" ry="9" transform="rotate(-10 -9.5 -1)" fill="#FFFDF7" opacity="0.58"/>
+  </g>
+
+  <!-- Grain 6 (hero front-left plump pearl teardrop) -->
+  <g transform="translate(88 148) rotate(-14)">
+    <path d="M 0 -25 C 13 -17.5, 21 -3.5, 20 10.5 C 19 21.5, 9.5 27, 0 27 C -9.5 27, -19 21.5, -20 10.5 C -21 -3.5, -13 -17.5, 0 -25 Z"
+          fill="url(#job-tears-ivory-1)" stroke="#3D2E24" stroke-width="2.6" stroke-linejoin="round"/>
+    <!-- Soft lower contour shadow -->
+    <path d="M -14 17 C -6 24, 8 24, 15 16 C 10 23, -5 25, -14 17 Z" fill="#9E825E" opacity="0.28"/>
+    <!-- Signature deep chestnut-brown vertical crease -->
+    <path d="M 0 -20.5 C -4 -8, -4 8, 0 22.5 C 3.8 8, 3.8 -8, 0 -20.5 Z" fill="url(#job-tears-groove)"/>
+    <path d="M 0 -19.5 C -0.4 -6, -0.4 7, 0 21.5" fill="none" stroke="#3D2E24" stroke-width="1.6" stroke-linecap="round"/>
+    <path d="M -5.5 -12 C -6.5 -2, -6.5 7, -4.5 15 M 5.5 -12 C 6.5 -2, 6.5 7, 4.5 15" fill="none" stroke="#B68B5A" stroke-width="1.1" opacity="0.45" stroke-linecap="round"/>
+    <!-- Soft porcelain cream sheen -->
+    <ellipse cx="-10" cy="-1.5" rx="4.8" ry="9.5" transform="rotate(-12 -10 -1.5)" fill="#FFFDF7" opacity="0.62"/>
+  </g>
+
+  <!-- Grain 7 (hero front-right angled grain) -->
+  <g transform="translate(132 149) rotate(48)">
+    <path d="M 0 -23 C 12 -16, 19.5 -3, 18.5 10 C 17.5 20, 8.8 25, 0 25 C -8.8 25, -17.5 20, -18.5 10 C -19.5 -3, -12 -16, 0 -23 Z"
+          fill="url(#job-tears-ivory-2)" stroke="#3D2E24" stroke-width="2.5" stroke-linejoin="round"/>
+    <path d="M 0 -19 C -3.4 -7.5, -3.4 7.5, 0 21 C 3.2 7.5, 3.2 -7.5, 0 -19 Z" fill="url(#job-tears-groove)"/>
+    <path d="M 0 -18 C 0.3 -5, 0.3 6, 0 20" fill="none" stroke="#3D2E24" stroke-width="1.5" stroke-linecap="round"/>
+    <ellipse cx="-9" cy="-1" rx="4.4" ry="8.8" transform="rotate(-12 -9 -1)" fill="#FFFDF7" opacity="0.55"/>
+  </g>
+</svg>

@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+  <title>쑥꽃 (Mugwort Flower)</title>
+  <defs>
+    <linearGradient id="mugwort-flower-leaf" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#A4BA94"/>
+      <stop offset="55%" stop-color="#769467"/>
+      <stop offset="100%" stop-color="#536E47"/>
+    </linearGradient>
+    <radialGradient id="mugwort-flower-bud" cx="40%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#F2E49D"/>
+      <stop offset="55%" stop-color="#D4C26B"/>
+      <stop offset="100%" stop-color="#9A944C"/>
+    </radialGradient>
+    <radialGradient id="mugwort-flower-olive" cx="40%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#E7D98A"/>
+      <stop offset="60%" stop-color="#BEB05E"/>
+      <stop offset="100%" stop-color="#878445"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Delicate Korean Artemisia (쑥) arching flowering panicle stems -->
+  <g stroke="#3D2E24" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <!-- Main arching stem -->
+    <path d="M98 174 C96 142 94 112 96 76 C97 56 101 38 108 24" stroke="#7A9469" stroke-width="4"/>
+    <path d="M98 174 C96 142 94 112 96 76 C97 56 101 38 108 24" stroke="#3D2E24" stroke-width="2.2"/>
+
+    <!-- Gracefully arching panicle side-branches -->
+    <path d="M95 110 C75 99 56 91 37 88" stroke="#7A9469" stroke-width="2.6"/>
+    <path d="M95 110 C75 99 56 91 37 88" stroke="#3D2E24" stroke-width="1.8"/>
+
+    <path d="M96 90 C118 82 140 77 161 78" stroke="#7A9469" stroke-width="2.6"/>
+    <path d="M96 90 C118 82 140 77 161 78" stroke="#3D2E24" stroke-width="1.8"/>
+
+    <path d="M96 72 C79 62 63 54 48 52" stroke="#7A9469" stroke-width="2.3"/>
+    <path d="M96 72 C79 62 63 54 48 52" stroke="#3D2E24" stroke-width="1.7"/>
+
+    <path d="M98 55 C115 47 132 42 148 44" stroke="#7A9469" stroke-width="2.2"/>
+    <path d="M98 55 C115 47 132 42 148 44" stroke="#3D2E24" stroke-width="1.6"/>
+  </g>
+
+  <!-- Signature Silvery-Green Deeply Lobed Korean Mugwort (쑥) Leaves at Base -->
+  <g stroke="#3D2E24" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Left deeply pinnatifid mugwort leaf -->
+    <path d="M96 146 C86 142 78 134 72 126 C69 132 67 137 68 142 C58 135 46 129 34 128 C41 136 47 142 55 146 C44 146 33 148 25 153 C36 157 49 158 61 154 C53 160 47 166 43 171 C55 170 67 165 75 156 C78 161 81 164 85 166 C87 160 89 153 96 146 Z" fill="url(#mugwort-flower-leaf)" stroke-width="2.3"/>
+    <path d="M94 147 C76 148 55 149 30 152" fill="none" stroke="#3D2E24" stroke-width="1.2" opacity="0.58"/>
+    <path d="M74 148 C65 141 54 135 40 131 M68 149 C61 156 54 162 47 168" fill="none" stroke="#3D2E24" stroke-width="1.05" opacity="0.48"/>
+    <path d="M78 144 C64 140 50 137 40 133" fill="none" stroke="#FFFDF7" stroke-width="1.2" opacity="0.35"/>
+
+    <!-- Right deeply lobed mugwort leaf -->
+    <path d="M98 142 C108 136 117 127 122 119 C125 126 126 131 125 137 C136 129 148 124 161 124 C153 132 146 138 138 142 C150 142 162 144 171 150 C159 154 146 155 133 151 C141 157 148 163 152 169 C139 167 126 162 118 153 C114 158 110 161 106 163 C104 156 102 149 98 142 Z" fill="url(#mugwort-flower-leaf)" stroke-width="2.3"/>
+    <path d="M99 143 C118 144 140 146 166 149" fill="none" stroke="#3D2E24" stroke-width="1.2" opacity="0.58"/>
+    <path d="M120 144 C130 137 142 131 155 127 M125 146 C133 153 140 159 148 165" fill="none" stroke="#3D2E24" stroke-width="1.05" opacity="0.48"/>
+    <path d="M116 140 C130 136 143 132 154 128" fill="none" stroke="#FFFDF7" stroke-width="1.2" opacity="0.35"/>
+
+    <!-- Tiny linear bract leaves along panicle -->
+    <path d="M93 108 C88 100 84 95 79 92 C85 98 88 104 91 110 Z" fill="url(#mugwort-flower-leaf)" stroke-width="1.7"/>
+    <path d="M98 88 C104 80 109 75 114 72 C108 78 104 84 100 90 Z" fill="url(#mugwort-flower-leaf)" stroke-width="1.7"/>
+  </g>
+
+  <!-- Clustered Tiny Pale Yellow-Olive Artemisia Flower Heads (쑥꽃 망울 / capitula) -->
+  <g stroke="#3D2E24" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Left lower panicle branch clusters -->
+    <ellipse cx="78" cy="105" rx="4.8" ry="6" transform="rotate(15 78 105)" fill="url(#mugwort-flower-bud)" stroke-width="1.9"/>
+    <ellipse cx="67" cy="94" rx="4.6" ry="5.8" transform="rotate(-12 67 94)" fill="url(#mugwort-flower-olive)" stroke-width="1.9"/>
+    <ellipse cx="60" cy="101" rx="4.8" ry="6" transform="rotate(18 60 101)" fill="url(#mugwort-flower-bud)" stroke-width="1.9"/>
+    <ellipse cx="50" cy="90" rx="4.5" ry="5.6" transform="rotate(-10 50 90)" fill="url(#mugwort-flower-bud)" stroke-width="1.9"/>
+    <ellipse cx="43" cy="96" rx="4.3" ry="5.3" transform="rotate(20 43 96)" fill="url(#mugwort-flower-olive)" stroke-width="1.8"/>
+    <ellipse cx="34" cy="89" rx="4" ry="5" transform="rotate(-15 34 89)" fill="url(#mugwort-flower-bud)" stroke-width="1.8"/>
+
+    <!-- Right lower panicle branch clusters -->
+    <ellipse cx="114" cy="89" rx="4.8" ry="6" transform="rotate(-14 114 89)" fill="url(#mugwort-flower-bud)" stroke-width="1.9"/>
+    <ellipse cx="126" cy="80" rx="4.6" ry="5.8" transform="rotate(12 126 80)" fill="url(#mugwort-flower-olive)" stroke-width="1.9"/>
+    <ellipse cx="132" cy="87" rx="4.8" ry="6" transform="rotate(-16 132 87)" fill="url(#mugwort-flower-bud)" stroke-width="1.9"/>
+    <ellipse cx="144" cy="78" rx="4.5" ry="5.6" transform="rotate(14 144 78)" fill="url(#mugwort-flower-bud)" stroke-width="1.9"/>
+    <ellipse cx="151" cy="84" rx="4.3" ry="5.4" transform="rotate(-18 151 84)" fill="url(#mugwort-flower-olive)" stroke-width="1.8"/>
+    <ellipse cx="163" cy="78" rx="4" ry="5" transform="rotate(12 163 78)" fill="url(#mugwort-flower-bud)" stroke-width="1.8"/>
+
+    <!-- Left upper panicle branch clusters -->
+    <ellipse cx="83" cy="68" rx="4.6" ry="5.8" transform="rotate(14 83 68)" fill="url(#mugwort-flower-olive)" stroke-width="1.9"/>
+    <ellipse cx="72" cy="59" rx="4.6" ry="5.8" transform="rotate(-14 72 59)" fill="url(#mugwort-flower-bud)" stroke-width="1.9"/>
+    <ellipse cx="64" cy="64" rx="4.4" ry="5.5" transform="rotate(18 64 64)" fill="url(#mugwort-flower-bud)" stroke-width="1.8"/>
+    <ellipse cx="55" cy="53" rx="4.2" ry="5.2" transform="rotate(-12 55 53)" fill="url(#mugwort-flower-olive)" stroke-width="1.8"/>
+    <ellipse cx="45" cy="54" rx="3.8" ry="4.8" transform="rotate(15 45 54)" fill="url(#mugwort-flower-bud)" stroke-width="1.8"/>
+
+    <!-- Right upper panicle branch clusters -->
+    <ellipse cx="112" cy="53" rx="4.5" ry="5.6" transform="rotate(-14 112 53)" fill="url(#mugwort-flower-bud)" stroke-width="1.8"/>
+    <ellipse cx="122" cy="45" rx="4.4" ry="5.5" transform="rotate(14 122 45)" fill="url(#mugwort-flower-olive)" stroke-width="1.8"/>
+    <ellipse cx="130" cy="51" rx="4.4" ry="5.4" transform="rotate(-16 130 51)" fill="url(#mugwort-flower-bud)" stroke-width="1.8"/>
+    <ellipse cx="140" cy="43" rx="4.1" ry="5.1" transform="rotate(12 140 43)" fill="url(#mugwort-flower-bud)" stroke-width="1.8"/>
+    <ellipse cx="150" cy="46" rx="3.7" ry="4.6" transform="rotate(-12 150 46)" fill="url(#mugwort-flower-olive)" stroke-width="1.7"/>
+
+    <!-- Central top panicle spire clusters -->
+    <ellipse cx="95" cy="96" rx="4.8" ry="6" fill="url(#mugwort-flower-bud)" stroke-width="1.9"/>
+    <ellipse cx="96" cy="79" rx="4.8" ry="6" fill="url(#mugwort-flower-olive)" stroke-width="1.9"/>
+    <ellipse cx="98" cy="61" rx="4.6" ry="5.8" fill="url(#mugwort-flower-bud)" stroke-width="1.9"/>
+    <ellipse cx="94" cy="46" rx="4.4" ry="5.5" transform="rotate(-16 94 46)" fill="url(#mugwort-flower-bud)" stroke-width="1.8"/>
+    <ellipse cx="106" cy="42" rx="4.4" ry="5.5" transform="rotate(18 106 42)" fill="url(#mugwort-flower-olive)" stroke-width="1.8"/>
+    <ellipse cx="101" cy="34" rx="4.2" ry="5.2" fill="url(#mugwort-flower-bud)" stroke-width="1.8"/>
+    <ellipse cx="110" cy="31" rx="3.8" ry="4.8" transform="rotate(14 110 31)" fill="url(#mugwort-flower-bud)" stroke-width="1.7"/>
+    <ellipse cx="107" cy="24" rx="3.5" ry="4.4" fill="url(#mugwort-flower-olive)" stroke-width="1.7"/>
+
+    <!-- Soft pale-yellow pollen highlights & tiny bract cup lines -->
+    <g fill="#FFFDF7" stroke="none" opacity="0.6">
+      <circle cx="77" cy="103" r="1.2"/><circle cx="59" cy="99" r="1.2"/>
+      <circle cx="113" cy="87" r="1.2"/><circle cx="131" cy="85" r="1.2"/>
+      <circle cx="71" cy="57" r="1.1"/><circle cx="111" cy="51" r="1.1"/>
+      <circle cx="97" cy="59" r="1.2"/><circle cx="100" cy="32" r="1.1"/>
+    </g>
+  </g>
+</svg>

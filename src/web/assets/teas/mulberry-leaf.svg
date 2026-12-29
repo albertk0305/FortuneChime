@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+  <title>뽕잎 (Mulberry Leaf)</title>
+  <defs>
+    <linearGradient id="mulberry-leaf-twig" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#6B4F39"/>
+      <stop offset="100%" stop-color="#9A7956"/>
+    </linearGradient>
+    <linearGradient id="mulberry-leaf-hero" x1="15%" y1="10%" x2="88%" y2="92%">
+      <stop offset="0%" stop-color="#99C265"/>
+      <stop offset="48%" stop-color="#6A9B47"/>
+      <stop offset="100%" stop-color="#3F6E35"/>
+    </linearGradient>
+    <linearGradient id="mulberry-leaf-small" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#A8CE73"/>
+      <stop offset="55%" stop-color="#79A951"/>
+      <stop offset="100%" stop-color="#4D7D3C"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Slender woody twig + petioles -->
+  <g stroke="#3D2E24" stroke-linecap="round" fill="none">
+    <path d="M56 175 C64 162 72 146 78 134 C82 126 88 118 93 112" stroke-width="5.6"/>
+    <path d="M56 175 C64 162 72 146 78 134 C82 126 88 118 93 112" stroke="url(#mulberry-leaf-twig)" stroke-width="2.8"/>
+    <path d="M72 148 C62 140 54 132 48 122" stroke-width="4.2"/>
+    <path d="M72 148 C62 140 54 132 48 122" stroke="#8A8E51" stroke-width="2"/>
+  </g>
+
+  <!-- Small companion mulberry leaf on left -->
+  <g>
+    <path d="M50 124 C41 124 31 118 28 109 L30 105 L25 99 L29 94 L26 87 L32 84 L32 76 L39 76 L43 68 L51 74 L58 72 L62 80 L69 81 L71 89 L76 92 L74 101 L77 107 C74 116 64 123 55 123 L50 124 Z"
+          fill="url(#mulberry-leaf-small)" stroke="#3D2E24" stroke-width="2.4" stroke-linejoin="round"/>
+    <!-- Companion leaf subtle shading -->
+    <path d="M51 122 C48 106 46 88 43 70 C59 74 74 90 74 106 C73 116 62 122 51 122 Z"
+          fill="#2D5126" opacity="0.16"/>
+    <!-- Companion leaf pale veins -->
+    <g stroke="#DAE5A8" stroke-width="1.35" opacity="0.82" stroke-linecap="round" fill="none">
+      <path d="M51 121 Q47 97 44 73"/>
+      <path d="M49 109 Q39 102 32 95"/>
+      <path d="M47 95 Q38 88 33 83"/>
+      <path d="M50 108 Q61 102 70 97"/>
+      <path d="M47 94 Q57 88 65 84"/>
+    </g>
+    <path d="M51 121 Q47 97 44 73" fill="none" stroke="#3D2E24" stroke-width="0.9" opacity="0.4" stroke-linecap="round"/>
+  </g>
+
+  <!-- HERO Korean Mulberry Leaf: Broad heart-shaped with characteristic subtle shoulder lobe & toothed margin -->
+  <g>
+    <path d="M89 124
+             C79 116 74 103 77 91 L81 88 L77 79 L83 75 L82 65 L89 63 L91 54 L99 53 L104 44 L111 45 L118 37 L125 40 L135 32 L143 34 L154 25
+             C154 34 157 42 155 49 L160 54 L157 62 L163 68 L161 76 L168 83 L165 92 L171 99 L166 108 L170 116 L163 124 L165 132 L156 138 L156 146 L146 149 L143 156 L132 156 L127 162 L115 159 L109 162
+             C98 159 90 150 88 139 C87 133 89 128 93 125 L89 124 Z"
+          fill="url(#mulberry-leaf-hero)" stroke="#3D2E24" stroke-width="2.7" stroke-linejoin="round"/>
+
+    <!-- Subtle folded half-leaf shadow for dimension -->
+    <path d="M92 125 C115 95 136 62 153 27 C163 54 170 90 165 122 C160 148 136 162 112 159 C97 157 89 144 92 125 Z"
+          fill="#264C23" opacity="0.18"/>
+
+    <!-- Prominent branching pale-chartreuse veins (characteristic palmate-pinnate mulberry venation) -->
+    <g stroke="#E3ECA8" stroke-width="2.1" opacity="0.88" stroke-linecap="round" fill="none">
+      <!-- Primary midrib -->
+      <path d="M93 124 Q124 78 151 31"/>
+      <!-- Basal strong lateral pair -->
+      <path d="M96 121 Q89 94 94 64"/>
+      <path d="M97 123 Q127 136 156 132"/>
+    </g>
+    <g stroke="#DCE89E" stroke-width="1.5" opacity="0.8" stroke-linecap="round" fill="none">
+      <!-- Mid lateral veins -->
+      <path d="M111 98 Q104 75 108 51"/>
+      <path d="M113 99 Q139 107 163 101"/>
+      <path d="M127 73 Q123 56 126 42"/>
+      <path d="M129 74 Q146 77 161 73"/>
+      <path d="M140 52 Q148 53 155 51"/>
+      <!-- Sub-branches off basal veins -->
+      <path d="M92 98 Q85 92 81 84"/>
+      <path d="M122 132 Q132 144 139 152"/>
+      <path d="M138 133 Q147 140 153 142"/>
+    </g>
+    <!-- Delicate dark vein shadow lines to anchor veins into leaf -->
+    <g stroke="#3D2E24" stroke-width="1" opacity="0.38" stroke-linecap="round" fill="none">
+      <path d="M94 125 Q125 79 152 32"/>
+      <path d="M97 122 Q90 95 95 65"/>
+      <path d="M98 124 Q128 137 157 133"/>
+      <path d="M112 99 Q105 76 109 52"/>
+      <path d="M114 100 Q140 108 164 102"/>
+    </g>
+
+    <!-- Warm cream glossy leaf highlights -->
+    <g fill="#FFFDF7" opacity="0.34">
+      <ellipse cx="109" cy="76" rx="7" ry="3.5" transform="rotate(-48 109 76)"/>
+      <ellipse cx="131" cy="54" rx="5.5" ry="2.8" transform="rotate(-42 131 54)"/>
+      <ellipse cx="129" cy="116" rx="6.5" ry="3.2" transform="rotate(-22 129 116)"/>
+    </g>
+  </g>
+</svg>

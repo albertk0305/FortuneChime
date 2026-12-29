@@ -1,0 +1,148 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+  <title>매화 (Plum Blossom)</title>
+  <defs>
+    <radialGradient id="plum-blossom-petal" cx="50%" cy="78%" r="72%">
+      <stop offset="0%" stop-color="#E793A5"/>
+      <stop offset="35%" stop-color="#FBE1E7"/>
+      <stop offset="100%" stop-color="#FFFBF8"/>
+    </radialGradient>
+    <radialGradient id="plum-blossom-petal-ivory" cx="50%" cy="75%" r="70%">
+      <stop offset="0%" stop-color="#E8A2B0"/>
+      <stop offset="38%" stop-color="#FCF0F2"/>
+      <stop offset="100%" stop-color="#FFFDF9"/>
+    </radialGradient>
+    <linearGradient id="plum-blossom-bark" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#6B5144"/>
+      <stop offset="55%" stop-color="#4F392E"/>
+      <stop offset="100%" stop-color="#38271F"/>
+    </linearGradient>
+    <radialGradient id="plum-blossom-bud" cx="38%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#F9C5D0"/>
+      <stop offset="65%" stop-color="#DF738C"/>
+      <stop offset="100%" stop-color="#B0425B"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Classic East Asian / Korean dark gnarled angular plum branch (매화 가지) -->
+  <g stroke="#3D2E24" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <!-- Main sturdy bent branch -->
+    <path d="M24 166 C48 158 64 142 78 124 C92 106 116 96 144 82 C156 76 167 66 175 56" stroke="url(#plum-blossom-bark)" stroke-width="8.5"/>
+    <path d="M24 166 C48 158 64 142 78 124 C92 106 116 96 144 82 C156 76 167 66 175 56" stroke="#3D2E24" stroke-width="2.6"/>
+
+    <!-- Angular upper shooting plum twig -->
+    <path d="M78 124 C74 102 68 78 52 58 C44 48 36 41 28 36" stroke="url(#plum-blossom-bark)" stroke-width="4.8"/>
+    <path d="M78 124 C74 102 68 78 52 58 C44 48 36 41 28 36" stroke="#3D2E24" stroke-width="2.3"/>
+
+    <!-- Sharp crisp secondary shoot pointing up-right -->
+    <path d="M126 91 C134 73 142 54 148 32" stroke="url(#plum-blossom-bark)" stroke-width="3.6"/>
+    <path d="M126 91 C134 73 142 54 148 32" stroke="#3D2E24" stroke-width="2.1"/>
+
+    <!-- Bark knot details & warm highlight strokes -->
+    <path d="M46 154 C50 151 54 148 58 144 M100 107 C106 104 112 100 118 97" stroke="#8C6E5D" stroke-width="1.4" opacity="0.55"/>
+    <circle cx="62" cy="142" r="2.2" fill="#3D2E24" stroke="none"/>
+  </g>
+
+  <!-- Tight round plum buds nestled directly along the dark twigs (signature 매화 망울) -->
+  <g stroke="#3D2E24" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Top-left tight round bud -->
+    <circle cx="40" cy="46" r="7.5" fill="url(#plum-blossom-bud)" stroke-width="2.2"/>
+    <path d="M36 51 C39 54 44 54 47 50 C43 50 39 49 36 51 Z" fill="#6D3941" stroke-width="1.9"/>
+    <circle cx="38" cy="43" r="1.6" fill="#FFFDF7" stroke="none" opacity="0.6"/>
+
+    <!-- Top-right tight round bud -->
+    <circle cx="146" cy="42" r="6.8" fill="url(#plum-blossom-bud)" stroke-width="2.1"/>
+    <path d="M141 46 C144 49 149 49 151 45 Z" fill="#6D3941" stroke-width="1.8"/>
+
+    <!-- Lower branch bud -->
+    <circle cx="52" cy="143" r="6.5" fill="url(#plum-blossom-bud)" stroke-width="2.1"/>
+    <path d="M51 148 C54 150 58 149 59 145 Z" fill="#6D3941" stroke-width="1.8"/>
+
+    <!-- Far-right tip bud -->
+    <circle cx="167" cy="64" r="6" fill="url(#plum-blossom-bud)" stroke-width="2"/>
+  </g>
+
+  <!-- Secondary Plum Blossom (upper-left on vertical twig, side/cupped profile showing burgundy calyx) -->
+  <g transform="translate(69, 68) rotate(-18)" stroke="#3D2E24" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Crisp round 5 petals -->
+    <circle cx="0" cy="-14" r="12.5" fill="url(#plum-blossom-petal-ivory)" stroke-width="2.3"/>
+    <circle cx="13.5" cy="-4.5" r="12.5" fill="url(#plum-blossom-petal-ivory)" stroke-width="2.3"/>
+    <circle cx="8.5" cy="11.5" r="12.5" fill="url(#plum-blossom-petal-ivory)" stroke-width="2.3"/>
+    <circle cx="-8.5" cy="11.5" r="12.5" fill="url(#plum-blossom-petal-ivory)" stroke-width="2.3"/>
+    <circle cx="-13.5" cy="-4.5" r="12.5" fill="url(#plum-blossom-petal-ivory)" stroke-width="2.3"/>
+    <!-- Center glow & fine stamens -->
+    <circle cx="0" cy="0" r="6" fill="#E395A4" opacity="0.6" stroke="none"/>
+    <g stroke="#8E4A59" stroke-width="1.1">
+      <line x1="0" y1="0" x2="-6" y2="-13"/><line x1="0" y1="0" x2="6" y2="-13"/>
+      <line x1="0" y1="0" x2="13" y2="2"/><line x1="0" y1="0" x2="4" y2="13"/>
+      <line x1="0" y1="0" x2="-10" y2="9"/><line x1="0" y1="0" x2="-13" y2="-3"/>
+    </g>
+    <g fill="#F0C65A" stroke="#3D2E24" stroke-width="1.2">
+      <circle cx="-6" cy="-13" r="1.9"/><circle cx="6" cy="-13" r="1.9"/>
+      <circle cx="13" cy="2" r="1.9"/><circle cx="4" cy="13" r="1.9"/>
+      <circle cx="-10" cy="9" r="1.9"/><circle cx="-13" cy="-3" r="1.9"/>
+    </g>
+    <circle cx="0" cy="0" r="2.2" fill="#B6C97D" stroke="#3D2E24" stroke-width="1.2"/>
+  </g>
+
+  <!-- Tertiary small plum blossom (lower right along branch) -->
+  <g transform="translate(148, 102) rotate(26)" stroke="#3D2E24" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="0" cy="-11" r="10.2" fill="url(#plum-blossom-petal)" stroke-width="2.2"/>
+    <circle cx="10.5" cy="-3.5" r="10.2" fill="url(#plum-blossom-petal)" stroke-width="2.2"/>
+    <circle cx="6.5" cy="9" r="10.2" fill="url(#plum-blossom-petal)" stroke-width="2.2"/>
+    <circle cx="-6.5" cy="9" r="10.2" fill="url(#plum-blossom-petal)" stroke-width="2.2"/>
+    <circle cx="-10.5" cy="-3.5" r="10.2" fill="url(#plum-blossom-petal)" stroke-width="2.2"/>
+    <circle cx="0" cy="0" r="4.5" fill="#DF8599" opacity="0.65" stroke="none"/>
+    <g stroke="#8E4A59" stroke-width="1">
+      <line x1="0" y1="0" x2="-4" y2="-10"/><line x1="0" y1="0" x2="7" y2="-8"/>
+      <line x1="0" y1="0" x2="10" y2="5"/><line x1="0" y1="0" x2="-4" y2="10"/>
+      <line x1="0" y1="0" x2="-10" y2="-2"/>
+    </g>
+    <g fill="#F0C65A" stroke="#3D2E24" stroke-width="1.1">
+      <circle cx="-4" cy="-10" r="1.7"/><circle cx="7" cy="-8" r="1.7"/>
+      <circle cx="10" cy="5" r="1.7"/><circle cx="-4" cy="10" r="1.7"/>
+      <circle cx="-10" cy="-2" r="1.7"/>
+    </g>
+  </g>
+
+  <!-- Primary Hero Plum Blossom (crisp perfectly round 5-petal 매화 sitting directly on branch) -->
+  <g transform="translate(107, 114) rotate(8)" stroke="#3D2E24" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Burgundy calyx tips peeking subtly between round petals -->
+    <path d="M0 -18 L-6 -22 L0 -12 L6 -22 Z" fill="#6F3841" stroke-width="1.8"/>
+    <path d="M18 -5 L21 -11 L12 -3 L21 4 Z" fill="#6F3841" stroke-width="1.8"/>
+    <path d="M12 16 L17 20 L8 11 L5 21 Z" fill="#6F3841" stroke-width="1.8"/>
+    <path d="M-12 16 L-17 20 L-8 11 L-5 21 Z" fill="#6F3841" stroke-width="1.8"/>
+    <path d="M-18 -5 L-21 -11 L-12 -3 L-21 4 Z" fill="#6F3841" stroke-width="1.8"/>
+
+    <!-- Iconic perfectly round, un-notched 5 plum petals -->
+    <circle cx="0" cy="-21" r="18" fill="url(#plum-blossom-petal)" stroke-width="2.6"/>
+    <circle cx="20" cy="-6.5" r="18" fill="url(#plum-blossom-petal)" stroke-width="2.6"/>
+    <circle cx="12.5" cy="17" r="18" fill="url(#plum-blossom-petal)" stroke-width="2.6"/>
+    <circle cx="-12.5" cy="17" r="18" fill="url(#plum-blossom-petal)" stroke-width="2.6"/>
+    <circle cx="-20" cy="-6.5" r="18" fill="url(#plum-blossom-petal)" stroke-width="2.6"/>
+
+    <!-- Warm cream specular arcs on round petals -->
+    <path d="M-8 -33 C-3 -36 3 -36 8 -33 M26 -17 C31 -14 33 -8 32 -2 M20 27 C15 31 9 32 4 30" fill="none" stroke="#FFFDF7" stroke-width="1.6" opacity="0.65"/>
+
+    <!-- Blush heart & crisp radiating golden-tipped plum stamens -->
+    <circle cx="0" cy="0" r="8.5" fill="#DF8196" opacity="0.65" stroke="none"/>
+    <g stroke="#8A3D50" stroke-width="1.2">
+      <line x1="0" y1="0" x2="-4" y2="-19"/><line x1="0" y1="0" x2="7" y2="-18"/>
+      <line x1="0" y1="0" x2="17" y2="-9"/><line x1="0" y1="0" x2="19" y2="3"/>
+      <line x1="0" y1="0" x2="13" y2="14"/><line x1="0" y1="0" x2="2" y2="19"/>
+      <line x1="0" y1="0" x2="-10" y2="16"/><line x1="0" y1="0" x2="-18" y2="7"/>
+      <line x1="0" y1="0" x2="-18" y2="-6"/><line x1="0" y1="0" x2="-12" y2="-15"/>
+      <line x1="0" y1="0" x2="2" y2="-13"/><line x1="0" y1="0" x2="11" y2="6"/>
+      <line x1="0" y1="0" x2="-11" y2="2"/>
+    </g>
+    <g fill="#F3C95E" stroke="#3D2E24" stroke-width="1.25">
+      <circle cx="-4" cy="-19" r="2.2"/><circle cx="7" cy="-18" r="2.2"/>
+      <circle cx="17" cy="-9" r="2.2"/><circle cx="19" cy="3" r="2.2"/>
+      <circle cx="13" cy="14" r="2.2"/><circle cx="2" cy="19" r="2.2"/>
+      <circle cx="-10" cy="16" r="2.2"/><circle cx="-18" cy="7" r="2.2"/>
+      <circle cx="-18" cy="-6" r="2.2"/><circle cx="-12" cy="-15" r="2.2"/>
+      <circle cx="2" cy="-13" r="1.9"/><circle cx="11" cy="6" r="1.9"/>
+      <circle cx="-11" cy="2" r="1.9"/>
+    </g>
+    <circle cx="0" cy="0" r="3" fill="#B5C97B" stroke="#3D2E24" stroke-width="1.4"/>
+  </g>
+</svg>

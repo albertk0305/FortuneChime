@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+  <title>장미꽃 (Rose)</title>
+  <defs>
+    <radialGradient id="rose-petal-outer" cx="42%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#D95F6C"/>
+      <stop offset="55%" stop-color="#B5384A"/>
+      <stop offset="100%" stop-color="#872233"/>
+    </radialGradient>
+    <radialGradient id="rose-petal-mid" cx="45%" cy="30%" r="65%">
+      <stop offset="0%" stop-color="#E57A84"/>
+      <stop offset="55%" stop-color="#C44556"/>
+      <stop offset="100%" stop-color="#96293B"/>
+    </radialGradient>
+    <radialGradient id="rose-petal-inner" cx="50%" cy="35%" r="60%">
+      <stop offset="0%" stop-color="#EDA0A6"/>
+      <stop offset="50%" stop-color="#CC4E5F"/>
+      <stop offset="100%" stop-color="#8E2436"/>
+    </radialGradient>
+    <linearGradient id="rose-leaf-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#88A86C"/>
+      <stop offset="55%" stop-color="#61824B"/>
+      <stop offset="100%" stop-color="#446134"/>
+    </linearGradient>
+    <linearGradient id="rose-stem-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#587542"/>
+      <stop offset="100%" stop-color="#7C9A5E"/>
+    </linearGradient>
+    <linearGradient id="rose-bud-grad" x1="20%" y1="0%" x2="80%" y2="100%">
+      <stop offset="0%" stop-color="#E06E79"/>
+      <stop offset="100%" stop-color="#9E2A3D"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Subtle warm ground shadow -->
+  <ellipse cx="102" cy="172" rx="46" ry="7" fill="#3D2E24" opacity="0.07"/>
+
+  <!-- Main stem and bud branch -->
+  <g stroke="#3D2E24" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M98 116 C97 136 94 154 88 172" fill="none" stroke="url(#rose-stem-grad)" stroke-width="5.5"/>
+    <path d="M98 116 C97 136 94 154 88 172" fill="none" stroke="#3D2E24" stroke-width="2.5"/>
+    <!-- Small thorns -->
+    <path d="M95 144 C99 143 102 145 96 149" fill="#6F8C54" stroke-width="2"/>
+    <path d="M92 158 C88 156 85 159 90 163" fill="#6F8C54" stroke-width="2"/>
+
+    <!-- Side stem to rosebud -->
+    <path d="M96 135 C115 126 130 112 140 94" fill="none" stroke="#62824B" stroke-width="3.6"/>
+    <path d="M96 135 C115 126 130 112 140 94" fill="none" stroke="#3D2E24" stroke-width="2.2"/>
+  </g>
+
+  <!-- Left serrated rose leaf -->
+  <g stroke="#3D2E24" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M94 138 C76 133 60 129 45 123" fill="none" stroke="#5D7C47" stroke-width="2.4"/>
+    <path d="M84 134 C76 122 65 113 51 112 C45 111 36 112 29 116 C35 124 41 131 48 136 C59 143 72 142 84 134 Z" fill="url(#rose-leaf-grad)" stroke-width="2.5"/>
+    <!-- Subtle serration & leaf shadow -->
+    <path d="M83 134 C68 137 52 135 32 117 C48 128 65 133 83 134 Z" fill="#3D2E24" opacity="0.16" stroke="none"/>
+    <path d="M83 134 C67 128 50 123 32 117" fill="none" stroke="#3D2E24" stroke-width="1.3" opacity="0.65"/>
+    <path d="M68 129 C65 123 61 119 56 116 M55 125 C52 120 48 117 44 115 M64 128 C59 132 54 135 49 135 M52 124 C48 127 44 129 40 129" fill="none" stroke="#3D2E24" stroke-width="1.1" opacity="0.5"/>
+    <path d="M72 124 C63 118 52 116 42 117" fill="none" stroke="#FFFDF7" stroke-width="1.3" opacity="0.35"/>
+  </g>
+
+  <!-- Right lower serrated rose leaf -->
+  <g stroke="#3D2E24" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M97 148 C113 144 128 144 143 148" fill="none" stroke="#5D7C47" stroke-width="2.4"/>
+    <path d="M106 146 C117 137 132 134 146 138 C153 140 161 144 167 151 C158 157 149 161 139 162 C126 163 114 157 106 146 Z" fill="url(#rose-leaf-grad)" stroke-width="2.5"/>
+    <path d="M108 147 C124 156 143 158 164 151 C146 151 128 148 108 147 Z" fill="#3D2E24" opacity="0.16" stroke="none"/>
+    <path d="M107 146 C125 147 145 149 164 151" fill="none" stroke="#3D2E24" stroke-width="1.3" opacity="0.65"/>
+    <path d="M123 147 C128 143 133 140 139 139 M137 148 C142 145 147 143 152 143 M126 148 C131 153 136 156 141 158 M140 149 C144 153 149 156 154 157" fill="none" stroke="#3D2E24" stroke-width="1.1" opacity="0.5"/>
+    <path d="M120 142 C131 139 143 140 153 144" fill="none" stroke="#FFFDF7" stroke-width="1.3" opacity="0.35"/>
+  </g>
+
+  <!-- Secondary small rosebud on right -->
+  <g stroke="#3D2E24" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Bud petals -->
+    <path d="M140 94 C136 81 143 68 154 63 C158 70 159 83 151 94 Z" fill="url(#rose-bud-grad)" stroke-width="2.4"/>
+    <path d="M144 89 C143 78 148 69 155 64 C153 74 150 83 146 90 Z" fill="#E8848E" stroke-width="1.6"/>
+    <path d="M148 70 C150 67 152 66 154 65" fill="none" stroke="#FFFDF7" stroke-width="1.3" opacity="0.5"/>
+    <!-- Calyx / sepals embracing bud -->
+    <path d="M136 93 C140 99 146 99 151 94 C153 89 155 83 159 79 C153 83 149 87 147 90 C145 84 142 79 138 76 C140 82 140 88 136 93 Z" fill="url(#rose-leaf-grad)" stroke-width="2.2"/>
+    <path d="M137 93 C133 88 131 83 130 78 C134 83 137 87 140 92" fill="url(#rose-leaf-grad)" stroke-width="2.1"/>
+  </g>
+
+  <!-- Main Rose Blossom (layered spiraling petals) -->
+  <g stroke="#3D2E24" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Green sepals peeking underneath -->
+    <path d="M62 104 C54 109 47 111 42 109 C49 103 55 98 63 97 Z" fill="url(#rose-leaf-grad)" stroke-width="2.2"/>
+    <path d="M123 111 C130 116 136 117 141 115 C135 109 130 105 123 104 Z" fill="url(#rose-leaf-grad)" stroke-width="2.2"/>
+
+    <!-- Back outer petals -->
+    <path d="M64 78 C47 68 47 45 64 36 C77 29 94 34 102 45 C92 56 77 69 64 78 Z" fill="url(#rose-petal-outer)" stroke-width="2.6"/>
+    <path d="M98 44 C108 31 128 31 139 43 C150 55 147 74 134 84 C121 72 109 58 98 44 Z" fill="url(#rose-petal-outer)" stroke-width="2.6"/>
+    <path d="M55 77 C41 85 43 106 58 114 C72 121 89 117 97 107 C83 98 68 88 55 77 Z" fill="url(#rose-petal-outer)" stroke-width="2.6"/>
+    <path d="M137 78 C150 88 148 109 132 117 C118 123 100 119 92 109 C108 100 124 89 137 78 Z" fill="url(#rose-petal-outer)" stroke-width="2.6"/>
+
+    <!-- Outer petal curled-lip highlights & crease shading -->
+    <path d="M57 52 C61 42 71 37 82 37" fill="none" stroke="#FFFDF7" stroke-width="1.6" opacity="0.4"/>
+    <path d="M120 38 C131 40 139 48 141 59" fill="none" stroke="#FFFDF7" stroke-width="1.6" opacity="0.4"/>
+    <path d="M53 98 C57 107 67 113 79 113" fill="none" stroke="#FFFDF7" stroke-width="1.5" opacity="0.35"/>
+
+    <!-- Mid-layer cupped petals -->
+    <path d="M71 54 C76 41 96 36 112 43 C124 48 131 60 126 73 C114 66 90 64 71 54 Z" fill="url(#rose-petal-mid)" stroke-width="2.5"/>
+    <path d="M62 70 C54 83 62 102 79 109 C93 114 108 111 116 101 C100 98 76 86 62 70 Z" fill="url(#rose-petal-mid)" stroke-width="2.5"/>
+    <path d="M128 69 C138 82 132 102 116 110 C104 116 89 114 81 107 C98 101 117 86 128 69 Z" fill="url(#rose-petal-mid)" stroke-width="2.5"/>
+    <path d="M65 65 C65 51 77 45 92 48 C105 50 116 58 118 71 C102 74 79 74 65 65 Z" fill="url(#rose-petal-mid)" stroke-width="2.4"/>
+
+    <!-- Soft interior shadow under center whorl -->
+    <ellipse cx="95" cy="79" rx="26" ry="22" fill="#631524" opacity="0.3" stroke="none"/>
+
+    <!-- Inner spiraling rose heart petals -->
+    <path d="M73 79 C71 66 82 55 96 55 C110 55 120 65 118 78 C116 92 104 100 91 99 C79 98 73 89 73 79 Z" fill="url(#rose-petal-inner)" stroke-width="2.4"/>
+    <path d="M78 86 C82 96 97 101 109 94 C118 89 121 77 115 68 C114 78 106 88 94 89 C87 90 82 88 78 86 Z" fill="url(#rose-petal-mid)" stroke-width="2.3"/>
+    <path d="M80 76 C80 65 90 59 101 61 C110 63 113 72 109 80 C105 87 95 89 87 86 C81 83 80 79 80 76 Z" fill="url(#rose-petal-inner)" stroke-width="2.3"/>
+
+    <!-- Tight spiral center -->
+    <path d="M88 78 C87 71 93 66 99 68 C104 69 106 75 103 80 C100 84 94 84 91 81 C89 78 91 74 95 73 C98 72 100 75 98 78 C97 79 95 79 94 77" fill="none" stroke="#3D2E24" stroke-width="2.2"/>
+    <path d="M87 68 C92 63 101 63 106 67" fill="none" stroke="#FFFDF7" stroke-width="1.5" opacity="0.5"/>
+    <path d="M78 65 C84 58 95 56 105 58" fill="none" stroke="#FFFDF7" stroke-width="1.4" opacity="0.4"/>
+    <path d="M83 96 C92 100 103 99 111 94" fill="none" stroke="#FFFDF7" stroke-width="1.4" opacity="0.38"/>
+  </g>
+</svg>

@@ -1,0 +1,134 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+  <title>마테 (Yerba Mate)</title>
+  <defs>
+    <linearGradient id="yerba-mate-twig" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#614E3E"/>
+      <stop offset="55%" stop-color="#8A745B"/>
+      <stop offset="100%" stop-color="#A89376"/>
+    </linearGradient>
+    <linearGradient id="yerba-mate-olive" x1="15%" y1="10%" x2="88%" y2="92%">
+      <stop offset="0%" stop-color="#7F9850"/>
+      <stop offset="50%" stop-color="#58733A"/>
+      <stop offset="100%" stop-color="#364C26"/>
+    </linearGradient>
+    <linearGradient id="yerba-mate-warm" x1="10%" y1="10%" x2="90%" y2="90%">
+      <stop offset="0%" stop-color="#8FA759"/>
+      <stop offset="52%" stop-color="#648040"/>
+      <stop offset="100%" stop-color="#3F572B"/>
+    </linearGradient>
+    <linearGradient id="yerba-mate-deep" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#6B8544"/>
+      <stop offset="100%" stop-color="#2E4221"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Ash-brown woody yerba mate twig curving gracefully -->
+  <g stroke="#3D2E24" stroke-linecap="round" fill="none">
+    <path d="M56 176 C68 152 82 124 94 96 C104 72 112 52 117 36" stroke-width="5.8"/>
+    <path d="M56 176 C68 152 82 124 94 96 C104 72 112 52 117 36" stroke="url(#yerba-mate-twig)" stroke-width="3"/>
+    <!-- Alternate short petioles -->
+    <path d="M74 140 L84 142" stroke-width="3.6"/>
+    <path d="M85 116 L75 112" stroke-width="3.6"/>
+    <path d="M97 89 L107 88" stroke-width="3.6"/>
+    <path d="M107 64 L98 59" stroke-width="3.4"/>
+  </g>
+  <!-- Subtle lenticel bark flecks on woody twig -->
+  <g fill="#E3D4BC" opacity="0.55">
+    <ellipse cx="64" cy="160" rx="1.6" ry="0.9" transform="rotate(-60 64 160)"/>
+    <ellipse cx="79" cy="129" rx="1.5" ry="0.8" transform="rotate(-60 79 129)"/>
+    <ellipse cx="92" cy="102" rx="1.4" ry="0.8" transform="rotate(-60 92 102)"/>
+  </g>
+
+  <!-- LEAF 1 (Lower-right alternate leathery obovate leaf, wider toward blunt apex, softly scalloped) -->
+  <g>
+    <path d="M82 141
+             C94 132 108 123 122 120 C127 117 135 116 141 119 C148 117 157 120 162 125
+             C168 128 172 136 168 143 C170 150 164 158 156 159 C150 164 141 165 134 162
+             C127 164 119 162 113 158 C102 156 91 150 82 141 Z"
+          fill="url(#yerba-mate-deep)" stroke="#3D2E24" stroke-width="2.5" stroke-linejoin="round"/>
+    <!-- Lower half leathery depth shadow -->
+    <path d="M85 142 C112 140 142 139 167 141 C164 156 146 165 126 162 C108 159 93 152 85 142 Z"
+          fill="#1E3016" opacity="0.22"/>
+    <!-- Crisp pale golden-ivory midrib & subtle lateral veins -->
+    <path d="M84 141 Q126 139 164 140" fill="none" stroke="#E5EBB9" stroke-width="2" opacity="0.88" stroke-linecap="round"/>
+    <g stroke="#DCE4AC" stroke-width="1.2" opacity="0.6" stroke-linecap="round" fill="none">
+      <path d="M105 140 Q116 131 129 125"/>
+      <path d="M124 140 Q135 131 148 126"/>
+      <path d="M142 140 Q151 133 160 130"/>
+      <path d="M106 141 Q117 151 130 157"/>
+      <path d="M126 140 Q137 150 149 154"/>
+    </g>
+    <path d="M101 134 Q124 126 150 127" fill="none" stroke="#FFFDF7" stroke-width="1.6" opacity="0.3" stroke-linecap="round"/>
+  </g>
+
+  <!-- LEAF 2 (Mid-left alternate obovate leathery yerba mate leaf) -->
+  <g>
+    <path d="M77 112
+             C67 101 56 90 43 85 C39 81 31 80 26 83 C21 87 21 95 25 101
+             C23 108 27 116 34 119 C36 125 44 129 52 128 C58 131 66 130 71 125
+             C76 122 78 117 77 112 Z"
+          fill="url(#yerba-mate-warm)" stroke="#3D2E24" stroke-width="2.5" stroke-linejoin="round"/>
+    <path d="M75 112 C58 105 40 99 24 95 C25 112 40 128 57 128 C68 128 76 121 75 112 Z"
+          fill="#1E3016" opacity="0.18"/>
+    <path d="M75 112 Q50 103 28 96" fill="none" stroke="#E5EBB9" stroke-width="1.9" opacity="0.88" stroke-linecap="round"/>
+    <g stroke="#DCE4AC" stroke-width="1.15" opacity="0.6" stroke-linecap="round" fill="none">
+      <path d="M62 107 Q54 96 45 90"/>
+      <path d="M47 102 Q40 93 33 88"/>
+      <path d="M60 107 Q51 116 42 121"/>
+      <path d="M45 102 Q38 110 32 114"/>
+    </g>
+    <path d="M63 101 Q48 92 34 89" fill="none" stroke="#FFFDF7" stroke-width="1.5" opacity="0.35" stroke-linecap="round"/>
+  </g>
+
+  <!-- LEAF 3 (Mid-right hero broad obovate leathery yerba mate leaf) -->
+  <g>
+    <path d="M104 89
+             C112 76 122 63 135 55 C140 50 148 47 155 49 C162 47 170 50 173 56
+             C177 61 177 70 171 76 C173 83 167 92 159 95 C155 101 146 105 138 103
+             C131 107 123 106 117 102 C110 101 105 95 104 89 Z"
+          fill="url(#yerba-mate-olive)" stroke="#3D2E24" stroke-width="2.6" stroke-linejoin="round"/>
+    <path d="M106 89 C128 79 152 69 172 60 C174 79 159 101 137 103 C121 105 109 98 106 89 Z"
+          fill="#1E3016" opacity="0.2"/>
+    <path d="M106 89 Q138 74 169 61" fill="none" stroke="#E8EEBE" stroke-width="2.1" opacity="0.9" stroke-linecap="round"/>
+    <g stroke="#DCE4AC" stroke-width="1.25" opacity="0.62" stroke-linecap="round" fill="none">
+      <path d="M122 81 Q128 69 138 60"/>
+      <path d="M137 74 Q144 63 154 55"/>
+      <path d="M151 68 Q158 59 166 55"/>
+      <path d="M124 81 Q136 88 148 93"/>
+      <path d="M140 74 Q151 80 162 84"/>
+    </g>
+    <!-- Waxy leathery specular highlight -->
+    <path d="M119 76 Q135 61 157 54" fill="none" stroke="#FFFDF7" stroke-width="2" opacity="0.38" stroke-linecap="round"/>
+  </g>
+
+  <!-- LEAF 4 (Upper-left alternate obovate leaf) -->
+  <g>
+    <path d="M99 61
+             C90 50 78 40 65 36 C60 32 52 32 47 36 C42 40 42 48 46 53
+             C44 60 49 68 56 71 C60 76 68 79 76 77 C83 79 91 76 95 70
+             C99 68 100 64 99 61 Z"
+          fill="url(#yerba-mate-warm)" stroke="#3D2E24" stroke-width="2.4" stroke-linejoin="round"/>
+    <path d="M97 61 C80 56 61 51 45 48 C47 64 62 77 79 77 C89 76 96 70 97 61 Z"
+          fill="#1E3016" opacity="0.16"/>
+    <path d="M97 61 Q72 54 49 48" fill="none" stroke="#E8EEBE" stroke-width="1.8" opacity="0.88" stroke-linecap="round"/>
+    <g stroke="#DCE4AC" stroke-width="1.15" opacity="0.58" stroke-linecap="round" fill="none">
+      <path d="M84 57 Q76 47 67 42"/>
+      <path d="M69 53 Q62 45 55 41"/>
+      <path d="M82 57 Q74 66 66 71"/>
+      <path d="M68 53 Q61 61 55 65"/>
+    </g>
+    <path d="M84 51 Q70 43 56 41" fill="none" stroke="#FFFDF7" stroke-width="1.5" opacity="0.38" stroke-linecap="round"/>
+  </g>
+
+  <!-- LEAF 5 (Terminal crown obovate leaf) -->
+  <g>
+    <path d="M115 44
+             C109 36 108 26 115 22 C121 19 130 22 134 27 C140 30 142 38 138 44
+             C136 51 128 56 120 55 C115 54 113 49 115 44 Z"
+          fill="url(#yerba-mate-warm)" stroke="#3D2E24" stroke-width="2.3" stroke-linejoin="round"/>
+    <path d="M117 48 Q123 36 128 24" fill="none" stroke="#E8EEBE" stroke-width="1.5" opacity="0.85" stroke-linecap="round"/>
+    <path d="M121 40 Q117 34 116 29" fill="none" stroke="#DCE4AC" stroke-width="1" opacity="0.55" stroke-linecap="round"/>
+    <path d="M123 39 Q129 36 134 34" fill="none" stroke="#DCE4AC" stroke-width="1" opacity="0.55" stroke-linecap="round"/>
+    <ellipse cx="119" cy="31" rx="2.5" ry="4.5" fill="#FFFDF7" opacity="0.35" transform="rotate(20 119 31)"/>
+  </g>
+</svg>

@@ -1,0 +1,146 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+  <title>연잎 (Lotus Leaf)</title>
+  <defs>
+    <linearGradient id="lotus-leaf-stem" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#6A8C56"/>
+      <stop offset="100%" stop-color="#456742"/>
+    </linearGradient>
+    <radialGradient id="lotus-leaf-surface" cx="46%" cy="42%" r="58%">
+      <stop offset="0%" stop-color="#A6C885"/>
+      <stop offset="28%" stop-color="#7EAC6E"/>
+      <stop offset="72%" stop-color="#538559"/>
+      <stop offset="100%" stop-color="#3A6646"/>
+    </radialGradient>
+    <linearGradient id="lotus-leaf-underfold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#B9CFA2"/>
+      <stop offset="100%" stop-color="#7A9E74"/>
+    </linearGradient>
+    <radialGradient id="lotus-leaf-dimple" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ECE4B0"/>
+      <stop offset="70%" stop-color="#C8C986"/>
+      <stop offset="100%" stop-color="#7CA86B"/>
+    </radialGradient>
+    <radialGradient id="lotus-leaf-drop" cx="35%" cy="30%" r="65%">
+      <stop offset="0%" stop-color="#FFFDF7"/>
+      <stop offset="45%" stop-color="#DDF0EC"/>
+      <stop offset="100%" stop-color="#8BB8B2"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Subtle grounded shadow beneath leaf -->
+  <ellipse cx="102" cy="172" rx="46" ry="8" fill="#3D2E24" opacity="0.08"/>
+
+  <!-- Slender slightly curved lotus petiole descending beneath the umbrella -->
+  <path d="M98 124 C95 142 90 158 84 174"
+        fill="none" stroke="#3D2E24" stroke-width="7.2" stroke-linecap="round"/>
+  <path d="M98 124 C95 142 90 158 84 174"
+        fill="none" stroke="url(#lotus-leaf-stem)" stroke-width="4" stroke-linecap="round"/>
+  <!-- Tiny lotus stem bumps -->
+  <g fill="#3D2E24" opacity="0.45">
+    <circle cx="94" cy="144" r="1"/>
+    <circle cx="90" cy="156" r="1"/>
+    <circle cx="88" cy="166" r="1"/>
+  </g>
+
+  <!-- Back curled pale-green underside rim peeking at the bottom lip -->
+  <path d="M36 116 C48 134 72 146 102 148 C134 150 158 136 168 118 C154 128 128 136 100 135 C72 134 50 126 36 116 Z"
+        fill="url(#lotus-leaf-underfold)" stroke="#3D2E24" stroke-width="2.4" stroke-linejoin="round"/>
+
+  <!-- Iconic large circular undulating umbrella-like lotus leaf -->
+  <path d="M100 32
+           C114 31 124 38 136 42 C148 46 160 52 167 64 C174 75 171 86 175 97
+           C178 108 171 120 160 126 C149 132 141 139 127 141 C114 143 105 137 92 139
+           C79 141 66 138 55 130 C44 122 30 116 26 103 C22 90 30 79 34 67
+           C38 55 48 46 61 42 C74 38 86 33 100 32 Z"
+        fill="url(#lotus-leaf-surface)" stroke="#3D2E24" stroke-width="2.7" stroke-linejoin="round"/>
+
+  <!-- Soft undulating valley shadows to evoke pleated 3D lotus cup -->
+  <g fill="#264D34" opacity="0.18">
+    <path d="M99 84 C118 76 144 68 167 64 C172 78 174 96 166 110 C145 104 118 93 99 84 Z"/>
+    <path d="M99 84 C88 104 74 124 55 130 C40 122 29 112 26 100 C48 96 76 89 99 84 Z"/>
+    <path d="M99 84 C94 64 90 46 86 34 C98 32 112 35 124 40 C115 56 107 70 99 84 Z"/>
+  </g>
+
+  <!-- Subtle curled front rim lip shadow & bright highlight -->
+  <path d="M36 68 C46 50 68 38 98 36 C126 35 152 46 164 64"
+        fill="none" stroke="#FFFDF7" stroke-width="2" opacity="0.32" stroke-linecap="round"/>
+
+  <!-- Radiating pale-chartreuse veins from central dimple, forking near rim -->
+  <g stroke="#E3EBB2" stroke-width="1.65" opacity="0.82" stroke-linecap="round" fill="none">
+    <!-- 12 o'clock -->
+    <path d="M99 84 Q100 58 100 36"/>
+    <path d="M100 48 L92 38"/>
+    <path d="M100 48 L109 39"/>
+    <!-- 1:30 -->
+    <path d="M99 84 Q118 62 135 45"/>
+    <path d="M124 56 L124 45"/>
+    <path d="M124 56 L138 51"/>
+    <!-- 2:30 -->
+    <path d="M99 84 Q134 73 163 65"/>
+    <path d="M148 69 L154 58"/>
+    <path d="M148 69 L164 74"/>
+    <!-- 3:30 -->
+    <path d="M99 84 Q138 88 171 95"/>
+    <path d="M156 91 L166 84"/>
+    <path d="M156 91 L166 102"/>
+    <!-- 4:30 -->
+    <path d="M99 84 Q132 103 157 122"/>
+    <path d="M144 112 L158 112"/>
+    <path d="M144 112 L147 125"/>
+    <!-- 5:30 -->
+    <path d="M99 84 Q115 112 126 137"/>
+    <path d="M119 124 L132 129"/>
+    <!-- 6:30 -->
+    <path d="M99 84 Q96 112 92 136"/>
+    <path d="M94 123 L103 133"/>
+    <path d="M94 123 L83 134"/>
+    <!-- 7:30 -->
+    <path d="M99 84 Q78 108 58 128"/>
+    <path d="M68 118 L70 130"/>
+    <path d="M68 118 L53 121"/>
+    <!-- 8:30 -->
+    <path d="M99 84 Q64 95 30 101"/>
+    <path d="M46 98 L36 108"/>
+    <path d="M46 98 L34 91"/>
+    <!-- 9:30 -->
+    <path d="M99 84 Q66 76 37 68"/>
+    <path d="M51 72 L42 62"/>
+    <path d="M51 72 L38 77"/>
+    <!-- 11:00 -->
+    <path d="M99 84 Q80 62 63 45"/>
+    <path d="M73 56 L62 52"/>
+    <path d="M73 56 L76 43"/>
+  </g>
+  <!-- Soft dark shadow hairline along veins for delicate engraving look -->
+  <g stroke="#3D2E24" stroke-width="0.9" opacity="0.32" stroke-linecap="round" fill="none">
+    <path d="M99 85 Q100 59 100 37"/>
+    <path d="M99 85 Q134 74 163 66"/>
+    <path d="M99 85 Q138 89 171 96"/>
+    <path d="M99 85 Q115 113 126 138"/>
+    <path d="M99 85 Q78 109 58 129"/>
+    <path d="M99 85 Q64 96 30 102"/>
+    <path d="M99 85 Q80 63 63 46"/>
+  </g>
+
+  <!-- Central peltate navel dimple (umbilicus) -->
+  <ellipse cx="99" cy="84" rx="8.5" ry="6.2" fill="url(#lotus-leaf-dimple)" stroke="#3D2E24" stroke-width="1.6"/>
+  <ellipse cx="99" cy="84" rx="3.2" ry="2.2" fill="#8C8D58" opacity="0.55"/>
+
+  <!-- Two glistening pale water droplets resting on the lotus leaf -->
+  <!-- Droplet 1 (larger, resting left-lower quadrant) -->
+  <g>
+    <ellipse cx="75" cy="108" rx="9" ry="5.5" fill="#234530" opacity="0.32"/>
+    <path d="M64 103 C64 96 71 93 76 95 C82 97 83 103 79 107 C74 110 64 109 64 103 Z"
+          fill="url(#lotus-leaf-drop)" stroke="#3D2E24" stroke-width="1.8" stroke-linejoin="round"/>
+    <ellipse cx="70.5" cy="99" rx="2.8" ry="1.8" fill="#FFFDF7" opacity="0.92" transform="rotate(-22 70.5 99)"/>
+    <circle cx="77" cy="104.5" r="1.2" fill="#FFFDF7" opacity="0.65"/>
+  </g>
+
+  <!-- Droplet 2 (smaller, glistening upper-right quadrant) -->
+  <g>
+    <ellipse cx="129" cy="79" rx="5.8" ry="3.5" fill="#234530" opacity="0.3"/>
+    <path d="M122 75 C122 71 127 69 130 70 C134 72 135 76 132 78 C128 80 122 79 122 75 Z"
+          fill="url(#lotus-leaf-drop)" stroke="#3D2E24" stroke-width="1.6" stroke-linejoin="round"/>
+    <ellipse cx="126.5" cy="73" rx="1.9" ry="1.2" fill="#FFFDF7" opacity="0.92" transform="rotate(-20 126.5 73)"/>
+  </g>
+</svg>

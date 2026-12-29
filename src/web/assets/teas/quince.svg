@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+  <title>모과 (Quince / Mogwa)</title>
+  <defs>
+    <radialGradient id="quince-body" cx="34%" cy="28%" r="72%">
+      <stop offset="0%" stop-color="#F7DC75"/>
+      <stop offset="50%" stop-color="#E2B642"/>
+      <stop offset="85%" stop-color="#C8912B"/>
+      <stop offset="100%" stop-color="#A67120"/>
+    </radialGradient>
+    <linearGradient id="quince-blush" x1="20%" y1="15%" x2="80%" y2="85%">
+      <stop offset="0%" stop-color="#E58F4B" stop-opacity="0.38"/>
+      <stop offset="100%" stop-color="#D4743B" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="quince-leaf" x1="15%" y1="15%" x2="85%" y2="85%">
+      <stop offset="0%" stop-color="#9CB46B"/>
+      <stop offset="55%" stop-color="#6E8946"/>
+      <stop offset="100%" stop-color="#4D662E"/>
+    </linearGradient>
+    <linearGradient id="quince-stem" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#8A6447"/>
+      <stop offset="100%" stop-color="#5B3F2B"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Soft ground shadow -->
+  <ellipse cx="98" cy="170" rx="50" ry="9" fill="#3D2E24" opacity="0.08"/>
+
+  <!-- Oval serrated quince leaf -->
+  <g>
+    <path d="M 107 49 C 122 30, 152 28, 169 44 C 158 64, 134 72, 107 49 Z" fill="url(#quince-leaf)" stroke="#3D2E24" stroke-width="2.5" stroke-linejoin="round"/>
+    <path d="M 109 49 C 128 46, 147 45, 164 44" fill="none" stroke="#3D2E24" stroke-width="1.3" stroke-linecap="round" opacity="0.6"/>
+    <path d="M 125 47 C 130 40, 136 37, 142 36 M 139 45 C 144 40, 150 38, 155 38 M 127 48 C 132 54, 138 57, 144 58 M 142 46 C 147 51, 152 53, 156 53" fill="none" stroke="#3D2E24" stroke-width="1.1" stroke-linecap="round" opacity="0.45"/>
+    <path d="M 122 38 C 134 34, 146 34, 156 39" fill="none" stroke="#FFFDF7" stroke-width="1.4" stroke-linecap="round" opacity="0.35"/>
+  </g>
+
+  <!-- Short woody stem -->
+  <path d="M 102 52 C 103 41, 108 32, 115 28" fill="none" stroke="#3D2E24" stroke-width="5.4" stroke-linecap="round"/>
+  <path d="M 102 52 C 103 41, 108 32, 115 28" fill="none" stroke="url(#quince-stem)" stroke-width="2.6" stroke-linecap="round"/>
+
+  <!-- Iconic lumpy oblong-pear-shaped Korean mogwa quince -->
+  <g>
+    <path d="M 100 50 C 118 50, 133 61, 138 78 C 142 91, 149 102, 147 120 C 145 141, 132 159, 112 165 C 97 169, 82 168, 69 160 C 52 149, 46 130, 50 110 C 53 96, 61 88, 65 76 C 70 61, 82 50, 100 50 Z" fill="url(#quince-body)" stroke="#3D2E24" stroke-width="2.6" stroke-linejoin="round"/>
+    <!-- Subtle warm apricot sun-blush -->
+    <path d="M 73 76 C 89 68, 114 74, 126 95 C 136 113, 130 135, 112 142 C 92 148, 72 136, 66 116 C 61 98, 64 81, 73 76 Z" fill="url(#quince-blush)"/>
+    <!-- Subtle organic contour ridges & underside shading -->
+    <path d="M 55 129 C 64 150, 84 163, 108 161 C 127 159, 141 143, 143 122 C 136 142, 120 155, 97 156 C 78 156, 63 145, 55 129 Z" fill="#8C5916" opacity="0.25"/>
+    <path d="M 88 58 C 93 62, 106 62, 112 58" fill="none" stroke="#3D2E24" stroke-width="1.5" stroke-linecap="round" opacity="0.5"/>
+    <path d="M 122 86 C 126 102, 127 122, 119 141" fill="none" stroke="#9A681D" stroke-width="1.4" stroke-linecap="round" opacity="0.3"/>
+
+    <!-- Characteristic speckled quince lenticel dots -->
+    <g fill="#7C521D" opacity="0.48">
+      <circle cx="74" cy="96" r="1.5"/>
+      <circle cx="84" cy="84" r="1.3"/>
+      <circle cx="67" cy="116" r="1.6"/>
+      <circle cx="81" cy="127" r="1.4"/>
+      <circle cx="96" cy="110" r="1.5"/>
+      <circle cx="111" cy="94" r="1.4"/>
+      <circle cx="127" cy="108" r="1.6"/>
+      <circle cx="116" cy="124" r="1.5"/>
+      <circle cx="131" cy="129" r="1.4"/>
+      <circle cx="99" cy="144" r="1.6"/>
+      <circle cx="77" cy="145" r="1.4"/>
+      <circle cx="114" cy="149" r="1.5"/>
+      <circle cx="90" cy="70" r="1.2"/>
+      <circle cx="118" cy="75" r="1.3"/>
+      <circle cx="61" cy="133" r="1.3"/>
+    </g>
+
+    <!-- Bottom recessed calyx crown -->
+    <path d="M 88 164 C 93 161, 101 161, 106 164" fill="none" stroke="#3D2E24" stroke-width="1.7" stroke-linecap="round"/>
+    <path d="M 94 166 L 97 169 L 101 166" fill="none" stroke="#3D2E24" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <!-- Soft cream highlights -->
+    <path d="M 73 74 C 67 86, 63 102, 63 116" fill="none" stroke="#FFFDF7" stroke-width="4.5" stroke-linecap="round" opacity="0.45"/>
+    <ellipse cx="81" cy="67" rx="5.5" ry="3.2" transform="rotate(-24 81 67)" fill="#FFFDF7" opacity="0.5"/>
+  </g>
+</svg>

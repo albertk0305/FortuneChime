@@ -1,0 +1,137 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+  <title>루이보스 (Rooibos)</title>
+  <defs>
+    <linearGradient id="rooibos-twig" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#6B2E22"/>
+      <stop offset="55%" stop-color="#9A452E"/>
+      <stop offset="100%" stop-color="#B85D3B"/>
+    </linearGradient>
+    <linearGradient id="rooibos-needle-red" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#A63F26"/>
+      <stop offset="55%" stop-color="#C96038"/>
+      <stop offset="100%" stop-color="#DE8449"/>
+    </linearGradient>
+    <linearGradient id="rooibos-needle-mix" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#6C7D46"/>
+      <stop offset="48%" stop-color="#B06B3B"/>
+      <stop offset="100%" stop-color="#D47440"/>
+    </linearGradient>
+    <linearGradient id="rooibos-needle-olive" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#587442"/>
+      <stop offset="65%" stop-color="#879850"/>
+      <stop offset="100%" stop-color="#C48547"/>
+    </linearGradient>
+    <radialGradient id="rooibos-bud" cx="38%" cy="32%" r="65%">
+      <stop offset="0%" stop-color="#FCE188"/>
+      <stop offset="60%" stop-color="#E7B344"/>
+      <stop offset="100%" stop-color="#B97B27"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Slender branching reddish-brown rooibos twigs -->
+  <g stroke="#3D2E24" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <!-- Main diagonal stem -->
+    <path d="M52 175 C68 152 86 124 106 94 C120 72 132 52 142 36" stroke-width="5.2"/>
+    <path d="M52 175 C68 152 86 124 106 94 C120 72 132 52 142 36" stroke="url(#rooibos-twig)" stroke-width="2.6"/>
+
+    <!-- Left side twig -->
+    <path d="M84 128 C72 108 62 88 54 66" stroke-width="4.2"/>
+    <path d="M84 128 C72 108 62 88 54 66" stroke="url(#rooibos-twig)" stroke-width="2"/>
+
+    <!-- Right side twig -->
+    <path d="M100 104 C120 96 140 88 158 76" stroke-width="4.2"/>
+    <path d="M100 104 C120 96 140 88 158 76" stroke="url(#rooibos-twig)" stroke-width="2"/>
+
+    <!-- Upper-left delicate twig -->
+    <path d="M118 74 C108 58 100 44 96 32" stroke-width="3.6"/>
+    <path d="M118 74 C108 58 100 44 96 32" stroke="url(#rooibos-twig)" stroke-width="1.8"/>
+  </g>
+
+  <!-- Fine feathery needle-like rooibos leaf tufts along twigs (warm olive -> terracotta -> amber) -->
+  <g stroke="#3D2E24" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Lower main stem tufts -->
+    <path d="M68 152 Q52 142 39 131 Q55 138 71 148 Z" fill="url(#rooibos-needle-olive)"/>
+    <path d="M69 150 Q62 133 57 119 Q66 132 72 147 Z" fill="url(#rooibos-needle-mix)"/>
+    <path d="M72 149 Q88 145 104 142 Q89 149 72 153 Z" fill="url(#rooibos-needle-red)"/>
+    <path d="M74 147 Q89 137 101 128 Q89 140 74 150 Z" fill="url(#rooibos-needle-mix)"/>
+
+    <!-- Left branchlet tufts -->
+    <path d="M74 112 Q55 108 38 103 Q56 103 75 108 Z" fill="url(#rooibos-needle-red)"/>
+    <path d="M73 110 Q56 97 42 86 Q59 94 75 107 Z" fill="url(#rooibos-needle-mix)"/>
+    <path d="M76 110 Q82 93 85 78 Q84 95 79 111 Z" fill="url(#rooibos-needle-olive)"/>
+
+    <path d="M64 90 Q45 86 29 79 Q47 81 66 86 Z" fill="url(#rooibos-needle-mix)"/>
+    <path d="M63 88 Q48 73 37 59 Q53 71 65 85 Z" fill="url(#rooibos-needle-red)"/>
+    <path d="M66 87 Q71 69 74 55 Q74 71 69 88 Z" fill="url(#rooibos-needle-red)"/>
+
+    <path d="M55 68 Q40 60 28 50 Q44 55 57 65 Z" fill="url(#rooibos-needle-olive)"/>
+    <path d="M55 67 Q49 49 46 35 Q54 49 58 65 Z" fill="url(#rooibos-needle-red)"/>
+    <path d="M57 67 Q62 50 66 38 Q64 53 60 68 Z" fill="url(#rooibos-needle-mix)"/>
+
+    <!-- Mid main stem tufts -->
+    <path d="M94 112 Q84 94 79 79 Q88 93 97 109 Z" fill="url(#rooibos-needle-red)"/>
+    <path d="M96 111 Q110 116 124 119 Q109 119 95 114 Z" fill="url(#rooibos-needle-olive)"/>
+    <path d="M107 92 Q95 78 88 64 Q99 76 110 89 Z" fill="url(#rooibos-needle-mix)"/>
+
+    <!-- Right branchlet tufts -->
+    <path d="M120 95 Q116 78 116 64 Q121 78 124 93 Z" fill="url(#rooibos-needle-olive)"/>
+    <path d="M122 95 Q134 106 146 114 Q132 109 119 98 Z" fill="url(#rooibos-needle-red)"/>
+    <path d="M123 94 Q138 99 152 102 Q137 103 122 97 Z" fill="url(#rooibos-needle-mix)"/>
+
+    <path d="M140 86 Q137 69 138 56 Q142 70 144 84 Z" fill="url(#rooibos-needle-red)"/>
+    <path d="M142 86 Q158 91 172 93 Q157 94 140 89 Z" fill="url(#rooibos-needle-olive)"/>
+    <path d="M143 84 Q159 80 173 74 Q158 84 142 87 Z" fill="url(#rooibos-needle-red)"/>
+
+    <path d="M156 77 Q157 62 161 49 Q161 63 159 76 Z" fill="url(#rooibos-needle-mix)"/>
+    <path d="M157 77 Q168 68 177 58 Q169 72 158 79 Z" fill="url(#rooibos-needle-red)"/>
+
+    <!-- Upper-left twig tufts -->
+    <path d="M108 56 Q93 52 79 47 Q94 48 109 53 Z" fill="url(#rooibos-needle-red)"/>
+    <path d="M107 54 Q96 40 88 28 Q100 38 110 52 Z" fill="url(#rooibos-needle-olive)"/>
+    <path d="M97 36 Q84 32 73 26 Q86 28 99 33 Z" fill="url(#rooibos-needle-mix)"/>
+    <path d="M97 35 Q96 24 98 18 Q100 26 100 35 Z" fill="url(#rooibos-needle-red)"/>
+
+    <!-- Crown upper main stem tufts -->
+    <path d="M128 58 Q119 42 115 28 Q124 41 131 55 Z" fill="url(#rooibos-needle-mix)"/>
+    <path d="M130 57 Q145 50 158 43 Q146 54 131 60 Z" fill="url(#rooibos-needle-red)"/>
+    <path d="M138 42 Q132 29 131 21 Q138 30 141 40 Z" fill="url(#rooibos-needle-olive)"/>
+    <path d="M140 41 Q148 31 157 24 Q150 35 142 43 Z" fill="url(#rooibos-needle-red)"/>
+    <path d="M141 43 Q154 40 165 37 Q154 44 141 46 Z" fill="url(#rooibos-needle-mix)"/>
+  </g>
+
+  <!-- Subtle warm amber highlights on hero needles -->
+  <g stroke="#FFFDF7" stroke-width="0.95" opacity="0.45" stroke-linecap="round" fill="none">
+    <path d="M68 106 Q54 96 46 89"/>
+    <path d="M145 84 Q158 80 168 76"/>
+    <path d="M132 56 Q144 51 153 46"/>
+    <path d="M61 82 Q51 72 42 63"/>
+  </g>
+
+  <!-- Tiny golden rooibos flower buds (characteristic yellow pea-like Aspalathus buds) -->
+  <g stroke="#3D2E24" stroke-width="1.65" stroke-linejoin="round">
+    <!-- Bud 1 -->
+    <g transform="translate(80, 96) rotate(-25)">
+      <ellipse cx="0" cy="0" rx="4.2" ry="5.5" fill="url(#rooibos-bud)"/>
+      <path d="M-2 -2 Q0 -4 2 -1" fill="none" stroke="#FFFDF7" stroke-width="1" opacity="0.65" stroke-linecap="round"/>
+    </g>
+    <!-- Bud 2 -->
+    <g transform="translate(128, 74) rotate(22)">
+      <ellipse cx="0" cy="0" rx="4" ry="5.2" fill="url(#rooibos-bud)"/>
+      <path d="M-1.8 -2 Q0 -3.8 1.8 -1" fill="none" stroke="#FFFDF7" stroke-width="1" opacity="0.65" stroke-linecap="round"/>
+    </g>
+    <!-- Bud 3 -->
+    <g transform="translate(116, 44) rotate(-15)">
+      <ellipse cx="0" cy="0" rx="3.6" ry="4.8" fill="url(#rooibos-bud)"/>
+      <circle cx="-1" cy="-1.5" r="1" fill="#FFFDF7" opacity="0.65" stroke="none"/>
+    </g>
+    <!-- Bud 4 -->
+    <g transform="translate(148, 66) rotate(35)">
+      <ellipse cx="0" cy="0" rx="3.8" ry="5" fill="url(#rooibos-bud)"/>
+      <circle cx="-1" cy="-1.5" r="1" fill="#FFFDF7" opacity="0.65" stroke="none"/>
+    </g>
+    <!-- Bud 5 -->
+    <g transform="translate(65, 58) rotate(-35)">
+      <ellipse cx="0" cy="0" rx="3.4" ry="4.5" fill="url(#rooibos-bud)"/>
+    </g>
+  </g>
+</svg>

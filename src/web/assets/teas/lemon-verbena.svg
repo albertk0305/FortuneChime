@@ -1,0 +1,141 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+  <title>레몬버베나 (Lemon Verbena)</title>
+  <defs>
+    <linearGradient id="lemon-verbena-stem" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#6F7E48"/>
+      <stop offset="60%" stop-color="#92AE56"/>
+      <stop offset="100%" stop-color="#B0CA6A"/>
+    </linearGradient>
+    <linearGradient id="lemon-verbena-lime" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#C8E176"/>
+      <stop offset="50%" stop-color="#97C356"/>
+      <stop offset="100%" stop-color="#64943A"/>
+    </linearGradient>
+    <linearGradient id="lemon-verbena-fresh" x1="15%" y1="0%" x2="85%" y2="100%">
+      <stop offset="0%" stop-color="#D4EA85"/>
+      <stop offset="55%" stop-color="#A6CE5E"/>
+      <stop offset="100%" stop-color="#72A140"/>
+    </linearGradient>
+    <linearGradient id="lemon-verbena-shade" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#9AC158"/>
+      <stop offset="100%" stop-color="#538133"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Slender slightly arching stem -->
+  <path d="M96 177 C97 148 99 114 102 82 C104 62 106 46 108 36"
+        fill="none" stroke="#3D2E24" stroke-width="5.2" stroke-linecap="round"/>
+  <path d="M96 177 C97 148 99 114 102 82 C104 62 106 46 108 36"
+        fill="none" stroke="url(#lemon-verbena-stem)" stroke-width="2.5" stroke-linecap="round"/>
+
+  <!-- LOWER WHORL OF THREE LONG NARROW LANCEOLATE LEAVES -->
+  <!-- Lower-back-center downward/forward third leaf of whorl -->
+  <g>
+    <path d="M98 136 C92 145 86 158 84 170 C92 162 100 151 102 137 Z"
+          fill="url(#lemon-verbena-shade)" stroke="#3D2E24" stroke-width="2.1" stroke-linejoin="round"/>
+    <path d="M98 138 Q92 152 86 167" fill="none" stroke="#3D2E24" stroke-width="1.1" opacity="0.55" stroke-linecap="round"/>
+  </g>
+  <!-- Lower-left long narrow pointed leaf -->
+  <g>
+    <path d="M97 136 C77 129 51 128 24 136 C46 149 74 150 97 138 Z"
+          fill="url(#lemon-verbena-lime)" stroke="#3D2E24" stroke-width="2.5" stroke-linejoin="round"/>
+    <path d="M96 137 C74 136 48 135 26 136 C47 148 74 149 96 138 Z"
+          fill="#375C22" opacity="0.18"/>
+    <g stroke="#3D2E24" stroke-width="1.25" opacity="0.58" stroke-linecap="round" fill="none">
+      <path d="M95 137 Q62 135 27 136"/>
+      <path d="M78 136 Q68 132 59 131"/>
+      <path d="M62 136 Q52 132 43 133"/>
+      <path d="M77 137 Q67 142 58 143"/>
+      <path d="M60 137 Q51 141 42 141"/>
+    </g>
+    <path d="M84 134 Q63 131 40 134" fill="none" stroke="#FFFDF7" stroke-width="1.2" opacity="0.45" stroke-linecap="round"/>
+  </g>
+  <!-- Lower-right long narrow pointed leaf -->
+  <g>
+    <path d="M100 135 C121 127 148 126 175 134 C153 147 124 149 100 138 Z"
+          fill="url(#lemon-verbena-fresh)" stroke="#3D2E24" stroke-width="2.5" stroke-linejoin="round"/>
+    <path d="M101 136 C124 135 151 134 173 134 C152 146 124 148 101 137 Z"
+          fill="#375C22" opacity="0.16"/>
+    <g stroke="#3D2E24" stroke-width="1.25" opacity="0.58" stroke-linecap="round" fill="none">
+      <path d="M102 136 Q137 134 172 134"/>
+      <path d="M120 135 Q130 131 139 130"/>
+      <path d="M137 135 Q147 131 156 131"/>
+      <path d="M121 136 Q131 141 140 142"/>
+      <path d="M138 136 Q148 140 157 140"/>
+    </g>
+    <path d="M114 133 Q136 130 159 132" fill="none" stroke="#FFFDF7" stroke-width="1.2" opacity="0.45" stroke-linecap="round"/>
+  </g>
+
+  <!-- MIDDLE WHORL OF THREE LONG NARROW LANCEOLATE LEAVES -->
+  <!-- Middle-left sweeping leaf -->
+  <g>
+    <path d="M100 94 C80 81 52 74 23 76 C41 96 71 105 100 97 Z"
+          fill="url(#lemon-verbena-fresh)" stroke="#3D2E24" stroke-width="2.5" stroke-linejoin="round"/>
+    <path d="M99 95 C76 89 49 82 25 77 C42 95 71 104 99 96 Z"
+          fill="#375C22" opacity="0.16"/>
+    <g stroke="#3D2E24" stroke-width="1.25" opacity="0.58" stroke-linecap="round" fill="none">
+      <path d="M98 95 Q62 86 26 77"/>
+      <path d="M81 90 Q72 83 62 79"/>
+      <path d="M64 86 Q55 80 45 77"/>
+      <path d="M79 91 Q68 95 58 95"/>
+      <path d="M62 87 Q52 90 43 89"/>
+    </g>
+    <path d="M85 88 Q62 81 40 78" fill="none" stroke="#FFFDF7" stroke-width="1.25" opacity="0.48" stroke-linecap="round"/>
+  </g>
+  <!-- Middle-right sweeping leaf -->
+  <g>
+    <path d="M103 93 C124 79 151 71 177 73 C160 93 132 103 103 96 Z"
+          fill="url(#lemon-verbena-lime)" stroke="#3D2E24" stroke-width="2.5" stroke-linejoin="round"/>
+    <path d="M104 94 C127 88 153 80 175 74 C159 92 132 102 104 95 Z"
+          fill="#375C22" opacity="0.18"/>
+    <g stroke="#3D2E24" stroke-width="1.25" opacity="0.58" stroke-linecap="round" fill="none">
+      <path d="M105 94 Q140 84 174 74"/>
+      <path d="M122 89 Q132 82 141 78"/>
+      <path d="M139 84 Q148 78 157 75"/>
+      <path d="M124 90 Q135 94 145 93"/>
+      <path d="M141 85 Q151 88 159 87"/>
+    </g>
+    <path d="M117 87 Q139 79 161 76" fill="none" stroke="#FFFDF7" stroke-width="1.25" opacity="0.45" stroke-linecap="round"/>
+  </g>
+  <!-- Middle-center forward-draping third leaf of whorl -->
+  <g>
+    <path d="M101 94 C95 107 95 123 101 136 C108 123 108 107 103 94 Z"
+          fill="url(#lemon-verbena-fresh)" stroke="#3D2E24" stroke-width="2.3" stroke-linejoin="round"/>
+    <path d="M102 96 Q101 115 101 133" fill="none" stroke="#3D2E24" stroke-width="1.15" opacity="0.55" stroke-linecap="round"/>
+    <path d="M100 104 Q99 113 100 122" fill="none" stroke="#FFFDF7" stroke-width="1.1" opacity="0.5" stroke-linecap="round"/>
+  </g>
+
+  <!-- UPPER WHORL OF THREE LONG POINTED LEAVES -->
+  <!-- Upper-left graceful leaf -->
+  <g>
+    <path d="M104 59 C87 47 64 38 41 37 C54 55 77 65 103 61 Z"
+          fill="url(#lemon-verbena-lime)" stroke="#3D2E24" stroke-width="2.4" stroke-linejoin="round"/>
+    <path d="M102 60 Q72 49 44 39" fill="none" stroke="#3D2E24" stroke-width="1.2" opacity="0.58" stroke-linecap="round"/>
+    <path d="M84 53 Q74 47 65 44" fill="none" stroke="#3D2E24" stroke-width="1" opacity="0.48" stroke-linecap="round"/>
+    <path d="M82 54 Q73 56 64 55" fill="none" stroke="#3D2E24" stroke-width="1" opacity="0.48" stroke-linecap="round"/>
+    <path d="M88 51 Q71 44 55 41" fill="none" stroke="#FFFDF7" stroke-width="1.2" opacity="0.48" stroke-linecap="round"/>
+  </g>
+  <!-- Upper-right graceful leaf -->
+  <g>
+    <path d="M107 58 C124 46 146 37 167 37 C154 55 132 65 107 61 Z"
+          fill="url(#lemon-verbena-fresh)" stroke="#3D2E24" stroke-width="2.4" stroke-linejoin="round"/>
+    <path d="M109 59 Q138 48 164 39" fill="none" stroke="#3D2E24" stroke-width="1.2" opacity="0.58" stroke-linecap="round"/>
+    <path d="M126 53 Q136 47 145 44" fill="none" stroke="#3D2E24" stroke-width="1" opacity="0.48" stroke-linecap="round"/>
+    <path d="M128 54 Q137 56 146 54" fill="none" stroke="#3D2E24" stroke-width="1" opacity="0.48" stroke-linecap="round"/>
+    <path d="M121 51 Q138 44 154 41" fill="none" stroke="#FFFDF7" stroke-width="1.2" opacity="0.48" stroke-linecap="round"/>
+  </g>
+  <!-- Apex slender central shoot whorl -->
+  <g>
+    <path d="M105 58 C100 45 101 31 108 22 C114 32 113 46 107 58 Z"
+          fill="url(#lemon-verbena-fresh)" stroke="#3D2E24" stroke-width="2.3" stroke-linejoin="round"/>
+    <path d="M106 56 Q106 40 108 25" fill="none" stroke="#3D2E24" stroke-width="1.15" opacity="0.55" stroke-linecap="round"/>
+    <path d="M105 44 Q105 36 107 29" fill="none" stroke="#FFFDF7" stroke-width="1.1" opacity="0.55" stroke-linecap="round"/>
+  </g>
+
+  <!-- Subtle node rings where whorls meet stem -->
+  <g stroke="#3D2E24" stroke-width="1.5" stroke-linecap="round" opacity="0.55">
+    <path d="M96 137 L102 137"/>
+    <path d="M99 95 L105 95"/>
+    <path d="M103 60 L108 60"/>
+  </g>
+</svg>

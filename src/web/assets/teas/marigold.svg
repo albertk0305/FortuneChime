@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+  <title>메리골드 (Marigold)</title>
+  <defs>
+    <radialGradient id="marigold-outer" cx="48%" cy="42%" r="60%">
+      <stop offset="0%" stop-color="#F7A928"/>
+      <stop offset="55%" stop-color="#E4771E"/>
+      <stop offset="100%" stop-color="#B84B14"/>
+    </radialGradient>
+    <radialGradient id="marigold-mid" cx="45%" cy="38%" r="60%">
+      <stop offset="0%" stop-color="#FBC744"/>
+      <stop offset="55%" stop-color="#EC8F22"/>
+      <stop offset="100%" stop-color="#C85D16"/>
+    </radialGradient>
+    <radialGradient id="marigold-inner" cx="45%" cy="40%" r="58%">
+      <stop offset="0%" stop-color="#FCE072"/>
+      <stop offset="60%" stop-color="#F4AD2D"/>
+      <stop offset="100%" stop-color="#D46E18"/>
+    </radialGradient>
+    <linearGradient id="marigold-leaf" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#84A662"/>
+      <stop offset="55%" stop-color="#587D41"/>
+      <stop offset="100%" stop-color="#3C5A2C"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Subtle ground shadow -->
+  <ellipse cx="100" cy="174" rx="44" ry="6.5" fill="#3D2E24" opacity="0.07"/>
+
+  <!-- Sturdy stem & feathery pinnate marigold foliage -->
+  <g stroke="#3D2E24" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M100 120 C99 138 97 156 94 174" fill="none" stroke="#5E8345" stroke-width="6"/>
+    <path d="M100 120 C99 138 97 156 94 174" fill="none" stroke="#3D2E24" stroke-width="2.5"/>
+
+    <!-- Left feathery pinnate marigold leaf -->
+    <path d="M97 148 C76 144 54 139 32 130" fill="none" stroke="#5A7E42" stroke-width="2.6"/>
+    <path d="M84 145 C78 134 71 125 63 120 C67 131 73 139 81 146 Z" fill="url(#marigold-leaf)" stroke-width="2.1"/>
+    <path d="M68 141 C62 130 54 122 45 117 C50 127 56 135 65 141 Z" fill="url(#marigold-leaf)" stroke-width="2.1"/>
+    <path d="M51 136 C45 127 37 121 29 119 C35 127 42 133 49 136 Z" fill="url(#marigold-leaf)" stroke-width="2"/>
+    <path d="M78 146 C70 154 61 160 51 162 C59 152 66 147 75 145 Z" fill="url(#marigold-leaf)" stroke-width="2.1"/>
+    <path d="M62 142 C53 149 44 154 34 155 C42 147 50 142 59 141 Z" fill="url(#marigold-leaf)" stroke-width="2"/>
+    <path d="M38 132 C31 132 25 130 22 127 C27 125 33 126 39 131 Z" fill="url(#marigold-leaf)" stroke-width="2"/>
+
+    <!-- Right feathery pinnate marigold leaf -->
+    <path d="M99 144 C121 141 144 138 166 131" fill="none" stroke="#5A7E42" stroke-width="2.6"/>
+    <path d="M114 142 C121 132 130 124 139 120 C134 130 127 137 117 142 Z" fill="url(#marigold-leaf)" stroke-width="2.1"/>
+    <path d="M132 139 C139 129 148 122 157 118 C151 128 144 135 135 139 Z" fill="url(#marigold-leaf)" stroke-width="2.1"/>
+    <path d="M148 135 C155 127 163 122 172 120 C166 128 159 133 151 136 Z" fill="url(#marigold-leaf)" stroke-width="2"/>
+    <path d="M120 143 C128 151 137 157 148 160 C140 150 132 144 123 142 Z" fill="url(#marigold-leaf)" stroke-width="2.1"/>
+    <path d="M138 140 C146 147 156 152 166 153 C158 145 150 140 141 139 Z" fill="url(#marigold-leaf)" stroke-width="2"/>
+
+    <!-- Ribbed green involucre cup beneath pom-pom head -->
+    <path d="M82 118 C85 130 92 134 100 134 C108 134 115 130 118 118 Z" fill="url(#marigold-leaf)" stroke-width="2.4"/>
+    <path d="M93 120 L94 132 M100 120 L100 133 M107 120 L106 132" stroke="#3D2E24" stroke-width="1.15" opacity="0.55"/>
+  </g>
+
+  <!-- Lush Multi-Layered Ruffled Pom-Pom Marigold Head (Tagetes) -->
+  <g transform="translate(100, 79)" stroke="#3D2E24" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Outer ruffled skirt of dense rounded-frilled petals -->
+    <path d="M0 -50 C7 -54 15 -51 18 -44 C26 -47 34 -42 35 -34 C43 -34 49 -27 47 -19 C54 -16 57 -7 52 0 C57 8 53 17 45 20 C48 28 42 36 33 36 C33 44 25 49 17 46 C14 53 5 55 -1 50 C-8 55 -17 52 -19 44 C-27 48 -35 42 -35 34 C-44 35 -50 27 -47 19 C-54 16 -57 7 -51 0 C-56 -8 -52 -17 -44 -20 C-47 -28 -41 -36 -33 -35 C-32 -44 -24 -48 -16 -45 C-13 -52 -5 -54 0 -50 Z" fill="url(#marigold-outer)" stroke-width="2.7"/>
+
+    <!-- Ruffled fold creases on outer ring -->
+    <g stroke="#8A320B" stroke-width="1.3" opacity="0.55" fill="none">
+      <path d="M-16 -43 C-12 -34 -9 -28 -7 -22 M17 -42 C13 -33 10 -27 8 -21"/>
+      <path d="M35 -31 C27 -24 22 -19 17 -15 M46 -17 C36 -13 29 -10 22 -8"/>
+      <path d="M44 19 C35 15 28 12 22 10 M32 35 C25 27 20 22 15 17"/>
+      <path d="M-18 43 C-14 34 -10 27 -8 21 M-34 33 C-26 26 -21 21 -16 16"/>
+      <path d="M-45 17 C-36 13 -29 10 -22 8 M-43 -18 C-35 -14 -28 -11 -21 -9"/>
+    </g>
+
+    <!-- Second dense ruffled layer (brighter marigold-orange) -->
+    <path d="M0 -39 C6 -43 13 -39 15 -33 C22 -36 29 -31 29 -24 C36 -24 41 -17 38 -10 C44 -6 45 2 39 7 C43 14 38 22 31 22 C31 30 24 35 17 32 C14 39 5 41 -1 36 C-8 40 -16 37 -18 30 C-25 33 -32 28 -32 21 C-39 21 -43 14 -39 7 C-44 2 -43 -7 -37 -11 C-40 -18 -35 -25 -28 -25 C-27 -32 -20 -36 -13 -33 C-10 -40 -4 -42 0 -39 Z" fill="url(#marigold-mid)" stroke-width="2.4"/>
+
+    <!-- Warm cream specular glints on ruffled petal tops -->
+    <path d="M-12 -36 C-6 -40 2 -40 9 -36 M24 -27 C30 -23 34 -17 35 -10 M-32 -21 C-35 -15 -36 -8 -34 -1" fill="none" stroke="#FFFDF7" stroke-width="1.5" opacity="0.48"/>
+
+    <!-- Third raised dome ruffled layer (marigold gold) -->
+    <path d="M0 -26 C5 -30 12 -27 13 -21 C19 -23 25 -18 23 -12 C29 -10 31 -3 27 2 C31 8 27 15 21 16 C21 23 14 27 8 24 C4 29 -4 29 -9 24 C-15 27 -22 22 -21 15 C-28 15 -31 8 -27 2 C-31 -4 -28 -11 -22 -13 C-24 -19 -18 -24 -12 -22 C-10 -28 -4 -29 0 -26 Z" fill="url(#marigold-inner)" stroke-width="2.2"/>
+
+    <!-- Tightly crimped inner pom-pom crown -->
+    <path d="M0 -15 C4 -18 10 -15 10 -10 C15 -11 18 -6 15 -1 C19 3 16 10 11 10 C10 15 4 17 -1 14 C-6 17 -12 14 -12 9 C-17 9 -19 3 -15 -2 C-18 -7 -14 -12 -9 -11 C-8 -16 -3 -17 0 -15 Z" fill="#F9C94A" stroke-width="2"/>
+    <path d="M-7 -4 C-4 -9 4 -9 7 -4 C9 1 6 7 0 8 C-6 7 -9 2 -7 -4 Z" fill="#E6811C" stroke-width="1.8"/>
+    <path d="M-4 -1 C-1 -4 2 -4 4 -1 C4 2 1 4 -2 3" fill="none" stroke="#3D2E24" stroke-width="1.6"/>
+    <!-- Highlight on dome top -->
+    <path d="M-8 -19 C-3 -22 3 -22 8 -19" fill="none" stroke="#FFFDF7" stroke-width="1.4" opacity="0.55"/>
+  </g>
+</svg>

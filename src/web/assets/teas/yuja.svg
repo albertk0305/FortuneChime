@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+  <title>유자 (Yuja / Yuzu Citrus)</title>
+  <defs>
+    <radialGradient id="yuja-skin" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#FBE071"/>
+      <stop offset="55%" stop-color="#EBB938"/>
+      <stop offset="100%" stop-color="#C98D1F"/>
+    </radialGradient>
+    <radialGradient id="yuja-pulp" cx="50%" cy="50%" r="55%">
+      <stop offset="0%" stop-color="#FFF2A6"/>
+      <stop offset="70%" stop-color="#F6D55B"/>
+      <stop offset="100%" stop-color="#E4B839"/>
+    </radialGradient>
+    <linearGradient id="yuja-leaf" x1="15%" y1="10%" x2="85%" y2="90%">
+      <stop offset="0%" stop-color="#96B463"/>
+      <stop offset="55%" stop-color="#65883F"/>
+      <stop offset="100%" stop-color="#48662B"/>
+    </linearGradient>
+    <radialGradient id="yuja-pith" cx="50%" cy="50%" r="55%">
+      <stop offset="0%" stop-color="#FFFBF0"/>
+      <stop offset="100%" stop-color="#F3E5C2"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Soft ground shadow -->
+  <ellipse cx="102" cy="163" rx="64" ry="11" fill="#3D2E24" opacity="0.08"/>
+
+  <!-- Glossy citrus leaf behind whole yuja -->
+  <g>
+    <path d="M 86 58 C 72 34, 42 28, 28 42 C 36 62, 62 72, 86 58 Z" fill="url(#yuja-leaf)" stroke="#3D2E24" stroke-width="2.5" stroke-linejoin="round"/>
+    <path d="M 84 57 C 66 49, 49 45, 34 43" fill="none" stroke="#3D2E24" stroke-width="1.3" stroke-linecap="round" opacity="0.6"/>
+    <path d="M 68 51 C 64 43, 57 38, 52 36 M 55 47 C 52 41, 47 38, 43 37 M 64 52 C 58 56, 51 58, 46 58" fill="none" stroke="#3D2E24" stroke-width="1.1" stroke-linecap="round" opacity="0.45"/>
+    <path d="M 68 39 C 56 36, 46 37, 38 41" fill="none" stroke="#FFFDF7" stroke-width="1.5" stroke-linecap="round" opacity="0.38"/>
+  </g>
+
+  <!-- Short woody stem and calyx -->
+  <path d="M 87 58 C 88 48, 94 40, 100 37" fill="none" stroke="#3D2E24" stroke-width="3.2" stroke-linecap="round"/>
+
+  <!-- Whole bumpy golden yuja fruit -->
+  <g>
+    <path d="M 87 58 C 110 56, 131 70, 134 94 C 137 118, 121 144, 94 148 C 66 151, 42 135, 39 109 C 36 82, 56 61, 87 58 Z" fill="url(#yuja-skin)" stroke="#3D2E24" stroke-width="2.6" stroke-linejoin="round"/>
+    <!-- Subtle underside shadow -->
+    <path d="M 48 124 C 58 140, 81 146, 102 142 C 118 138, 129 124, 131 110 C 122 128, 102 138, 79 137 C 65 136, 55 131, 48 124 Z" fill="#9C6512" opacity="0.22"/>
+    <!-- Characteristic yuja bumpy citrus pores & texture dimples -->
+    <g fill="#A86E18" opacity="0.45">
+      <circle cx="56" cy="92" r="1.6"/>
+      <circle cx="65" cy="82" r="1.4"/>
+      <circle cx="52" cy="108" r="1.5"/>
+      <circle cx="66" cy="117" r="1.6"/>
+      <circle cx="77" cy="95" r="1.3"/>
+      <circle cx="96" cy="77" r="1.5"/>
+      <circle cx="111" cy="83" r="1.5"/>
+      <circle cx="102" cy="93" r="1.3"/>
+      <circle cx="61" cy="130" r="1.5"/>
+      <circle cx="79" cy="132" r="1.4"/>
+    </g>
+    <g fill="#FFFDF7" opacity="0.55">
+      <ellipse cx="64" cy="76" rx="9" ry="5" transform="rotate(-28 64 76)"/>
+      <circle cx="53" cy="86" r="2.2"/>
+    </g>
+    <!-- Green star calyx button -->
+    <path d="M 81 60 L 86 56 L 93 58 L 90 63 L 84 64 Z" fill="#6E8E43" stroke="#3D2E24" stroke-width="1.6" stroke-linejoin="round"/>
+  </g>
+
+  <!-- Juicy cut yuja half (foreground right) -->
+  <g transform="translate(128, 122) rotate(14)">
+    <!-- Outer bumpy yellow rind -->
+    <circle cx="0" cy="0" r="41" fill="url(#yuja-skin)" stroke="#3D2E24" stroke-width="2.6"/>
+    <!-- Creamy thick citrus pith -->
+    <circle cx="0" cy="0" r="34.5" fill="url(#yuja-pith)" stroke="#3D2E24" stroke-width="1.2" opacity="0.9"/>
+    <!-- Inner juicy segments (8 wedges) -->
+    <g fill="url(#yuja-pulp)" stroke="#FFFBF0" stroke-width="2.1" stroke-linejoin="round">
+      <path d="M 0 -2 L -11 -29 A 30 30 0 0 1 11 -29 Z"/>
+      <path d="M 2 -2 L 13 -28 A 30 30 0 0 1 28 -13 Z"/>
+      <path d="M 2 0 L 29 -11 A 30 30 0 0 1 29 11 Z"/>
+      <path d="M 2 2 L 28 13 A 30 30 0 0 1 13 28 Z"/>
+      <path d="M 0 2 L 11 29 A 30 30 0 0 1 -11 29 Z"/>
+      <path d="M -2 2 L -13 28 A 30 30 0 0 1 -28 13 Z"/>
+      <path d="M -2 0 L -29 11 A 30 30 0 0 1 -29 -11 Z"/>
+      <path d="M -2 -2 L -28 -13 A 30 30 0 0 1 -13 -28 Z"/>
+    </g>
+    <!-- Delicate segment outline accents -->
+    <circle cx="0" cy="0" r="30" fill="none" stroke="#C79221" stroke-width="1.1" opacity="0.5"/>
+    <!-- Central pith core -->
+    <circle cx="0" cy="0" r="4.5" fill="#FFFBF0"/>
+    <!-- Plump yuja seeds (distinctive feature of yuja!) -->
+    <g fill="#F4E3B8" stroke="#3D2E24" stroke-width="1.4">
+      <ellipse cx="-6" cy="-10" rx="2.7" ry="4.4" transform="rotate(-25 -6 -10)"/>
+      <ellipse cx="9" cy="-6" rx="2.6" ry="4.2" transform="rotate(50 9 -6)"/>
+      <ellipse cx="7" cy="9" rx="2.7" ry="4.3" transform="rotate(135 7 9)"/>
+      <ellipse cx="-9" cy="7" rx="2.6" ry="4.2" transform="rotate(-125 -9 7)"/>
+    </g>
+    <!-- Wet juicy glints on segments -->
+    <g stroke="#FFFDF7" stroke-width="1.5" stroke-linecap="round" opacity="0.65">
+      <path d="M -4 -22 A 22 22 0 0 1 5 -22"/>
+      <path d="M 18 -14 A 22 22 0 0 1 22 -5"/>
+      <path d="M -22 4 A 22 22 0 0 1 -18 -6"/>
+    </g>
+  </g>
+</svg>

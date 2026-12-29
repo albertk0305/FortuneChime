@@ -1,0 +1,160 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+  <title>아카시아꽃 (Acacia Flower)</title>
+  <defs>
+    <radialGradient id="acacia-flower-petal" cx="45%" cy="35%" r="70%">
+      <stop offset="0%" stop-color="#FFFDF9"/>
+      <stop offset="65%" stop-color="#FBF5E4"/>
+      <stop offset="100%" stop-color="#E9DEC1"/>
+    </radialGradient>
+    <radialGradient id="acacia-flower-throat" cx="50%" cy="50%" r="55%">
+      <stop offset="0%" stop-color="#F1D56B"/>
+      <stop offset="100%" stop-color="#FAF0C3"/>
+    </radialGradient>
+    <linearGradient id="acacia-flower-leaf" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#96B873"/>
+      <stop offset="55%" stop-color="#6B924F"/>
+      <stop offset="100%" stop-color="#4A6D36"/>
+    </linearGradient>
+    <linearGradient id="acacia-flower-twig" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#8A6952"/>
+      <stop offset="100%" stop-color="#5C4131"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Upper woody branch & compound pinnate acacia leaf stem -->
+  <g stroke="#3D2E24" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <!-- Arching upper twig -->
+    <path d="M26 42 C58 34 94 34 128 46 C144 52 158 60 172 72" stroke="url(#acacia-flower-twig)" stroke-width="5.6"/>
+    <path d="M26 42 C58 34 94 34 128 46 C144 52 158 60 172 72" stroke="#3D2E24" stroke-width="2.4"/>
+
+    <!-- Compound leaf rachis sweeping gracefully upper-right -->
+    <path d="M98 38 C124 38 148 44 170 58" stroke="#6B8E4E" stroke-width="2.8"/>
+    <path d="M98 38 C124 38 148 44 170 58" stroke="#3D2E24" stroke-width="1.9"/>
+
+    <!-- Drooping raceme axis hanging down from branch -->
+    <path d="M84 37 C86 68 88 106 86 144 C85 156 83 166 80 174" stroke="#759457" stroke-width="2.8"/>
+    <path d="M84 37 C86 68 88 106 86 144 C85 156 83 166 80 174" stroke="#3D2E24" stroke-width="1.9"/>
+  </g>
+
+  <!-- Paired smooth oval green Robinia / Acacia leaflets along branch -->
+  <g stroke="#3D2E24" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Pair 1 (left of raceme) -->
+    <ellipse cx="47" cy="27" rx="14" ry="8.2" transform="rotate(-24 47 27)" fill="url(#acacia-flower-leaf)" stroke-width="2.3"/>
+    <ellipse cx="52" cy="54" rx="14.5" ry="8.5" transform="rotate(24 52 54)" fill="url(#acacia-flower-leaf)" stroke-width="2.3"/>
+
+    <!-- Pair 2 (upper-right pinnate leaflets) -->
+    <ellipse cx="122" cy="28" rx="13.5" ry="8" transform="rotate(-14 122 28)" fill="url(#acacia-flower-leaf)" stroke-width="2.3"/>
+    <ellipse cx="126" cy="56" rx="14" ry="8.2" transform="rotate(26 126 56)" fill="url(#acacia-flower-leaf)" stroke-width="2.3"/>
+
+    <!-- Pair 3 (far-right pinnate leaflets) -->
+    <ellipse cx="151" cy="36" rx="13.5" ry="8" transform="rotate(-4 151 36)" fill="url(#acacia-flower-leaf)" stroke-width="2.3"/>
+    <ellipse cx="147" cy="70" rx="13.5" ry="8" transform="rotate(34 147 70)" fill="url(#acacia-flower-leaf)" stroke-width="2.3"/>
+
+    <!-- Terminal oval leaflet -->
+    <ellipse cx="169" cy="58" rx="11.5" ry="7.2" transform="rotate(26 169 58)" fill="url(#acacia-flower-leaf)" stroke-width="2.2"/>
+
+    <!-- Delicate midrib veins on leaflets -->
+    <g stroke="#3D2E24" stroke-width="1.1" opacity="0.52" fill="none">
+      <line x1="38" y1="31" x2="55" y2="23"/>
+      <line x1="42" y1="50" x2="61" y2="58"/>
+      <line x1="112" y1="30" x2="131" y2="26"/>
+      <line x1="116" y1="51" x2="135" y2="60"/>
+      <line x1="141" y1="36" x2="160" y2="36"/>
+      <line x1="138" y1="64" x2="156" y2="75"/>
+    </g>
+  </g>
+
+  <!-- Graceful Cascading Drooping Raceme of Creamy-White Pea-like Acacia Blossoms (아카시아꽃 송이) -->
+  <g stroke="#3D2E24" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Top tier (widest fullest blossoms) -->
+    <!-- Blossom 1 (top-left) -->
+    <g transform="translate(65, 65) rotate(-18)">
+      <path d="M8 -8 C11 -5 11 1 8 4 L2 -2 Z" fill="#7D9B5D" stroke-width="1.9"/>
+      <path d="M4 -5 C-7 -15 -22 -12 -24 0 C-25 11 -13 17 -1 12 C5 10 8 4 4 -5 Z" fill="url(#acacia-flower-petal)" stroke-width="2.3"/>
+      <path d="M1 1 C-8 2 -16 7 -15 14 C-8 17 2 14 5 7 Z" fill="#F4ECDA" stroke-width="2.1"/>
+      <ellipse cx="-6" cy="0" rx="5.5" ry="3.5" fill="url(#acacia-flower-throat)" stroke="none"/>
+    </g>
+
+    <!-- Blossom 2 (top-right) -->
+    <g transform="translate(106, 68) rotate(18)">
+      <path d="M-8 -8 C-11 -5 -11 1 -8 4 L-2 -2 Z" fill="#7D9B5D" stroke-width="1.9"/>
+      <path d="M-4 -5 C7 -15 22 -12 24 0 C25 11 13 17 1 12 C-5 10 -8 4 -4 -5 Z" fill="url(#acacia-flower-petal)" stroke-width="2.3"/>
+      <path d="M-1 1 C8 2 16 7 15 14 C8 17 -2 14 -5 7 Z" fill="#F4ECDA" stroke-width="2.1"/>
+      <ellipse cx="6" cy="0" rx="5.5" ry="3.5" fill="url(#acacia-flower-throat)" stroke="none"/>
+    </g>
+
+    <!-- Blossom 3 (top-center overlapping front) -->
+    <g transform="translate(86, 62)">
+      <path d="M-5 -11 C-2 -14 2 -14 5 -11 L0 -4 Z" fill="#7D9B5D" stroke-width="1.9"/>
+      <path d="M0 -8 C-14 -12 -22 1 -15 13 C-9 21 9 21 15 13 C22 1 14 -12 0 -8 Z" fill="url(#acacia-flower-petal)" stroke-width="2.4"/>
+      <path d="M-7 4 C-9 13 -4 20 0 21 C4 20 9 13 7 4 C3 6 -3 6 -7 4 Z" fill="#F3EBD8" stroke-width="2.1"/>
+      <ellipse cx="0" cy="2" rx="6" ry="4" fill="url(#acacia-flower-throat)" stroke="none"/>
+    </g>
+
+    <!-- Second tier (lush mid-cluster) -->
+    <!-- Blossom 4 (mid-left) -->
+    <g transform="translate(62, 92) rotate(-22)">
+      <path d="M7 -7 C10 -4 10 1 7 4 L1 -1 Z" fill="#7D9B5D" stroke-width="1.8"/>
+      <path d="M4 -4 C-6 -14 -20 -11 -22 0 C-23 10 -12 16 -1 11 C4 9 7 3 4 -4 Z" fill="url(#acacia-flower-petal)" stroke-width="2.3"/>
+      <path d="M1 1 C-7 2 -14 7 -13 13 C-7 16 2 13 5 6 Z" fill="#F4ECDA" stroke-width="2"/>
+      <ellipse cx="-5" cy="0" rx="5" ry="3.2" fill="url(#acacia-flower-throat)" stroke="none"/>
+    </g>
+
+    <!-- Blossom 5 (mid-right) -->
+    <g transform="translate(109, 95) rotate(22)">
+      <path d="M-7 -7 C-10 -4 -10 1 -7 4 L-1 -1 Z" fill="#7D9B5D" stroke-width="1.8"/>
+      <path d="M-4 -4 C6 -14 20 -11 22 0 C23 10 12 16 1 11 C-4 9 -7 3 -4 -4 Z" fill="url(#acacia-flower-petal)" stroke-width="2.3"/>
+      <path d="M-1 1 C7 2 14 7 13 13 C7 16 -2 13 -5 6 Z" fill="#F4ECDA" stroke-width="2"/>
+      <ellipse cx="5" cy="0" rx="5" ry="3.2" fill="url(#acacia-flower-throat)" stroke="none"/>
+    </g>
+
+    <!-- Blossom 6 (mid-center front) -->
+    <g transform="translate(86, 89) rotate(-3)">
+      <path d="M0 -8 C-14 -12 -21 0 -14 12 C-8 20 8 20 14 12 C21 0 14 -12 0 -8 Z" fill="url(#acacia-flower-petal)" stroke-width="2.4"/>
+      <path d="M-7 3 C-8 12 -4 18 0 19 C4 18 8 12 7 3 C3 5 -3 5 -7 3 Z" fill="#F3EBD8" stroke-width="2"/>
+      <ellipse cx="0" cy="1" rx="5.6" ry="3.8" fill="url(#acacia-flower-throat)" stroke="none"/>
+    </g>
+
+    <!-- Third tier (tapering gracefully) -->
+    <!-- Blossom 7 (lower-left) -->
+    <g transform="translate(68, 118) rotate(-20)">
+      <path d="M3 -4 C-6 -12 -18 -9 -20 0 C-20 9 -10 14 0 10 C4 8 6 2 3 -4 Z" fill="url(#acacia-flower-petal)" stroke-width="2.2"/>
+      <path d="M0 1 C-6 2 -12 6 -11 11 C-6 14 2 11 4 6 Z" fill="#F4ECDA" stroke-width="1.9"/>
+      <ellipse cx="-5" cy="0" rx="4.4" ry="2.8" fill="url(#acacia-flower-throat)" stroke="none"/>
+    </g>
+
+    <!-- Blossom 8 (lower-right) -->
+    <g transform="translate(103, 120) rotate(20)">
+      <path d="M-3 -4 C6 -12 18 -9 20 0 C20 9 10 14 0 10 C-4 8 -6 2 -3 -4 Z" fill="url(#acacia-flower-petal)" stroke-width="2.2"/>
+      <path d="M0 1 C6 2 12 6 11 11 C6 14 -2 11 -4 6 Z" fill="#F4ECDA" stroke-width="1.9"/>
+      <ellipse cx="5" cy="0" rx="4.4" ry="2.8" fill="url(#acacia-flower-throat)" stroke="none"/>
+    </g>
+
+    <!-- Blossom 9 (lower-center front) -->
+    <g transform="translate(86, 116) rotate(4)">
+      <path d="M0 -7 C-12 -10 -18 0 -12 10 C-7 17 7 17 12 10 C18 0 12 -10 0 -7 Z" fill="url(#acacia-flower-petal)" stroke-width="2.3"/>
+      <path d="M-6 2 C-7 10 -3 15 0 16 C3 15 7 10 6 2 C2 4 -2 4 -6 2 Z" fill="#F3EBD8" stroke-width="1.9"/>
+      <ellipse cx="0" cy="1" rx="4.8" ry="3.2" fill="url(#acacia-flower-throat)" stroke="none"/>
+    </g>
+
+    <!-- Fourth tier (slender hanging tip & unopened creamy buds) -->
+    <g transform="translate(74, 141) rotate(-14)">
+      <path d="M2 -4 C-5 -10 -14 -7 -15 0 C-15 7 -7 11 0 8 C3 6 4 2 2 -4 Z" fill="url(#acacia-flower-petal)" stroke-width="2.1"/>
+      <ellipse cx="-4" cy="0" rx="3.4" ry="2.2" fill="url(#acacia-flower-throat)" stroke="none"/>
+    </g>
+    <g transform="translate(96, 142) rotate(14)">
+      <path d="M-2 -4 C5 -10 14 -7 15 0 C15 7 7 11 0 8 C-3 6 -4 2 -2 -4 Z" fill="url(#acacia-flower-petal)" stroke-width="2.1"/>
+      <ellipse cx="4" cy="0" rx="3.4" ry="2.2" fill="url(#acacia-flower-throat)" stroke="none"/>
+    </g>
+
+    <!-- Tip hanging buds (delicate raceme apex) -->
+    <g transform="translate(84, 154)">
+      <path d="M-4 -4 C-7 3 -5 10 0 13 C5 10 7 3 4 -4 Z" fill="url(#acacia-flower-petal)" stroke-width="2.1"/>
+      <path d="M-3 -5 C-1 -2 1 -2 3 -5 C2 -8 -2 -8 -3 -5 Z" fill="#7D9B5D" stroke-width="1.7"/>
+    </g>
+    <g transform="translate(79, 166) rotate(8)">
+      <ellipse cx="0" cy="4" rx="4.2" ry="6.2" fill="#F5ECD6" stroke-width="2"/>
+      <path d="M-3 -1 C-1 1 1 1 3 -1 C2 -4 -2 -4 -3 -1 Z" fill="#7D9B5D" stroke-width="1.6"/>
+    </g>
+  </g>
+</svg>

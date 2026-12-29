@@ -1,0 +1,158 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+  <title>감초 (Licorice Root / Gamcho)</title>
+  <defs>
+    <linearGradient id="licorice-bark-1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#A8744A"/>
+      <stop offset="50%" stop-color="#855532"/>
+      <stop offset="100%" stop-color="#5E391F"/>
+    </linearGradient>
+    <linearGradient id="licorice-bark-2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#BC885B"/>
+      <stop offset="52%" stop-color="#96633D"/>
+      <stop offset="100%" stop-color="#6B4226"/>
+    </linearGradient>
+    <radialGradient id="licorice-slice-1" cx="44%" cy="42%" r="58%">
+      <stop offset="0%" stop-color="#FFF2B8"/>
+      <stop offset="52%" stop-color="#F2CC5C"/>
+      <stop offset="88%" stop-color="#D9A334"/>
+      <stop offset="100%" stop-color="#9E692A"/>
+    </radialGradient>
+    <radialGradient id="licorice-slice-2" cx="45%" cy="40%" r="58%">
+      <stop offset="0%" stop-color="#FCE99F"/>
+      <stop offset="55%" stop-color="#E8BD4B"/>
+      <stop offset="90%" stop-color="#CA9229"/>
+      <stop offset="100%" stop-color="#8D5A24"/>
+    </radialGradient>
+    <linearGradient id="licorice-twine" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#E5CCA0"/>
+      <stop offset="55%" stop-color="#C8A670"/>
+      <stop offset="100%" stop-color="#9C7947"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Subtle ground shadow -->
+  <ellipse cx="102" cy="171" rx="60" ry="8.5" fill="#3D2E24" opacity="0.08"/>
+
+  <!-- Back licorice root stick (angled diagonally top-right to bottom-left) -->
+  <g stroke="#3D2E24" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M126,28 C132,26 140,30 143,36 L70,145 C65,148 56,144 53,138 Z"
+          fill="url(#licorice-bark-1)" stroke-width="2.5"/>
+    <!-- Cut yellow tip at top-right -->
+    <ellipse cx="135" cy="32" rx="8.5" ry="4.5" transform="rotate(33 135 32)"
+             fill="url(#licorice-slice-2)" stroke-width="2.0"/>
+    <!-- Bark grain -->
+    <path d="M124,44 L67,130 M131,47 L74,134" fill="none" stroke-width="1.2" opacity="0.45"/>
+  </g>
+
+  <!-- Middle-left licorice root stick -->
+  <g stroke="#3D2E24" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M98,27 C105,26 113,31 115,38 L52,143 C47,146 37,142 35,135 Z"
+          fill="url(#licorice-bark-2)" stroke-width="2.6"/>
+    <!-- Cut golden tip -->
+    <ellipse cx="106" cy="32" rx="9" ry="4.8" transform="rotate(30 106 32)"
+             fill="url(#licorice-slice-1)" stroke-width="2.1"/>
+    <path d="M98,46 L48,129 M104,50 L54,134" fill="none" stroke-width="1.2" opacity="0.45"/>
+    <!-- Subtle warm highlight -->
+    <path d="M94,45 L45,127" fill="none" stroke="#FFFDF7" stroke-width="2.0" opacity="0.28"/>
+  </g>
+
+  <!-- Front-right sturdy licorice root stick -->
+  <g stroke="#3D2E24" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M150,41 C157,41 165,46 167,54 L94,154 C88,158 78,153 76,146 Z"
+          fill="url(#licorice-bark-2)" stroke-width="2.6"/>
+    <!-- Golden oblique end -->
+    <ellipse cx="158" cy="47" rx="9.5" ry="5" transform="rotate(35 158 47)"
+             fill="url(#licorice-slice-1)" stroke-width="2.1"/>
+    <ellipse cx="84" cy="149" rx="9.5" ry="5" transform="rotate(35 84 149)"
+             fill="url(#licorice-slice-2)" stroke-width="2.1"/>
+    <!-- Rustic woody bark ridges -->
+    <path d="M146,57 L90,136 M153,60 L96,140 M141,72 L104,124" fill="none" stroke-width="1.2" opacity="0.48"/>
+    <path d="M144,54 L88,132" fill="none" stroke="#FFFDF7" stroke-width="2.0" opacity="0.28"/>
+  </g>
+
+  <!-- Rustic hemp twine wrapping the licorice bundle cleanly -->
+  <g stroke="#3D2E24" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M67,79 C83,84 103,95 119,112 C121,115 118,119 114,117 C98,101 80,91 64,86 C61,84 63,78 67,79 Z"
+          fill="url(#licorice-twine)" stroke-width="2.2"/>
+    <path d="M61,87 C77,92 97,103 113,120 C115,123 112,127 108,125 C92,109 74,99 58,94 C55,92 57,86 61,87 Z"
+          fill="url(#licorice-twine)" stroke-width="2.2"/>
+    <!-- Knot & gentle hanging twine tails -->
+    <circle cx="94" cy="107" r="4.5" fill="url(#licorice-twine)" stroke-width="2.1"/>
+    <path d="M92,111 C88,119 86,126 83,132" fill="none" stroke-width="2.0"/>
+    <path d="M97,110 C102,117 106,123 108,130" fill="none" stroke-width="2.0"/>
+  </g>
+
+  <!-- Back bright golden-yellow oval licorice slice (감초 절편) -->
+  <g stroke="#3D2E24" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Bark rim edge thickness -->
+    <path d="M122,128 C121,136 127,145 140,149 C154,153 169,149 174,140 L175,134 C170,143 155,147 141,143 C128,139 122,130 123,122 Z"
+          fill="url(#licorice-bark-1)" stroke-width="2.3"/>
+    <!-- Cut golden face -->
+    <ellipse cx="149" cy="130" rx="27" ry="15" transform="rotate(14 149 130)"
+             fill="url(#licorice-slice-2)" stroke-width="2.4"/>
+    <!-- Concentric pith ring & fibrous radial rays -->
+    <ellipse cx="149" cy="130" rx="19" ry="10" transform="rotate(14 149 130)"
+             fill="none" stroke="#9B6720" stroke-width="1.2" opacity="0.55"/>
+    <g stroke="#8F5C1A" stroke-width="1.0" opacity="0.5">
+      <line x1="149" y1="130" x2="171" y2="132"/>
+      <line x1="149" y1="130" x2="165" y2="142"/>
+      <line x1="149" y1="130" x2="147" y2="143"/>
+      <line x1="149" y1="130" x2="130" y2="137"/>
+      <line x1="149" y1="130" x2="127" y2="126"/>
+      <line x1="149" y1="130" x2="140" y2="119"/>
+      <line x1="149" y1="130" x2="159" y2="121"/>
+    </g>
+    <circle cx="149" cy="130" r="2.6" fill="#B57B24" stroke="none" opacity="0.7"/>
+  </g>
+
+  <!-- Hero foreground golden-yellow diagonal licorice slice -->
+  <g stroke="#3D2E24" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Slice thickness with brown bark rim -->
+    <path d="M84,155 C86,164 99,171 116,171 C133,171 146,163 148,154 L148,148 C146,157 133,165 116,165 C99,165 86,158 84,149 Z"
+          fill="url(#licorice-bark-1)" stroke-width="2.4"/>
+    <!-- Bright saffron-golden oval cross-section face -->
+    <ellipse cx="116" cy="148" rx="32" ry="17.5" transform="rotate(-7 116 148)"
+             fill="url(#licorice-slice-1)" stroke-width="2.6"/>
+    <!-- Inner fibrous ring -->
+    <ellipse cx="116" cy="148" rx="22" ry="11.5" transform="rotate(-7 116 148)"
+             fill="none" stroke="#9D681E" stroke-width="1.3" opacity="0.58"/>
+    <!-- Signature radial woody grain rays of licorice cross-section -->
+    <g stroke="#8A5718" stroke-width="1.1" opacity="0.52">
+      <line x1="116" y1="148" x2="144" y2="144"/>
+      <line x1="116" y1="148" x2="139" y2="156"/>
+      <line x1="116" y1="148" x2="124" y2="162"/>
+      <line x1="116" y1="148" x2="106" y2="163"/>
+      <line x1="116" y1="148" x2="92" y2="157"/>
+      <line x1="116" y1="148" x2="88" y2="148"/>
+      <line x1="116" y1="148" x2="95" y2="138"/>
+      <line x1="116" y1="148" x2="112" y2="133"/>
+      <line x1="116" y1="148" x2="130" y2="134"/>
+      <line x1="116" y1="148" x2="141" y2="139"/>
+    </g>
+    <!-- Central pith core & warm highlight -->
+    <ellipse cx="116" cy="148" rx="4.2" ry="2.6" transform="rotate(-7 116 148)"
+             fill="#B87E26" stroke="#3D2E24" stroke-width="1.0" opacity="0.72"/>
+    <path d="M97,142 C104,137 116,135 126,136" fill="none" stroke="#FFFDF7" stroke-width="2.4" opacity="0.55"/>
+  </g>
+
+  <!-- Third smaller leaning golden licorice slice on left-front -->
+  <g stroke="#3D2E24" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M35,154 C37,162 48,167 61,166 C73,165 82,158 83,151 L82,146 C81,153 72,160 60,161 C47,162 36,157 34,149 Z"
+          fill="url(#licorice-bark-1)" stroke-width="2.3"/>
+    <ellipse cx="58" cy="148" rx="24" ry="13" transform="rotate(-14 58 148)"
+             fill="url(#licorice-slice-1)" stroke-width="2.4"/>
+    <ellipse cx="58" cy="148" rx="16" ry="8.4" transform="rotate(-14 58 148)"
+             fill="none" stroke="#9B6720" stroke-width="1.2" opacity="0.55"/>
+    <g stroke="#8F5C1A" stroke-width="1.0" opacity="0.48">
+      <line x1="58" y1="148" x2="78" y2="143"/>
+      <line x1="58" y1="148" x2="72" y2="155"/>
+      <line x1="58" y1="148" x2="56" y2="158"/>
+      <line x1="58" y1="148" x2="41" y2="154"/>
+      <line x1="58" y1="148" x2="39" y2="145"/>
+      <line x1="58" y1="148" x2="50" y2="138"/>
+      <line x1="58" y1="148" x2="67" y2="137"/>
+    </g>
+    <circle cx="58" cy="148" r="2.4" fill="#B57B24" stroke="none" opacity="0.7"/>
+    <path d="M44,144 C50,140 58,138 66,139" fill="none" stroke="#FFFDF7" stroke-width="2.0" opacity="0.52"/>
+  </g>
+</svg>

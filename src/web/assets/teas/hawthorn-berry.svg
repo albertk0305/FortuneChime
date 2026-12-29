@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+  <title>산사열매 (Hawthorn Berry / Sansa)</title>
+  <defs>
+    <radialGradient id="hawthorn-berry-berry1" cx="34%" cy="28%" r="70%">
+      <stop offset="0%" stop-color="#E25D52"/>
+      <stop offset="50%" stop-color="#BF302B"/>
+      <stop offset="100%" stop-color="#7B1A19"/>
+    </radialGradient>
+    <radialGradient id="hawthorn-berry-berry2" cx="36%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#D75148"/>
+      <stop offset="55%" stop-color="#AD2925"/>
+      <stop offset="100%" stop-color="#6B1514"/>
+    </radialGradient>
+    <linearGradient id="hawthorn-berry-leaf1" x1="15%" y1="15%" x2="85%" y2="85%">
+      <stop offset="0%" stop-color="#9AB56C"/>
+      <stop offset="55%" stop-color="#6A8B45"/>
+      <stop offset="100%" stop-color="#4B682E"/>
+    </linearGradient>
+    <linearGradient id="hawthorn-berry-leaf2" x1="85%" y1="15%" x2="15%" y2="85%">
+      <stop offset="0%" stop-color="#A2BC75"/>
+      <stop offset="55%" stop-color="#72934B"/>
+      <stop offset="100%" stop-color="#506D32"/>
+    </linearGradient>
+    <linearGradient id="hawthorn-berry-branch" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#8A6447"/>
+      <stop offset="100%" stop-color="#5A3E2A"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Woody hawthorn branch sprig with tiny thorn -->
+  <path d="M 30 76 C 64 62, 114 54, 166 72" fill="none" stroke="#3D2E24" stroke-width="5.2" stroke-linecap="round"/>
+  <path d="M 30 76 C 64 62, 114 54, 166 72" fill="none" stroke="url(#hawthorn-berry-branch)" stroke-width="2.4" stroke-linecap="round"/>
+  <path d="M 52 67 L 44 57" fill="none" stroke="#3D2E24" stroke-width="2.4" stroke-linecap="round"/>
+
+  <!-- Characteristic deeply lobed hawthorn leaf (upper left) -->
+  <g>
+    <path d="M 88 58 C 82 48, 72 47, 66 53 C 62 45, 51 44, 46 51 C 42 42, 34 38, 30 33 C 38 30, 48 31, 53 36 C 53 28, 61 23, 70 26 C 72 32, 76 37, 81 40 C 83 33, 91 31, 98 37 C 96 46, 94 53, 88 58 Z" fill="url(#hawthorn-berry-leaf1)" stroke="#3D2E24" stroke-width="2.3" stroke-linejoin="round"/>
+    <path d="M 86 56 C 72 48, 54 41, 35 35" fill="none" stroke="#3D2E24" stroke-width="1.3" stroke-linecap="round" opacity="0.6"/>
+    <path d="M 73 49 L 66 30 M 61 44 L 49 48 M 80 51 L 90 38" fill="none" stroke="#3D2E24" stroke-width="1.1" stroke-linecap="round" opacity="0.45"/>
+  </g>
+
+  <!-- Characteristic deeply lobed hawthorn leaf (upper right) -->
+  <g>
+    <path d="M 118 59 C 122 48, 130 43, 137 46 C 141 37, 152 34, 159 40 C 165 36, 172 37, 176 42 C 171 50, 165 56, 157 57 C 162 63, 159 73, 150 75 C 144 72, 138 69, 133 69 C 128 73, 120 71, 118 59 Z" fill="url(#hawthorn-berry-leaf2)" stroke="#3D2E24" stroke-width="2.3" stroke-linejoin="round"/>
+    <path d="M 121 59 C 138 54, 156 49, 172 43" fill="none" stroke="#3D2E24" stroke-width="1.3" stroke-linecap="round" opacity="0.6"/>
+    <path d="M 136 55 L 151 42 M 148 52 L 153 69 M 132 57 L 128 67" fill="none" stroke="#3D2E24" stroke-width="1.1" stroke-linecap="round" opacity="0.45"/>
+  </g>
+
+  <!-- Delicate drooping berry stalks (pedicels) -->
+  <path d="M 96 59 C 86 78, 72 95, 68 112 M 102 59 C 102 80, 102 98, 102 122 M 108 60 C 120 78, 131 94, 134 114 M 100 72 C 92 92, 88 106, 86 132" fill="none" stroke="#3D2E24" stroke-width="2.2" stroke-linecap="round"/>
+
+  <!-- Back-layer hawthorn berries -->
+  <g>
+    <!-- Upper-left back berry -->
+    <circle cx="67" cy="121" r="21" fill="url(#hawthorn-berry-berry2)" stroke="#3D2E24" stroke-width="2.5"/>
+    <!-- Distinct dark 5-pointed calyx crown at bottom -->
+    <path d="M 61 139 L 64 144 L 67 141 L 70 144 L 73 139" fill="#3D2E24" stroke="#3D2E24" stroke-width="1.4" stroke-linejoin="round"/>
+    <ellipse cx="60" cy="113" rx="4.5" ry="2.7" transform="rotate(-28 60 113)" fill="#FFFDF7" opacity="0.5"/>
+
+    <!-- Right berry -->
+    <circle cx="135" cy="126" r="22" fill="url(#hawthorn-berry-berry1)" stroke="#3D2E24" stroke-width="2.5"/>
+    <path d="M 129 145 L 132 150 L 135 147 L 138 150 L 141 145" fill="#3D2E24" stroke="#3D2E24" stroke-width="1.4" stroke-linejoin="round"/>
+    <!-- Subtle skin speckles -->
+    <g fill="#FCE7C8" opacity="0.45">
+      <circle cx="144" cy="122" r="1.2"/>
+      <circle cx="138" cy="135" r="1.1"/>
+      <circle cx="126" cy="131" r="1.2"/>
+    </g>
+    <ellipse cx="127" cy="117" rx="5" ry="3" transform="rotate(-28 127 117)" fill="#FFFDF7" opacity="0.55"/>
+  </g>
+
+  <!-- Front central plump hawthorn berries -->
+  <g>
+    <!-- Lower-left front berry -->
+    <circle cx="88" cy="147" r="21.5" fill="url(#hawthorn-berry-berry1)" stroke="#3D2E24" stroke-width="2.6"/>
+    <path d="M 82 166 L 85 171 L 88 168 L 91 171 L 94 166" fill="#3D2E24" stroke="#3D2E24" stroke-width="1.5" stroke-linejoin="round"/>
+    <g fill="#FCE7C8" opacity="0.45">
+      <circle cx="96" cy="144" r="1.2"/>
+      <circle cx="89" cy="157" r="1.1"/>
+      <circle cx="78" cy="151" r="1.2"/>
+    </g>
+    <ellipse cx="80" cy="139" rx="5" ry="3" transform="rotate(-28 80 139)" fill="#FFFDF7" opacity="0.58"/>
+
+    <!-- Center hero hawthorn berry -->
+    <circle cx="105" cy="121" r="23" fill="url(#hawthorn-berry-berry1)" stroke="#3D2E24" stroke-width="2.6"/>
+    <path d="M 99 141 L 102 146 L 105 143 L 108 146 L 111 141" fill="#3D2E24" stroke="#3D2E24" stroke-width="1.5" stroke-linejoin="round"/>
+    <g fill="#FCE7C8" opacity="0.48">
+      <circle cx="115" cy="118" r="1.3"/>
+      <circle cx="108" cy="130" r="1.2"/>
+      <circle cx="95" cy="128" r="1.2"/>
+      <circle cx="112" cy="109" r="1.1"/>
+    </g>
+    <ellipse cx="96" cy="112" rx="5.6" ry="3.2" transform="rotate(-28 96 112)" fill="#FFFDF7" opacity="0.62"/>
+  </g>
+</svg>

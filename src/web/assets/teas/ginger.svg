@@ -1,0 +1,136 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+  <title>생강 (Ginger Rhizome)</title>
+  <defs>
+    <linearGradient id="ginger-skin-1" x1="15%" y1="10%" x2="85%" y2="90%">
+      <stop offset="0%" stop-color="#F2DFB4"/>
+      <stop offset="50%" stop-color="#DBB97C"/>
+      <stop offset="100%" stop-color="#B0894D"/>
+    </linearGradient>
+    <linearGradient id="ginger-skin-2" x1="15%" y1="15%" x2="85%" y2="85%">
+      <stop offset="0%" stop-color="#E7CE9C"/>
+      <stop offset="55%" stop-color="#CCAA6E"/>
+      <stop offset="100%" stop-color="#9E7740"/>
+    </linearGradient>
+    <radialGradient id="ginger-flesh-1" cx="42%" cy="38%" r="60%">
+      <stop offset="0%" stop-color="#FFF7C8"/>
+      <stop offset="58%" stop-color="#F6DE82"/>
+      <stop offset="92%" stop-color="#E0BE54"/>
+      <stop offset="100%" stop-color="#B58E44"/>
+    </radialGradient>
+    <radialGradient id="ginger-flesh-2" cx="45%" cy="40%" r="58%">
+      <stop offset="0%" stop-color="#FDF2B8"/>
+      <stop offset="60%" stop-color="#EED272"/>
+      <stop offset="92%" stop-color="#D4AE45"/>
+      <stop offset="100%" stop-color="#A8823C"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Subtle ground shadow -->
+  <ellipse cx="100" cy="168" rx="64" ry="8.5" fill="#3D2E24" opacity="0.08"/>
+
+  <!-- Back-upper branching ginger knob -->
+  <g stroke="#3D2E24" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M98,64
+             C101,49 111,36 123,34
+             C133,33 141,41 139,52
+             C137,61 130,68 122,74 Z"
+          fill="url(#ginger-skin-2)" stroke-width="2.5"/>
+    <path d="M111,44 C118,45 126,48 133,53" fill="none" stroke-width="1.3" opacity="0.5"/>
+    <path d="M107,54 C114,55 121,58 128,62" fill="none" stroke-width="1.2" opacity="0.45"/>
+    <path d="M115,40 C121,38 128,39 132,43" fill="none" stroke="#FFFDF7" stroke-width="2.0" opacity="0.45"/>
+  </g>
+
+  <!-- Main knobby branching warm sandy-beige ginger rhizome (생강 뿌리) -->
+  <g stroke="#3D2E24" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M31,105
+             C26,95 32,81 44,77
+             C54,74 62,79 68,83
+             C71,71 78,56 91,53
+             C103,50 113,58 114,70
+             C122,68 132,69 139,75
+             C148,82 153,93 151,105
+             C149,117 137,125 124,124
+             C117,124 111,121 106,122
+             C101,129 90,136 77,134
+             C67,133 61,128 56,122
+             C45,123 35,116 31,105 Z"
+          fill="url(#ginger-skin-1)" stroke-width="2.7"/>
+
+    <!-- Soft lower underside shading on ginger lobes -->
+    <path d="M34,108 C42,117 52,118 60,117 C67,126 78,131 92,128 C102,125 107,118 114,119 C126,122 141,118 148,108 C144,120 132,126 119,124 C112,123 108,122 103,125 C94,134 78,136 65,130 C56,124 44,123 34,108 Z"
+          fill="#8A6330" opacity="0.3" stroke="none"/>
+
+    <!-- Freshly snapped pale-yellow end on far-right knob -->
+    <ellipse cx="143" cy="100" rx="8" ry="13.5" transform="rotate(14 143 100)"
+             fill="url(#ginger-flesh-1)" stroke-width="2.1"/>
+    <ellipse cx="143" cy="100" rx="4.5" ry="8" transform="rotate(14 143 100)"
+             fill="none" stroke="#C59D3C" stroke-width="1.1" opacity="0.55"/>
+
+    <!-- Subtle warm highlights along upper rounded lobes -->
+    <path d="M38,87 C44,82 52,82 59,85" fill="none" stroke="#FFFDF7" stroke-width="2.6" opacity="0.52"/>
+    <path d="M79,64 C85,58 94,57 102,60" fill="none" stroke="#FFFDF7" stroke-width="2.8" opacity="0.55"/>
+    <path d="M113,75 C121,74 130,76 136,81" fill="none" stroke="#FFFDF7" stroke-width="2.4" opacity="0.48"/>
+
+    <!-- Iconic papery transverse skin rings & flaky ridge creases of ginger -->
+    <g fill="none" stroke="#3D2E24" opacity="0.55">
+      <!-- Left finger rings -->
+      <path d="M47,78 C44,88 45,101 50,115" stroke-width="1.4"/>
+      <path d="M58,82 C55,92 56,104 60,117" stroke-width="1.5"/>
+      <!-- Center-top finger rings -->
+      <path d="M77,70 C85,73 96,74 108,71" stroke-width="1.5"/>
+      <path d="M73,83 C83,87 96,88 109,84" stroke-width="1.4"/>
+      <path d="M70,98 C82,102 96,103 109,99" stroke-width="1.4"/>
+      <path d="M71,113 C81,117 93,117 103,114" stroke-width="1.3"/>
+      <!-- Right knob rings -->
+      <path d="M116,74 C112,86 112,101 116,115" stroke-width="1.5"/>
+      <path d="M126,77 C123,89 123,103 127,117" stroke-width="1.4"/>
+      <!-- Small papery flaky tip scales -->
+      <path d="M35,96 C39,94 42,95 44,98" stroke-width="1.1" opacity="0.6"/>
+      <path d="M89,55 C91,59 95,62 100,63" stroke-width="1.1" opacity="0.6"/>
+    </g>
+  </g>
+
+  <!-- Slice 1: Back-right freshly cut pale golden-yellow juicy ginger slice -->
+  <g stroke="#3D2E24" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Thin tan skin edge thickness -->
+    <path d="M112,140 C114,151 128,159 146,158 C163,157 175,148 175,137 L175,131 C175,142 163,151 146,152 C128,153 114,145 112,134 Z"
+          fill="url(#ginger-skin-2)" stroke-width="2.3"/>
+    <!-- Cut golden-yellow juicy face -->
+    <path d="M112,134 C111,123 124,114 142,113 C159,112 174,120 175,131 C176,142 163,151 146,152 C128,153 113,145 112,134 Z"
+          fill="url(#ginger-flesh-2)" stroke-width="2.4"/>
+    <!-- Characteristic inner vascular ring & fine ginger fiber specks -->
+    <ellipse cx="143" cy="133" rx="22" ry="12.5" transform="rotate(-4 143 133)"
+             fill="none" stroke="#C59D3C" stroke-width="1.3" opacity="0.62" stroke-dasharray="6 3"/>
+    <circle cx="136" cy="131" r="1.1" fill="#A9812C" stroke="none" opacity="0.65"/>
+    <circle cx="148" cy="128" r="1.0" fill="#A9812C" stroke="none" opacity="0.65"/>
+    <circle cx="152" cy="136" r="1.1" fill="#A9812C" stroke="none" opacity="0.6"/>
+    <circle cx="141" cy="138" r="1.0" fill="#A9812C" stroke="none" opacity="0.6"/>
+    <path d="M124,127 C131,121 141,119 152,120" fill="none" stroke="#FFFDF7" stroke-width="2.1" opacity="0.58"/>
+  </g>
+
+  <!-- Slice 2: Hero foreground freshly sliced juicy ginger disc -->
+  <g stroke="#3D2E24" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Thin sandy-beige peel rim -->
+    <path d="M62,150 C63,162 79,171 99,170 C119,169 134,159 134,148 L134,141 C134,152 119,162 99,163 C79,164 63,155 62,143 Z"
+          fill="url(#ginger-skin-2)" stroke-width="2.4"/>
+    <!-- Bright luminous pale-gold cut face -->
+    <path d="M62,143 C61,131 76,121 97,120 C117,119 133,129 134,141 C135,153 119,162 99,163 C79,164 63,155 62,143 Z"
+          fill="url(#ginger-flesh-1)" stroke-width="2.6"/>
+    <!-- Subtle inner cortex ring & delicate fiber dots -->
+    <ellipse cx="98" cy="142" rx="25" ry="14" transform="rotate(-3 98 142)"
+             fill="none" stroke="#C59D3C" stroke-width="1.4" opacity="0.65" stroke-dasharray="7 3"/>
+    <ellipse cx="98" cy="142" rx="14" ry="7.8" transform="rotate(-3 98 142)"
+             fill="none" stroke="#D1AA46" stroke-width="1.0" opacity="0.48"/>
+    <g fill="#A88029" stroke="none" opacity="0.62">
+      <circle cx="88" cy="140" r="1.2"/>
+      <circle cx="98" cy="136" r="1.1"/>
+      <circle cx="109" cy="139" r="1.2"/>
+      <circle cx="104" cy="147" r="1.1"/>
+      <circle cx="92" cy="148" r="1.1"/>
+      <circle cx="81" cy="145" r="1.0"/>
+      <circle cx="115" cy="144" r="1.0"/>
+    </g>
+    <!-- Fresh wet juicy highlight -->
+    <path d="M75,135 C83,129 95,126 108,127" fill="none" stroke="#FFFDF7" stroke-width="2.6" opacity="0.64"/>
+  </g>
+</svg>

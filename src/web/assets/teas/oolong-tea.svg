@@ -1,0 +1,129 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+  <title>우롱차 — Oolong Tea Semi-Oxidized Leaf &amp; Rolled Pearls</title>
+  <defs>
+    <!-- Signature green center, russet-red oxidized edges (녹엽홍양변) -->
+    <radialGradient id="oolong-tea-leaf-main" cx="50%" cy="54%" r="58%">
+      <stop offset="0%" stop-color="#76A74F"/>
+      <stop offset="48%" stop-color="#56873D"/>
+      <stop offset="74%" stop-color="#7C773B"/>
+      <stop offset="88%" stop-color="#A85936"/>
+      <stop offset="100%" stop-color="#8A3D24"/>
+    </radialGradient>
+    <radialGradient id="oolong-tea-leaf-small" cx="52%" cy="52%" r="58%">
+      <stop offset="0%" stop-color="#7EAC55"/>
+      <stop offset="52%" stop-color="#5B893E"/>
+      <stop offset="82%" stop-color="#A55935"/>
+      <stop offset="100%" stop-color="#843C23"/>
+    </radialGradient>
+    <radialGradient id="oolong-tea-pearl-1" cx="34%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#6A894D"/>
+      <stop offset="45%" stop-color="#486338"/>
+      <stop offset="80%" stop-color="#5D462C"/>
+      <stop offset="100%" stop-color="#3B2F20"/>
+    </radialGradient>
+    <radialGradient id="oolong-tea-pearl-2" cx="35%" cy="28%" r="72%">
+      <stop offset="0%" stop-color="#798E4F"/>
+      <stop offset="50%" stop-color="#4F6638"/>
+      <stop offset="85%" stop-color="#6B4D2F"/>
+      <stop offset="100%" stop-color="#3E3021"/>
+    </radialGradient>
+    <radialGradient id="oolong-tea-pearl-3" cx="36%" cy="32%" r="68%">
+      <stop offset="0%" stop-color="#647B46"/>
+      <stop offset="52%" stop-color="#435732"/>
+      <stop offset="86%" stop-color="#5C4228"/>
+      <stop offset="100%" stop-color="#36291D"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Soft ground shadows beneath rolled pearls -->
+  <ellipse cx="122" cy="158" rx="44" ry="10" fill="#3D2E24" opacity="0.09"/>
+  <ellipse cx="64" cy="154" rx="22" ry="6" fill="#3D2E24" opacity="0.07"/>
+
+  <!-- Shared short twisted stem connecting unfurling oolong leaves -->
+  <path d="M90 124 C86 113, 83 105, 81 96" fill="none" stroke="#3D2E24" stroke-width="5.2" stroke-linecap="round"/>
+  <path d="M90 124 C86 113, 83 105, 81 96" fill="none" stroke="#80653B" stroke-width="2.4" stroke-linecap="round"/>
+
+  <!-- Companion smaller semi-oxidized unfurling leaf (upper-right) -->
+  <g>
+    <path d="M84 104
+             C90 88, 102 72, 118 61
+             L122 57 L127 57 L131 53 L137 54 L141 51
+             C144 58, 143 66, 139 73
+             L140 78 L135 83 L134 88 L128 92
+             C117 102, 100 107, 84 104 Z"
+          fill="url(#oolong-tea-leaf-small)" stroke="#3D2E24" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M87 102 C102 90, 119 75, 139 55" fill="none" stroke="#3D2E24" stroke-width="1.35" opacity="0.6" stroke-linecap="round"/>
+    <path d="M102 89 C105 80, 109 73, 116 66" fill="none" stroke="#3D2E24" stroke-width="1.1" opacity="0.45" stroke-linecap="round"/>
+    <path d="M109 85 C117 86, 125 84, 133 78" fill="none" stroke="#3D2E24" stroke-width="1.1" opacity="0.45" stroke-linecap="round"/>
+    <path d="M100 84 C107 76, 117 68, 128 63" fill="none" stroke="#FFFDF7" stroke-width="1.6" opacity="0.4" stroke-linecap="round"/>
+  </g>
+
+  <!-- Hero unfurling semi-oxidized oolong leaf (left/center-top) -->
+  <g>
+    <path d="M82 110
+             C64 106, 46 95, 36 78
+             L32 76 L32 69 L28 65 L30 58 L27 53 L31 47 L29 41 L34 36
+             C41 32, 49 32, 57 35
+             L62 33 L67 38 L73 38 L78 44 L83 46 L86 53 L91 57
+             C94 74, 92 94, 82 110 Z"
+          fill="url(#oolong-tea-leaf-main)" stroke="#3D2E24" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Subtle curled blade fold shadow -->
+    <path d="M81 108 C65 102, 50 90, 41 72 C36 62, 34 50, 34 38 C46 50, 61 69, 74 91 C77 97, 80 103, 81 108 Z"
+          fill="#34251A" opacity="0.18"/>
+    <!-- Midrib & arching veins -->
+    <path d="M81 107 C68 89, 54 67, 36 39" fill="none" stroke="#3D2E24" stroke-width="1.5" opacity="0.64" stroke-linecap="round"/>
+    <path d="M71 92 C74 81, 75 70, 72 58" fill="none" stroke="#3D2E24" stroke-width="1.15" opacity="0.48" stroke-linecap="round"/>
+    <path d="M61 77 C63 66, 63 55, 58 44" fill="none" stroke="#3D2E24" stroke-width="1.15" opacity="0.48" stroke-linecap="round"/>
+    <path d="M51 62 C52 54, 50 47, 45 41" fill="none" stroke="#3D2E24" stroke-width="1.1" opacity="0.45" stroke-linecap="round"/>
+    <path d="M67 89 C57 86, 48 80, 42 71" fill="none" stroke="#3D2E24" stroke-width="1.15" opacity="0.48" stroke-linecap="round"/>
+    <path d="M56 73 C47 70, 41 64, 36 56" fill="none" stroke="#3D2E24" stroke-width="1.1" opacity="0.45" stroke-linecap="round"/>
+    <!-- Soft highlight -->
+    <path d="M44 40 C55 43, 66 53, 74 68 C67 57, 56 48, 44 44 Z" fill="#FFFDF7" opacity="0.42"/>
+  </g>
+
+  <!-- Rolled Oolong Pearl #1 (back right) -->
+  <g>
+    <path d="M132 126 C130 112, 141 101, 155 103 C167 105, 174 116, 171 128 C168 139, 155 144, 143 140 C135 137, 132 132, 132 126 Z"
+          fill="url(#oolong-tea-pearl-3)" stroke="#3D2E24" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Tightly wound leaf creases -->
+    <path d="M137 120 C145 111, 159 111, 166 121" fill="none" stroke="#3D2E24" stroke-width="1.5" opacity="0.65" stroke-linecap="round"/>
+    <path d="M141 131 C150 123, 160 124, 166 131" fill="none" stroke="#3D2E24" stroke-width="1.4" opacity="0.6" stroke-linecap="round"/>
+    <path d="M147 110 C145 118, 148 127, 154 134" fill="none" stroke="#3D2E24" stroke-width="1.25" opacity="0.5" stroke-linecap="round"/>
+    <path d="M144 109 C149 107, 155 107, 159 110" fill="none" stroke="#FFFDF7" stroke-width="1.5" opacity="0.38" stroke-linecap="round"/>
+  </g>
+
+  <!-- Rolled Oolong Pearl #2 (left foreground, smaller) -->
+  <g>
+    <path d="M47 142 C46 130, 56 121, 68 123 C78 125, 84 134, 82 144 C80 153, 69 158, 58 155 C51 153, 47 148, 47 142 Z"
+          fill="url(#oolong-tea-pearl-2)" stroke="#3D2E24" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Tiny curled stem nub -->
+    <path d="M48 138 C43 137, 41 134, 42 130" fill="none" stroke="#3D2E24" stroke-width="2.2" stroke-linecap="round"/>
+    <path d="M53 135 C61 128, 72 130, 77 139" fill="none" stroke="#3D2E24" stroke-width="1.5" opacity="0.65" stroke-linecap="round"/>
+    <path d="M55 147 C62 140, 71 141, 77 147" fill="none" stroke="#3D2E24" stroke-width="1.4" opacity="0.58" stroke-linecap="round"/>
+    <path d="M62 128 C60 136, 62 144, 67 151" fill="none" stroke="#3D2E24" stroke-width="1.2" opacity="0.5" stroke-linecap="round"/>
+    <ellipse cx="59" cy="130" rx="4.5" ry="2.2" transform="rotate(-18 59 130)" fill="#FFFDF7" opacity="0.36"/>
+  </g>
+
+  <!-- Rolled Oolong Pearl #3 (center hero plump ball) -->
+  <g>
+    <path d="M84 142 C82 125, 96 112, 113 114 C128 115, 138 128, 135 144 C132 158, 117 166, 101 163 C90 160, 84 152, 84 142 Z"
+          fill="url(#oolong-tea-pearl-1)" stroke="#3D2E24" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Tightly rolled concentric leaf folds -->
+    <path d="M90 132 C100 120, 119 120, 129 132" fill="none" stroke="#3D2E24" stroke-width="1.7" opacity="0.68" stroke-linecap="round"/>
+    <path d="M90 148 C101 136, 118 135, 130 146" fill="none" stroke="#3D2E24" stroke-width="1.6" opacity="0.65" stroke-linecap="round"/>
+    <path d="M104 120 C100 132, 102 147, 110 158" fill="none" stroke="#3D2E24" stroke-width="1.4" opacity="0.58" stroke-linecap="round"/>
+    <path d="M119 124 C116 135, 118 146, 123 154" fill="none" stroke="#3D2E24" stroke-width="1.25" opacity="0.5" stroke-linecap="round"/>
+    <!-- Roasted russet sheen & highlight -->
+    <path d="M97 121 C104 117, 113 117, 120 121" fill="none" stroke="#FFFDF7" stroke-width="1.8" opacity="0.4" stroke-linecap="round"/>
+    <path d="M105 135 C111 132, 117 133, 122 136" fill="none" stroke="#E4B37E" stroke-width="1.3" opacity="0.42" stroke-linecap="round"/>
+  </g>
+
+  <!-- Rolled Oolong Pearl #4 (lower-right small companion pearl) -->
+  <g>
+    <path d="M135 150 C134 140, 143 133, 153 135 C162 137, 167 145, 164 154 C161 162, 151 165, 143 162 C137 160, 135 155, 135 150 Z"
+          fill="url(#oolong-tea-pearl-2)" stroke="#3D2E24" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M140 144 C147 139, 156 141, 160 149" fill="none" stroke="#3D2E24" stroke-width="1.4" opacity="0.62" stroke-linecap="round"/>
+    <path d="M143 155 C149 150, 156 151, 160 156" fill="none" stroke="#3D2E24" stroke-width="1.3" opacity="0.56" stroke-linecap="round"/>
+    <ellipse cx="147" cy="140" rx="3.8" ry="1.8" transform="rotate(-15 147 140)" fill="#FFFDF7" opacity="0.38"/>
+  </g>
+</svg>

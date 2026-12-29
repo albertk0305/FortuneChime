@@ -1,0 +1,132 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+  <title>월계수잎 (Bay Leaf)</title>
+  <defs>
+    <linearGradient id="bay-leaf-stem" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#5E412D"/>
+      <stop offset="55%" stop-color="#8A6547"/>
+      <stop offset="100%" stop-color="#A8825D"/>
+    </linearGradient>
+    <linearGradient id="bay-leaf-olive" x1="12%" y1="12%" x2="88%" y2="90%">
+      <stop offset="0%" stop-color="#8EA55E"/>
+      <stop offset="50%" stop-color="#648144"/>
+      <stop offset="100%" stop-color="#3E5A31"/>
+    </linearGradient>
+    <linearGradient id="bay-leaf-warm" x1="10%" y1="10%" x2="90%" y2="90%">
+      <stop offset="0%" stop-color="#9BB068"/>
+      <stop offset="55%" stop-color="#708D4B"/>
+      <stop offset="100%" stop-color="#486536"/>
+    </linearGradient>
+    <linearGradient id="bay-leaf-under" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#B9C488"/>
+      <stop offset="60%" stop-color="#8FA165"/>
+      <stop offset="100%" stop-color="#667D47"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Slender woody Mediterranean bay laurel stem curving gracefully -->
+  <g stroke="#3D2E24" stroke-linecap="round" fill="none">
+    <path d="M44 175 C62 152 82 126 102 100 C106 95 109 91 111 88" stroke-width="5.6"/>
+    <path d="M44 175 C62 152 82 126 102 100 C106 95 109 91 111 88" stroke="url(#bay-leaf-stem)" stroke-width="2.8"/>
+    <!-- Short sturdy petioles -->
+    <path d="M72 138 L82 140" stroke-width="3.6"/>
+    <path d="M84 122 L75 117" stroke-width="3.6"/>
+    <path d="M104 97 L115 96" stroke-width="3.4"/>
+  </g>
+
+  <!-- LEAF 1 (Lower-right smooth gently wavy olive bay leaf showing soft paler underside lip) -->
+  <g>
+    <path d="M80 140
+             C94 127 114 120 135 123 C148 124 162 127 175 135
+             C163 148 148 158 131 160 C112 162 93 155 80 140 Z"
+          fill="url(#bay-leaf-under)" stroke="#3D2E24" stroke-width="2.5" stroke-linejoin="round"/>
+    <!-- Subtle undulating rim wave highlight -->
+    <path d="M83 140 C112 138 144 137 173 135 C160 149 144 159 125 160 C108 160 93 152 83 140 Z"
+          fill="#2F4623" opacity="0.16"/>
+    <!-- Crisp pale golden midrib -->
+    <path d="M82 140 Q127 139 172 135" fill="none" stroke="#EFE7B3" stroke-width="2.1" opacity="0.92" stroke-linecap="round"/>
+    <!-- Fine arching pinnate lateral veins -->
+    <g stroke="#E3DC9F" stroke-width="1.15" opacity="0.65" stroke-linecap="round" fill="none">
+      <path d="M100 140 Q112 131 126 127"/>
+      <path d="M118 139 Q130 131 144 128"/>
+      <path d="M137 138 Q147 132 158 131"/>
+      <path d="M102 140 Q114 150 128 154"/>
+      <path d="M121 139 Q133 148 146 151"/>
+      <path d="M140 138 Q150 144 159 145"/>
+    </g>
+    <path d="M82 140 Q127 139 172 135" fill="none" stroke="#3D2E24" stroke-width="0.85" opacity="0.32" stroke-linecap="round"/>
+  </g>
+
+  <!-- LEAF 2 (Mid-left classic elliptical slightly wavy olive bay leaf) -->
+  <g>
+    <path d="M77 119
+             C74 99 67 80 56 64 C47 51 39 42 32 35
+             C29 51 28 70 33 88 C39 107 53 121 72 124 C75 124 77 122 77 119 Z"
+          fill="url(#bay-leaf-olive)" stroke="#3D2E24" stroke-width="2.6" stroke-linejoin="round"/>
+    <!-- Gentle undulating half shadow -->
+    <path d="M74 120 C59 95 45 68 33 37 C29 56 30 78 37 95 C45 111 58 121 74 120 Z"
+          fill="#22381A" opacity="0.18"/>
+    <!-- Crisp pale golden midrib -->
+    <path d="M74 119 Q53 80 34 39" fill="none" stroke="#F0E9B6" stroke-width="2.1" opacity="0.92" stroke-linecap="round"/>
+    <g stroke="#E3DC9F" stroke-width="1.15" opacity="0.62" stroke-linecap="round" fill="none">
+      <path d="M65 103 Q67 89 63 76"/>
+      <path d="M56 86 Q58 72 54 61"/>
+      <path d="M47 68 Q49 58 46 49"/>
+      <path d="M64 103 Q49 99 40 90"/>
+      <path d="M55 86 Q41 81 35 72"/>
+      <path d="M46 68 Q36 63 32 56"/>
+    </g>
+    <path d="M74 119 Q53 80 34 39" fill="none" stroke="#3D2E24" stroke-width="0.85" opacity="0.32" stroke-linecap="round"/>
+    <!-- Subtle satin leaf sheen -->
+    <path d="M66 96 Q58 74 47 56" fill="none" stroke="#FFFDF7" stroke-width="1.7" opacity="0.35" stroke-linecap="round"/>
+  </g>
+
+  <!-- LEAF 3 (Mid-right hero smooth wavy elliptical bay leaf) -->
+  <g>
+    <path d="M113 94
+             C122 81 136 72 153 71 C162 71 171 74 178 78
+             C172 91 162 104 148 110 C134 116 119 113 111 101 C110 99 111 96 113 94 Z"
+          fill="url(#bay-leaf-warm)" stroke="#3D2E24" stroke-width="2.5" stroke-linejoin="round"/>
+    <path d="M114 96 C135 90 156 85 176 79 C169 94 156 108 140 112 C127 114 117 108 114 96 Z"
+          fill="#22381A" opacity="0.18"/>
+    <path d="M114 96 Q145 88 175 79" fill="none" stroke="#F0E9B6" stroke-width="2" opacity="0.92" stroke-linecap="round"/>
+    <g stroke="#E3DC9F" stroke-width="1.1" opacity="0.62" stroke-linecap="round" fill="none">
+      <path d="M128 92 Q137 82 149 77"/>
+      <path d="M144 88 Q152 80 163 77"/>
+      <path d="M130 93 Q139 101 151 104"/>
+      <path d="M146 88 Q155 95 164 96"/>
+    </g>
+    <path d="M114 96 Q145 88 175 79" fill="none" stroke="#3D2E24" stroke-width="0.8" opacity="0.32" stroke-linecap="round"/>
+    <path d="M126 86 Q142 78 160 77" fill="none" stroke="#FFFDF7" stroke-width="1.6" opacity="0.38" stroke-linecap="round"/>
+  </g>
+
+  <!-- LEAF 4 (Hero terminal crown elliptical wavy olive-green bay leaf) -->
+  <g>
+    <path d="M107 90
+             C100 72 103 52 117 38 C128 28 144 23 161 24
+             C160 40 155 56 144 70 C134 83 121 91 109 91 L107 90 Z"
+          fill="url(#bay-leaf-olive)" stroke="#3D2E24" stroke-width="2.6" stroke-linejoin="round"/>
+    <!-- Lower-right half shadow -->
+    <path d="M109 89 C126 67 143 46 160 25 C159 44 152 62 141 74 C131 85 119 91 109 89 Z"
+          fill="#22381A" opacity="0.18"/>
+    <!-- Crisp pale golden midrib -->
+    <path d="M109 88 Q134 57 158 27" fill="none" stroke="#F0E9B6" stroke-width="2.1" opacity="0.92" stroke-linecap="round"/>
+    <!-- Fine arching pinnate lateral veins -->
+    <g stroke="#E3DC9F" stroke-width="1.15" opacity="0.64" stroke-linecap="round" fill="none">
+      <path d="M119 76 Q113 62 116 49"/>
+      <path d="M129 63 Q125 50 129 38"/>
+      <path d="M140 50 Q138 39 143 31"/>
+      <path d="M120 76 Q134 73 144 64"/>
+      <path d="M130 63 Q144 59 152 50"/>
+      <path d="M141 50 Q150 46 156 39"/>
+    </g>
+    <path d="M109 88 Q134 57 158 27" fill="none" stroke="#3D2E24" stroke-width="0.85" opacity="0.32" stroke-linecap="round"/>
+    <!-- Satin glossy specular highlight -->
+    <path d="M111 72 C112 56 122 42 138 33" fill="none" stroke="#FFFDF7" stroke-width="1.8" opacity="0.38" stroke-linecap="round"/>
+  </g>
+
+  <!-- Subtle leaf node buds along stem -->
+  <g fill="#7A5A3E" stroke="#3D2E24" stroke-width="1.5">
+    <ellipse cx="75" cy="136" rx="2.3" ry="3.2" transform="rotate(-35 75 136)"/>
+    <ellipse cx="98" cy="103" rx="2.1" ry="2.9" transform="rotate(-38 98 103)"/>
+  </g>
+</svg>

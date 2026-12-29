@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+  <title>대추 (Korean Jujube / Daechu)</title>
+  <defs>
+    <radialGradient id="jujube-fresh" cx="34%" cy="28%" r="72%">
+      <stop offset="0%" stop-color="#D25A48"/>
+      <stop offset="48%" stop-color="#A63228"/>
+      <stop offset="85%" stop-color="#761E19"/>
+      <stop offset="100%" stop-color="#581411"/>
+    </radialGradient>
+    <radialGradient id="jujube-dried" cx="36%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#BD4A3A"/>
+      <stop offset="55%" stop-color="#8B2821"/>
+      <stop offset="100%" stop-color="#5E1612"/>
+    </radialGradient>
+    <linearGradient id="jujube-leaf" x1="15%" y1="15%" x2="85%" y2="85%">
+      <stop offset="0%" stop-color="#9EB96D"/>
+      <stop offset="55%" stop-color="#6F9048"/>
+      <stop offset="100%" stop-color="#4F6E31"/>
+    </linearGradient>
+    <linearGradient id="jujube-twig" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#8C6648"/>
+      <stop offset="100%" stop-color="#5B3F2B"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Soft ground shadow -->
+  <ellipse cx="102" cy="166" rx="56" ry="9.5" fill="#3D2E24" opacity="0.08"/>
+
+  <!-- Slender arching jujube twig -->
+  <path d="M 38 78 C 66 56, 114 48, 162 62" fill="none" stroke="#3D2E24" stroke-width="4.4" stroke-linecap="round"/>
+  <path d="M 38 78 C 66 56, 114 48, 162 62" fill="none" stroke="url(#jujube-twig)" stroke-width="2" stroke-linecap="round"/>
+
+  <!-- Small bright glossy oval jujube leaves -->
+  <g>
+    <path d="M 65 62 C 53 46, 36 42, 26 52 C 35 64, 52 69, 65 62 Z" fill="url(#jujube-leaf)" stroke="#3D2E24" stroke-width="2.2" stroke-linejoin="round"/>
+    <path d="M 62 60 C 50 56, 39 53, 30 52" fill="none" stroke="#3D2E24" stroke-width="1.2" stroke-linecap="round" opacity="0.55"/>
+
+    <path d="M 96 53 C 96 34, 112 24, 128 28 C 126 44, 113 54, 96 53 Z" fill="url(#jujube-leaf)" stroke="#3D2E24" stroke-width="2.2" stroke-linejoin="round"/>
+    <path d="M 98 51 C 107 43, 116 36, 124 31" fill="none" stroke="#3D2E24" stroke-width="1.2" stroke-linecap="round" opacity="0.55"/>
+
+    <path d="M 134 55 C 148 40, 168 42, 176 56 C 164 68, 146 67, 134 55 Z" fill="url(#jujube-leaf)" stroke="#3D2E24" stroke-width="2.2" stroke-linejoin="round"/>
+    <path d="M 137 55 C 149 54, 161 54, 172 56" fill="none" stroke="#3D2E24" stroke-width="1.2" stroke-linecap="round" opacity="0.55"/>
+  </g>
+
+  <!-- Short hanging stems to fruits -->
+  <path d="M 79 58 L 76 74 M 120 55 L 122 86" fill="none" stroke="#3D2E24" stroke-width="2.3" stroke-linecap="round"/>
+
+  <!-- Back-right lightly wrinkled dried Korean jujube -->
+  <g transform="translate(131, 125) rotate(18)">
+    <path d="M 0 -38 C 19 -38, 30 -20, 29 3 C 28 24, 16 38, 0 38 C -16 38, -28 24, -29 3 C -30 -20, -19 -38, 0 -38 Z" fill="url(#jujube-dried)" stroke="#3D2E24" stroke-width="2.5" stroke-linejoin="round"/>
+    <!-- Subtle dried skin wrinkle creases (hallmark of dried daechu!) -->
+    <g fill="none" stroke="#3D2E24" stroke-width="1.3" stroke-linecap="round" opacity="0.52">
+      <path d="M -14 -24 C -19 -8, -17 10, -11 26"/>
+      <path d="M -3 -28 C -6 -10, -4 10, -1 29"/>
+      <path d="M 10 -25 C 14 -9, 13 9, 8 25"/>
+      <path d="M 19 -14 C 21 -2, 20 11, 16 20"/>
+    </g>
+    <!-- Soft crease highlights -->
+    <g fill="none" stroke="#FFFDF7" stroke-width="1.4" stroke-linecap="round" opacity="0.32">
+      <path d="M -11 -21 C -15 -8, -13 6, -9 18"/>
+      <path d="M 0 -24 C -2 -9, -1 5, 1 18"/>
+    </g>
+    <!-- Top dimple -->
+    <path d="M -6 -34 C -2 -31, 3 -31, 6 -34" fill="none" stroke="#3D2E24" stroke-width="1.4" stroke-linecap="round" opacity="0.6"/>
+  </g>
+
+  <!-- Front-left plump glossy mahogany-red whole jujube -->
+  <g transform="translate(76, 118) rotate(-12)">
+    <path d="M 0 -43 C 22 -43, 34 -22, 33 4 C 32 28, 19 44, 0 44 C -19 44, -32 28, -33 4 C -34 -22, -22 -43, 0 -43 Z" fill="url(#jujube-fresh)" stroke="#3D2E24" stroke-width="2.6" stroke-linejoin="round"/>
+    <!-- Underside shading -->
+    <path d="M -26 16 C -19 34, -4 42, 11 40 C 23 38, 31 24, 31 8 C 24 25, 12 35, -3 35 C -14 35, -22 27, -26 16 Z" fill="#3D0D0A" opacity="0.28"/>
+    <!-- Stem recess dimple & bottom tiny navel -->
+    <path d="M -8 -38 C -3 -34, 3 -34, 8 -38" fill="none" stroke="#3D2E24" stroke-width="1.5" stroke-linecap="round" opacity="0.6"/>
+    <circle cx="0" cy="40" r="1.6" fill="#3D2E24" opacity="0.6"/>
+    <!-- Glossy highlights -->
+    <path d="M -17 -24 C -22 -9, -22 9, -16 22" fill="none" stroke="#FFFDF7" stroke-width="4.2" stroke-linecap="round" opacity="0.48"/>
+    <ellipse cx="-10" cy="-29" rx="4.5" ry="2.5" transform="rotate(-24 -10 -29)" fill="#FFFDF7" opacity="0.55"/>
+  </g>
+</svg>
