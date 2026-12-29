@@ -2208,6 +2208,289 @@ button.cell:hover {
   animation: intro-scene-fade 0.45s ease 1.45s forwards;
 }
 
+/*
+ * PC 화면. 글자 크기를 창 크기에 맞춰 키우고(약 16~24px), 나머지 크기는 rem으로 따라가게 한다.
+ * 낮은 창은 위의 휴대폰 배치를 그대로 쓴다.
+ */
+@media (min-width: 900px) and (min-height: 560px) {
+  :root {
+    font-size: clamp(1rem, min(0.5rem + 0.62vw, 0.5rem + 1.25vh), 1.5rem);
+  }
+
+  .screen {
+    max-width: 48rem;
+    padding: 1rem;
+  }
+
+  .icon {
+    width: 1.1rem;
+    height: 1.1rem;
+  }
+
+  .button {
+    min-height: 2.75rem;
+    padding: 0.5rem 1.15rem;
+  }
+
+  .options-open {
+    width: 2.75rem;
+    height: 2.75rem;
+  }
+
+  .options-open .icon {
+    width: 1.4rem;
+    height: 1.4rem;
+  }
+
+  /* 메인 */
+  .main {
+    --stage-height: clamp(300px, 100dvh - 20rem, 36rem);
+    max-width: 46rem;
+    gap: 0.8rem;
+  }
+
+  .shrine-brand h1 {
+    font-size: 1.1rem;
+  }
+
+  .bubble {
+    padding: 0.85rem 1.2rem;
+    font-size: 1.05rem;
+  }
+
+  .main-stage {
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    gap: 1rem;
+    height: var(--stage-height);
+    min-height: 0;
+  }
+
+  .mascot {
+    width: 100%;
+    max-width: none;
+    height: calc(var(--stage-height) + 6px);
+  }
+
+  .main .categories {
+    gap: 0.8rem;
+  }
+
+  .main .category {
+    min-height: min(6.5rem, (var(--stage-height) - 5rem) / 3);
+    font-size: 1.15rem;
+  }
+
+  .category small {
+    font-size: 0.8rem;
+  }
+
+  .category-icon {
+    width: 1.2rem;
+    height: 1.2rem;
+  }
+
+  .tube {
+    height: clamp(148px, var(--stage-height) - 10.5rem, 21rem);
+  }
+
+  .hint {
+    min-height: 2.5rem;
+  }
+
+  .hint-pill,
+  .back-category {
+    font-size: 0.9rem;
+  }
+
+  .place-button {
+    font-size: 1rem;
+  }
+
+  .small-note {
+    font-size: 0.82rem;
+  }
+
+  /* 뽑기 연출 */
+  .drawing {
+    max-width: none;
+  }
+
+  .stage {
+    height: 48dvh;
+    margin-top: 16dvh;
+  }
+
+  .stick-art span {
+    font-size: 4.4dvh;
+  }
+
+  /* 결과: 왼쪽에 운세지, 오른쪽에 코멘트와 선택 버튼 */
+  .result {
+    display: grid;
+    grid-template-columns: 26rem 22rem;
+    gap: 1.2rem 1.6rem;
+    align-content: center;
+    justify-content: center;
+    max-width: 52rem;
+  }
+
+  .paper {
+    max-width: none;
+  }
+
+  .result .paper {
+    grid-row: 1 / span 2;
+    min-height: min(36rem, 100dvh - 2rem);
+    margin: 0;
+  }
+
+  .paper-text {
+    padding: 2.4rem 2.2rem;
+  }
+
+  .paper-seal {
+    width: 4.6rem;
+    height: 4.6rem;
+  }
+
+  .flower-image {
+    width: 5.6rem;
+    height: 5.6rem;
+  }
+
+  .comment {
+    align-self: end;
+    max-width: none;
+    margin: 0;
+  }
+
+  .comment .bubble {
+    font-size: 1rem;
+  }
+
+  .face {
+    width: 6rem;
+    height: 6rem;
+  }
+
+  .actions {
+    position: static;
+    align-self: start;
+    width: 100%;
+    margin: 0;
+    padding: 1.1rem;
+    border: 1.5px solid rgb(212 163 72 / 0.5);
+    border-radius: 16px;
+    box-shadow: var(--shadow-soft);
+  }
+
+  /* 묶는 곳: 줄 높이를 창 높이에 맞추고 종이도 함께 키운다. */
+  .tied {
+    --row-height: clamp(96px, (100dvh - 16rem) / 4, 11rem);
+    --knot-height: calc(var(--row-height) - 3rem);
+    justify-content: center;
+    gap: 1.1rem;
+  }
+
+  .ropes {
+    flex: none;
+    max-height: none;
+    padding: 1.3rem 1rem 0.9rem;
+  }
+
+  .rope-row {
+    min-height: var(--row-height);
+  }
+
+  .rope {
+    inset: calc(2.2rem + var(--knot-height) * 0.17) -1rem auto;
+    height: 1.1rem;
+  }
+
+  .knot-text {
+    min-width: 4rem;
+    height: 2.4rem;
+    margin-bottom: 0.3rem;
+  }
+
+  .knot-text span {
+    font-size: 0.68rem;
+  }
+
+  .knot-text strong,
+  .knot:lang(en) .knot-text strong {
+    font-size: 0.92rem;
+  }
+
+  .knot-visual {
+    width: calc(var(--knot-height) * 0.96);
+  }
+
+  /* 보관함과 도감: 가로로 넓게 펼친다. */
+  .keeps,
+  .collection {
+    justify-content: center;
+    max-width: 54rem;
+    gap: 1rem;
+  }
+
+  .slots {
+    grid-template-columns: repeat(5, 1fr);
+    gap: 0.8rem;
+    padding: 1rem;
+  }
+
+  .slot {
+    height: 100%;
+    min-height: 9rem;
+    font-size: 0.9rem;
+  }
+
+  .collection .categories {
+    grid-template-columns: repeat(6, 1fr);
+  }
+
+  .collection .category {
+    min-height: 2.9rem;
+  }
+
+  .collection-top select {
+    height: 2.5rem;
+  }
+
+  .cells {
+    grid-template-columns: repeat(10, 1fr);
+    gap: 0.5rem;
+    padding: 0.8rem;
+  }
+
+  .cell {
+    min-height: min(6rem, 11dvh);
+    font-size: 0.8rem;
+  }
+
+  .cell strong {
+    font-size: 1.3rem;
+  }
+
+  .collected {
+    min-height: 4.75rem;
+  }
+
+  /* 창 */
+  .fortune-dialog {
+    width: 26rem;
+  }
+
+  .fortune-dialog .paper {
+    min-height: min(28rem, 50dvh);
+  }
+
+  .share-actions .button {
+    padding-inline: 0.25rem;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .intro-overlay {
     display: none;
