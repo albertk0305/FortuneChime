@@ -1,10 +1,27 @@
 const DAY_MS = 24 * 60 * 60 * 1000;
 
+/** 씨앗이 같으면 늘 같은 순서로 0 이상 1 미만의 수를 돌려준다(mulberry32). */
+function seededRandom(seed: number): () => number {
+  let state = seed | 0;
+  return () => {
+    state = (state + 0x6d2b79f5) | 0;
+    let mixed = Math.imul(state ^ (state >>> 15), state | 1);
+    mixed ^= mixed + Math.imul(mixed ^ (mixed >>> 7), mixed | 61);
+    return ((mixed ^ (mixed >>> 14)) >>> 0) / 2 ** 32;
+  };
+}
+
 /**
  * 그날의 행운 아이템. 사람과 날짜로 계산해서 저장하지 않는다.
- * 날마다 목록의 다음 것으로 넘어가므로, 목록을 한 바퀴 돌기 전에는 같은 것이 다시 나오지 않는다.
+ * 사람마다 다르게 섞은 순서로 날마다 하나씩 넘어가므로, 목록을 한 바퀴 돌기 전에는 같은 것이 다시 나오지 않는다.
  */
 export function pickLuckyItem<T>(items: readonly T[], userId: number, date: string): T {
+  const random = seededRandom(userId);
+  const order = [...items];
+  for (let last = order.length - 1; last > 0; last--) {
+    const picked = Math.floor(random() * (last + 1));
+    [order[last], order[picked]] = [order[picked]!, order[last]!];
+  }
   const day = Date.parse(date) / DAY_MS;
-  return items[(userId + day) % items.length]!;
+  return order[day % order.length]!;
 }
