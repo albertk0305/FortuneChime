@@ -1,0 +1,278 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+  <title>계피생강 (Cinnamon and Ginger)</title>
+  <g transform="translate(-6 -8) scale(0.72)">
+  <defs>
+    <linearGradient id="cg-cinnamon-cinnamon-bark-1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#D48453"/>
+      <stop offset="48%" stop-color="#B15B30"/>
+      <stop offset="100%" stop-color="#7D391A"/>
+    </linearGradient>
+    <linearGradient id="cg-cinnamon-cinnamon-bark-2" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#8C421F"/>
+      <stop offset="50%" stop-color="#BE693B"/>
+      <stop offset="100%" stop-color="#DF9564"/>
+    </linearGradient>
+    <linearGradient id="cg-cinnamon-cinnamon-inner" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#6B3016"/>
+      <stop offset="100%" stop-color="#421B0B"/>
+    </linearGradient>
+    <linearGradient id="cg-cinnamon-cinnamon-edge" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#E7A778"/>
+      <stop offset="100%" stop-color="#B76538"/>
+    </linearGradient>
+    <linearGradient id="cg-cinnamon-cinnamon-twine" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#EAD3A8"/>
+      <stop offset="55%" stop-color="#CAA873"/>
+      <stop offset="100%" stop-color="#9A7847"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Subtle ground shadow -->
+  <ellipse cx="101" cy="170" rx="58" ry="8" fill="#3D2E24" opacity="0.08"/>
+
+  <!-- Back cinnamon quill (angled from top-left to bottom-right) -->
+  <g stroke="#3D2E24" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Main cylindrical curled bark shaft -->
+    <path d="M51,38
+             C59,31 72,33 78,43
+             L162,134
+             C167,142 162,155 151,160
+             C141,164 130,160 124,152
+             L41,61
+             C36,53 42,43 51,38 Z"
+          fill="url(#cg-cinnamon-cinnamon-bark-1)" stroke-width="2.7"/>
+
+    <!-- Center cleft seam where double curls meet along the length -->
+    <path d="M62,48 L143,137" fill="none" stroke="#4D210E" stroke-width="2.2" opacity="0.72"/>
+    <!-- Subtle warm bark grain lines -->
+    <g fill="none" stroke="#3D2E24" opacity="0.44">
+      <path d="M51,57 L131,144" stroke-width="1.2"/>
+      <path d="M72,49 L151,134" stroke-width="1.2"/>
+      <path d="M68,64 L120,120" stroke-width="1.1"/>
+      <path d="M84,69 L140,129" stroke-width="1.1"/>
+    </g>
+    <!-- Warm specular highlight along upper scroll curve -->
+    <path d="M70,45 L153,134" fill="none" stroke="#FFFDF7" stroke-width="2.2" opacity="0.28"/>
+
+    <!-- Iconic double-scroll curled cross-section at bottom-right end -->
+    <path d="M126,152
+             C122,143 128,133 139,131
+             C149,129 161,134 164,143
+             C167,151 160,159 150,161
+             C139,163 129,159 126,152 Z"
+          fill="url(#cg-cinnamon-cinnamon-edge)" stroke-width="2.3"/>
+    <!-- Left inner spiral hole -->
+    <path d="M137,153 C131,152 128,146 132,141 C136,136 143,138 144,143 C145,147 141,150 137,149 C134,148 134,144 137,143"
+          fill="url(#cg-cinnamon-cinnamon-inner)" stroke-width="1.9"/>
+    <!-- Right inner spiral hole -->
+    <path d="M153,155 C147,154 145,148 149,143 C153,139 160,141 160,146 C160,150 156,152 153,151 C150,150 151,146 153,146"
+          fill="url(#cg-cinnamon-cinnamon-inner)" stroke-width="1.9"/>
+  </g>
+
+  <!-- Hero foreground cinnamon quill (crossed diagonally bottom-left to top-right) -->
+  <g stroke="#3D2E24" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Subtle cast shadow onto back quill -->
+    <path d="M77,94 L111,126 L124,113 L91,82 Z" fill="#3D2E24" opacity="0.22" stroke="none"/>
+
+    <!-- Main warm terracotta-cinnamon curled quill shaft -->
+    <path d="M132,33
+             C143,29 157,34 163,44
+             C168,53 164,63 156,70
+             L69,159
+             C60,165 46,163 39,153
+             C32,143 35,131 44,124
+             L132,33 Z"
+          fill="url(#cg-cinnamon-cinnamon-bark-2)" stroke-width="2.7"/>
+
+    <!-- Deep underside shade -->
+    <path d="M161,57 L71,150 C63,158 52,161 44,157 C55,164 66,162 74,154 L158,68 C163,63 165,57 164,51 Z"
+          fill="#5A240E" opacity="0.32" stroke="none"/>
+
+    <!-- Center cleft seam where both edges of the bark roll inward -->
+    <path d="M148,55 L58,144" fill="none" stroke="#4D210E" stroke-width="2.3" opacity="0.72"/>
+
+    <!-- Delicate bark grain & subtle cinnamon lenticels -->
+    <g fill="none" stroke="#3D2E24" opacity="0.46">
+      <path d="M133,47 L51,130" stroke-width="1.3"/>
+      <path d="M141,49 L62,128" stroke-width="1.1"/>
+      <path d="M153,61 L72,143" stroke-width="1.3"/>
+      <path d="M126,69 L80,115" stroke-width="1.1"/>
+      <path d="M138,72 L95,115" stroke-width="1.1"/>
+    </g>
+
+    <!-- Warm cream highlight along upper ridge of front quill -->
+    <path d="M130,43 L49,125" fill="none" stroke="#FFFDF7" stroke-width="2.6" opacity="0.38"/>
+    <path d="M151,61 L74,139" fill="none" stroke="#FFFDF7" stroke-width="1.6" opacity="0.22"/>
+
+    <!-- Unmistakable iconic double-scroll spiral cross-section at lower-left end -->
+    <path d="M36,149
+             C32,140 36,128 46,125
+             C56,122 69,128 73,139
+             C77,150 71,161 60,163
+             C49,165 39,158 36,149 Z"
+          fill="url(#cg-cinnamon-cinnamon-edge)" stroke-width="2.5"/>
+    <!-- Upper-left curl scroll -->
+    <path d="M44,146 C39,142 39,134 45,131 C51,128 58,133 57,139 C56,144 50,146 47,143 C44,140 46,136 49,136"
+          fill="url(#cg-cinnamon-cinnamon-inner)" stroke-width="2.0"/>
+    <!-- Lower-right curl scroll -->
+    <path d="M57,158 C51,155 51,147 57,144 C63,141 70,146 69,152 C68,157 62,159 59,156 C56,153 58,149 61,149"
+          fill="url(#cg-cinnamon-cinnamon-inner)" stroke-width="2.0"/>
+    <!-- Subtle inner bark thickness highlight -->
+    <path d="M45,127 C53,125 63,129 68,137" fill="none" stroke="#FFFDF7" stroke-width="1.5" opacity="0.48"/>
+  </g>
+
+  <!-- Warm rustic hemp twine loop tying the crossed quills gently at center -->
+  <g stroke="#3D2E24" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M84,82 C92,89 104,101 114,112 C117,115 113,120 109,117 C98,106 87,94 79,87 C76,84 81,79 84,82 Z"
+          fill="url(#cg-cinnamon-cinnamon-twine)" stroke-width="2.2"/>
+    <path d="M90,77 C98,84 110,96 120,107 C123,110 119,115 115,112 C104,101 93,89 85,82 C82,79 87,74 90,77 Z"
+          fill="url(#cg-cinnamon-cinnamon-twine)" stroke-width="2.2"/>
+    <!-- Small delicate twine bow knot & soft tails -->
+    <circle cx="101" cy="96" r="4.5" fill="url(#cg-cinnamon-cinnamon-twine)" stroke-width="2.1"/>
+    <path d="M104,99 C110,107 115,114 119,122" fill="none" stroke-width="2.0"/>
+    <path d="M98,100 C95,109 94,117 95,125" fill="none" stroke-width="2.0"/>
+  </g>
+
+  <!-- Tiny warm spice crumbs / bark flecks below for cozy apothecary charm -->
+  <g fill="#B35D31" stroke="#3D2E24" stroke-width="1.4" stroke-linejoin="round">
+    <path d="M86,158 L92,155 L95,160 L89,163 Z"/>
+    <path d="M105,163 L110,161 L111,165 L106,166 Z"/>
+    <circle cx="99" cy="154" r="1.8"/>
+  </g>
+  </g>
+  <g transform="translate(66 68) scale(0.68)">
+  <defs>
+    <linearGradient id="cg-ginger-ginger-skin-1" x1="15%" y1="10%" x2="85%" y2="90%">
+      <stop offset="0%" stop-color="#F2DFB4"/>
+      <stop offset="50%" stop-color="#DBB97C"/>
+      <stop offset="100%" stop-color="#B0894D"/>
+    </linearGradient>
+    <linearGradient id="cg-ginger-ginger-skin-2" x1="15%" y1="15%" x2="85%" y2="85%">
+      <stop offset="0%" stop-color="#E7CE9C"/>
+      <stop offset="55%" stop-color="#CCAA6E"/>
+      <stop offset="100%" stop-color="#9E7740"/>
+    </linearGradient>
+    <radialGradient id="cg-ginger-ginger-flesh-1" cx="42%" cy="38%" r="60%">
+      <stop offset="0%" stop-color="#FFF7C8"/>
+      <stop offset="58%" stop-color="#F6DE82"/>
+      <stop offset="92%" stop-color="#E0BE54"/>
+      <stop offset="100%" stop-color="#B58E44"/>
+    </radialGradient>
+    <radialGradient id="cg-ginger-ginger-flesh-2" cx="45%" cy="40%" r="58%">
+      <stop offset="0%" stop-color="#FDF2B8"/>
+      <stop offset="60%" stop-color="#EED272"/>
+      <stop offset="92%" stop-color="#D4AE45"/>
+      <stop offset="100%" stop-color="#A8823C"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Subtle ground shadow -->
+  <ellipse cx="100" cy="168" rx="64" ry="8.5" fill="#3D2E24" opacity="0.08"/>
+
+  <!-- Back-upper branching ginger knob -->
+  <g stroke="#3D2E24" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M98,64
+             C101,49 111,36 123,34
+             C133,33 141,41 139,52
+             C137,61 130,68 122,74 Z"
+          fill="url(#cg-ginger-ginger-skin-2)" stroke-width="2.5"/>
+    <path d="M111,44 C118,45 126,48 133,53" fill="none" stroke-width="1.3" opacity="0.5"/>
+    <path d="M107,54 C114,55 121,58 128,62" fill="none" stroke-width="1.2" opacity="0.45"/>
+    <path d="M115,40 C121,38 128,39 132,43" fill="none" stroke="#FFFDF7" stroke-width="2.0" opacity="0.45"/>
+  </g>
+
+  <!-- Main knobby branching warm sandy-beige ginger rhizome (생강 뿌리) -->
+  <g stroke="#3D2E24" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M31,105
+             C26,95 32,81 44,77
+             C54,74 62,79 68,83
+             C71,71 78,56 91,53
+             C103,50 113,58 114,70
+             C122,68 132,69 139,75
+             C148,82 153,93 151,105
+             C149,117 137,125 124,124
+             C117,124 111,121 106,122
+             C101,129 90,136 77,134
+             C67,133 61,128 56,122
+             C45,123 35,116 31,105 Z"
+          fill="url(#cg-ginger-ginger-skin-1)" stroke-width="2.7"/>
+
+    <!-- Soft lower underside shading on ginger lobes -->
+    <path d="M34,108 C42,117 52,118 60,117 C67,126 78,131 92,128 C102,125 107,118 114,119 C126,122 141,118 148,108 C144,120 132,126 119,124 C112,123 108,122 103,125 C94,134 78,136 65,130 C56,124 44,123 34,108 Z"
+          fill="#8A6330" opacity="0.3" stroke="none"/>
+
+    <!-- Freshly snapped pale-yellow end on far-right knob -->
+    <ellipse cx="143" cy="100" rx="8" ry="13.5" transform="rotate(14 143 100)"
+             fill="url(#cg-ginger-ginger-flesh-1)" stroke-width="2.1"/>
+    <ellipse cx="143" cy="100" rx="4.5" ry="8" transform="rotate(14 143 100)"
+             fill="none" stroke="#C59D3C" stroke-width="1.1" opacity="0.55"/>
+
+    <!-- Subtle warm highlights along upper rounded lobes -->
+    <path d="M38,87 C44,82 52,82 59,85" fill="none" stroke="#FFFDF7" stroke-width="2.6" opacity="0.52"/>
+    <path d="M79,64 C85,58 94,57 102,60" fill="none" stroke="#FFFDF7" stroke-width="2.8" opacity="0.55"/>
+    <path d="M113,75 C121,74 130,76 136,81" fill="none" stroke="#FFFDF7" stroke-width="2.4" opacity="0.48"/>
+
+    <!-- Iconic papery transverse skin rings & flaky ridge creases of ginger -->
+    <g fill="none" stroke="#3D2E24" opacity="0.55">
+      <!-- Left finger rings -->
+      <path d="M47,78 C44,88 45,101 50,115" stroke-width="1.4"/>
+      <path d="M58,82 C55,92 56,104 60,117" stroke-width="1.5"/>
+      <!-- Center-top finger rings -->
+      <path d="M77,70 C85,73 96,74 108,71" stroke-width="1.5"/>
+      <path d="M73,83 C83,87 96,88 109,84" stroke-width="1.4"/>
+      <path d="M70,98 C82,102 96,103 109,99" stroke-width="1.4"/>
+      <path d="M71,113 C81,117 93,117 103,114" stroke-width="1.3"/>
+      <!-- Right knob rings -->
+      <path d="M116,74 C112,86 112,101 116,115" stroke-width="1.5"/>
+      <path d="M126,77 C123,89 123,103 127,117" stroke-width="1.4"/>
+      <!-- Small papery flaky tip scales -->
+      <path d="M35,96 C39,94 42,95 44,98" stroke-width="1.1" opacity="0.6"/>
+      <path d="M89,55 C91,59 95,62 100,63" stroke-width="1.1" opacity="0.6"/>
+    </g>
+  </g>
+
+  <!-- Slice 1: Back-right freshly cut pale golden-yellow juicy ginger slice -->
+  <g stroke="#3D2E24" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Thin tan skin edge thickness -->
+    <path d="M112,140 C114,151 128,159 146,158 C163,157 175,148 175,137 L175,131 C175,142 163,151 146,152 C128,153 114,145 112,134 Z"
+          fill="url(#cg-ginger-ginger-skin-2)" stroke-width="2.3"/>
+    <!-- Cut golden-yellow juicy face -->
+    <path d="M112,134 C111,123 124,114 142,113 C159,112 174,120 175,131 C176,142 163,151 146,152 C128,153 113,145 112,134 Z"
+          fill="url(#cg-ginger-ginger-flesh-2)" stroke-width="2.4"/>
+    <!-- Characteristic inner vascular ring & fine ginger fiber specks -->
+    <ellipse cx="143" cy="133" rx="22" ry="12.5" transform="rotate(-4 143 133)"
+             fill="none" stroke="#C59D3C" stroke-width="1.3" opacity="0.62" stroke-dasharray="6 3"/>
+    <circle cx="136" cy="131" r="1.1" fill="#A9812C" stroke="none" opacity="0.65"/>
+    <circle cx="148" cy="128" r="1.0" fill="#A9812C" stroke="none" opacity="0.65"/>
+    <circle cx="152" cy="136" r="1.1" fill="#A9812C" stroke="none" opacity="0.6"/>
+    <circle cx="141" cy="138" r="1.0" fill="#A9812C" stroke="none" opacity="0.6"/>
+    <path d="M124,127 C131,121 141,119 152,120" fill="none" stroke="#FFFDF7" stroke-width="2.1" opacity="0.58"/>
+  </g>
+
+  <!-- Slice 2: Hero foreground freshly sliced juicy ginger disc -->
+  <g stroke="#3D2E24" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Thin sandy-beige peel rim -->
+    <path d="M62,150 C63,162 79,171 99,170 C119,169 134,159 134,148 L134,141 C134,152 119,162 99,163 C79,164 63,155 62,143 Z"
+          fill="url(#cg-ginger-ginger-skin-2)" stroke-width="2.4"/>
+    <!-- Bright luminous pale-gold cut face -->
+    <path d="M62,143 C61,131 76,121 97,120 C117,119 133,129 134,141 C135,153 119,162 99,163 C79,164 63,155 62,143 Z"
+          fill="url(#cg-ginger-ginger-flesh-1)" stroke-width="2.6"/>
+    <!-- Subtle inner cortex ring & delicate fiber dots -->
+    <ellipse cx="98" cy="142" rx="25" ry="14" transform="rotate(-3 98 142)"
+             fill="none" stroke="#C59D3C" stroke-width="1.4" opacity="0.65" stroke-dasharray="7 3"/>
+    <ellipse cx="98" cy="142" rx="14" ry="7.8" transform="rotate(-3 98 142)"
+             fill="none" stroke="#D1AA46" stroke-width="1.0" opacity="0.48"/>
+    <g fill="#A88029" stroke="none" opacity="0.62">
+      <circle cx="88" cy="140" r="1.2"/>
+      <circle cx="98" cy="136" r="1.1"/>
+      <circle cx="109" cy="139" r="1.2"/>
+      <circle cx="104" cy="147" r="1.1"/>
+      <circle cx="92" cy="148" r="1.1"/>
+      <circle cx="81" cy="145" r="1.0"/>
+      <circle cx="115" cy="144" r="1.0"/>
+    </g>
+    <!-- Fresh wet juicy highlight -->
+    <path d="M75,135 C83,129 95,126 108,127" fill="none" stroke="#FFFDF7" stroke-width="2.6" opacity="0.64"/>
+  </g>
+  </g>
+</svg>
