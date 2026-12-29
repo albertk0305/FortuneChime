@@ -1,5 +1,5 @@
 import { createContext, useContext } from "react";
-import { type Concept, CONCEPTS, type FortuneText, type FortuneTexts } from "../shared/fortune.ts";
+import { type Concept, CONCEPTS, type FortuneText, type LocalizedText } from "../shared/fortune.ts";
 import { pickLanguage, useLanguage } from "./i18n/index.ts";
 
 const STORAGE_KEY = "fc_concept";
@@ -7,13 +7,14 @@ const STORAGE_KEY = "fc_concept";
 const ConceptContext = createContext<Concept>(CONCEPTS[0]);
 export const ConceptProvider = ConceptContext.Provider;
 
+/** 다음에 뽑을 운세의 콘셉트 */
 export function useConcept(): Concept {
   return useContext(ConceptContext);
 }
 
-/** 고른 콘셉트와 언어로 된 문구 */
-export function useFortuneText(text: FortuneTexts): FortuneText {
-  return pickLanguage(text[useConcept()], useLanguage()) ?? { summary: "", detail: "" };
+/** 고른 언어로 된 문구. 콘셉트는 뽑을 때 정해져 있다. */
+export function useFortuneText(text: LocalizedText): FortuneText {
+  return pickLanguage(text, useLanguage()) ?? { summary: "", detail: "" };
 }
 
 /** 저장된 적이 없거나 없어진 콘셉트면 기본값을 쓴다. */

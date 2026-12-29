@@ -8,7 +8,7 @@ import type {
   StateResponse,
   TiedResponse,
 } from "../shared/api.ts";
-import { CATEGORIES, type Category } from "../shared/fortune.ts";
+import { CATEGORIES, type Category, type Concept } from "../shared/fortune.ts";
 import { createApp } from "./app.ts";
 import { loadFortunes, loadLuckyItems } from "./content.ts";
 import { migrate, openDb } from "./db.ts";
@@ -51,8 +51,11 @@ function setup({
     return {
       state: async () =>
         (await (await app.request("/api/state", { headers: { Cookie: cookie } })).json()) as StateResponse,
-      draw: (category: Category, requestId: string = crypto.randomUUID()) =>
-        post({ category, requestId }, { Cookie: cookie }),
+      draw: (
+        category: Category,
+        requestId: string = crypto.randomUUID(),
+        concept: Concept = "proverb",
+      ) => post({ category, requestId, concept }, { Cookie: cookie }),
       choose: (id: string, body: ChoiceRequest) =>
         post(body, { Cookie: cookie }, `/api/draws/${id}/choice`),
       keeps: async () =>
@@ -145,8 +148,7 @@ describe("POST /api/draws", () => {
       number: 7,
       drawDate: "2027-01-10",
       text: {
-        proverb: { ko: { summary: expect.any(String), detail: expect.any(String) } },
-        flower: { ko: { summary: "등나무꽃", meaning: expect.any(String) } },
+        ko: { summary: expect.any(String), detail: expect.any(String) },
       },
     });
     expect((await me.state()).drawnToday).toEqual(["love"]);
@@ -390,14 +392,62 @@ describe("통계", () => {
   });
 });
 
+describe("문구 콘셉트", () => {
+  it("뽑을 때 고른 콘셉트의 문구가 어디서나 그대로 나온다", async () => {
+    const { tied, visitor } = setup();
+    const me = await visitor();
+    const kept = await drawOf(await me.draw("love", undefined, "flower"));
+    expect(kept.text.ko).toMatchObject({ summary: "등나무꽃", meaning: expect.any(String) });
+    await me.choose(kept.id, { choice: "keep" });
+
+    const requestId = crypto.randomUUID();
+    const knot = await drawOf(await me.draw("work", requestId, "flower"));
+    // 다시 보낸 요청이 다른 콘셉트여도 처음 뽑은 것을 돌려준다.
+    expect(await drawOf(await me.draw("work", requestId, "proverb"))).toEqual(knot);
+    await me.choose(knot.id, { choice: "tie" });
+
+    // 그 뒤에 콘셉트를 바꿔 뽑아도 앞의 운세는 바뀌지 않는다.
+    const next = await drawOf(await me.draw("money", undefined, "proverb"));
+    expect(next.text.ko).not.toHaveProperty("meaning");
+    expect((await me.keeps()).items[0]!.draw.text).toEqual(kept.text);
+    expect((await tied()).items[0]!.text).toEqual(knot.text);
+  });
+
+  it("콘셉트를 보내지 않으면 속담과 격언으로 뽑고, 모르는 콘셉트는 거절한다", async () => {
+    const { app, post } = setup();
+    const cookie = (await app.request("/api/state")).headers.get("Set-Cookie")!.split(";")[0]!;
+    const send = (body: object) =>
+      post({ requestId: crypto.randomUUID(), ...body }, { Cookie: cookie });
+    expect((await drawOf(await send({ category: "love" }))).text.ko).not.toHaveProperty("meaning");
+    expect((await send({ category: "work", concept: "star" })).status).toBe(400);
+  });
+});
+
 describe("GET /api/collection", () => {
+  it("두 콘셉트로 뽑은 번호는 한 칸에 세고 두 문구를 모두 준다", async () => {
+    const { clock, visitor } = setup({ at: "2027-01-10T12:00:00" });
+    const me = await visitor();
+    const proverb = (await drawOf(await me.draw("love"))).text.ko!;
+    clock.now = kst("2027-01-11T12:00:00");
+    const flower = (await drawOf(await me.draw("love", undefined, "flower"))).text.ko!;
+
+    expect((await me.collection()).items).toMatchObject([
+      {
+        summary: {
+          proverb: { ko: proverb.summary },
+          flower: { ko: `${flower.summary}, ${flower.meaning}` },
+        },
+        counts: { "2027-01": 2 },
+      },
+    ]);
+  });
+
   it("내가 뽑은 운세만 달마다 센다", async () => {
     const { clock, visitor } = setup({ at: "2027-01-31T12:00:00" });
     const [me, other] = [await visitor(), await visitor()];
     expect((await me.collection()).items).toEqual([]);
 
     const draw = await drawOf(await me.draw("love"));
-    const flower = draw.text.flower.ko!;
     await me.choose(draw.id, { choice: "close" });
     clock.now = kst("2027-02-01T12:00:00");
     await me.draw("love");
@@ -410,10 +460,7 @@ describe("GET /api/collection", () => {
         category: "love",
         number: 7,
         grade: draw.grade,
-        summary: {
-          proverb: { ko: draw.text.proverb.ko!.summary },
-          flower: { ko: `${flower.summary}, ${flower.meaning}` },
-        },
+        summary: { proverb: { ko: draw.text.ko!.summary } },
         counts: { "2027-01": 1, "2027-02": 2 },
       },
     ]);

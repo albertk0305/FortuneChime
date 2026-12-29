@@ -133,7 +133,7 @@ export const en: Messages = {
   options: {
     title: "Options",
     concept: "Fortune style",
-    notice: "Fortunes you already drew keep their number and grade",
+    notice: "Applies to your next draw. Fortunes you already drew stay the same",
   },
   toMain: "Back to main",
   goDraw: "Draw a fortune",

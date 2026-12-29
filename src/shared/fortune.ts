@@ -61,5 +61,5 @@ export type LuckyItem = Partial<Record<Language, string>>;
 /** 켜 둔 언어의 문구만 들어 있다. */
 export type LocalizedText = Partial<Record<Language, FortuneText>>;
 
-/** 콘셉트별 문구. 화면에서 콘셉트를 바꿔도 다시 요청하지 않게 모두 담는다. */
+/** 콘셉트별 문구 */
 export type FortuneTexts = Record<Concept, LocalizedText>;

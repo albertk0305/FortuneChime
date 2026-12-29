@@ -67,7 +67,11 @@ async function visit(samples: Sample[]): Promise<void> {
   }
 
   await send("/api/state");
-  const drawn = await send("/api/draws", { category: "general", requestId: randomUUID() });
+  const drawn = await send("/api/draws", {
+    category: "general",
+    requestId: randomUUID(),
+    concept: "proverb",
+  });
   if (drawn?.draw) await send(`/api/draws/${drawn.draw.id}/choice`, { choice: "tie" });
   await send("/api/tied");
   await send("/api/keeps");

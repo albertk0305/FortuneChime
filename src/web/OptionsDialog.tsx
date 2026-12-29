@@ -8,7 +8,7 @@ interface Props {
   onClose: () => void;
 }
 
-/** 고르면 바로 적용하고 이 브라우저에 기억한다. */
+/** 고르면 다음에 뽑는 운세부터 적용하고 이 브라우저에 기억한다. */
 export function OptionsDialog({ onConceptChange, onClose }: Props) {
   const t = useMessages();
   const current = useConcept();

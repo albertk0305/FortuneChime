@@ -14,7 +14,7 @@ import {
   type StateResponse,
   type TiedResponse,
 } from "../shared/api.ts";
-import { CATEGORIES, FORTUNES_PER_CATEGORY, type LuckyItem } from "../shared/fortune.ts";
+import { CATEGORIES, CONCEPTS, FORTUNES_PER_CATEGORY, type LuckyItem } from "../shared/fortune.ts";
 import type { Config } from "./config.ts";
 import type { Fortunes } from "./content.ts";
 import type { Db } from "./db.ts";
@@ -48,6 +48,8 @@ const choiceRequestSchema = z.object({
 const drawRequestSchema = z.object({
   category: z.enum(CATEGORIES),
   requestId: z.uuid(),
+  // 콘셉트를 보내지 않던 이전 화면을 열어 둔 사람도 뽑을 수 있게 한다.
+  concept: z.enum(CONCEPTS).default("proverb"),
 });
 
 type ErrorStatus = 400 | 401 | 403 | 404 | 409 | 429 | 500 | 503;

@@ -1,4 +1,4 @@
-import type { Category, Concept, FortuneTexts, Grade, Language, LuckyItem } from "./fortune.ts";
+import type { Category, Concept, Grade, Language, LocalizedText, LuckyItem } from "./fortune.ts";
 
 /** 모두가 뽑은 기록의 통계 */
 export interface Stats {
@@ -23,6 +23,8 @@ export interface StateResponse {
 export interface DrawRequest {
   category: Category;
   requestId: string;
+  /** 뽑을 때 고른 콘셉트. 뽑은 뒤에는 바뀌지 않는다. */
+  concept: Concept;
 }
 
 export interface Draw {
@@ -30,7 +32,8 @@ export interface Draw {
   category: Category;
   number: number;
   grade: Grade;
-  text: FortuneTexts;
+  /** 뽑을 때 고른 콘셉트의 문구 */
+  text: LocalizedText;
   drawDate: string;
   newYear: boolean;
 }
@@ -68,8 +71,8 @@ export interface CollectedFortune {
   category: Category;
   number: number;
   grade: Grade;
-  /** 콘셉트별 한 줄만 담는다. 풀이까지 다시 보려면 보관해야 한다. */
-  summary: Record<Concept, Partial<Record<Language, string>>>;
+  /** 뽑은 적이 있는 콘셉트의 한 줄만 담는다. 풀이까지 다시 보려면 보관해야 한다. */
+  summary: Partial<Record<Concept, Partial<Record<Language, string>>>>;
   /** 달(YYYY-MM)마다 뽑은 횟수 */
   counts: Record<string, number>;
 }

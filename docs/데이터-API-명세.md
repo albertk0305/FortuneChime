@@ -71,7 +71,7 @@
 { "summary": "은방울꽃", "meaning": "다시 찾은 행복", "image": "lily-of-the-valley", "detail": "3~5줄의 풀이" }
 ```
 
-- **같은 종류와 번호는 모든 콘셉트에서 등급이 같다.** 콘셉트를 바꿔도 뽑은 결과가 달라지지 않게 하기 위해서다. 다르면 서버가 켜지지 않는다.
+- **같은 종류와 번호는 모든 콘셉트에서 등급이 같다.** 어떤 콘셉트로 뽑아도 확률이 같고, 도감에서 한 칸으로 세기 위해서다. 다르면 서버가 켜지지 않는다.
 - 두 언어를 한곳에 두어 나란히 검토한다. `en`은 영어를 켜기 전까지 비워 둘 수 있다. 영어를 켜려면 모든 콘셉트에 `en`이 있어야 한다.
 - 꽃말은 "소녀의 순정"처럼 명사로 끝나는 짧은 말로 쓴다.
 - `summary`는 속담이나 격언 같은 짧은 문구 한 줄이다. 가장 좁은 화면(360px)에서도 한 줄로 나오도록 17자 이하로 쓴다.
@@ -146,6 +146,13 @@ CREATE TABLE keeps (
 CREATE INDEX draws_date ON draws (draw_date, category);
 ```
 
+`migrations/003_draws_concept.sql`
+
+```sql
+ALTER TABLE draws ADD COLUMN concept TEXT NOT NULL DEFAULT 'proverb'
+  CHECK (concept IN ('proverb','flower'));
+```
+
 - 연결할 때마다 `PRAGMA journal_mode = WAL`과 `PRAGMA foreign_keys = ON`을 실행한다.
 - 적용한 마이그레이션 번호는 `PRAGMA user_version`에 저장한다.
 - 보관함에서 뺀 운세는 `keeps`에서만 지운다. `draws`에는 남아 통계와 도감에 집계된다.
@@ -157,7 +164,7 @@ CREATE INDEX draws_date ON draws (draw_date, category);
 묶인 운세 최신 20개:
 
 ```sql
-SELECT id, category, number FROM draws
+SELECT id, category, number, concept FROM draws
 WHERE choice = 'tie' ORDER BY chosen_at DESC LIMIT 20;
 ```
 
@@ -172,7 +179,7 @@ WHERE choice = 'tie' AND chosen_at > :since;
 
 ## 5. API 공통
 
-- 운세가 들어간 응답의 `text`에는 모든 콘셉트와 켜 둔 언어의 문구를 담는다. 화면이 콘셉트나 언어를 바꿀 때 다시 요청하지 않는다.
+- 운세가 들어간 응답의 `text`에는 뽑을 때 고른 콘셉트의 문구를 켜 둔 언어마다 담는다. 화면이 언어를 바꿀 때 다시 요청하지 않는다.
 - 주소는 모두 `/api`로 시작하고 JSON을 주고받는다. 응답에는 `Cache-Control: no-store`를 붙인다.
 - 사용자는 쿠키로 구분한다. 화면이 사용자 ID를 보내지 않는다.
 - POST는 `Content-Type: application/json`과 올바른 `Origin`이 있어야 한다.
@@ -236,10 +243,10 @@ WHERE choice = 'tie' AND chosen_at > :since;
 ### `POST /api/draws`
 
 ```json
-{ "category": "love", "requestId": "0b9f6a1e-6d0c-4a53-9f0e-2f1b7c1f4a10" }
+{ "category": "love", "requestId": "0b9f6a1e-6d0c-4a53-9f0e-2f1b7c1f4a10", "concept": "proverb" }
 ```
 
-`requestId`는 화면이 뽑을 때마다 새로 만드는 UUID다. 재시도할 때만 같은 값을 다시 쓴다.
+`requestId`는 화면이 뽑을 때마다 새로 만드는 UUID다. 재시도할 때만 같은 값을 다시 쓴다. `concept`는 뽑을 때 고른 문구 콘셉트이고, 보내지 않으면 `proverb`다.
 
 새로 뽑으면 `201`, 같은 `requestId`의 재시도면 `200`이고 내용은 같다.
 
@@ -251,14 +258,8 @@ WHERE choice = 'tie' AND chosen_at > :since;
     "number": 7,
     "grade": "kichi",
     "text": {
-      "proverb": {
-        "ko": { "summary": "짧은 문구 한 줄", "source": "출처(있을 때만)", "detail": "3~5줄의 풀이" },
-        "en": { "summary": "One-line summary", "detail": "Two or three sentences" }
-      },
-      "flower": {
-        "ko": { "summary": "꽃 이름", "meaning": "꽃말", "image": "그림 이름", "detail": "3~5줄의 풀이" },
-        "en": { "summary": "Flower", "meaning": "Its meaning", "image": "그림 이름", "detail": "Two or three sentences" }
-      }
+      "ko": { "summary": "짧은 문구 한 줄", "source": "출처(있을 때만)", "detail": "3~5줄의 풀이" },
+      "en": { "summary": "One-line summary", "detail": "Two or three sentences" }
     },
     "drawDate": "2027-01-01",
     "newYear": true
@@ -318,14 +319,8 @@ WHERE choice = 'tie' AND chosen_at > :since;
         "number": 7,
         "grade": "kichi",
         "text": {
-          "proverb": {
-            "ko": { "summary": "짧은 문구 한 줄", "source": "출처(있을 때만)", "detail": "3~5줄의 풀이" },
-            "en": { "summary": "One-line summary", "detail": "Two or three sentences" }
-          },
-          "flower": {
-            "ko": { "summary": "꽃 이름", "meaning": "꽃말", "image": "그림 이름", "detail": "3~5줄의 풀이" },
-            "en": { "summary": "Flower", "meaning": "Its meaning", "image": "그림 이름", "detail": "Two or three sentences" }
-          }
+          "ko": { "summary": "짧은 문구 한 줄", "source": "출처(있을 때만)", "detail": "3~5줄의 풀이" },
+          "en": { "summary": "One-line summary", "detail": "Two or three sentences" }
         },
         "drawDate": "2027-01-01",
         "newYear": true
@@ -357,6 +352,7 @@ WHERE choice = 'tie' AND chosen_at > :since;
 ```
 
 - 한 번이라도 뽑은 운세만 준다. `counts`는 한국 시간 달마다 뽑은 횟수다.
+- `summary`에는 뽑은 적이 있는 콘셉트만 들어 있다.
 - 묶기, 보관, 닫기 중 무엇을 골랐는지와 관계없이 센다.
 - 풀이는 주지 않는다. 풀이까지 다시 보려면 보관해야 한다.
 
@@ -370,14 +366,8 @@ WHERE choice = 'tie' AND chosen_at > :since;
       "category": "work",
       "grade": "kyo",
       "text": {
-        "proverb": {
-          "ko": { "summary": "짧은 문구 한 줄", "source": "출처(있을 때만)", "detail": "3~5줄의 풀이" },
-          "en": { "summary": "One-line summary", "detail": "Two or three sentences" }
-        },
-        "flower": {
-          "ko": { "summary": "꽃 이름", "meaning": "꽃말", "image": "그림 이름", "detail": "3~5줄의 풀이" },
-          "en": { "summary": "Flower", "meaning": "Its meaning", "image": "그림 이름", "detail": "Two or three sentences" }
-        }
+        "ko": { "summary": "짧은 문구 한 줄", "source": "출처(있을 때만)", "detail": "3~5줄의 풀이" },
+        "en": { "summary": "One-line summary", "detail": "Two or three sentences" }
       }
     }
   ],

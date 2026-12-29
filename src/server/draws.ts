@@ -10,7 +10,7 @@ import {
   type KeepsResponse,
   type TiedResponse,
 } from "../shared/api.ts";
-import type { Category, Language, LocalizedText, LuckyItem } from "../shared/fortune.ts";
+import type { Category, Concept, Language, LocalizedText, LuckyItem } from "../shared/fortune.ts";
 import type { Config } from "./config.ts";
 import type { Fortunes } from "./content.ts";
 import type { Db } from "./db.ts";
@@ -24,6 +24,7 @@ interface DrawRow {
   number: number;
   draw_date: string;
   new_year: number | null;
+  concept: Concept;
 }
 
 const TIED_LIMIT = 20;
@@ -62,7 +63,7 @@ export function createDrawStore({ db, fortunes, luckyItems, newYear, pickNumber 
      ORDER BY drawn_at`,
   );
   const selectByRequest = db.prepare<[number | bigint, string], DrawRow>(
-    `SELECT id, category, number, draw_date, new_year FROM draws
+    `SELECT id, category, number, draw_date, new_year, concept FROM draws
      WHERE user_id = ? AND request_id = ?`,
   );
   const selectByDate = db.prepare<[number | bigint, Category, string]>(
@@ -72,8 +73,10 @@ export function createDrawStore({ db, fortunes, luckyItems, newYear, pickNumber 
     "SELECT 1 FROM draws WHERE user_id = ? AND category = ? AND new_year = ?",
   );
   const insertDraw = db.prepare(
-    `INSERT INTO draws (id, user_id, request_id, category, number, draw_date, drawn_at, new_year)
-     VALUES (@id, @userId, @requestId, @category, @number, @draw_date, @drawnAt, @new_year)`,
+    `INSERT INTO draws (id, user_id, request_id, category, number, draw_date, drawn_at, new_year,
+                        concept)
+     VALUES (@id, @userId, @requestId, @category, @number, @draw_date, @drawnAt, @new_year,
+             @concept)`,
   );
 
   const selectChoice = db.prepare<[string, Buffer], { user_id: number; choice: Choice | null }>(
@@ -91,21 +94,23 @@ export function createDrawStore({ db, fortunes, luckyItems, newYear, pickNumber 
     "INSERT INTO keeps (user_id, slot, draw_id, kept_at) VALUES (?, ?, ?, ?)",
   );
   const selectKeeps = db.prepare<[Buffer], DrawRow & { slot: number }>(
-    `SELECT keeps.slot, draws.id, draws.category, draws.number, draws.draw_date, draws.new_year
+    `SELECT keeps.slot, draws.id, draws.category, draws.number, draws.draw_date, draws.new_year,
+            draws.concept
      FROM keeps JOIN draws ON draws.id = keeps.draw_id
      WHERE keeps.user_id = (SELECT user_id FROM browsers WHERE token_hash = ?)
      ORDER BY keeps.slot`,
   );
   const selectCollection = db.prepare<
     [Buffer],
-    { category: Category; number: number; month: string; count: number }
+    Pick<DrawRow, "category" | "number" | "concept"> & { month: string; count: number }
   >(
-    `SELECT category, number, substr(draw_date, 1, 7) AS month, count(*) AS count FROM draws
+    `SELECT category, number, concept, substr(draw_date, 1, 7) AS month, count(*) AS count
+     FROM draws
      WHERE user_id = (SELECT user_id FROM browsers WHERE token_hash = ?)
-     GROUP BY category, number, month ORDER BY category, number, month`,
+     GROUP BY category, number, concept, month ORDER BY category, number, month`,
   );
-  const selectTied = db.prepare<[number], Pick<DrawRow, "id" | "category" | "number">>(
-    `SELECT id, category, number FROM draws
+  const selectTied = db.prepare<[number], Omit<DrawRow, "draw_date" | "new_year">>(
+    `SELECT id, category, number, concept FROM draws
      WHERE choice = 'tie' ORDER BY chosen_at DESC LIMIT ?`,
   );
   const countTied = db.prepare<[number], { count: number }>(
@@ -140,7 +145,7 @@ export function createDrawStore({ db, fortunes, luckyItems, newYear, pickNumber 
       category: row.category,
       number: row.number,
       grade: fortune.grade,
-      text: fortune.text,
+      text: fortune.text[row.concept],
       drawDate: row.draw_date,
       newYear: row.new_year !== null,
     };
@@ -172,6 +177,7 @@ export function createDrawStore({ db, fortunes, luckyItems, newYear, pickNumber 
         number: pickNumber(),
         draw_date: date,
         new_year: newYearMark(userId, request.category, date),
+        concept: request.concept,
       };
       insertDraw.run({ ...row, userId, requestId: request.requestId, drawnAt: now });
       return { status: "created", draw: toDraw(row), luckyItem: luckyItemOf(userId, date) };
@@ -207,16 +213,16 @@ export function createDrawStore({ db, fortunes, luckyItems, newYear, pickNumber 
 
   function collection(tokenHash: Buffer): CollectionResponse {
     const items = new Map<string, CollectedFortune>();
-    for (const { category, number, month, count } of selectCollection.all(tokenHash)) {
+    for (const { category, number, concept, month, count } of selectCollection.all(tokenHash)) {
       const key = `${category}-${number}`;
+      const { grade, text } = fortuneOf({ category, number });
       let item = items.get(key);
       if (!item) {
-        const { grade, text } = fortuneOf({ category, number });
-        const summary = { proverb: linesOf(text.proverb), flower: linesOf(text.flower) };
-        item = { category, number, grade, summary, counts: {} };
+        item = { category, number, grade, summary: {}, counts: {} };
         items.set(key, item);
       }
-      item.counts[month] = count;
+      item.summary[concept] ??= linesOf(text[concept]);
+      item.counts[month] = (item.counts[month] ?? 0) + count;
     }
     return { items: [...items.values()] };
   }
@@ -231,11 +237,10 @@ export function createDrawStore({ db, fortunes, luckyItems, newYear, pickNumber 
       items: selectKeeps.all(tokenHash).map((row) => ({ slot: row.slot, draw: toDraw(row) })),
     }),
     tied: (now: number): TiedResponse => ({
-      items: selectTied.all(TIED_LIMIT).map((row) => ({
-        id: row.id,
-        category: row.category,
-        ...fortuneOf(row),
-      })),
+      items: selectTied.all(TIED_LIMIT).map((row) => {
+        const { grade, text } = fortuneOf(row);
+        return { id: row.id, category: row.category, grade, text: text[row.concept] };
+      }),
       weeklyCount: countTied.get(now - WEEK_MS)?.count ?? 0,
     }),
     drawnCategories: (tokenHash: Buffer, now: number): Category[] =>

@@ -138,7 +138,7 @@ export const ko = {
   options: {
     title: "옵션",
     concept: "운세 콘셉트",
-    notice: "바꿔도 이미 뽑은 운세의 번호와 등급은 그대로예요",
+    notice: "다음에 뽑는 운세부터 바뀌어요. 이미 뽑은 운세는 그대로예요",
   },
   toMain: "메인으로",
   goDraw: "운세 뽑으러 가기",

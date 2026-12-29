@@ -111,7 +111,7 @@ export function App() {
     setScreen({ name: "drawing" });
 
     try {
-      const drawn = await postDraw({ category, requestId });
+      const drawn = await postDraw({ category, requestId, concept });
       unanswered.current.delete(category);
       setScreen({ name: "drawing", drawn });
     } catch (caught) {

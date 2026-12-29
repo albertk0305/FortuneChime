@@ -80,7 +80,7 @@ export function loadFortunes(dir: string, languages: readonly Language[]): Fortu
   return Object.fromEntries(entries) as Fortunes;
 }
 
-/** 콘셉트를 바꿔도 같은 운세로 보이도록, 같은 번호의 등급이 모두 같은지 확인하고 합친다. */
+/** 어떤 콘셉트로 뽑아도 확률이 같도록, 같은 번호의 등급이 모두 같은지 확인하고 합친다. */
 export function mergeConcepts(
   byConcept: Record<Concept, ReadonlyMap<number, ConceptFortune>>,
   source: string,
