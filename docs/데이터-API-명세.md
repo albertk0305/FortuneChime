@@ -65,10 +65,10 @@
 ]
 ```
 
-꽃말 콘셉트는 `summary`에 꽃 이름, `meaning`에 꽃말을 적고 `source`는 쓰지 않는다.
+꽃말 콘셉트는 `summary`에 꽃 이름, `meaning`에 꽃말, `image`에 꽃 그림의 이름을 적고 `source`는 쓰지 않는다. 그림은 `src/web/assets/flowers/{image}.svg`다.
 
 ```json
-{ "summary": "은방울꽃", "meaning": "다시 찾은 행복", "detail": "3~5줄의 풀이" }
+{ "summary": "은방울꽃", "meaning": "다시 찾은 행복", "image": "lily-of-the-valley", "detail": "3~5줄의 풀이" }
 ```
 
 - **같은 종류와 번호는 모든 콘셉트에서 등급이 같다.** 콘셉트를 바꿔도 뽑은 결과가 달라지지 않게 하기 위해서다. 다르면 서버가 켜지지 않는다.
@@ -256,8 +256,8 @@ WHERE choice = 'tie' AND chosen_at > :since;
         "en": { "summary": "One-line summary", "detail": "Two or three sentences" }
       },
       "flower": {
-        "ko": { "summary": "꽃 이름", "meaning": "꽃말", "detail": "3~5줄의 풀이" },
-        "en": { "summary": "Flower", "meaning": "Its meaning", "detail": "Two or three sentences" }
+        "ko": { "summary": "꽃 이름", "meaning": "꽃말", "image": "그림 이름", "detail": "3~5줄의 풀이" },
+        "en": { "summary": "Flower", "meaning": "Its meaning", "image": "그림 이름", "detail": "Two or three sentences" }
       }
     },
     "drawDate": "2027-01-01",
@@ -323,8 +323,8 @@ WHERE choice = 'tie' AND chosen_at > :since;
             "en": { "summary": "One-line summary", "detail": "Two or three sentences" }
           },
           "flower": {
-            "ko": { "summary": "꽃 이름", "meaning": "꽃말", "detail": "3~5줄의 풀이" },
-            "en": { "summary": "Flower", "meaning": "Its meaning", "detail": "Two or three sentences" }
+            "ko": { "summary": "꽃 이름", "meaning": "꽃말", "image": "그림 이름", "detail": "3~5줄의 풀이" },
+            "en": { "summary": "Flower", "meaning": "Its meaning", "image": "그림 이름", "detail": "Two or three sentences" }
           }
         },
         "drawDate": "2027-01-01",
@@ -375,8 +375,8 @@ WHERE choice = 'tie' AND chosen_at > :since;
           "en": { "summary": "One-line summary", "detail": "Two or three sentences" }
         },
         "flower": {
-          "ko": { "summary": "꽃 이름", "meaning": "꽃말", "detail": "3~5줄의 풀이" },
-          "en": { "summary": "Flower", "meaning": "Its meaning", "detail": "Two or three sentences" }
+          "ko": { "summary": "꽃 이름", "meaning": "꽃말", "image": "그림 이름", "detail": "3~5줄의 풀이" },
+          "en": { "summary": "Flower", "meaning": "Its meaning", "image": "그림 이름", "detail": "Two or three sentences" }
         }
       }
     }

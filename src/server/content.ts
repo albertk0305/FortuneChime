@@ -29,9 +29,10 @@ interface ConceptFortune {
 export type Fortunes = Record<Category, ReadonlyMap<number, Fortune>>;
 
 const line = z.string().trim().min(1);
+const imageName = z.string().regex(/^[a-z]+(-[a-z]+)*$/);
 const textSchemas = {
   proverb: z.strictObject({ summary: line, source: line.optional(), detail: line }),
-  flower: z.strictObject({ summary: line, meaning: line, detail: line }),
+  flower: z.strictObject({ summary: line, meaning: line, image: imageName, detail: line }),
 } satisfies Record<Concept, z.ZodType>;
 
 const fileSchema = (concept: Concept) => {

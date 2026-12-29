@@ -1121,12 +1121,28 @@ button {
   color: var(--ink);
 }
 
+.flower {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  text-align: left;
+}
+
+/* 그림 둘레의 빈 곳만큼 위아래 간격을 줄여, 작은 휴대폰에서도 한 화면에 들어오게 한다. */
+.flower-image {
+  flex: none;
+  width: 84px;
+  height: 84px;
+  margin: -9px 0;
+}
+
 .flower-name {
   font-size: 1.35rem;
+  line-height: 1.35;
 }
 
 .flower-meaning {
-  margin-top: -6px;
+  margin-top: 2px;
   color: var(--ink);
   font-size: 1rem;
 }

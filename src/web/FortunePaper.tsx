@@ -3,6 +3,7 @@ import type { Draw, TiedFortune } from "../shared/api.ts";
 import type { LuckyItem } from "../shared/fortune.ts";
 import { useFortuneText } from "./concept.ts";
 import { NewYearFrame, Paper } from "./Art.tsx";
+import { flowerImage } from "./flowers.ts";
 import { ActionIcon } from "./Icons.tsx";
 import { pickLanguage, useLanguage, useMessages } from "./i18n/index.ts";
 
@@ -14,10 +15,16 @@ interface Props {
   headingRef?: Ref<HTMLHeadingElement>;
 }
 
+/** 바로 옆에 꽃 이름이 있으므로 화면 낭독기에는 읽히지 않게 한다. */
+function FlowerImage({ name }: { name?: string }) {
+  const src = flowerImage(name);
+  return src && <img className="flower-image" src={src} alt="" width={84} height={84} />;
+}
+
 export function FortunePaper({ fortune, luckyItem, headingRef }: Props) {
   const t = useMessages();
   const language = useLanguage();
-  const { summary, meaning, source, detail } = useFortuneText(fortune.text);
+  const { summary, meaning, image, source, detail } = useFortuneText(fortune.text);
   const kind = [t.categories[fortune.category]];
   if (fortune.number !== undefined) kind.push(t.number(fortune.number));
 
@@ -35,8 +42,17 @@ export function FortunePaper({ fortune, luckyItem, headingRef }: Props) {
         <div className="paper-divider" aria-hidden="true">
           <span />
         </div>
-        <p className={meaning ? "summary flower-name" : "summary"}>{summary}</p>
-        {meaning && <p className="flower-meaning">{meaning}</p>}
+        {meaning ? (
+          <div className="flower">
+            <FlowerImage name={image} />
+            <div>
+              <p className="summary flower-name">{summary}</p>
+              <p className="flower-meaning">{meaning}</p>
+            </div>
+          </div>
+        ) : (
+          <p className="summary">{summary}</p>
+        )}
         {source && <p className="source">{source}</p>}
         <p className="detail">{detail}</p>
         {luckyItem && (

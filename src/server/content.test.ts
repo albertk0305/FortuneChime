@@ -33,7 +33,7 @@ describe("운세 문구 파일", () => {
   it("꽃말 콘셉트에는 꽃말이 꼭 있어야 하고, 속담과 격언에는 넣을 수 없다", () => {
     const entries = love();
     expect(() => parseFortunes(entries, ["ko"], "love", "flower")).toThrow("형식이 틀렸습니다");
-    for (const entry of entries) entry.text = { ko: { summary: "s", meaning: "m", detail: "d" } };
+    for (const entry of entries) entry.text = { ko: { summary: "s", meaning: "m", image: "rose", detail: "d" } };
     expect(parseFortunes(entries, ["ko"], "love", "flower").size).toBe(20);
     expect(() => parseFortunes(entries, ["ko"], "love")).toThrow("형식이 틀렸습니다");
   });
