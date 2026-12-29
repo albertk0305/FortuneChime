@@ -193,20 +193,6 @@ function drawPaper(c: CanvasRenderingContext2D, newYear: boolean) {
   c.fillRect(x, y, width, height);
   c.restore();
 
-  // 은은한 오미쿠지 접힘선
-  c.save();
-  c.strokeStyle = "rgb(198 180 156 / 0.4)";
-  c.lineWidth = 2;
-  c.setLineDash([12, 12]);
-  for (const offset of [0.34, 0.68]) {
-    const lineY = y + height * offset;
-    c.beginPath();
-    c.moveTo(x + 36, lineY);
-    c.lineTo(x + width - 36, lineY);
-    c.stroke();
-  }
-  c.restore();
-
   // 우측 상단 은은한 신사 방울 인장 워터마크
   c.save();
   c.translate(x + width - 150, y + 150);

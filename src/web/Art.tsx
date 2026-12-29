@@ -175,9 +175,6 @@ export function Paper() {
               <path d="M16 504 V524 H36" />
               <path d="M344 524 H364 V504" />
             </g>
-            {/* 은은한 접힘 자국 */}
-            <line x1="16" y1="184" x2="364" y2="184" stroke="#d5c6b0" strokeWidth="0.9" strokeDasharray="6 6" opacity="0.5" />
-            <line x1="16" y1="364" x2="364" y2="364" stroke="#d5c6b0" strokeWidth="0.9" strokeDasharray="6 6" opacity="0.5" />
           </svg>
           <svg className="paper-seal" viewBox="0 0 120 120">
             <circle cx="60" cy="60" r="46" fill="none" stroke="#c53d2f" strokeWidth="3.5" />
