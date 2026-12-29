@@ -1,4 +1,5 @@
 import type { Grade } from "../../shared/fortune.ts";
+import { flowerImage } from "../flowers.ts";
 import { wrapText } from "./wrap.ts";
 
 export interface CardContent {
@@ -9,6 +10,8 @@ export interface CardContent {
   summary: string;
   /** 꽃말 콘셉트에만 있다. summary에는 꽃 이름이 들어 있다. */
   meaning?: string;
+  /** 꽃 그림의 이름. 꽃말 콘셉트에만 있다. */
+  image?: string;
   source?: string;
   detail: string;
   /** 결과 화면에서 공유할 때만 있다. */
@@ -25,6 +28,9 @@ const WIDTH = 1080;
 const HEIGHT = 1350;
 const PAPER = { x: 92, y: 84, width: 896, height: 1106 };
 const TEXT_WIDTH = 708;
+
+/** 꽃 그림의 크기와 꽃 이름까지의 간격 */
+const FLOWER = { size: 200, gap: 34 };
 
 const INK = "#241e1a";
 const INK_SOFT = "#63564c";
@@ -50,6 +56,15 @@ interface Block {
   color: string;
   lineHeight: number;
   /** 앞 글과의 간격 */
+  gap: number;
+  /** 꽃 그림 오른쪽에 두는 글. 이어진 것끼리 한 묶음이 된다. */
+  besideFlower?: boolean;
+}
+
+interface Line {
+  text: string;
+  block: Block;
+  height: number;
   gap: number;
 }
 
@@ -77,10 +92,19 @@ function blocksOf(content: CardContent): Block[] {
       color: INK,
       lineHeight: 1.45,
       gap: 38,
+      besideFlower: content.meaning !== undefined,
     },
     content.meaning === undefined
       ? undefined
-      : { text: content.meaning, size: 40, weight: 400, color: INK, lineHeight: 1.4, gap: 6 },
+      : {
+          text: content.meaning,
+          size: 40,
+          weight: 400,
+          color: INK,
+          lineHeight: 1.4,
+          gap: 6,
+          besideFlower: true,
+        },
     content.source === undefined
       ? undefined
       : { text: content.source, size: 30, weight: 400, color: INK_SOFT, lineHeight: 1.4, gap: 6 },
@@ -227,15 +251,44 @@ function drawPaper(c: CanvasRenderingContext2D, newYear: boolean) {
   }
 }
 
-function drawText(c: CanvasRenderingContext2D, blocks: Block[]) {
-  const lines = blocks.flatMap((block) => {
+function linesOf(c: CanvasRenderingContext2D, blocks: Block[], width: number): Line[] {
+  return blocks.flatMap((block) => {
     c.font = font(block);
     const height = block.size * block.lineHeight;
-    return wrapText(block.text, TEXT_WIDTH, (text) => c.measureText(text).width).map(
-      (text, index) => ({ text, block, height, gap: index === 0 ? block.gap : 0 }),
-    );
+    return wrapText(block.text, width, (text) => c.measureText(text).width).map((text, index) => ({
+      text,
+      block,
+      height,
+      gap: index === 0 ? block.gap : 0,
+    }));
   });
-  const total = lines.reduce((sum, line) => sum + line.gap + line.height, 0);
+}
+
+const heightOf = (lines: Line[]) => lines.reduce((sum, line) => sum + line.gap + line.height, 0);
+
+function drawLines(c: CanvasRenderingContext2D, lines: Line[], x: number, top: number) {
+  let y = top;
+  for (const { text, block, height, gap } of lines) {
+    y += gap;
+    c.font = font(block);
+    c.fillStyle = block.color;
+    c.fillText(text, x, y + height / 2);
+    y += height;
+  }
+}
+
+function drawText(c: CanvasRenderingContext2D, blocks: Block[], flower?: HTMLImageElement) {
+  const start = flower ? blocks.findIndex((block) => block.besideFlower) : -1;
+  const beside = start < 0 ? [] : blocks.filter((block) => block.besideFlower);
+  const above = linesOf(c, start < 0 ? blocks : blocks.slice(0, start), TEXT_WIDTH);
+  const below = start < 0 ? [] : linesOf(c, blocks.slice(start + beside.length), TEXT_WIDTH);
+
+  // 묶음의 앞 간격은 그림에도 적용되므로 첫 줄에서 뺀다.
+  const names = linesOf(c, beside, TEXT_WIDTH - FLOWER.size - FLOWER.gap);
+  const rowGap = names[0]?.gap ?? 0;
+  if (names[0]) names[0].gap = 0;
+  const rowHeight = names.length === 0 ? 0 : Math.max(FLOWER.size, heightOf(names));
+  const total = heightOf(above) + rowGap + rowHeight + heightOf(below);
 
   // 글이 종이보다 길어지면 전체를 줄여서 넣는다.
   const scale = Math.min(1, (PAPER.height - 130) / total);
@@ -244,15 +297,37 @@ function drawText(c: CanvasRenderingContext2D, blocks: Block[]) {
   c.scale(scale, scale);
   c.textAlign = "center";
   c.textBaseline = "middle";
-  let y = 0;
-  for (const { text, block, height, gap } of lines) {
-    y += gap;
-    c.font = font(block);
-    c.fillStyle = block.color;
-    c.fillText(text, 0, y + height / 2);
-    y += height;
+  drawLines(c, above, 0, 0);
+  const rowTop = heightOf(above) + rowGap;
+  drawLines(c, below, 0, rowTop + rowHeight);
+
+  if (flower && names.length > 0) {
+    const nameWidth = Math.max(
+      ...names.map(({ text, block }) => {
+        c.font = font(block);
+        return c.measureText(text).width;
+      }),
+    );
+    const left = -(FLOWER.size + FLOWER.gap + nameWidth) / 2;
+    c.drawImage(flower, left, rowTop + (rowHeight - FLOWER.size) / 2, FLOWER.size, FLOWER.size);
+    c.textAlign = "left";
+    drawLines(c, names, left + FLOWER.size + FLOWER.gap, rowTop + (rowHeight - heightOf(names)) / 2);
   }
   c.restore();
+}
+
+/** 그림을 받지 못해도 글만으로 공유할 수 있게 undefined를 돌려준다. */
+async function loadFlower(name: string | undefined): Promise<HTMLImageElement | undefined> {
+  const src = flowerImage(name);
+  if (!src) return undefined;
+  const image = new Image();
+  image.src = src;
+  try {
+    await image.decode();
+    return image;
+  } catch {
+    return undefined;
+  }
 }
 
 /** 결과를 공유용 PNG로 그린다. */
@@ -269,9 +344,12 @@ export async function drawCard(content: CardContent): Promise<Blob> {
 
   // 글꼴이 글자별로 나뉘어 있어, 쓸 글자를 알려줘야 필요한 조각을 받는다.
   // 받지 못해도 기기의 글꼴로 그린다.
-  await Promise.allSettled(
-    [...blocks, site].map((block) => document.fonts.load(font(block), block.text)),
-  );
+  const [flower] = await Promise.all([
+    loadFlower(content.image),
+    Promise.allSettled(
+      [...blocks, site].map((block) => document.fonts.load(font(block), block.text)),
+    ),
+  ]);
 
   const canvas = document.createElement("canvas");
   canvas.width = WIDTH;
@@ -281,7 +359,7 @@ export async function drawCard(content: CardContent): Promise<Blob> {
 
   drawBackground(c);
   drawPaper(c, content.newYear !== undefined);
-  drawText(c, blocks);
+  drawText(c, blocks, flower);
   c.font = font(site);
   c.fillStyle = site.color;
   c.textAlign = "center";
