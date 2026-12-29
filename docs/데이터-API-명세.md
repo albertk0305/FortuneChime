@@ -42,7 +42,7 @@
 
 ## 3. 운세 문구 파일
 
-`content/fortunes/{콘셉트}/{종류}.json`에 20개씩 둔다. 콘셉트는 `proverb`(속담과 격언)와 `flower`(꽃말)다. 아래 문구는 형식을 보여주는 예시다.
+`content/fortunes/{콘셉트}/{종류}.json`에 20개씩 둔다. 콘셉트는 `proverb`(속담과 격언), `flower`(꽃말), `tea`(차)다. 아래 문구는 형식을 보여주는 예시다.
 
 ```json
 [
@@ -65,7 +65,7 @@
 ]
 ```
 
-꽃말 콘셉트는 `summary`에 꽃 이름, `meaning`에 꽃말, `image`에 꽃 그림의 이름을 적고 `source`는 쓰지 않는다. 그림은 `src/web/assets/flowers/{image}.svg`다.
+꽃말 콘셉트는 `summary`에 꽃 이름, `meaning`에 꽃말, `image`에 꽃 그림의 이름을 적고 `source`는 쓰지 않는다. 그림은 `src/web/assets/flowers/{image}.svg`다. 차 콘셉트도 같은 형식으로 `summary`에 차 이름, `meaning`에 한 줄 문구를 적고, 그림은 `src/web/assets/teas/{image}.svg`다.
 
 ```json
 { "summary": "은방울꽃", "meaning": "다시 찾은 행복", "image": "lily-of-the-valley", "detail": "3~5줄의 풀이" }
@@ -152,6 +152,8 @@ CREATE INDEX draws_date ON draws (draw_date, category);
 ALTER TABLE draws ADD COLUMN concept TEXT NOT NULL DEFAULT 'proverb'
   CHECK (concept IN ('proverb','flower'));
 ```
+
+`migrations/004_draws_tea.sql`은 `concept`에 `tea`를 더한다. 이미 뽑은 운세의 콘셉트는 그대로 옮긴다.
 
 - 연결할 때마다 `PRAGMA journal_mode = WAL`과 `PRAGMA foreign_keys = ON`을 실행한다.
 - 적용한 마이그레이션 번호는 `PRAGMA user_version`에 저장한다.
@@ -343,7 +345,8 @@ WHERE choice = 'tie' AND chosen_at > :since;
       "grade": "kichi",
       "summary": {
         "proverb": { "ko": "짧은 문구 한 줄", "en": "One-line summary" },
-        "flower": { "ko": "꽃 이름, 꽃말", "en": "Flower, its meaning" }
+        "flower": { "ko": "꽃 이름, 꽃말", "en": "Flower, its meaning" },
+        "tea": { "ko": "차 이름, 한 줄 문구", "en": "Tea, a short line" }
       },
       "counts": { "2027-01": 3, "2027-02": 1 }
     }

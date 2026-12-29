@@ -134,6 +134,7 @@ export const ko = {
   concepts: {
     proverb: { name: "속담과 격언", description: "옛말 한 줄과 풀이" },
     flower: { name: "꽃말", description: "꽃과 꽃말, 그리고 풀이" },
+    tea: { name: "차", description: "오늘의 차와 한 줄 문구, 그리고 풀이" },
   },
   options: {
     title: "옵션",

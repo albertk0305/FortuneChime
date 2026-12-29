@@ -40,15 +40,15 @@ export const LANGUAGES = ["ko", "en"] as const;
 export type Language = (typeof LANGUAGES)[number];
 
 /** 문구의 콘셉트. 번호와 등급은 같고 글만 다르다. 처음에는 맨 앞의 것을 보여준다. */
-export const CONCEPTS = ["proverb", "flower"] as const;
+export const CONCEPTS = ["proverb", "flower", "tea"] as const;
 export type Concept = (typeof CONCEPTS)[number];
 
 export interface FortuneText {
-  /** 속담과 격언 콘셉트에서는 짧은 문구, 꽃말 콘셉트에서는 꽃 이름 */
+  /** 속담과 격언 콘셉트에서는 짧은 문구, 꽃말과 차 콘셉트에서는 꽃이나 차의 이름 */
   summary: string;
-  /** 꽃말. 꽃말 콘셉트에만 있다. */
+  /** 꽃말, 또는 차 콘셉트의 한 줄 문구. 속담과 격언 콘셉트에는 없다. */
   meaning?: string;
-  /** 꽃 그림의 이름. 꽃말 콘셉트에만 있다. */
+  /** "flowers/rose"처럼 폴더를 붙인 그림의 이름. 속담과 격언 콘셉트에는 없다. */
   image?: string;
   /** 옛 격언의 출처. 속담과 새로 지은 문구에는 없다. */
   source?: string;

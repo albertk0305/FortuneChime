@@ -3,9 +3,9 @@ import type { Draw, TiedFortune } from "../shared/api.ts";
 import { GRADE_HANJA, type LuckyItem } from "../shared/fortune.ts";
 import { useFortuneText } from "./concept.ts";
 import { NewYearFrame, Paper } from "./Art.tsx";
-import { flowerImage } from "./flowers.ts";
 import { ActionIcon } from "./Icons.tsx";
 import { pickLanguage, useLanguage, useMessages } from "./i18n/index.ts";
+import { fortunePicture } from "./pictures.ts";
 
 interface Props {
   /** 묶인 운세에는 번호와 날짜, 새해 표시가 없다. */
@@ -15,9 +15,9 @@ interface Props {
   headingRef?: Ref<HTMLHeadingElement>;
 }
 
-/** 바로 옆에 꽃 이름이 있으므로 화면 낭독기에는 읽히지 않게 한다. */
+/** 바로 옆에 꽃이나 차의 이름이 있으므로 화면 낭독기에는 읽히지 않게 한다. */
 function FlowerImage({ name }: { name?: string }) {
-  const src = flowerImage(name);
+  const src = fortunePicture(name);
   return src && <img className="flower-image" src={src} alt="" width={84} height={84} />;
 }
 

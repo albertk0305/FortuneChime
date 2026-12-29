@@ -38,13 +38,22 @@ describe("운세 문구 파일", () => {
     expect(() => parseFortunes(entries, ["ko"], "love")).toThrow("형식이 틀렸습니다");
   });
 
+  it("그림 이름에는 콘셉트마다 다른 폴더를 붙인다", () => {
+    const { love } = loadFortunes("content/fortunes", ["ko"]);
+    expect(love.get(9)!.text.tea.ko!.image).toBe("teas/cherry-blossom");
+    expect(love.get(9)!.text.flower.ko!.image).toMatch(/^flowers\//);
+  });
+
   it("같은 번호의 등급이 콘셉트마다 다르면 거절한다", () => {
     const proverb = parseFortunes(love(), ["ko"], "love");
     const entries = love();
     const [first, second] = [entries[0]!, entries.find((entry) => entry.grade !== entries[0]!.grade)!];
     [first.grade, second.grade] = [second.grade, first.grade];
-    const flower = parseFortunes(entries, ["ko"], "love");
-    expect(() => mergeConcepts({ proverb, flower }, "love")).toThrow("등급이 콘셉트마다 다릅니다");
+    const swapped = parseFortunes(entries, ["ko"], "love");
+    for (const concept of ["flower", "tea"]) {
+      const byConcept = { proverb, flower: proverb, tea: proverb, [concept]: swapped };
+      expect(() => mergeConcepts(byConcept, "love")).toThrow("등급이 콘셉트마다 다릅니다");
+    }
   });
 
   it("출처는 있을 때만 싣고, 빈 출처는 거절한다", () => {

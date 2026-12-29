@@ -413,6 +413,15 @@ describe("문구 콘셉트", () => {
     expect((await tied()).items[0]!.text).toEqual(knot.text);
   });
 
+  it("차 콘셉트로 뽑아 보관하면 차 이름과 그림이 그대로 나온다", async () => {
+    const { visitor } = setup();
+    const me = await visitor();
+    const tea = await drawOf(await me.draw("love", undefined, "tea"));
+    expect(tea.text.ko).toMatchObject({ image: expect.stringMatching(/^teas\//) });
+    await me.choose(tea.id, { choice: "keep" });
+    expect((await me.keeps()).items[0]!.draw.text).toEqual(tea.text);
+  });
+
   it("콘셉트를 보내지 않으면 속담과 격언으로 뽑고, 모르는 콘셉트는 거절한다", async () => {
     const { app, post } = setup();
     const cookie = (await app.request("/api/state")).headers.get("Set-Cookie")!.split(";")[0]!;

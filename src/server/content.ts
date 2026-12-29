@@ -3,6 +3,7 @@ import { join } from "node:path";
 import { z } from "zod";
 import {
   CATEGORIES,
+  CONCEPTS,
   FORTUNES_PER_CATEGORY,
   GRADE_COUNTS,
   GRADES,
@@ -29,10 +30,18 @@ interface ConceptFortune {
 export type Fortunes = Record<Category, ReadonlyMap<number, Fortune>>;
 
 const line = z.string().trim().min(1);
-const imageName = z.string().regex(/^[a-z]+(-[a-z]+)*$/);
+/** 꽃과 차에 이름이 같은 그림이 있어, 화면에서 구분하도록 폴더 이름을 붙인다. */
+const pictureIn = (folder: string) =>
+  z
+    .string()
+    .regex(/^[a-z]+(-[a-z]+)*$/)
+    .transform((name) => `${folder}/${name}`);
+const withPicture = (folder: string) =>
+  z.strictObject({ summary: line, meaning: line, image: pictureIn(folder), detail: line });
 const textSchemas = {
   proverb: z.strictObject({ summary: line, source: line.optional(), detail: line }),
-  flower: z.strictObject({ summary: line, meaning: line, image: imageName, detail: line }),
+  flower: withPicture("flowers"),
+  tea: withPicture("teas"),
 } satisfies Record<Concept, z.ZodType>;
 
 const fileSchema = (concept: Concept) => {
@@ -75,7 +84,8 @@ export function loadFortunes(dir: string, languages: readonly Language[]): Fortu
       const path = join(dir, concept, `${category}.json`);
       return parseFortunes(JSON.parse(readFileSync(path, "utf8")), languages, path, concept);
     };
-    return [category, mergeConcepts({ proverb: read("proverb"), flower: read("flower") }, category)];
+    const byConcept = { proverb: read("proverb"), flower: read("flower"), tea: read("tea") };
+    return [category, mergeConcepts(byConcept, category)];
   });
   return Object.fromEntries(entries) as Fortunes;
 }
@@ -86,12 +96,15 @@ export function mergeConcepts(
   source: string,
 ): ReadonlyMap<number, Fortune> {
   const merged = new Map<number, Fortune>();
-  for (const [number, { grade, text }] of byConcept.proverb) {
-    const flower = byConcept.flower.get(number);
-    if (flower?.grade !== grade) {
-      throw new Error(`${source}: ${number}번의 등급이 콘셉트마다 다릅니다.`);
-    }
-    merged.set(number, { grade, text: { proverb: text, flower: flower.text } });
+  for (const [number, { grade }] of byConcept.proverb) {
+    const texts = CONCEPTS.map((concept) => {
+      const fortune = byConcept[concept].get(number);
+      if (fortune?.grade !== grade) {
+        throw new Error(`${source}: ${number}번의 등급이 콘셉트마다 다릅니다.`);
+      }
+      return [concept, fortune.text];
+    });
+    merged.set(number, { grade, text: Object.fromEntries(texts) as FortuneTexts });
   }
   return merged;
 }

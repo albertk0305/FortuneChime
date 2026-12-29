@@ -56,7 +56,7 @@ it("DB 구조를 바꾸기 전에 따로 백업한다", async () => {
   await backupBeforeMigration(db, backups, "migrations");
   const next = join(dir, "migrations");
   mkdirSync(next);
-  writeFileSync(join(next, "004_next.sql"), "CREATE TABLE next (id INTEGER) STRICT;");
+  writeFileSync(join(next, "005_next.sql"), "CREATE TABLE next (id INTEGER) STRICT;");
   await backupBeforeMigration(db, backups, next);
-  expect(readdirSync(backups)).toEqual(["before-migration-from-3.db"]);
+  expect(readdirSync(backups)).toEqual(["before-migration-from-4.db"]);
 });

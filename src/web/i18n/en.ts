@@ -129,6 +129,7 @@ export const en: Messages = {
   concepts: {
     proverb: { name: "Proverbs", description: "An old saying and its meaning" },
     flower: { name: "Flowers", description: "A flower, its meaning and a message" },
+    tea: { name: "Teas", description: "A tea, a short line and a message" },
   },
   options: {
     title: "Options",

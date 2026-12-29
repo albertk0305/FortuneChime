@@ -1,5 +1,5 @@
 import { type Grade, GRADE_HANJA } from "../../shared/fortune.ts";
-import { flowerImage } from "../flowers.ts";
+import { fortunePicture } from "../pictures.ts";
 import { wrapText } from "./wrap.ts";
 
 export interface CardContent {
@@ -8,9 +8,9 @@ export interface CardContent {
   kind: string;
   gradeName: string;
   summary: string;
-  /** 꽃말 콘셉트에만 있다. summary에는 꽃 이름이 들어 있다. */
+  /** 꽃말과 차 콘셉트에만 있다. summary에는 꽃이나 차의 이름이 들어 있다. */
   meaning?: string;
-  /** 꽃 그림의 이름. 꽃말 콘셉트에만 있다. */
+  /** 꽃이나 차 그림의 이름. 꽃말과 차 콘셉트에만 있다. */
   image?: string;
   source?: string;
   detail: string;
@@ -29,7 +29,7 @@ const HEIGHT = 1350;
 const PAPER = { x: 92, y: 84, width: 896, height: 1106 };
 const TEXT_WIDTH = 708;
 
-/** 꽃 그림의 크기와 꽃 이름까지의 간격 */
+/** 꽃이나 차 그림의 크기와 이름까지의 간격 */
 const FLOWER = { size: 200, gap: 34 };
 
 const INK = "#241e1a";
@@ -315,7 +315,7 @@ function drawText(c: CanvasRenderingContext2D, blocks: Block[], flower?: HTMLIma
 
 /** 그림을 받지 못해도 글만으로 공유할 수 있게 undefined를 돌려준다. */
 async function loadFlower(name: string | undefined): Promise<HTMLImageElement | undefined> {
-  const src = flowerImage(name);
+  const src = fortunePicture(name);
   if (!src) return undefined;
   const image = new Image();
   image.src = src;

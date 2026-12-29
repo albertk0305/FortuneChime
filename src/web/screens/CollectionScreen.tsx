@@ -115,7 +115,7 @@ export function CollectionScreen({ onMain }: { onMain: () => void }) {
                 <span className="collected-meta">
                   {t.number(chosen.number)} · {t.grades[chosen.grade]}
                 </span>
-                {/* 두 콘셉트로 모두 뽑은 번호는 두 줄이 된다. */}
+                {/* 여러 콘셉트로 뽑은 번호는 콘셉트마다 한 줄씩 나온다. */}
                 {CONCEPTS.map((concept) => {
                   const lines = chosen.summary[concept];
                   return lines && <strong key={concept}>{pickLanguage(lines, language)}</strong>;
