@@ -1,4 +1,4 @@
-import type { Category, Grade, Language, LocalizedText, LuckyItem } from "./fortune.ts";
+import type { Category, Concept, FortuneTexts, Grade, Language, LuckyItem } from "./fortune.ts";
 
 /** 모두가 뽑은 기록의 통계 */
 export interface Stats {
@@ -30,7 +30,7 @@ export interface Draw {
   category: Category;
   number: number;
   grade: Grade;
-  text: LocalizedText;
+  text: FortuneTexts;
   drawDate: string;
   newYear: boolean;
 }
@@ -68,8 +68,8 @@ export interface CollectedFortune {
   category: Category;
   number: number;
   grade: Grade;
-  /** 짧은 문구만 담는다. 풀이까지 다시 보려면 보관해야 한다. */
-  summary: Partial<Record<Language, string>>;
+  /** 콘셉트별 한 줄만 담는다. 풀이까지 다시 보려면 보관해야 한다. */
+  summary: Record<Concept, Partial<Record<Language, string>>>;
   /** 달(YYYY-MM)마다 뽑은 횟수 */
   counts: Record<string, number>;
 }

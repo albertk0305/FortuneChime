@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import type { CollectedFortune } from "../../shared/api.ts";
 import { CATEGORIES, type Category, FORTUNES_PER_CATEGORY } from "../../shared/fortune.ts";
 import { fetchCollection } from "../api.ts";
+import { useConcept } from "../concept.ts";
 import { CategoryIcon } from "../Icons.tsx";
 import { pickLanguage, useLanguage, useMessages } from "../i18n/index.ts";
 import { LoadError } from "../LoadError.tsx";
@@ -18,6 +19,7 @@ function countIn(item: CollectedFortune, month: string): number {
 export function CollectionScreen({ onMain }: { onMain: () => void }) {
   const t = useMessages();
   const language = useLanguage();
+  const concept = useConcept();
   const { data, error, reload } = useLoad(fetchCollection);
   const [category, setCategory] = useState<Category>("general");
   /** YYYY-MM. 비어 있으면 전체 기간 */
@@ -115,7 +117,7 @@ export function CollectionScreen({ onMain }: { onMain: () => void }) {
                 <span className="collected-meta">
                   {t.number(chosen.number)} · {t.grades[chosen.grade]}
                 </span>
-                <strong>{pickLanguage(chosen.summary, language)}</strong>
+                <strong>{pickLanguage(chosen.summary[concept], language)}</strong>
               </>
             ) : (
               <span>{items.length === 0 ? t.collection.empty : t.collection.choose}</span>

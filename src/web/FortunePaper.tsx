@@ -1,9 +1,10 @@
 import type { Ref } from "react";
 import type { Draw, TiedFortune } from "../shared/api.ts";
 import type { LuckyItem } from "../shared/fortune.ts";
+import { useFortuneText } from "./concept.ts";
 import { NewYearFrame, Paper } from "./Art.tsx";
 import { ActionIcon } from "./Icons.tsx";
-import { localize, pickLanguage, useLanguage, useMessages } from "./i18n/index.ts";
+import { pickLanguage, useLanguage, useMessages } from "./i18n/index.ts";
 
 interface Props {
   /** 묶인 운세에는 번호와 날짜, 새해 표시가 없다. */
@@ -16,7 +17,7 @@ interface Props {
 export function FortunePaper({ fortune, luckyItem, headingRef }: Props) {
   const t = useMessages();
   const language = useLanguage();
-  const { summary, source, detail } = localize(fortune.text, language);
+  const { summary, meaning, source, detail } = useFortuneText(fortune.text);
   const kind = [t.categories[fortune.category]];
   if (fortune.number !== undefined) kind.push(t.number(fortune.number));
 
@@ -34,7 +35,8 @@ export function FortunePaper({ fortune, luckyItem, headingRef }: Props) {
         <div className="paper-divider" aria-hidden="true">
           <span />
         </div>
-        <p className="summary">{summary}</p>
+        <p className={meaning ? "summary flower-name" : "summary"}>{summary}</p>
+        {meaning && <p className="flower-meaning">{meaning}</p>}
         {source && <p className="source">{source}</p>}
         <p className="detail">{detail}</p>
         {luckyItem && (

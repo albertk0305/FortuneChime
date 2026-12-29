@@ -7,6 +7,8 @@ export interface CardContent {
   kind: string;
   gradeName: string;
   summary: string;
+  /** 꽃말 콘셉트에만 있다. summary에는 꽃 이름이 들어 있다. */
+  meaning?: string;
   source?: string;
   detail: string;
   /** 결과 화면에서 공유할 때만 있다. */
@@ -68,7 +70,17 @@ function blocksOf(content: CardContent): Block[] {
       lineHeight: 1.2,
       gap: 14,
     },
-    { text: content.summary, size: 48, weight: 700, color: INK, lineHeight: 1.45, gap: 38 },
+    {
+      text: content.summary,
+      size: content.meaning === undefined ? 48 : 56,
+      weight: 700,
+      color: INK,
+      lineHeight: 1.45,
+      gap: 38,
+    },
+    content.meaning === undefined
+      ? undefined
+      : { text: content.meaning, size: 40, weight: 400, color: INK, lineHeight: 1.4, gap: 6 },
     content.source === undefined
       ? undefined
       : { text: content.source, size: 30, weight: 400, color: INK_SOFT, lineHeight: 1.4, gap: 6 },

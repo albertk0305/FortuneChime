@@ -7,6 +7,8 @@ import {
   GRADE_COUNTS,
   GRADES,
   type Category,
+  type Concept,
+  type FortuneTexts,
   type Grade,
   type Language,
   type LocalizedText,
@@ -15,24 +17,33 @@ import {
 
 export interface Fortune {
   grade: Grade;
+  text: FortuneTexts;
+}
+
+/** 한 콘셉트의 문구 */
+interface ConceptFortune {
+  grade: Grade;
   text: LocalizedText;
 }
 
 export type Fortunes = Record<Category, ReadonlyMap<number, Fortune>>;
 
-const textSchema = z.strictObject({
-  summary: z.string().trim().min(1),
-  source: z.string().trim().min(1).optional(),
-  detail: z.string().trim().min(1),
-});
+const line = z.string().trim().min(1);
+const textSchemas = {
+  proverb: z.strictObject({ summary: line, source: line.optional(), detail: line }),
+  flower: z.strictObject({ summary: line, meaning: line, detail: line }),
+} satisfies Record<Concept, z.ZodType>;
 
-const fileSchema = z.array(
-  z.strictObject({
-    number: z.int().min(1).max(FORTUNES_PER_CATEGORY),
-    grade: z.enum(GRADES),
-    text: z.strictObject({ ko: textSchema.optional(), en: textSchema.optional() }),
-  }),
-);
+const fileSchema = (concept: Concept) => {
+  const text = textSchemas[concept].optional();
+  return z.array(
+    z.strictObject({
+      number: z.int().min(1).max(FORTUNES_PER_CATEGORY),
+      grade: z.enum(GRADES),
+      text: z.strictObject({ ko: text, en: text }),
+    }),
+  );
+};
 
 const nameSchema = z.string().trim().min(1);
 const luckyItemsSchema = z
@@ -59,23 +70,43 @@ export function loadLuckyItems(path: string, languages: readonly Language[]): Lu
 /** 문구 파일을 읽고 검사한다. 하나라도 틀리면 예외를 던져 서버가 켜지지 않게 한다. */
 export function loadFortunes(dir: string, languages: readonly Language[]): Fortunes {
   const entries = CATEGORIES.map((category) => {
-    const path = join(dir, `${category}.json`);
-    return [category, parseFortunes(JSON.parse(readFileSync(path, "utf8")), languages, path)];
+    const read = (concept: Concept) => {
+      const path = join(dir, concept, `${category}.json`);
+      return parseFortunes(JSON.parse(readFileSync(path, "utf8")), languages, path, concept);
+    };
+    return [category, mergeConcepts({ proverb: read("proverb"), flower: read("flower") }, category)];
   });
   return Object.fromEntries(entries) as Fortunes;
+}
+
+/** 콘셉트를 바꿔도 같은 운세로 보이도록, 같은 번호의 등급이 모두 같은지 확인하고 합친다. */
+export function mergeConcepts(
+  byConcept: Record<Concept, ReadonlyMap<number, ConceptFortune>>,
+  source: string,
+): ReadonlyMap<number, Fortune> {
+  const merged = new Map<number, Fortune>();
+  for (const [number, { grade, text }] of byConcept.proverb) {
+    const flower = byConcept.flower.get(number);
+    if (flower?.grade !== grade) {
+      throw new Error(`${source}: ${number}번의 등급이 콘셉트마다 다릅니다.`);
+    }
+    merged.set(number, { grade, text: { proverb: text, flower: flower.text } });
+  }
+  return merged;
 }
 
 export function parseFortunes(
   json: unknown,
   languages: readonly Language[],
   source: string,
-): ReadonlyMap<number, Fortune> {
-  const parsed = fileSchema.safeParse(json);
+  concept: Concept = "proverb",
+): ReadonlyMap<number, ConceptFortune> {
+  const parsed = fileSchema(concept).safeParse(json);
   if (!parsed.success) {
     throw new Error(`${source}: 형식이 틀렸습니다.\n${z.prettifyError(parsed.error)}`);
   }
 
-  const fortunes = new Map<number, Fortune>();
+  const fortunes = new Map<number, ConceptFortune>();
   for (const { number, grade, text } of parsed.data) {
     if (fortunes.has(number)) throw new Error(`${source}: ${number}번이 두 번 나옵니다.`);
 

@@ -42,7 +42,7 @@
 
 ## 3. 운세 문구 파일
 
-`content/fortunes/{종류}.json`에 20개씩 둔다. 아래 문구는 형식을 보여주는 예시다.
+`content/fortunes/{콘셉트}/{종류}.json`에 20개씩 둔다. 콘셉트는 `proverb`(속담과 격언)와 `flower`(꽃말)다. 아래 문구는 형식을 보여주는 예시다.
 
 ```json
 [
@@ -65,7 +65,15 @@
 ]
 ```
 
-- 두 언어를 한곳에 두어 나란히 검토한다. `en`은 영어를 켜기 전까지 비워 둘 수 있다.
+꽃말 콘셉트는 `summary`에 꽃 이름, `meaning`에 꽃말을 적고 `source`는 쓰지 않는다.
+
+```json
+{ "summary": "은방울꽃", "meaning": "다시 찾은 행복", "detail": "3~5줄의 풀이" }
+```
+
+- **같은 종류와 번호는 모든 콘셉트에서 등급이 같다.** 콘셉트를 바꿔도 뽑은 결과가 달라지지 않게 하기 위해서다. 다르면 서버가 켜지지 않는다.
+- 두 언어를 한곳에 두어 나란히 검토한다. `en`은 영어를 켜기 전까지 비워 둘 수 있다. 영어를 켜려면 모든 콘셉트에 `en`이 있어야 한다.
+- 꽃말은 "소녀의 순정"처럼 명사로 끝나는 짧은 말로 쓴다.
 - `summary`는 속담이나 격언 같은 짧은 문구 한 줄이다. 가장 좁은 화면(360px)에서도 한 줄로 나오도록 17자 이하로 쓴다.
 - `detail`은 문구의 풀이다. 휴대폰 화면에서 3~5줄이 되도록 100자 안쪽으로 쓴다.
 - `source`는 옛 격언의 출처이며 없어도 된다. 있으면 문구 아래에 작게 보여준다. 속담과 새로 지은 문구에는 넣지 않는다.
@@ -164,7 +172,7 @@ WHERE choice = 'tie' AND chosen_at > :since;
 
 ## 5. API 공통
 
-- 운세가 들어간 응답의 `text`에는 켜 둔 언어의 문구를 모두 담는다. 화면이 언어를 바꿀 때 다시 요청하지 않는다.
+- 운세가 들어간 응답의 `text`에는 모든 콘셉트와 켜 둔 언어의 문구를 담는다. 화면이 콘셉트나 언어를 바꿀 때 다시 요청하지 않는다.
 - 주소는 모두 `/api`로 시작하고 JSON을 주고받는다. 응답에는 `Cache-Control: no-store`를 붙인다.
 - 사용자는 쿠키로 구분한다. 화면이 사용자 ID를 보내지 않는다.
 - POST는 `Content-Type: application/json`과 올바른 `Origin`이 있어야 한다.
@@ -243,8 +251,14 @@ WHERE choice = 'tie' AND chosen_at > :since;
     "number": 7,
     "grade": "kichi",
     "text": {
-      "ko": { "summary": "짧은 문구 한 줄", "source": "출처(있을 때만)", "detail": "3~5줄의 풀이" },
-      "en": { "summary": "One-line summary", "detail": "Two or three sentences" }
+      "proverb": {
+        "ko": { "summary": "짧은 문구 한 줄", "source": "출처(있을 때만)", "detail": "3~5줄의 풀이" },
+        "en": { "summary": "One-line summary", "detail": "Two or three sentences" }
+      },
+      "flower": {
+        "ko": { "summary": "꽃 이름", "meaning": "꽃말", "detail": "3~5줄의 풀이" },
+        "en": { "summary": "Flower", "meaning": "Its meaning", "detail": "Two or three sentences" }
+      }
     },
     "drawDate": "2027-01-01",
     "newYear": true
@@ -304,8 +318,14 @@ WHERE choice = 'tie' AND chosen_at > :since;
         "number": 7,
         "grade": "kichi",
         "text": {
-          "ko": { "summary": "짧은 문구 한 줄", "source": "출처(있을 때만)", "detail": "3~5줄의 풀이" },
-          "en": { "summary": "One-line summary", "detail": "Two or three sentences" }
+          "proverb": {
+            "ko": { "summary": "짧은 문구 한 줄", "source": "출처(있을 때만)", "detail": "3~5줄의 풀이" },
+            "en": { "summary": "One-line summary", "detail": "Two or three sentences" }
+          },
+          "flower": {
+            "ko": { "summary": "꽃 이름", "meaning": "꽃말", "detail": "3~5줄의 풀이" },
+            "en": { "summary": "Flower", "meaning": "Its meaning", "detail": "Two or three sentences" }
+          }
         },
         "drawDate": "2027-01-01",
         "newYear": true
@@ -326,7 +346,10 @@ WHERE choice = 'tie' AND chosen_at > :since;
       "category": "love",
       "number": 7,
       "grade": "kichi",
-      "summary": { "ko": "짧은 문구 한 줄", "en": "One-line summary" },
+      "summary": {
+        "proverb": { "ko": "짧은 문구 한 줄", "en": "One-line summary" },
+        "flower": { "ko": "꽃 이름, 꽃말", "en": "Flower, its meaning" }
+      },
       "counts": { "2027-01": 3, "2027-02": 1 }
     }
   ]
@@ -347,8 +370,14 @@ WHERE choice = 'tie' AND chosen_at > :since;
       "category": "work",
       "grade": "kyo",
       "text": {
-        "ko": { "summary": "짧은 문구 한 줄", "source": "출처(있을 때만)", "detail": "3~5줄의 풀이" },
-        "en": { "summary": "One-line summary", "detail": "Two or three sentences" }
+        "proverb": {
+          "ko": { "summary": "짧은 문구 한 줄", "source": "출처(있을 때만)", "detail": "3~5줄의 풀이" },
+          "en": { "summary": "One-line summary", "detail": "Two or three sentences" }
+        },
+        "flower": {
+          "ko": { "summary": "꽃 이름", "meaning": "꽃말", "detail": "3~5줄의 풀이" },
+          "en": { "summary": "Flower", "meaning": "Its meaning", "detail": "Two or three sentences" }
+        }
       }
     }
   ],

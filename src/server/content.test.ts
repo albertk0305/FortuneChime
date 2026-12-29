@@ -1,12 +1,12 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { loadFortunes, parseFortunes } from "./content.ts";
+import { loadFortunes, mergeConcepts, parseFortunes } from "./content.ts";
 
 type Entry = { number: number; grade: string; text: Record<string, unknown> };
-const love = (): Entry[] => JSON.parse(readFileSync("content/fortunes/love.json", "utf8"));
+const love = (): Entry[] => JSON.parse(readFileSync("content/fortunes/proverb/love.json", "utf8"));
 
 describe("운세 문구 파일", () => {
-  it("레포의 문구 120개가 검사를 통과한다", () => {
+  it("레포의 콘셉트마다 문구 120개가 검사를 통과한다", () => {
     const fortunes = loadFortunes("content/fortunes", ["ko"]);
     expect(Object.values(fortunes).map((map) => map.size)).toEqual([20, 20, 20, 20, 20, 20]);
   });
@@ -28,6 +28,23 @@ describe("운세 문구 파일", () => {
     const entries = love();
     delete entries[4]!.text.en;
     expect(() => parseFortunes(entries, ["ko", "en"], "love")).toThrow("en 문구가 없습니다");
+  });
+
+  it("꽃말 콘셉트에는 꽃말이 꼭 있어야 하고, 속담과 격언에는 넣을 수 없다", () => {
+    const entries = love();
+    expect(() => parseFortunes(entries, ["ko"], "love", "flower")).toThrow("형식이 틀렸습니다");
+    for (const entry of entries) entry.text = { ko: { summary: "s", meaning: "m", detail: "d" } };
+    expect(parseFortunes(entries, ["ko"], "love", "flower").size).toBe(20);
+    expect(() => parseFortunes(entries, ["ko"], "love")).toThrow("형식이 틀렸습니다");
+  });
+
+  it("같은 번호의 등급이 콘셉트마다 다르면 거절한다", () => {
+    const proverb = parseFortunes(love(), ["ko"], "love");
+    const entries = love();
+    const [first, second] = [entries[0]!, entries.find((entry) => entry.grade !== entries[0]!.grade)!];
+    [first.grade, second.grade] = [second.grade, first.grade];
+    const flower = parseFortunes(entries, ["ko"], "love");
+    expect(() => mergeConcepts({ proverb, flower }, "love")).toThrow("등급이 콘셉트마다 다릅니다");
   });
 
   it("출처는 있을 때만 싣고, 빈 출처는 거절한다", () => {

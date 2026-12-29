@@ -334,11 +334,36 @@ button {
 }
 
 /* 언어 전환: 화지 캡슐 */
-.language-switch {
+.top-actions {
   position: fixed;
   top: max(10px, env(safe-area-inset-top));
   right: 10px;
   z-index: 2;
+  display: flex;
+  gap: 6px;
+}
+
+.options-open {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid rgb(183 159 125 / 0.55);
+  border-radius: 50%;
+  background: rgb(250 246 237 / 0.84);
+  backdrop-filter: blur(8px);
+  box-shadow: 0 2px 10px rgb(36 24 16 / 0.08);
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.options-open .icon {
+  width: 22px;
+  height: 22px;
+}
+
+.language-switch {
   display: flex;
   padding: 2px 4px;
   border: 1px solid rgb(183 159 125 / 0.55);
@@ -367,7 +392,7 @@ button {
   text-decoration-thickness: 1.5px;
 }
 
-.language-switch + .screen {
+.top-actions.with-language + .screen {
   padding-top: max(58px, calc(env(safe-area-inset-top) + 50px));
 }
 
@@ -1096,6 +1121,16 @@ button {
   color: var(--ink);
 }
 
+.flower-name {
+  font-size: 1.35rem;
+}
+
+.flower-meaning {
+  margin-top: -6px;
+  color: var(--ink);
+  font-size: 1rem;
+}
+
 .source {
   margin-top: -8px;
   color: var(--ink-soft);
@@ -1652,6 +1687,67 @@ button.slot:hover {
 .fortune-dialog .paper {
   min-height: min(400px, 50dvh);
   animation: none;
+}
+
+/* 옵션 */
+.options-title {
+  font-family: var(--serif);
+  font-size: 1.15rem;
+}
+
+.concepts {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  text-align: left;
+}
+
+.concepts legend {
+  margin-bottom: 8px;
+  padding: 0;
+  color: var(--ink-soft);
+  font-size: 0.875rem;
+}
+
+.concept {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 60px;
+  padding: 10px 14px;
+  border: 1px solid var(--line-strong);
+  border-radius: 12px;
+  cursor: pointer;
+}
+
+.concept:has(:checked) {
+  border-color: var(--vermilion);
+  box-shadow: inset 0 0 0 1px var(--vermilion);
+}
+
+.concept:has(:focus-visible) {
+  outline: 2px solid var(--vermilion);
+  outline-offset: 2px;
+}
+
+.concept input {
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  accent-color: var(--vermilion);
+}
+
+.concept span {
+  display: grid;
+  gap: 2px;
+}
+
+.concept small {
+  color: var(--ink-soft);
+  font-size: 0.8125rem;
 }
 
 /* 도감 (고슈인초 / 인장첩) */

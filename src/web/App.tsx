@@ -1,11 +1,20 @@
 import { useEffect, useRef, useState } from "react";
 import type { Choice, DrawResponse } from "../shared/api.ts";
-import type { Category, Language } from "../shared/fortune.ts";
+import type { Category, Concept, Language } from "../shared/fortune.ts";
 import { type ApiErrorCode, createRequestId, errorCode, postChoice, postDraw } from "./api.ts";
 import { Backdrop } from "./Art.tsx";
-import { chooseLanguage, LanguageProvider, loadSavedLanguage, saveLanguage } from "./i18n/index.ts";
+import { ConceptProvider, loadSavedConcept, saveConcept } from "./concept.ts";
+import {
+  chooseLanguage,
+  LanguageProvider,
+  loadSavedLanguage,
+  messagesOf,
+  saveLanguage,
+} from "./i18n/index.ts";
+import { OptionsIcon } from "./Icons.tsx";
 import { IntroOverlay } from "./IntroOverlay.tsx";
 import { LanguageSwitch } from "./LanguageSwitch.tsx";
+import { OptionsDialog } from "./OptionsDialog.tsx";
 import { CollectionScreen } from "./screens/CollectionScreen.tsx";
 import { DrawingScreen } from "./screens/DrawingScreen.tsx";
 import { KeepsScreen } from "./screens/KeepsScreen.tsx";
@@ -43,11 +52,16 @@ export function App() {
   const [category, setCategory] = useState<Category>("general");
   const [failure, setFailure] = useState<ApiErrorCode>();
   const [savedLanguage, setSavedLanguage] = useState(loadSavedLanguage);
+  const [concept, setConcept] = useState(loadSavedConcept);
+  const [showOptions, setShowOptions] = useState(false);
   /** 결과를 받지 못한 요청. 같은 ID로 다시 보내야 서버가 뽑은 결과를 받을 수 있다. */
   const unanswered = useRef(new Map<Category, string>());
 
   const languages = today?.languages ?? ["ko"];
   const language = chooseLanguage(languages, savedLanguage, navigator.language);
+  const canSwitchLanguage =
+    languages.length > 1 && (screen.name === "main" || screen.name === "result");
+  const canOpenOptions = screen.name === "main" && today !== undefined;
 
   useEffect(() => {
     document.documentElement.lang = language;
@@ -78,6 +92,11 @@ export function App() {
   function changeLanguage(next: Language) {
     saveLanguage(next);
     setSavedLanguage(next);
+  }
+
+  function changeConcept(next: Concept) {
+    saveConcept(next);
+    setConcept(next);
   }
 
   function selectCategory(next: Category) {
@@ -179,12 +198,31 @@ export function App() {
 
   return (
     <LanguageProvider value={language}>
-      <Backdrop place={screen.name === "tied" ? "tie" : "main"} />
-      {languages.length > 1 && (screen.name === "main" || screen.name === "result") && (
-        <LanguageSwitch languages={languages} onChange={changeLanguage} />
-      )}
-      {renderScreen()}
-      {showIntro && <IntroOverlay onDone={() => setShowIntro(false)} />}
+      <ConceptProvider value={concept}>
+        <Backdrop place={screen.name === "tied" ? "tie" : "main"} />
+        {(canSwitchLanguage || canOpenOptions) && (
+          <div className={canSwitchLanguage ? "top-actions with-language" : "top-actions"}>
+            {canSwitchLanguage && (
+              <LanguageSwitch languages={languages} onChange={changeLanguage} />
+            )}
+            {canOpenOptions && (
+              <button
+                type="button"
+                className="options-open"
+                aria-label={messagesOf(language).options.title}
+                onClick={() => setShowOptions(true)}
+              >
+                <OptionsIcon />
+              </button>
+            )}
+          </div>
+        )}
+        {renderScreen()}
+        {canOpenOptions && showOptions && (
+          <OptionsDialog onConceptChange={changeConcept} onClose={() => setShowOptions(false)} />
+        )}
+        {showIntro && <IntroOverlay onDone={() => setShowIntro(false)} />}
+      </ConceptProvider>
     </LanguageProvider>
   );
 }

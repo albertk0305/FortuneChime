@@ -28,8 +28,15 @@ export const FORTUNES_PER_CATEGORY = 20;
 export const LANGUAGES = ["ko", "en"] as const;
 export type Language = (typeof LANGUAGES)[number];
 
+/** 문구의 콘셉트. 번호와 등급은 같고 글만 다르다. 처음에는 맨 앞의 것을 보여준다. */
+export const CONCEPTS = ["proverb", "flower"] as const;
+export type Concept = (typeof CONCEPTS)[number];
+
 export interface FortuneText {
+  /** 속담과 격언 콘셉트에서는 짧은 문구, 꽃말 콘셉트에서는 꽃 이름 */
   summary: string;
+  /** 꽃말. 꽃말 콘셉트에만 있다. */
+  meaning?: string;
   /** 옛 격언의 출처. 속담과 새로 지은 문구에는 없다. */
   source?: string;
   detail: string;
@@ -40,3 +47,6 @@ export type LuckyItem = Partial<Record<Language, string>>;
 
 /** 켜 둔 언어의 문구만 들어 있다. */
 export type LocalizedText = Partial<Record<Language, FortuneText>>;
+
+/** 콘셉트별 문구. 화면에서 콘셉트를 바꿔도 다시 요청하지 않게 모두 담는다. */
+export type FortuneTexts = Record<Concept, LocalizedText>;

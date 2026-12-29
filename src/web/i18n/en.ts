@@ -126,6 +126,15 @@ export const en: Messages = {
     empty: "You have not found any fortunes yet",
     notice: "Kept only in this browser. Clearing cookies removes it",
   },
+  concepts: {
+    proverb: { name: "Proverbs", description: "An old saying and its meaning" },
+    flower: { name: "Flowers", description: "A flower, its meaning and a message" },
+  },
+  options: {
+    title: "Options",
+    concept: "Fortune style",
+    notice: "Fortunes you already drew keep their number and grade",
+  },
   toMain: "Back to main",
   goDraw: "Draw a fortune",
   closeDialog: "Close",

@@ -1,5 +1,5 @@
 import { createContext, useContext } from "react";
-import type { FortuneText, Language, LocalizedText } from "../../shared/fortune.ts";
+import type { Language } from "../../shared/fortune.ts";
 import { en } from "./en.ts";
 import { ko } from "./ko.ts";
 
@@ -15,8 +15,12 @@ export function useLanguage(): Language {
   return useContext(LanguageContext);
 }
 
+export function messagesOf(language: Language): Messages {
+  return messages[language];
+}
+
 export function useMessages(): Messages {
-  return messages[useLanguage()];
+  return messagesOf(useLanguage());
 }
 
 /** 직접 고른 언어, 브라우저 언어 순으로 보고, 켜 둔 언어 안에서 정한다. */
@@ -49,8 +53,4 @@ export function saveLanguage(language: Language): void {
 /** 고른 언어로 된 것이 없으면 있는 것을 쓴다. */
 export function pickLanguage<T>(texts: Partial<Record<Language, T>>, language: Language) {
   return texts[language] ?? Object.values<T | undefined>(texts)[0];
-}
-
-export function localize(text: LocalizedText, language: Language): FortuneText {
-  return pickLanguage(text, language) ?? { summary: "", detail: "" };
 }

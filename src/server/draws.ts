@@ -10,7 +10,7 @@ import {
   type KeepsResponse,
   type TiedResponse,
 } from "../shared/api.ts";
-import type { Category, Language, LuckyItem } from "../shared/fortune.ts";
+import type { Category, Language, LocalizedText, LuckyItem } from "../shared/fortune.ts";
 import type { Config } from "./config.ts";
 import type { Fortunes } from "./content.ts";
 import type { Db } from "./db.ts";
@@ -212,10 +212,7 @@ export function createDrawStore({ db, fortunes, luckyItems, newYear, pickNumber 
       let item = items.get(key);
       if (!item) {
         const { grade, text } = fortuneOf({ category, number });
-        const summary: CollectedFortune["summary"] = {};
-        for (const [language, { summary: line }] of Object.entries(text)) {
-          summary[language as Language] = line;
-        }
+        const summary = { proverb: linesOf(text.proverb), flower: linesOf(text.flower) };
         item = { category, number, grade, summary, counts: {} };
         items.set(key, item);
       }
@@ -253,6 +250,15 @@ export function createDrawStore({ db, fortunes, luckyItems, newYear, pickNumber 
       return result;
     },
   };
+}
+
+/** 도감에 보여줄 한 줄. 꽃말 콘셉트는 꽃 이름과 꽃말을 함께 적는다. */
+function linesOf(text: LocalizedText): Partial<Record<Language, string>> {
+  const lines: Partial<Record<Language, string>> = {};
+  for (const [language, { summary, meaning }] of Object.entries(text)) {
+    lines[language as Language] = meaning ? `${summary}, ${meaning}` : summary;
+  }
+  return lines;
 }
 
 function firstEmptySlot(used: readonly number[]): number | undefined {

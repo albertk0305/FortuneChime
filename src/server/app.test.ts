@@ -144,7 +144,10 @@ describe("POST /api/draws", () => {
       category: "love",
       number: 7,
       drawDate: "2027-01-10",
-      text: { ko: { summary: expect.any(String), detail: expect.any(String) } },
+      text: {
+        proverb: { ko: { summary: expect.any(String), detail: expect.any(String) } },
+        flower: { ko: { summary: "등나무꽃", meaning: expect.any(String) } },
+      },
     });
     expect((await me.state()).drawnToday).toEqual(["love"]);
   });
@@ -394,6 +397,7 @@ describe("GET /api/collection", () => {
     expect((await me.collection()).items).toEqual([]);
 
     const draw = await drawOf(await me.draw("love"));
+    const flower = draw.text.flower.ko!;
     await me.choose(draw.id, { choice: "close" });
     clock.now = kst("2027-02-01T12:00:00");
     await me.draw("love");
@@ -406,7 +410,10 @@ describe("GET /api/collection", () => {
         category: "love",
         number: 7,
         grade: draw.grade,
-        summary: { ko: draw.text.ko!.summary },
+        summary: {
+          proverb: { ko: draw.text.proverb.ko!.summary },
+          flower: { ko: `${flower.summary}, ${flower.meaning}` },
+        },
         counts: { "2027-01": 1, "2027-02": 2 },
       },
     ]);

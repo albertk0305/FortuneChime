@@ -1,8 +1,9 @@
 import { useEffect, useMemo, useState } from "react";
 import type { Draw } from "../../shared/api.ts";
 import type { LuckyItem } from "../../shared/fortune.ts";
+import { useFortuneText } from "../concept.ts";
 import { Dialog } from "../Dialog.tsx";
-import { localize, pickLanguage, useLanguage, useMessages } from "../i18n/index.ts";
+import { pickLanguage, useLanguage, useMessages } from "../i18n/index.ts";
 import { drawCard } from "./card.ts";
 import { isInAppBrowser } from "./in-app.ts";
 
@@ -44,6 +45,7 @@ function canCopyImage(): boolean {
 export function ShareDialog({ draw, luckyItem, notice, onClose }: Props) {
   const t = useMessages();
   const language = useLanguage();
+  const text = useFortuneText(draw.text);
   const [card, setCard] = useState<Card>();
   const [message, setMessage] = useState<string>();
   const [failed, setFailed] = useState(false);
@@ -53,7 +55,7 @@ export function ShareDialog({ draw, luckyItem, notice, onClose }: Props) {
 
   const content = useMemo(
     () => ({
-      ...localize(draw.text, language),
+      ...text,
       grade: draw.grade,
       kind: `${t.categories[draw.category]} · ${t.number(draw.number)}`,
       gradeName: t.grades[draw.grade],
@@ -62,7 +64,7 @@ export function ShareDialog({ draw, luckyItem, notice, onClose }: Props) {
       newYear: draw.newYear ? t.newYear : undefined,
       site: location.host,
     }),
-    [draw, luckyItem, language, t],
+    [draw, text, luckyItem, language, t],
   );
 
   // 공유 창은 버튼을 누른 직후에만 열 수 있어서 이미지를 미리 만들어 둔다.
@@ -127,7 +129,7 @@ export function ShareDialog({ draw, luckyItem, notice, onClose }: Props) {
         {card && (
           <img
             src={card.src}
-            alt={[content.newYear, content.kind, content.gradeName, content.summary]
+            alt={[content.newYear, content.kind, content.gradeName, content.summary, content.meaning]
               .filter(Boolean)
               .join(", ")}
           />
