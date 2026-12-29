@@ -1,4 +1,6 @@
 :root {
+  /* 휴대폰 야간모드에서 브라우저가 버튼과 종이 색을 마음대로 어둡게 바꾸지 못하게 한다. */
+  color-scheme: only light;
   --ink: #2f2529;
   --ink-soft: #6f5d63;
   --vermilion: #d14539;
