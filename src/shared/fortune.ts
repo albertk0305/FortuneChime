@@ -12,6 +12,17 @@ export const GRADES = [
 ] as const;
 export type Grade = (typeof GRADES)[number];
 
+/** 오미쿠지에 적는 등급의 한자. 글자를 바꾸면 assets/fonts/grade-hanja.woff2도 다시 만들어야 한다. */
+export const GRADE_HANJA: Record<Grade, string> = {
+  daikichi: "大吉",
+  kichi: "吉",
+  chukichi: "中吉",
+  shokichi: "小吉",
+  suekichi: "末吉",
+  kyo: "凶",
+  daikyo: "大凶",
+};
+
 /** 종류마다 등급별로 들어가는 번호의 수. 합은 FORTUNES_PER_CATEGORY와 같다. */
 export const GRADE_COUNTS: Record<Grade, number> = {
   daikichi: 3,

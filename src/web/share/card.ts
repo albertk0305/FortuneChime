@@ -1,4 +1,4 @@
-import type { Grade } from "../../shared/fortune.ts";
+import { type Grade, GRADE_HANJA } from "../../shared/fortune.ts";
 import { flowerImage } from "../flowers.ts";
 import { wrapText } from "./wrap.ts";
 
@@ -53,6 +53,8 @@ interface Block {
   text: string;
   size: number;
   weight: 400 | 700;
+  /** 비어 있으면 본문 글꼴 */
+  family?: string;
   color: string;
   lineHeight: number;
   /** 앞 글과의 간격 */
@@ -68,8 +70,8 @@ interface Line {
   gap: number;
 }
 
-const font = ({ size, weight }: Pick<Block, "size" | "weight">) =>
-  `${weight} ${size}px "Gowun Batang", serif`;
+const font = ({ size, weight, family = "Gowun Batang" }: Block) =>
+  `${weight} ${size}px "${family}", serif`;
 
 function blocksOf(content: CardContent): Block[] {
   const blocks: (Block | undefined)[] = [
@@ -78,12 +80,21 @@ function blocksOf(content: CardContent): Block[] {
       : { text: content.newYear, size: 38, weight: 700, color: VERMILION, lineHeight: 1.4, gap: 0 },
     { text: content.kind, size: 38, weight: 400, color: INK_SOFT, lineHeight: 1.4, gap: 10 },
     {
+      text: GRADE_HANJA[content.grade],
+      size: 160,
+      weight: 700,
+      family: "Grade Hanja",
+      color: gradeColors[content.grade],
+      lineHeight: 1.15,
+      gap: 14,
+    },
+    {
       text: content.gradeName,
-      size: 150,
+      size: 54,
       weight: 700,
       color: gradeColors[content.grade],
-      lineHeight: 1.2,
-      gap: 14,
+      lineHeight: 1.3,
+      gap: 8,
     },
     {
       text: content.summary,

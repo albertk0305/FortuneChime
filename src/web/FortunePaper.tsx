@@ -1,6 +1,6 @@
 import type { Ref } from "react";
 import type { Draw, TiedFortune } from "../shared/api.ts";
-import type { LuckyItem } from "../shared/fortune.ts";
+import { GRADE_HANJA, type LuckyItem } from "../shared/fortune.ts";
 import { useFortuneText } from "./concept.ts";
 import { NewYearFrame, Paper } from "./Art.tsx";
 import { flowerImage } from "./flowers.ts";
@@ -36,7 +36,10 @@ export function FortunePaper({ fortune, luckyItem, headingRef }: Props) {
         <p className="paper-kind">{kind.join(" · ")}</p>
         <div className="grade-band">
           <h2 ref={headingRef} tabIndex={-1} className={`grade ${fortune.grade}`}>
-            {t.grades[fortune.grade]}
+            <span className="grade-hanja" lang="ko-Hani" aria-hidden="true">
+              {GRADE_HANJA[fortune.grade]}
+            </span>
+            <span className="grade-name">{t.grades[fortune.grade]}</span>
           </h2>
         </div>
         <div className="paper-divider" aria-hidden="true">
