@@ -35,7 +35,7 @@ export type ChoiceResult =
   | { status: "not-found" | "already-chosen" | "keep-full" | "keep-changed" };
 
 export type DrawResult =
-  | { status: "created" | "repeated"; draw: Draw; luckyItem: LuckyItem }
+  | { status: "created" | "repeated"; draw: Draw }
   | { status: "already-drawn" };
 
 interface Dependencies {
@@ -151,9 +151,6 @@ export function createDrawStore({ db, fortunes, luckyItems, newYear, pickNumber 
     };
   }
 
-  const luckyItemOf = (userId: number | bigint, date: string) =>
-    pickLuckyItem(luckyItems, Number(userId), date);
-
   const draw = db.transaction(
     (tokenHash: Buffer, request: DrawRequest, now: number): DrawResult => {
       const userId = findOrCreateUser(tokenHash, now);
@@ -161,11 +158,7 @@ export function createDrawStore({ db, fortunes, luckyItems, newYear, pickNumber 
       // 응답이 끊겨 다시 보낸 요청. 그사이 자정이 지났어도 처음 결과를 돌려준다.
       const repeated = selectByRequest.get(userId, request.requestId);
       if (repeated) {
-        return {
-          status: "repeated",
-          draw: toDraw(repeated),
-          luckyItem: luckyItemOf(userId, repeated.draw_date),
-        };
+        return { status: "repeated", draw: toDraw(repeated) };
       }
 
       const date = kstDate(now);
@@ -180,7 +173,7 @@ export function createDrawStore({ db, fortunes, luckyItems, newYear, pickNumber 
         concept: request.concept,
       };
       insertDraw.run({ ...row, userId, requestId: request.requestId, drawnAt: now });
-      return { status: "created", draw: toDraw(row), luckyItem: luckyItemOf(userId, date) };
+      return { status: "created", draw: toDraw(row) };
     },
   );
 
@@ -247,7 +240,7 @@ export function createDrawStore({ db, fortunes, luckyItems, newYear, pickNumber 
       selectDrawnCategories.all(tokenHash, kstDate(now)).map((row) => row.category),
     luckyItem: (tokenHash: Buffer, now: number): LuckyItem | undefined => {
       const user = selectUser.get(tokenHash);
-      return user && luckyItemOf(user.user_id, kstDate(now));
+      return user && pickLuckyItem(luckyItems, Number(user.user_id), kstDate(now));
     },
     draw: (tokenHash: Buffer, request: DrawRequest, now: number): DrawResult => {
       const result = draw.immediate(tokenHash, request, now);

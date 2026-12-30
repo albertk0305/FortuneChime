@@ -40,8 +40,6 @@ export interface Draw {
 
 export interface DrawResponse {
   draw: Draw;
-  /** 뽑은 날의 행운 아이템 */
-  luckyItem: LuckyItem;
 }
 
 export const CHOICES = ["tie", "keep", "close"] as const;

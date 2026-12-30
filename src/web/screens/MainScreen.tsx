@@ -4,8 +4,9 @@ import type { Stats } from "../../shared/api.ts";
 import type { ApiErrorCode } from "../api.ts";
 import { Mascot, Tube } from "../Art.tsx";
 import { errorText } from "../errors.ts";
-import { ActionIcon, CategoryIcon, PlaceIcon, ToriiMark } from "../Icons.tsx";
+import { CategoryIcon, PlaceIcon, ToriiMark } from "../Icons.tsx";
 import { pickLanguage, useLanguage, useMessages } from "../i18n/index.ts";
+import { fortunePicture } from "../pictures.ts";
 import { useRandomPick } from "../random.ts";
 
 interface Props {
@@ -42,7 +43,6 @@ export function MainScreen({
   const isDrawn = drawn.includes(category);
   const canRetry = failure && !finalFailures.includes(failure) && !isDrawn && !cookiesBlocked;
   const pick = useRandomPick();
-  const lucky = luckyItem && pickLanguage(luckyItem, language);
 
   // 1단계: 운세 종류 고르기("choose") -> 2단계: 운세통 뽑기("ready")
   const [step, setStep] = useState<"choose" | "ready">(() =>
@@ -100,11 +100,14 @@ export function MainScreen({
         ) : (
           <>
             <p>{allDrawn ? t.mascot.allDrawn : pick(t.mascot.greetings)}</p>
-            {lucky && (
-              <p className="bubble-lucky">
-                <ActionIcon action="chime" className="icon lucky-icon" />
-                <span>{t.luckyItem.today(lucky)}</span>
-              </p>
+            {luckyItem && (
+              <div className="bubble-lucky">
+                <img src={fortunePicture(luckyItem.image)} alt="" width={52} height={52} />
+                <p>
+                  <small>{t.luckyItem.label}</small>
+                  <strong>{pickLanguage(luckyItem, language)}</strong>
+                </p>
+              </div>
             )}
           </>
         )}

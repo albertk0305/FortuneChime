@@ -485,14 +485,35 @@ button {
 }
 
 .bubble-lucky {
-  display: inline-flex;
+  display: flex;
   align-items: center;
-  gap: 5px;
-  padding: 3px 11px;
+  gap: 10px;
+  padding: 3px 18px 3px 10px;
   border: 1px solid rgb(245 184 200 / 0.85);
-  border-radius: 999px;
+  border-radius: 14px;
   background: linear-gradient(180deg, #fff5f8 0%, var(--sakura-soft) 100%);
-  font-size: 0.8rem;
+  line-height: 1.3;
+  text-align: left;
+}
+
+.bubble-lucky img {
+  flex: none;
+  width: 3.25rem;
+  height: 3.25rem;
+}
+
+.bubble-lucky small,
+.bubble-lucky strong {
+  display: block;
+}
+
+.bubble-lucky small {
+  font-size: 0.76rem;
+  color: var(--ink-soft);
+}
+
+.bubble-lucky strong {
+  font-size: 1.05rem;
   color: var(--vermilion-deep);
 }
 
@@ -1185,28 +1206,6 @@ button {
   font-size: 0.98rem;
   line-height: 1.85;
   color: #362d26;
-}
-
-.lucky {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  margin-top: 4px;
-  padding: 6px 14px;
-  border: 1px solid rgb(198 150 58 / 0.45);
-  border-radius: 999px;
-  background: rgb(245 236 218 / 0.65);
-  font-size: 0.9rem;
-}
-
-.lucky-icon {
-  width: 15px;
-  height: 15px;
-  color: var(--gold);
-}
-
-.lucky strong {
-  color: var(--vermilion);
 }
 
 /* 마스코트 코멘트 */
@@ -2270,7 +2269,7 @@ button.cell:hover {
 
   /* 메인 */
   .main {
-    --stage-height: clamp(300px, 100dvh - 20rem, 36rem);
+    --stage-height: clamp(300px, 100dvh - 21.8rem, 36rem);
     max-width: 46rem;
     gap: 0.8rem;
   }

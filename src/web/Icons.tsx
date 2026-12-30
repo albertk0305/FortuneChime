@@ -102,7 +102,7 @@ export function ActionIcon({
   action,
   className = "icon",
 }: {
-  action: "tie" | "keep" | "close" | "share" | "chime";
+  action: "tie" | "keep" | "close" | "share";
   className?: string;
 }) {
   switch (action) {
@@ -124,8 +124,6 @@ export function ActionIcon({
           <path d="M5.5 14v4.5a1.5 1.5 0 0 0 1.5 1.5h10a1.5 1.5 0 0 0 1.5-1.5V14" />
         </svg>
       );
-    case "chime":
-      return <CategoryIcon category="general" className={className} />;
   }
 }
 

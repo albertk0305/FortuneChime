@@ -1,17 +1,14 @@
 import type { Ref } from "react";
 import type { Draw, TiedFortune } from "../shared/api.ts";
-import { GRADE_HANJA, type LuckyItem } from "../shared/fortune.ts";
+import { GRADE_HANJA } from "../shared/fortune.ts";
 import { useFortuneText } from "./concept.ts";
 import { NewYearFrame, Paper } from "./Art.tsx";
-import { ActionIcon } from "./Icons.tsx";
-import { pickLanguage, useLanguage, useMessages } from "./i18n/index.ts";
+import { useMessages } from "./i18n/index.ts";
 import { fortunePicture } from "./pictures.ts";
 
 interface Props {
   /** 묶인 운세에는 번호와 날짜, 새해 표시가 없다. */
   fortune: TiedFortune & Partial<Draw>;
-  /** 뽑은 직후에만 보여준다. */
-  luckyItem?: LuckyItem;
   headingRef?: Ref<HTMLHeadingElement>;
 }
 
@@ -21,9 +18,8 @@ function FlowerImage({ name }: { name?: string }) {
   return src && <img className="flower-image" src={src} alt="" width={84} height={84} />;
 }
 
-export function FortunePaper({ fortune, luckyItem, headingRef }: Props) {
+export function FortunePaper({ fortune, headingRef }: Props) {
   const t = useMessages();
-  const language = useLanguage();
   const { summary, meaning, image, source, detail } = useFortuneText(fortune.text);
   const kind = [t.categories[fortune.category]];
   if (fortune.number !== undefined) kind.push(t.number(fortune.number));
@@ -58,14 +54,6 @@ export function FortunePaper({ fortune, luckyItem, headingRef }: Props) {
         )}
         {source && <p className="source">{source}</p>}
         <p className="detail">{detail}</p>
-        {luckyItem && (
-          <p className="lucky">
-            <ActionIcon action="chime" className="icon lucky-icon" />
-            <span>
-              {t.luckyItem.label} <strong>{pickLanguage(luckyItem, language)}</strong>
-            </span>
-          </p>
-        )}
       </div>
       {fortune.newYear && <NewYearFrame />}
     </article>

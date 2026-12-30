@@ -231,14 +231,14 @@ WHERE choice = 'tie' AND chosen_at > :since;
   "nextResetAt": 1798815600000,
   "drawnToday": ["general", "love"],
   "languages": ["ko", "en"],
-  "luckyItem": { "ko": "노란 우산", "en": "Yellow umbrella" },
+  "luckyItem": { "ko": "우산", "en": "Umbrella", "image": "lucky/umbrella" },
   "stats": { "today": 128, "lastWeekTopCategory": "love" }
 }
 ```
 
 `stats`는 모두가 뽑은 기록의 통계다. 지난주에 뽑힌 운세가 없으면 `lastWeekTopCategory`가 없다.
 
-`luckyItem`은 오늘의 행운 아이템이다. 오늘 하나라도 뽑은 사람에게만 준다.
+`luckyItem`은 오늘의 행운 아이템이다. 오늘 하나라도 뽑은 사람에게만 주고, 자정까지 같다. `image`는 그림의 이름이다.
 
 `languages`는 켜 둔 언어다. 하나뿐이면 언어 버튼을 숨긴다. `nextResetAt`은 다음 한국 시간 자정이다. 그 시각이 지나거나 화면으로 돌아왔을 때 다시 부른다.
 
@@ -265,12 +265,9 @@ WHERE choice = 'tie' AND chosen_at > :since;
     },
     "drawDate": "2027-01-01",
     "newYear": true
-  },
-  "luckyItem": { "ko": "노란 우산", "en": "Yellow umbrella" }
+  }
 }
 ```
-
-`luckyItem`은 뽑은 날의 행운 아이템이다. 같은 날에는 어떤 종류를 뽑아도 같다. 보관함에는 주지 않는다.
 
 **처리 순서** (트랜잭션 하나)
 

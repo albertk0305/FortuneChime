@@ -120,18 +120,17 @@ describe("행운 아이템", () => {
     const me = await visitor();
     expect((await me.state()).luckyItem).toBeUndefined();
 
-    const requestId = crypto.randomUUID();
-    const { luckyItem } = (await (await me.draw("love", requestId)).json()) as DrawResponse;
-    expect(luckyItem.ko).toBeTruthy();
-    expect(((await (await me.draw("work")).json()) as DrawResponse).luckyItem).toEqual(luckyItem);
+    await me.draw("love");
+    const { luckyItem } = await me.state();
+    expect(luckyItem).toEqual({ ko: expect.any(String), image: expect.stringMatching(/^lucky\//) });
+    await me.draw("work");
     expect((await me.state()).luckyItem).toEqual(luckyItem);
 
     clock.now += 1000;
     expect((await me.state()).luckyItem).toBeUndefined();
-    // 자정이 지나 다시 보낸 요청에는 뽑은 날의 것을 준다.
-    const repeated = (await (await me.draw("love", requestId)).json()) as DrawResponse;
-    expect(repeated.luckyItem).toEqual(luckyItem);
-    const next = (await (await me.draw("study")).json()) as DrawResponse;
+    await me.draw("study");
+    const next = await me.state();
+    expect(next.luckyItem).toBeDefined();
     expect(next.luckyItem).not.toEqual(luckyItem);
   });
 });

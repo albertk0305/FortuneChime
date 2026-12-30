@@ -29,7 +29,7 @@ interface Props extends DrawResponse {
   onChoose: (choice: Choice) => Promise<ApiErrorCode | undefined>;
 }
 
-export function ResultScreen({ draw, luckyItem, onChoose }: Props) {
+export function ResultScreen({ draw, onChoose }: Props) {
   const t = useMessages();
   const pick = useRandomPick();
   const [saving, setSaving] = useState(false);
@@ -49,7 +49,7 @@ export function ResultScreen({ draw, luckyItem, onChoose }: Props) {
 
   return (
     <main className="screen result">
-      <FortunePaper fortune={draw} luckyItem={luckyItem} headingRef={heading} />
+      <FortunePaper fortune={draw} headingRef={heading} />
       <div className="comment">
         <div className="face">
           <Mascot expression={expressions[mood]} />
@@ -82,7 +82,6 @@ export function ResultScreen({ draw, luckyItem, onChoose }: Props) {
       {sharing && (
         <ShareDialog
           draw={draw}
-          luckyItem={luckyItem}
           notice={t.share.notice}
           onClose={() => setSharing(false)}
         />

@@ -1,9 +1,8 @@
 import { useEffect, useMemo, useState } from "react";
 import type { Draw } from "../../shared/api.ts";
-import type { LuckyItem } from "../../shared/fortune.ts";
 import { useFortuneText } from "../concept.ts";
 import { Dialog } from "../Dialog.tsx";
-import { pickLanguage, useLanguage, useMessages } from "../i18n/index.ts";
+import { useLanguage, useMessages } from "../i18n/index.ts";
 import { drawCard } from "./card.ts";
 import { isInAppBrowser } from "./in-app.ts";
 
@@ -15,7 +14,6 @@ interface Card {
 
 interface Props {
   draw: Draw;
-  luckyItem?: LuckyItem;
   /** 카드가 준비된 뒤 보여줄 안내 */
   notice?: string;
   onClose: () => void;
@@ -42,7 +40,7 @@ function canCopyImage(): boolean {
   );
 }
 
-export function ShareDialog({ draw, luckyItem, notice, onClose }: Props) {
+export function ShareDialog({ draw, notice, onClose }: Props) {
   const t = useMessages();
   const language = useLanguage();
   const text = useFortuneText(draw.text);
@@ -59,12 +57,11 @@ export function ShareDialog({ draw, luckyItem, notice, onClose }: Props) {
       grade: draw.grade,
       kind: `${t.categories[draw.category]} · ${t.number(draw.number)}`,
       gradeName: t.grades[draw.grade],
-      luckyItem: luckyItem && `${t.luckyItem.label} · ${pickLanguage(luckyItem, language)}`,
       date: draw.drawDate.replaceAll("-", "."),
       newYear: draw.newYear ? t.newYear : undefined,
       site: location.host,
     }),
-    [draw, text, luckyItem, language, t],
+    [draw, text, language, t],
   );
 
   // 공유 창은 버튼을 누른 직후에만 열 수 있어서 이미지를 미리 만들어 둔다.

@@ -31,8 +31,7 @@ export const en: Messages = {
   number: (n) => `No. ${n}`,
   newYear: "First fortune of the year",
   luckyItem: {
-    label: "Lucky item",
-    today: (item) => `Today's lucky item: ${item}`,
+    label: "Today's lucky item",
   },
   mascot: {
     greetings: [

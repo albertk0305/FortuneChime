@@ -30,7 +30,7 @@ interface ConceptFortune {
 export type Fortunes = Record<Category, ReadonlyMap<number, Fortune>>;
 
 const line = z.string().trim().min(1);
-/** 꽃과 차에 이름이 같은 그림이 있어, 화면에서 구분하도록 폴더 이름을 붙인다. */
+/** 꽃, 차, 행운 아이템에 이름이 같은 그림이 있을 수 있어, 화면에서 구분하도록 폴더 이름을 붙인다. */
 const pictureIn = (folder: string) =>
   z
     .string()
@@ -57,7 +57,13 @@ const fileSchema = (concept: Concept) => {
 
 const nameSchema = z.string().trim().min(1);
 const luckyItemsSchema = z
-  .array(z.strictObject({ ko: nameSchema.optional(), en: nameSchema.optional() }))
+  .array(
+    z.strictObject({
+      ko: nameSchema.optional(),
+      en: nameSchema.optional(),
+      image: pictureIn("lucky"),
+    }),
+  )
   .min(1);
 
 /** 행운 아이템 목록을 읽고 검사한다. 켜 둔 언어의 이름이 빠져 있으면 예외를 던진다. */
@@ -67,7 +73,7 @@ export function loadLuckyItems(path: string, languages: readonly Language[]): Lu
     throw new Error(`${path}: 형식이 틀렸습니다.\n${z.prettifyError(parsed.error)}`);
   }
   return parsed.data.map((names, index) => {
-    const enabled: LuckyItem = {};
+    const enabled: LuckyItem = { image: names.image };
     for (const language of languages) {
       const name = names[language];
       if (!name) throw new Error(`${path}: ${index + 1}번째에 ${language} 이름이 없습니다.`);

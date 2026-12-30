@@ -14,8 +14,6 @@ export interface CardContent {
   image?: string;
   source?: string;
   detail: string;
-  /** 결과 화면에서 공유할 때만 있다. */
-  luckyItem?: string;
   date: string;
   /** 새해 첫 운세일 때만 있다. 금색 테두리도 함께 그린다. */
   newYear?: string;
@@ -120,9 +118,6 @@ function blocksOf(content: CardContent): Block[] {
       ? undefined
       : { text: content.source, size: 30, weight: 400, color: INK_SOFT, lineHeight: 1.4, gap: 6 },
     { text: content.detail, size: 37, weight: 400, color: INK, lineHeight: 1.82, gap: 32 },
-    content.luckyItem === undefined
-      ? undefined
-      : { text: content.luckyItem, size: 35, weight: 700, color: VERMILION, lineHeight: 1.4, gap: 28 },
     { text: content.date, size: 30, weight: 400, color: INK_SOFT, lineHeight: 1.4, gap: 22 },
   ];
   return blocks.filter((block) => block !== undefined);

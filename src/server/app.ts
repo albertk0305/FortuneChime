@@ -186,7 +186,7 @@ export function createApp({
       return fail(c, 409, "ALREADY_DRAWN", "오늘은 이미 뽑았어요.");
     }
     return c.json(
-      { draw: result.draw, luckyItem: result.luckyItem } satisfies DrawResponse,
+      { draw: result.draw } satisfies DrawResponse,
       result.status === "created" ? 201 : 200,
     );
   });
