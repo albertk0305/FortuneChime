@@ -38,6 +38,10 @@ export function createStats(db: Db) {
       // 세어 둔 날과 다르면 다음에 읽을 때 DB에서 새로 센다.
       if (cached?.date === date) cached.today += 1;
     },
+    /** 기록이 지워지거나 합쳐졌을 때 부른다. 다음에 읽을 때 DB에서 새로 센다. */
+    reset(): void {
+      cached = undefined;
+    },
     read(date: string): Stats {
       const { today, topCategory } = load(date);
       return { today, lastWeekTopCategory: topCategory };

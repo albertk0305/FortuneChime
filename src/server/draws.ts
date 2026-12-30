@@ -51,7 +51,9 @@ export function createDrawStore({ db, fortunes, newYear, pickNumber }: Dependenc
   const selectUser = db.prepare<[Buffer], { user_id: number }>(
     "SELECT user_id FROM browsers WHERE token_hash = ?",
   );
-  const insertUser = db.prepare<[number]>("INSERT INTO users (created_at) VALUES (?)");
+  const insertUser = db.prepare<[number, number]>(
+    "INSERT INTO users (created_at, last_seen_at) VALUES (?, ?)",
+  );
   const insertBrowser = db.prepare<[Buffer, number | bigint, number]>(
     "INSERT INTO browsers (token_hash, user_id, created_at) VALUES (?, ?, ?)",
   );
@@ -118,7 +120,7 @@ export function createDrawStore({ db, fortunes, newYear, pickNumber }: Dependenc
   function findOrCreateUser(tokenHash: Buffer, now: number): number | bigint {
     const existing = selectUser.get(tokenHash);
     if (existing) return existing.user_id;
-    const userId = insertUser.run(now).lastInsertRowid;
+    const userId = insertUser.run(now, now).lastInsertRowid;
     insertBrowser.run(tokenHash, userId, now);
     return userId;
   }
@@ -221,6 +223,7 @@ export function createDrawStore({ db, fortunes, newYear, pickNumber }: Dependenc
   return {
     collection,
     stats: (now: number) => stats.read(kstDate(now)),
+    resetStats: stats.reset,
     choose: (tokenHash: Buffer, drawId: string, request: ChoiceRequest, now: number): ChoiceResult =>
       choose.immediate(tokenHash, drawId, request, now),
     keeps: (tokenHash: Buffer): KeepsResponse => ({

@@ -6,9 +6,13 @@ import { useMessages } from "../i18n/index.ts";
 import { KeepSlots } from "../KeepSlots.tsx";
 import { LoadError } from "../LoadError.tsx";
 import { ShareDialog } from "../share/ShareDialog.tsx";
+import { RecordNotice, type RecordNoticeProps } from "../RecordNotice.tsx";
 import { useLoad } from "../useLoad.ts";
 
-export function KeepsScreen({ onMain }: { onMain: () => void }) {
+export function KeepsScreen({
+  onMain,
+  ...record
+}: { onMain: () => void } & RecordNoticeProps) {
   const t = useMessages();
   const { data, error, reload } = useLoad(fetchKeeps);
   const [selected, setSelected] = useState<Draw>();
@@ -32,7 +36,7 @@ export function KeepsScreen({ onMain }: { onMain: () => void }) {
           </button>
         </div>
       )}
-      <p className="hint-text">{t.keeps.notice}</p>
+      <RecordNotice {...record} guest={t.keeps.notice} />
       <button type="button" className="button" onClick={onMain}>
         {t.toMain}
       </button>

@@ -56,7 +56,19 @@ it("DB 구조를 바꾸기 전에 따로 백업한다", async () => {
   await backupBeforeMigration(db, backups, "migrations");
   const next = join(dir, "migrations");
   mkdirSync(next);
-  writeFileSync(join(next, "005_next.sql"), "CREATE TABLE next (id INTEGER) STRICT;");
+  writeFileSync(join(next, "999_next.sql"), "CREATE TABLE next (id INTEGER) STRICT;");
   await backupBeforeMigration(db, backups, next);
-  expect(readdirSync(backups)).toEqual(["before-migration-from-4.db"]);
+  expect(readdirSync(backups)).toEqual(["before-migration-from-5.db"]);
+});
+
+it("구조를 바꾸기 전의 백업은 30일 뒤에 지운다", async () => {
+  const backups = join(dir, "backup");
+  mkdirSync(backups);
+  const file = join(backups, "before-migration-from-4.db");
+  writeFileSync(file, "");
+  const day = 24 * HOUR_MS;
+  await runBackup(db, backups, Date.now() + 29 * day);
+  expect(readdirSync(backups)).toContain("before-migration-from-4.db");
+  await runBackup(db, backups, Date.now() + 31 * day);
+  expect(readdirSync(backups)).not.toContain("before-migration-from-4.db");
 });

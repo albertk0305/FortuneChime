@@ -2,11 +2,13 @@ import { existsSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { serve } from "@hono/node-server";
 import { serveStatic } from "@hono/node-server/serve-static";
+import { startGuestCleanup } from "./accounts.ts";
 import { createApp } from "./app.ts";
 import { backupBeforeMigration, startBackups } from "./backup.ts";
 import { loadConfig } from "./config.ts";
 import { loadFortunes, loadLuckyItems } from "./content.ts";
 import { migrate, openDb } from "./db.ts";
+import { createKakao } from "./kakao.ts";
 
 const fromRoot = (path: string) => fileURLToPath(new URL(`../../${path}`, import.meta.url));
 
@@ -18,7 +20,10 @@ const db = openDb(config.dbPath);
 await backupBeforeMigration(db, config.backupDir, migrationsDir);
 migrate(db, migrationsDir);
 const stopBackups = startBackups(db, config.backupDir);
-const app = createApp({ config, db, fortunes, luckyItems });
+const stopGuestCleanup = startGuestCleanup(db);
+const kakao =
+  config.kakao && createKakao(config.kakao, `${config.publicOrigin}/api/auth/kakao/callback`);
+const app = createApp({ config, db, fortunes, luckyItems, kakao });
 
 // 개발할 때는 Vite가 화면을 내보내므로 빌드한 파일이 없어도 된다.
 const webDir = fromRoot("dist/web");
@@ -43,6 +48,7 @@ const server = serve({ fetch: app.fetch, port: config.port }, ({ port }) => {
 for (const signal of ["SIGINT", "SIGTERM"] as const) {
   process.once(signal, () => {
     stopBackups();
+    stopGuestCleanup();
     server.close(() => {
       db.close();
       process.exit(0);

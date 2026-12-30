@@ -206,7 +206,10 @@ export function MainScreen({
       </nav>
       <div className="main-notes">
         {statsLine && <p className="small-note stats-note">{statsLine}</p>}
-        <p className="small-note">{t.main.cookies}</p>
+        <p className="small-note notes-line">
+          <span>{t.main.cookies}</span>
+          <a href="/privacy.html">{t.privacy}</a>
+        </p>
       </div>
     </main>
   );

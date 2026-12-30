@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
-import type { Choice, DrawResponse } from "../shared/api.ts";
+import { type Choice, type DrawResponse, LOGIN_RESULTS, type LoginResult } from "../shared/api.ts";
 import type { Category, Concept, Language } from "../shared/fortune.ts";
+import { AccountDialog } from "./AccountDialog.tsx";
 import { type ApiErrorCode, createRequestId, errorCode, postChoice, postDraw } from "./api.ts";
 import { Backdrop } from "./Art.tsx";
 import { ConceptProvider, loadSavedConcept, saveConcept } from "./concept.ts";
@@ -11,7 +12,7 @@ import {
   messagesOf,
   saveLanguage,
 } from "./i18n/index.ts";
-import { OptionsIcon } from "./Icons.tsx";
+import { AccountIcon, OptionsIcon } from "./Icons.tsx";
 import { IntroOverlay } from "./IntroOverlay.tsx";
 import { LanguageSwitch } from "./LanguageSwitch.tsx";
 import { OptionsDialog } from "./OptionsDialog.tsx";
@@ -41,11 +42,22 @@ function screenFromHistory(): Screen {
     : { name: "main" };
 }
 
+/** 카카오에서 돌아온 결과를 읽고, 새로고침해도 다시 나오지 않게 주소에서 지운다. */
+function takeLoginResult(): LoginResult | undefined {
+  const value = new URLSearchParams(location.search).get("login");
+  if (value === null) return undefined;
+  history.replaceState(history.state, "", location.pathname);
+  return LOGIN_RESULTS.find((result) => result === value);
+}
+
+const loginResultOnLoad = takeLoginResult();
+
 export function App() {
   const { today, error, refresh } = useToday();
   const [screen, setScreen] = useState(screenFromHistory);
   const [showIntro, setShowIntro] = useState(
     () =>
+      loginResultOnLoad === undefined &&
       screenFromHistory().name === "main" &&
       !window.matchMedia("(prefers-reduced-motion: reduce)").matches,
   );
@@ -54,6 +66,8 @@ export function App() {
   const [savedLanguage, setSavedLanguage] = useState(loadSavedLanguage);
   const [concept, setConcept] = useState(loadSavedConcept);
   const [showOptions, setShowOptions] = useState(false);
+  const [loginResult, setLoginResult] = useState(loginResultOnLoad);
+  const [showAccount, setShowAccount] = useState(loginResultOnLoad !== undefined);
   /** 결과를 받지 못한 요청. 같은 ID로 다시 보내야 서버가 뽑은 결과를 받을 수 있다. */
   const unanswered = useRef(new Map<Category, string>());
 
@@ -61,6 +75,8 @@ export function App() {
   const language = chooseLanguage(languages, savedLanguage, navigator.language);
   const canSwitchLanguage =
     languages.length > 1 && (screen.name === "main" || screen.name === "result");
+  const login = today?.login;
+  const canOpenAccount = login !== undefined && login.providers.length > 0;
   const canOpenOptions = screen.name === "main" && today !== undefined;
 
   useEffect(() => {
@@ -87,6 +103,16 @@ export function App() {
     setFailure(reason);
     setScreen({ name: "main" });
     void refresh();
+  }
+
+  function closeAccount() {
+    setShowAccount(false);
+    setLoginResult(undefined);
+  }
+
+  function loggedOut() {
+    closeAccount();
+    returnToMain();
   }
 
   function changeLanguage(next: Language) {
@@ -153,6 +179,8 @@ export function App() {
     return undefined;
   }
 
+  const record = { login, onLogIn: () => setShowAccount(true) };
+
   function renderScreen() {
     if (screen.name === "drawing") {
       const { drawn } = screen;
@@ -178,8 +206,12 @@ export function App() {
     if (screen.name === "tied") {
       return <TiedScreen justTiedId={screen.justTiedId} onMain={() => history.back()} />;
     }
-    if (screen.name === "keeps") return <KeepsScreen onMain={() => history.back()} />;
-    if (screen.name === "collection") return <CollectionScreen onMain={() => history.back()} />;
+    if (screen.name === "keeps") {
+      return <KeepsScreen onMain={() => history.back()} {...record} />;
+    }
+    if (screen.name === "collection") {
+      return <CollectionScreen onMain={() => history.back()} {...record} />;
+    }
     if (!today) return <OfflineScreen error={error} onReload={() => void refresh()} />;
     return (
       <MainScreen
@@ -205,6 +237,16 @@ export function App() {
             {canSwitchLanguage && (
               <LanguageSwitch languages={languages} onChange={changeLanguage} />
             )}
+            {canOpenOptions && canOpenAccount && (
+              <button
+                type="button"
+                className={login.current ? "options-open logged-in" : "options-open"}
+                aria-label={messagesOf(language).account.title}
+                onClick={() => setShowAccount(true)}
+              >
+                <AccountIcon />
+              </button>
+            )}
             {canOpenOptions && (
               <button
                 type="button"
@@ -220,6 +262,14 @@ export function App() {
         {renderScreen()}
         {canOpenOptions && showOptions && (
           <OptionsDialog onConceptChange={changeConcept} onClose={() => setShowOptions(false)} />
+        )}
+        {canOpenAccount && showAccount && (
+          <AccountDialog
+            login={login}
+            result={loginResult}
+            onLoggedOut={loggedOut}
+            onClose={closeAccount}
+          />
         )}
         {showIntro && <IntroOverlay onDone={() => setShowIntro(false)} />}
       </ConceptProvider>

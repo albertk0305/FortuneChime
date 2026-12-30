@@ -138,6 +138,28 @@ export function OptionsIcon({ className = "icon" }: IconProps) {
   );
 }
 
+/** 로그인과 계정 */
+export function AccountIcon({ className = "icon" }: IconProps) {
+  return (
+    <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true">
+      <circle cx="12" cy="8.2" r="3.7" />
+      <path d="M4.8 19.5c.8-3.6 3.6-5.4 7.2-5.4s6.4 1.8 7.2 5.4" />
+    </svg>
+  );
+}
+
+/** 카카오 로그인 버튼의 말풍선 */
+export function KakaoMark() {
+  return (
+    <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true">
+      <path
+        fill="currentColor"
+        d="M9 1.2C4.6 1.2 1 4 1 7.4c0 2.2 1.5 4.1 3.7 5.2l-.9 3.4c-.1.3.2.5.5.3l4-2.7.7.1c4.4 0 8-2.8 8-6.3S13.4 1.2 9 1.2Z"
+      />
+    </svg>
+  );
+}
+
 export function ToriiMark({ className = "torii-mark" }: IconProps) {
   return (
     <svg className={className} viewBox="0 0 36 28" fill="none" aria-hidden="true">

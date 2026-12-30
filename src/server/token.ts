@@ -1,6 +1,6 @@
 import { createHash, randomBytes } from "node:crypto";
 import type { Context } from "hono";
-import { getCookie, setCookie } from "hono/cookie";
+import { deleteCookie, getCookie, setCookie } from "hono/cookie";
 
 const MAX_AGE_SECONDS = 400 * 24 * 60 * 60;
 /** 32바이트를 base64url로 적은 모양. */
@@ -22,6 +22,26 @@ export function writeToken(c: Context, secure: boolean, token: string): void {
     path: "/",
     maxAge: MAX_AGE_SECONDS,
   });
+}
+
+/** 로그인 화면에 다녀오는 동안만 쓰는 쿠키. */
+const LOGIN_SECONDS = 10 * 60;
+const loginCookieName = (secure: boolean) => (secure ? "__Host-fc_login" : "fc_login");
+
+export function writeLoginState(c: Context, secure: boolean, state: string): void {
+  setCookie(c, loginCookieName(secure), state, {
+    httpOnly: true,
+    secure,
+    // 카카오에서 돌아오는 이동에도 쿠키가 와야 하므로 Strict는 쓸 수 없다.
+    sameSite: "Lax",
+    path: "/",
+    maxAge: LOGIN_SECONDS,
+  });
+}
+
+/** 한 번 읽으면 지운다. */
+export function takeLoginState(c: Context, secure: boolean): string | undefined {
+  return deleteCookie(c, loginCookieName(secure), { secure, path: "/" });
 }
 
 export function createToken(): string {

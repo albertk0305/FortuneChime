@@ -11,18 +11,29 @@ import {
   type ErrorCode,
   type ErrorResponse,
   type KeepsResponse,
+  type LoginResult,
+  type LoginStartResponse,
   type StateResponse,
   type TiedResponse,
 } from "../shared/api.ts";
 import { CATEGORIES, CONCEPTS, FORTUNES_PER_CATEGORY, type LuckyItem } from "../shared/fortune.ts";
+import { createAccountStore } from "./accounts.ts";
 import type { Config } from "./config.ts";
 import type { Fortunes } from "./content.ts";
 import type { Db } from "./db.ts";
 import { type ChoiceResult, createDrawStore } from "./draws.ts";
 import { kstDate, nextKstMidnight } from "./kst.ts";
+import type { Kakao } from "./kakao.ts";
 import { clientIp, createRateLimiter } from "./rate-limit.ts";
 import { pickLuckyItem } from "./lucky.ts";
-import { createToken, hashToken, readToken, writeToken } from "./token.ts";
+import {
+  createToken,
+  hashToken,
+  readToken,
+  takeLoginState,
+  writeLoginState,
+  writeToken,
+} from "./token.ts";
 
 interface Options {
   config: Pick<Config, "publicOrigin" | "cookieSecure" | "languages" | "newYear"> &
@@ -30,6 +41,8 @@ interface Options {
   db: Db;
   fortunes: Fortunes;
   luckyItems: readonly LuckyItem[];
+  /** 없으면 로그인을 끈다. */
+  kakao?: Kakao;
   /** 테스트에서 시각과 번호를 고정할 때 쓴다. */
   now?: () => number;
   pickNumber?: () => number;
@@ -45,6 +58,11 @@ const choiceRequestSchema = z.object({
   choice: z.enum(CHOICES),
   replaceDrawId: z.string().max(64).optional(),
 });
+
+const loginStartSchema = z.discriminatedUnion("action", [
+  z.object({ action: z.literal("login"), over14: z.literal(true) }),
+  z.object({ action: z.literal("withdraw") }),
+]);
 
 const drawRequestSchema = z.object({
   category: z.enum(CATEGORIES),
@@ -74,6 +92,7 @@ export function createApp({
   db,
   fortunes,
   luckyItems,
+  kakao,
   now = Date.now,
   pickNumber = () => randomInt(1, FORTUNES_PER_CATEGORY + 1),
 }: Options) {
@@ -83,6 +102,7 @@ export function createApp({
     newYear: config.newYear,
     pickNumber,
   });
+  const accounts = createAccountStore(db);
   const app = new Hono();
 
   app.use(secureHeaders());
@@ -160,13 +180,16 @@ export function createApp({
     const time = now();
     const tokenHash = hashToken(token);
     const today = kstDate(time);
+    const account = accounts.find(tokenHash);
+    accounts.touch(tokenHash, time);
     return c.json({
       today,
       nextResetAt: nextKstMidnight(time),
       drawnToday: store.drawnCategories(tokenHash, time),
       languages: config.languages,
-      luckyItem: pickLuckyItem(luckyItems, tokenHash, today),
+      luckyItem: pickLuckyItem(luckyItems, account?.luckySeed ?? tokenHash, today),
       stats: store.stats(time),
+      login: { providers: kakao ? ["kakao"] : [], current: account?.provider },
     } satisfies StateResponse);
   });
 
@@ -215,6 +238,58 @@ export function createApp({
   });
 
   app.get("/api/tied", (c) => c.json(store.tied(now()) satisfies TiedResponse));
+
+  app.post("/api/auth/kakao/start", async (c) => {
+    if (!kakao) return fail(c, 404, "NOT_FOUND", "로그인이 꺼져 있습니다.");
+    if (!readToken(c, config.cookieSecure)) return fail(c, 401, "NO_TOKEN", "쿠키가 없습니다.");
+    const body = loginStartSchema.safeParse(await c.req.json().catch(() => null));
+    if (!body.success) return fail(c, 400, "INVALID_REQUEST", "요청 형식이 틀렸습니다.");
+
+    const state = `${body.data.action}.${createToken()}`;
+    writeLoginState(c, config.cookieSecure, state);
+    return c.json({ url: kakao.authorizeUrl(state) } satisfies LoginStartResponse);
+  });
+
+  // 카카오가 사용자의 브라우저를 이 주소로 돌려보낸다. 결과는 메인 화면이 알려준다.
+  app.get("/api/auth/kakao/callback", async (c) => {
+    const finish = (result: LoginResult) => c.redirect(`/?login=${result}`);
+    if (!kakao) return finish("failed");
+
+    const expected = takeLoginState(c, config.cookieSecure);
+    const token = readToken(c, config.cookieSecure);
+    // 시작한 브라우저가 아니면 남의 계정으로 로그인시키는 공격일 수 있어 받지 않는다.
+    if (!expected || !token || c.req.query("state") !== expected) return finish("expired");
+
+    const code = c.req.query("code");
+    if (!code) return finish(c.req.query("error") === "access_denied" ? "canceled" : "failed");
+
+    const tokenHash = hashToken(token);
+    try {
+      const session = await kakao.signIn(code);
+      const newToken = createToken();
+      if (expected.startsWith("withdraw.")) {
+        if (!accounts.owns("kakao", session.id, tokenHash)) return finish("mismatch");
+        await kakao.unlink(session.accessToken);
+        accounts.withdraw("kakao", session.id, tokenHash);
+      } else {
+        accounts.logIn("kakao", session.id, tokenHash, hashToken(newToken), now());
+      }
+      store.resetStats();
+      writeToken(c, config.cookieSecure, newToken);
+      return finish(expected.startsWith("withdraw.") ? "withdrawn" : "done");
+    } catch (error) {
+      console.error("카카오 로그인을 마치지 못했습니다.", error);
+      return finish("failed");
+    }
+  });
+
+  app.post("/api/auth/logout", (c) => {
+    const token = readToken(c, config.cookieSecure);
+    if (token && accounts.logOut(hashToken(token))) {
+      writeToken(c, config.cookieSecure, createToken());
+    }
+    return c.json({ ok: true });
+  });
 
   app.all("/api/*", (c) => fail(c, 404, "NOT_FOUND", "없는 주소입니다."));
 

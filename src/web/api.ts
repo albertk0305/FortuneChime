@@ -7,6 +7,8 @@ import type {
   ErrorCode,
   ErrorResponse,
   KeepsResponse,
+  LoginStartRequest,
+  LoginStartResponse,
   StateResponse,
   TiedResponse,
 } from "../shared/api.ts";
@@ -69,6 +71,12 @@ export const fetchKeeps = () => request<KeepsResponse>("/api/keeps");
 export function postChoice(drawId: string, body: ChoiceRequest): Promise<ChoiceResponse> {
   return post(`/api/draws/${encodeURIComponent(drawId)}/choice`, body);
 }
+
+export function postLoginStart(body: LoginStartRequest): Promise<LoginStartResponse> {
+  return post("/api/auth/kakao/start", body);
+}
+
+export const postLogout = () => post<{ ok: true }>("/api/auth/logout", {});
 
 export async function postDraw(body: DrawRequest): Promise<DrawResponse> {
   const send = () => post<DrawResponse>("/api/draws", body);

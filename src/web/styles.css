@@ -855,6 +855,13 @@ button {
   color: var(--ink-soft);
 }
 
+.notes-line {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  column-gap: 12px;
+}
+
 .stats-note {
   color: var(--ink);
   font-weight: 600;
@@ -1791,6 +1798,85 @@ button.slot:hover {
 .concept small {
   color: var(--ink-soft);
   font-size: 0.8125rem;
+}
+
+/* 계정 */
+.options-open.logged-in {
+  border-color: var(--vermilion);
+  color: var(--vermilion);
+}
+
+.account-text {
+  padding: 4px 6px;
+  line-height: 1.6;
+  word-break: keep-all;
+}
+
+.account-result {
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--sakura-soft);
+  word-break: keep-all;
+}
+
+.account-age {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 44px;
+  cursor: pointer;
+}
+
+.account-age input {
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  accent-color: var(--vermilion);
+}
+
+/* 색과 모양은 카카오 로그인 디자인 가이드를 따른다. */
+.kakao-login {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  border: 0;
+  border-radius: 12px;
+  background: #fee500;
+  color: rgb(0 0 0 / 0.85);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.kakao-login:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.account-links {
+  display: flex;
+  justify-content: center;
+  gap: 18px;
+  font-size: 0.8125rem;
+}
+
+.account-links a,
+.account-links button,
+.main-notes a {
+  color: var(--ink-soft);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.account-links a,
+.account-links button {
+  padding: 8px 4px;
+  border: 0;
+  background: none;
+  font-size: inherit;
+  cursor: pointer;
 }
 
 /* 도감 (고슈인초 / 인장첩) */

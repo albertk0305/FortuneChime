@@ -22,12 +22,23 @@ const envSchema = z
       (value) => (value === "" ? undefined : value),
       z.coerce.number().int().min(1).optional(),
     ),
+    /** 카카오 로그인. 둘 다 비워 두면 로그인을 끈다. */
+    KAKAO_REST_API_KEY: z.string().trim().optional(),
+    KAKAO_CLIENT_SECRET: z.string().trim().optional(),
     NEW_YEAR_START: z.iso.date().default("2027-01-01"),
     NEW_YEAR_END: z.iso.date().default("2027-02-28"),
   })
   .refine((env) => env.PUBLIC_ORIGIN !== undefined || !env.COOKIE_SECURE, {
     path: ["PUBLIC_ORIGIN"],
     message: "COOKIE_SECURE=true이면 PUBLIC_ORIGIN이 필요하다",
+  })
+  .refine((env) => !env.KAKAO_REST_API_KEY === !env.KAKAO_CLIENT_SECRET, {
+    path: ["KAKAO_CLIENT_SECRET"],
+    message: "KAKAO_REST_API_KEY와 KAKAO_CLIENT_SECRET은 함께 적어야 한다",
+  })
+  .refine((env) => !env.KAKAO_REST_API_KEY || env.PUBLIC_ORIGIN !== undefined, {
+    path: ["PUBLIC_ORIGIN"],
+    message: "카카오 로그인을 켜려면 PUBLIC_ORIGIN이 필요하다",
   });
 
 export function loadConfig(env: Record<string, string | undefined>) {
@@ -44,6 +55,10 @@ export function loadConfig(env: Record<string, string | undefined>) {
     languages: values.LANGUAGES,
     backupDir: values.BACKUP_DIR,
     maxRequestsPerSecond: values.MAX_REQUESTS_PER_SECOND,
+    kakao:
+      values.KAKAO_REST_API_KEY && values.KAKAO_CLIENT_SECRET
+        ? { restApiKey: values.KAKAO_REST_API_KEY, clientSecret: values.KAKAO_CLIENT_SECRET }
+        : undefined,
     /** 새해 첫 운세 기간. 한국 시간 날짜이고 양 끝을 포함한다. */
     newYear: { start: values.NEW_YEAR_START, end: values.NEW_YEAR_END },
   };

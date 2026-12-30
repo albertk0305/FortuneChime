@@ -6,6 +6,9 @@ import { type Db, pendingMigrations, schemaVersion } from "./db.ts";
 const INTERVAL_MS = 6 * 60 * 60 * 1000;
 const RETRY_MS = 10 * 60 * 1000;
 const KEEP_FILES = 28;
+const MIGRATION_FILE = /^before-migration-from-\d+\.db$/;
+/** 구조를 바꾸기 전의 백업을 두는 기간. 탈퇴한 사람의 기록이 백업에 계속 남지 않게 한다. */
+const MIGRATION_BACKUP_MS = 30 * 24 * 60 * 60 * 1000;
 const REGULAR_FILE = /^fortune-\d{8}-\d{6}\.db$/;
 
 /** 임시 파일에 백업하고, 검사를 통과했을 때만 제 이름을 준다. */
@@ -44,6 +47,10 @@ export async function runBackup(db: Db, dir: string, now: number): Promise<void>
   const stamp = kst.slice(0, 19).replaceAll(/[-:]/g, "").replace("T", "-");
   await writeBackup(db, dir, `fortune-${stamp}.db`);
   for (const file of regularBackups(dir).slice(0, -KEEP_FILES)) rmSync(join(dir, file));
+  for (const file of readdirSync(dir).filter((name) => MIGRATION_FILE.test(name))) {
+    const path = join(dir, file);
+    if (statSync(path).mtimeMs < now - MIGRATION_BACKUP_MS) rmSync(path);
+  }
 }
 
 /**

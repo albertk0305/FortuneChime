@@ -5,6 +5,7 @@ import { fetchCollection } from "../api.ts";
 import { CategoryIcon } from "../Icons.tsx";
 import { pickLanguage, useLanguage, useMessages } from "../i18n/index.ts";
 import { LoadError } from "../LoadError.tsx";
+import { RecordNotice, type RecordNoticeProps } from "../RecordNotice.tsx";
 import { useLoad } from "../useLoad.ts";
 
 const NUMBERS = Array.from({ length: FORTUNES_PER_CATEGORY }, (_, index) => index + 1);
@@ -15,7 +16,10 @@ function countIn(item: CollectedFortune, month: string): number {
   return Object.values(item.counts).reduce((sum, count) => sum + count, 0);
 }
 
-export function CollectionScreen({ onMain }: { onMain: () => void }) {
+export function CollectionScreen({
+  onMain,
+  ...record
+}: { onMain: () => void } & RecordNoticeProps) {
   const t = useMessages();
   const language = useLanguage();
   const { data, error, reload } = useLoad(fetchCollection);
@@ -127,7 +131,7 @@ export function CollectionScreen({ onMain }: { onMain: () => void }) {
           </div>
         </>
       )}
-      <p className="hint-text">{t.collection.notice}</p>
+      <RecordNotice {...record} guest={t.collection.notice} />
       <button type="button" className="button" onClick={onMain}>
         {t.toMain}
       </button>

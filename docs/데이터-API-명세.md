@@ -155,6 +155,8 @@ ALTER TABLE draws ADD COLUMN concept TEXT NOT NULL DEFAULT 'proverb'
 
 `migrations/004_draws_tea.sql`은 `concept`에 `tea`를 더한다. 이미 뽑은 운세의 콘셉트는 그대로 옮긴다.
 
+`migrations/005_logins.sql`은 로그인 테이블 `logins`와 `users.last_seen_at`을 더한다. `logins`에는 로그인 서비스 이름, 회원번호, 사용자, 행운 아이템의 씨앗, 만든 때를 저장한다.
+
 - 연결할 때마다 `PRAGMA journal_mode = WAL`과 `PRAGMA foreign_keys = ON`을 실행한다.
 - 적용한 마이그레이션 번호는 `PRAGMA user_version`에 저장한다.
 - 보관함에서 뺀 운세는 `keeps`에서만 지운다. `draws`에는 남아 통계와 도감에 집계된다.
@@ -194,6 +196,9 @@ WHERE choice = 'tie' AND chosen_at > :since;
 | `GET /api/keeps` | 내 보관함 |
 | `GET /api/collection` | 내 도감 |
 | `GET /api/tied` | 묶인 운세와 일주일간 묶인 수 |
+| `POST /api/auth/kakao/start` | 카카오 로그인이나 탈퇴 확인 시작 |
+| `GET /api/auth/kakao/callback` | 카카오에서 돌아오는 주소 |
+| `POST /api/auth/logout` | 이 브라우저만 로그아웃 |
 | `GET /api/health` | 서버 상태 확인 |
 
 **오류 형식**
@@ -232,11 +237,14 @@ WHERE choice = 'tie' AND chosen_at > :since;
   "drawnToday": ["general", "love"],
   "languages": ["ko", "en"],
   "luckyItem": { "ko": "우산", "en": "Umbrella", "image": "lucky/umbrella" },
-  "stats": { "today": 128, "lastWeekTopCategory": "love" }
+  "stats": { "today": 128, "lastWeekTopCategory": "love" },
+  "login": { "providers": ["kakao"], "current": "kakao" }
 }
 ```
 
 `stats`는 모두가 뽑은 기록의 통계다. 지난주에 뽑힌 운세가 없으면 `lastWeekTopCategory`가 없다.
+
+`login.providers`는 켜 둔 로그인 방법이고, 비어 있으면 로그인을 보여주지 않는다. `login.current`는 로그인했을 때만 있다.
 
 `luckyItem`은 오늘의 행운 아이템이다. 뽑기 전에도 주고, 같은 브라우저에서는 자정까지 같다. `image`는 그림의 이름이다.
 
@@ -379,6 +387,31 @@ WHERE choice = 'tie' AND chosen_at > :since;
 - 누가 언제 묶었는지는 보내지 않는다. 새해 첫 운세 표시도 넣지 않는다.
 - `id`를 알아도 남의 운세는 바꿀 수 없다.
 
+### `POST /api/auth/kakao/start`
+
+```json
+{ "action": "login", "over14": true }
+```
+
+`action`은 `login`이나 `withdraw`(탈퇴)다. `login`에는 `over14: true`가 꼭 있어야 한다. 10분짜리 확인용 쿠키를 주고, 이동할 카카오 주소를 `{ "url": "…" }`로 돌려준다. 로그인이 꺼져 있으면 `NOT_FOUND`다.
+
+### `GET /api/auth/kakao/callback`
+
+카카오가 준 `state`가 확인용 쿠키와 같은지 보고, 회원번호를 확인한 뒤 `/?login=결과`로 보낸다.
+
+| 결과 | 뜻 |
+|---|---|
+| `done` | 로그인함 |
+| `withdrawn` | 연결을 끊고 기록을 모두 지움 |
+| `canceled` | 카카오 화면에서 취소함 |
+| `expired` | 10분이 지났거나 시작한 브라우저가 아님 |
+| `mismatch` | 탈퇴할 때 다른 카카오계정으로 확인함 |
+| `failed` | 카카오와 통신하지 못함 |
+
+### `POST /api/auth/logout`
+
+본문은 `{}`다. 이 브라우저만 계정에서 떼고 새 쿠키를 준다. 비회원이면 아무것도 하지 않는다.
+
 ### `GET /api/health`
 
 DB를 읽을 수 있으면 `200`과 `{ "ok": true }`, 아니면 `503`을 준다.
@@ -386,4 +419,4 @@ DB를 읽을 수 있으면 `200`과 `{ "ok": true }`, 아니면 `503`을 준다.
 ## 7. MVP에 넣지 않은 것
 
 - 보관함에서 빼기만 하는 기능. 지금 기획에는 가득 찼을 때의 교체만 있다.
-- 로그인 API. 1월에 이 문서에 추가한다. 공유는 화면에서만 처리해 API가 없다.
+- 공유 API. 공유는 화면에서만 처리해 API가 없다.
