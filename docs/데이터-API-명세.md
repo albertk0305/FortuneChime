@@ -68,15 +68,15 @@
 꽃말 콘셉트는 `summary`에 꽃 이름, `meaning`에 꽃말, `image`에 꽃 그림의 이름을 적고 `source`는 쓰지 않는다. 그림은 `src/web/assets/flowers/{image}.svg`다. 차 콘셉트도 같은 형식으로 `summary`에 차 이름, `meaning`에 한 줄 문구를 적고, 그림은 `src/web/assets/teas/{image}.svg`다.
 
 ```json
-{ "summary": "은방울꽃", "meaning": "다시 찾은 행복", "image": "lily-of-the-valley", "detail": "3~5줄의 풀이" }
+{ "summary": "은방울꽃", "meaning": "다시 찾은 행복", "image": "lily-of-the-valley", "detail": "두세 문장의 풀이" }
 ```
 
 - **같은 종류와 번호는 모든 콘셉트에서 등급이 같다.** 어떤 콘셉트로 뽑아도 확률이 같고, 도감에서 한 칸으로 세기 위해서다. 다르면 서버가 켜지지 않는다.
 - 두 언어를 한곳에 두어 나란히 검토한다. `en`은 영어를 켜기 전까지 비워 둘 수 있다. 영어를 켜려면 모든 콘셉트에 `en`이 있어야 한다.
 - 꽃말은 "소녀의 순정"처럼 명사로 끝나는 짧은 말로 쓴다.
-- `summary`는 속담이나 격언 같은 짧은 문구 한 줄이다. 가장 좁은 화면(360px)에서도 한 줄로 나오도록 17자 이하로 쓴다.
-- `detail`은 문구의 풀이다. 휴대폰 화면에서 3~5줄이 되도록 100자 안쪽으로 쓴다.
-- `source`는 옛 격언의 출처이며 없어도 된다. 있으면 문구 아래에 작게 보여준다. 속담과 새로 지은 문구에는 넣지 않는다.
+- `summary`는 속담이나 격언 같은 짧은 문구 한 줄이다. 가장 좁은 화면(360px)에서 한 줄에 17자쯤 들어가고, 길면 두세 줄로 나뉜다.
+- `detail`은 문구의 풀이다. 두세 문장, 150자 안쪽으로 쓴다.
+- `source`는 문구의 출처이며 없어도 된다. 있으면 문구 아래에 작게 보여준다.
 - 옛 격언은 저작권이 끝난 것만 쓰고, 외국어 원문은 직접 옮긴다.
 - 서버가 켜질 때 번호 1~20이 모두 있는지, 등급별 개수가 맞는지, 켜 둔 언어의 문구가 모두 있는지 검사한다. 하나라도 틀리면 실행하지 않는다.
 - **공개한 뒤에는 번호의 등급을 바꾸지 않는다.** DB에는 종류와 번호만 저장하므로 등급을 바꾸면 과거 기록도 달라진다. 오타 같은 문구 수정은 괜찮고, 이미 보관한 운세에도 반영된다.
@@ -268,7 +268,7 @@ WHERE choice = 'tie' AND chosen_at > :since;
     "number": 7,
     "grade": "kichi",
     "text": {
-      "ko": { "summary": "짧은 문구 한 줄", "source": "출처(있을 때만)", "detail": "3~5줄의 풀이" },
+      "ko": { "summary": "짧은 문구 한 줄", "source": "출처(있을 때만)", "detail": "두세 문장의 풀이" },
       "en": { "summary": "One-line summary", "detail": "Two or three sentences" }
     },
     "drawDate": "2027-01-01",
@@ -326,7 +326,7 @@ WHERE choice = 'tie' AND chosen_at > :since;
         "number": 7,
         "grade": "kichi",
         "text": {
-          "ko": { "summary": "짧은 문구 한 줄", "source": "출처(있을 때만)", "detail": "3~5줄의 풀이" },
+          "ko": { "summary": "짧은 문구 한 줄", "source": "출처(있을 때만)", "detail": "두세 문장의 풀이" },
           "en": { "summary": "One-line summary", "detail": "Two or three sentences" }
         },
         "drawDate": "2027-01-01",
@@ -374,7 +374,7 @@ WHERE choice = 'tie' AND chosen_at > :since;
       "category": "work",
       "grade": "kyo",
       "text": {
-        "ko": { "summary": "짧은 문구 한 줄", "source": "출처(있을 때만)", "detail": "3~5줄의 풀이" },
+        "ko": { "summary": "짧은 문구 한 줄", "source": "출처(있을 때만)", "detail": "두세 문장의 풀이" },
         "en": { "summary": "One-line summary", "detail": "Two or three sentences" }
       }
     }

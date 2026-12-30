@@ -1186,6 +1186,8 @@ button {
 }
 
 .summary {
+  /* 두 줄이 될 때 한 단어만 아래로 떨어지지 않게 한다. */
+  text-wrap: balance;
   font-size: 1.18rem;
   font-weight: 700;
   line-height: 1.5;

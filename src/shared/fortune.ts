@@ -50,7 +50,7 @@ export interface FortuneText {
   meaning?: string;
   /** "flowers/rose"처럼 폴더를 붙인 그림의 이름. 속담과 격언 콘셉트에는 없다. */
   image?: string;
-  /** 옛 격언의 출처. 속담과 새로 지은 문구에는 없다. */
+  /** 문구의 출처. 꽃말과 차 콘셉트에는 없다. */
   source?: string;
   detail: string;
 }
