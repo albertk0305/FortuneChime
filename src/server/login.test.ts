@@ -1,11 +1,17 @@
 import { describe, expect, it } from "vitest";
-import type { CollectionResponse, DrawResponse, KeepsResponse, StateResponse } from "../shared/api.ts";
+import type {
+  CollectionResponse,
+  DrawResponse,
+  KeepsResponse,
+  LoginProvider,
+  StateResponse,
+} from "../shared/api.ts";
 import type { Category } from "../shared/fortune.ts";
 import { createAccountStore } from "./accounts.ts";
 import { createApp } from "./app.ts";
 import { loadFortunes, loadLuckyItems } from "./content.ts";
 import { migrate, openDb } from "./db.ts";
-import { createKakao, type Kakao } from "./kakao.ts";
+import { createGoogle, createKakao, type LoginService } from "./login-services.ts";
 
 const ORIGIN = "https://fortune.test";
 const DAY_MS = 24 * 60 * 60 * 1000;
@@ -16,18 +22,18 @@ function setup({ enabled = true } = {}) {
   migrate(db, "migrations");
   const unlinked: string[] = [];
   const failing = { unlink: false };
-  // 코드를 그대로 회원번호로 돌려주는 가짜 카카오
-  const kakao: Kakao = {
-    authorizeUrl: (state) => `https://kakao.test/?state=${state}`,
+  // 코드를 그대로 회원번호로 돌려주는 가짜 로그인 서비스
+  const fake = (name: LoginProvider): LoginService => ({
+    authorizeUrl: (state) => `https://${name}.test/?state=${state}`,
     signIn: async (code) => {
       if (code === "bad") throw new Error("나쁜 코드");
-      return { id: code, accessToken: `token-${code}` };
+      return { id: code, accessToken: `${name}-${code}` };
     },
     unlink: async (accessToken) => {
       if (failing.unlink) throw new Error("연결 끊기 실패");
       unlinked.push(accessToken);
     },
-  };
+  });
   const app = createApp({
     config: {
       publicOrigin: ORIGIN,
@@ -38,7 +44,7 @@ function setup({ enabled = true } = {}) {
     db,
     fortunes: loadFortunes("content/fortunes", ["ko"]),
     luckyItems: loadLuckyItems("content/lucky-items.json", ["ko"]),
-    kakao: enabled ? kakao : undefined,
+    logins: enabled ? { kakao: fake("kakao"), google: fake("google") } : {},
     now: () => clock.now,
     pickNumber: () => 7,
   });
@@ -63,13 +69,16 @@ function setup({ enabled = true } = {}) {
       return response;
     }
     const json = async <T>(path: string) => (await (await send(path)).json()) as T;
-    async function start(body: unknown = { action: "login", over14: true }) {
-      const response = await send("/api/auth/kakao/start", body);
+    async function start(
+      body: unknown = { action: "login", over14: true },
+      provider: LoginProvider = "kakao",
+    ) {
+      const response = await send(`/api/auth/${provider}/start`, body);
       const { url } = (await response.json()) as { url: string };
       return new URL(url).searchParams.get("state")!;
     }
-    const back = async (query: string) =>
-      (await send(`/api/auth/kakao/callback?${query}`)).headers.get("Location");
+    const back = async (query: string, provider: LoginProvider = "kakao") =>
+      (await send(`/api/auth/${provider}/callback?${query}`)).headers.get("Location");
     return {
       jar,
       send,
@@ -88,7 +97,10 @@ function setup({ enabled = true } = {}) {
         if (choice) await send(`/api/draws/${draw.id}/choice`, { choice });
         return draw;
       },
-      logIn: async (id: string) => back(`code=${id}&state=${await start()}`),
+      logIn: async (id: string, provider: LoginProvider = "kakao") =>
+        back(`code=${id}&state=${await start(undefined, provider)}`, provider),
+      link: async (id: string, provider: LoginProvider) =>
+        back(`code=${id}&state=${await start({ action: "link" }, provider)}`, provider),
       withdraw: async (id: string) => back(`code=${id}&state=${await start({ action: "withdraw" })}`),
     };
   }
@@ -115,7 +127,7 @@ describe("카카오 로그인", () => {
     expect(me.jar.get("__Host-fc_token")).not.toBe(oldToken);
     expect(me.jar.has("__Host-fc_login")).toBe(false);
     const after = await me.state();
-    expect(after.login).toEqual({ providers: ["kakao"], current: "kakao" });
+    expect(after.login).toEqual({ providers: ["kakao", "google"], linked: ["kakao"] });
     expect(after.drawnToday).toEqual(["love"]);
     expect(after.luckyItem).toEqual(before.luckyItem);
     expect((await me.keeps()).items[0]!.draw.id).toBe(kept.id);
@@ -200,7 +212,7 @@ describe("카카오 로그인", () => {
     const me = await visitor();
     expect(await me.back(`error=access_denied&state=${await me.start()}`)).toBe("/?login=canceled");
     expect(await me.logIn("bad")).toBe("/?login=failed");
-    expect((await me.state()).login.current).toBeUndefined();
+    expect((await me.state()).login.linked).toEqual([]);
     expect(count("logins")).toBe(0);
   });
 
@@ -215,8 +227,72 @@ describe("카카오 로그인", () => {
 
   it("키가 없으면 로그인을 보여주지 않는다", async () => {
     const me = await setup({ enabled: false }).visitor();
-    expect((await me.state()).login).toEqual({ providers: [] });
+    expect((await me.state()).login).toEqual({ providers: [], linked: [] });
     expect((await me.send("/api/auth/kakao/start", { action: "login", over14: true })).status).toBe(404);
+  });
+});
+
+describe("카카오와 구글 함께 쓰기", () => {
+  it("연결하면 어느 쪽으로 로그인해도 같은 기록이 보인다", async () => {
+    const { visitor } = setup();
+    const phone = await visitor();
+    const kept = await phone.draw("love", "keep");
+    await phone.logIn("100");
+    expect(await phone.link("g1", "google")).toBe("/?login=linked");
+    expect((await phone.state()).login.linked).toEqual(["kakao", "google"]);
+
+    const pc = await visitor();
+    expect(await pc.logIn("g1", "google")).toBe("/?login=done");
+    expect((await pc.keeps()).items[0]!.draw.id).toBe(kept.id);
+    expect((await pc.state()).luckyItem).toEqual((await phone.state()).luckyItem);
+  });
+
+  it("번호가 같아도 서비스가 다르면 다른 계정이다", async () => {
+    const { visitor, count } = setup();
+    const [one, two] = [await visitor(), await visitor()];
+    await one.draw("love", "keep");
+    await one.logIn("100");
+    await two.logIn("100", "google");
+    expect((await two.keeps()).items).toEqual([]);
+    expect(count("users")).toBe(2);
+  });
+
+  it("이미 따로 쓰는 계정과, 비회원 상태에서는 연결하지 않는다", async () => {
+    const { visitor, count } = setup();
+    const other = await visitor();
+    await other.logIn("g1", "google");
+    const me = await visitor();
+    expect(await me.link("g2", "google")).toBe("/?login=taken");
+    await me.logIn("100");
+    expect(await me.link("g1", "google")).toBe("/?login=taken");
+    expect(await me.link("200", "kakao")).toBe("/?login=taken");
+    expect(count("logins")).toBe(2);
+  });
+
+  it("다른 서비스에서 시작한 값으로는 돌아올 수 없다", async () => {
+    const me = await setup().visitor();
+    expect(await me.back(`code=100&state=${await me.start()}`, "google")).toBe("/?login=expired");
+  });
+
+  it("탈퇴하면 두 연결을 차례로 끊고, 중간에 그만두면 기록이 남는다", async () => {
+    const { visitor, count, unlinked } = setup();
+    const me = await visitor();
+    await me.draw("love", "keep");
+    await me.logIn("100");
+    await me.link("g1", "google");
+
+    const next = new URL((await me.withdraw("100"))!);
+    expect(next.host).toBe("google.test");
+    expect(count("draws")).toBe(1);
+    expect(await me.back(`error=access_denied&state=${next.searchParams.get("state")}`, "google")).toBe(
+      "/?login=unfinished",
+    );
+    expect((await me.state()).login.linked).toEqual(["google"]);
+
+    const state = await me.start({ action: "withdraw" }, "google");
+    expect(await me.back(`code=g1&state=${state}`, "google")).toBe("/?login=withdrawn");
+    expect(unlinked).toEqual(["kakao-100", "google-g1"]);
+    for (const table of ["users", "logins", "draws", "keeps"]) expect(count(table)).toBe(0);
   });
 });
 
@@ -249,7 +325,7 @@ describe("로그아웃과 탈퇴", () => {
     await me.draw("work", "tie");
     await me.logIn("100");
     expect(await me.withdraw("100")).toBe("/?login=withdrawn");
-    expect(unlinked).toEqual(["token-100"]);
+    expect(unlinked).toEqual(["kakao-100"]);
     for (const table of ["users", "browsers", "logins", "draws", "keeps"]) expect(count(table)).toBe(0);
     expect((await me.state()).stats.today).toBe(0);
   });
@@ -262,7 +338,7 @@ describe("로그아웃과 탈퇴", () => {
     expect(await me.withdraw("200")).toBe("/?login=mismatch");
     expect(unlinked).toEqual([]);
     failing.unlink = true;
-    expect(await me.withdraw("100")).toBe("/?login=failed");
+    expect(await me.withdraw("100")).toBe("/?login=unfinished");
     expect([count("logins"), count("draws")]).toEqual([1, 1]);
   });
 });
@@ -287,7 +363,7 @@ it("카카오에 보내는 요청의 모양", async () => {
   const calls: { url: string; init: RequestInit }[] = [];
   const replies = [{ access_token: "abc" }, { id: 1234567890 }, { id: 1234567890 }];
   const kakao = createKakao(
-    { restApiKey: "key", clientSecret: "secret" },
+    { clientId: "key", clientSecret: "secret" },
     `${ORIGIN}/api/auth/kakao/callback`,
     async (url, init) => {
       calls.push({ url: String(url), init: init! });
@@ -316,4 +392,37 @@ it("카카오에 보내는 요청의 모양", async () => {
     client_secret: "secret",
     code: "code",
   });
+});
+
+it("구글에 보내는 요청의 모양과 ID 토큰 확인", async () => {
+  const now = Date.parse("2027-01-10T12:00:00+09:00");
+  const good = { iss: "https://accounts.google.com", aud: "id", sub: "1097", exp: now / 1000 + 60 };
+  const calls: { url: string; init: RequestInit }[] = [];
+  const google = (claims: object) =>
+    createGoogle(
+      { clientId: "id", clientSecret: "secret" },
+      `${ORIGIN}/api/auth/google/callback`,
+      async (url, init) => {
+        calls.push({ url: String(url), init: init! });
+        // 연결을 끊는 응답은 비어 있다.
+        if (String(url).endsWith("/revoke")) return new Response(null, { status: 200 });
+        const payload = Buffer.from(JSON.stringify(claims)).toString("base64url");
+        return Response.json({ access_token: "abc", id_token: `header.${payload}.signature` });
+      },
+      () => now,
+    );
+
+  const authorize = new URL(google(good).authorizeUrl("login.google.x"));
+  expect(authorize.origin + authorize.pathname).toBe("https://accounts.google.com/o/oauth2/v2/auth");
+  expect(authorize.searchParams.get("scope")).toBe("openid");
+  const session = await google(good).signIn("code");
+  expect(session).toEqual({ id: "1097", accessToken: "abc" });
+  await google(good).unlink(session.accessToken);
+  expect(calls.map((call) => call.url)).toEqual([
+    "https://oauth2.googleapis.com/token",
+    "https://oauth2.googleapis.com/revoke",
+  ]);
+  for (const wrong of [{ aud: "other" }, { iss: "https://evil.test" }, { exp: now / 1000 }, { sub: "" }]) {
+    await expect(google({ ...good, ...wrong }).signIn("code")).rejects.toThrow("구글");
+  }
 });

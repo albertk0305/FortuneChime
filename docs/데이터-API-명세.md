@@ -196,8 +196,8 @@ WHERE choice = 'tie' AND chosen_at > :since;
 | `GET /api/keeps` | 내 보관함 |
 | `GET /api/collection` | 내 도감 |
 | `GET /api/tied` | 묶인 운세와 일주일간 묶인 수 |
-| `POST /api/auth/kakao/start` | 카카오 로그인이나 탈퇴 확인 시작 |
-| `GET /api/auth/kakao/callback` | 카카오에서 돌아오는 주소 |
+| `POST /api/auth/{provider}/start` | 로그인, 연결, 탈퇴 확인 시작. `provider`는 `kakao`나 `google` |
+| `GET /api/auth/{provider}/callback` | 로그인 화면에서 돌아오는 주소 |
 | `POST /api/auth/logout` | 이 브라우저만 로그아웃 |
 | `GET /api/health` | 서버 상태 확인 |
 
@@ -238,13 +238,13 @@ WHERE choice = 'tie' AND chosen_at > :since;
   "languages": ["ko", "en"],
   "luckyItem": { "ko": "우산", "en": "Umbrella", "image": "lucky/umbrella" },
   "stats": { "today": 128, "lastWeekTopCategory": "love" },
-  "login": { "providers": ["kakao"], "current": "kakao" }
+  "login": { "providers": ["kakao", "google"], "linked": ["kakao"] }
 }
 ```
 
 `stats`는 모두가 뽑은 기록의 통계다. 지난주에 뽑힌 운세가 없으면 `lastWeekTopCategory`가 없다.
 
-`login.providers`는 켜 둔 로그인 방법이고, 비어 있으면 로그인을 보여주지 않는다. `login.current`는 로그인했을 때만 있다.
+`login.providers`는 켜 둔 로그인 방법이고, 비어 있으면 로그인을 보여주지 않는다. `login.linked`는 이 계정에 연결한 방법이고, 비회원이면 비어 있다.
 
 `luckyItem`은 오늘의 행운 아이템이다. 뽑기 전에도 주고, 같은 브라우저에서는 자정까지 같다. `image`는 그림의 이름이다.
 
@@ -387,26 +387,31 @@ WHERE choice = 'tie' AND chosen_at > :since;
 - 누가 언제 묶었는지는 보내지 않는다. 새해 첫 운세 표시도 넣지 않는다.
 - `id`를 알아도 남의 운세는 바꿀 수 없다.
 
-### `POST /api/auth/kakao/start`
+### `POST /api/auth/{provider}/start`
 
 ```json
 { "action": "login", "over14": true }
 ```
 
-`action`은 `login`이나 `withdraw`(탈퇴)다. `login`에는 `over14: true`가 꼭 있어야 한다. 10분짜리 확인용 쿠키를 주고, 이동할 카카오 주소를 `{ "url": "…" }`로 돌려준다. 로그인이 꺼져 있으면 `NOT_FOUND`다.
+`action`은 `login`, `link`(로그인한 계정에 연결), `withdraw`(탈퇴) 중 하나다. `login`에는 `over14: true`가 꼭 있어야 한다. 10분짜리 확인용 쿠키를 주고, 이동할 로그인 화면 주소를 `{ "url": "…" }`로 돌려준다. 로그인이 꺼져 있으면 `NOT_FOUND`다.
 
-### `GET /api/auth/kakao/callback`
+### `GET /api/auth/{provider}/callback`
 
-카카오가 준 `state`가 확인용 쿠키와 같은지 보고, 회원번호를 확인한 뒤 `/?login=결과`로 보낸다.
+로그인 서비스가 준 `state`가 확인용 쿠키와 같은지 보고, 회원번호를 확인한 뒤 `/?login=결과`로 보낸다.
 
 | 결과 | 뜻 |
 |---|---|
 | `done` | 로그인함 |
+| `linked` | 로그인한 계정에 연결함 |
+| `taken` | 이미 다른 기록이 있거나, 비회원 상태라 연결하지 못함 |
+| `unfinished` | 탈퇴를 도중에 그만두었거나 실패함. 기록은 남아 있음 |
 | `withdrawn` | 연결을 끊고 기록을 모두 지움 |
-| `canceled` | 카카오 화면에서 취소함 |
+| `canceled` | 로그인 화면에서 취소함 |
 | `expired` | 10분이 지났거나 시작한 브라우저가 아님 |
-| `mismatch` | 탈퇴할 때 다른 카카오계정으로 확인함 |
-| `failed` | 카카오와 통신하지 못함 |
+| `mismatch` | 탈퇴할 때 다른 계정으로 확인함 |
+| `failed` | 로그인 서비스와 통신하지 못함 |
+
+카카오와 구글을 모두 연결한 계정이 탈퇴하면, 하나를 끊은 뒤 다른 쪽 로그인 화면으로 이어서 보낸다.
 
 ### `POST /api/auth/logout`
 

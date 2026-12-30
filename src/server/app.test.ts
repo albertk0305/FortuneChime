@@ -103,7 +103,7 @@ describe("GET /api/state", () => {
       languages: ["ko"],
       luckyItem: { ko: expect.any(String), image: expect.stringMatching(/^lucky\//) },
       stats: { today: 0 },
-      login: { providers: [] },
+      login: { providers: [], linked: [] },
     });
     expect(count("users")).toBe(0);
   });

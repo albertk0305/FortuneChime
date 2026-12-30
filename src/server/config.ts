@@ -22,9 +22,11 @@ const envSchema = z
       (value) => (value === "" ? undefined : value),
       z.coerce.number().int().min(1).optional(),
     ),
-    /** 카카오 로그인. 둘 다 비워 두면 로그인을 끈다. */
+    /** 로그인. 서비스마다 두 값을 모두 비워 두면 그 로그인을 끈다. */
     KAKAO_REST_API_KEY: z.string().trim().optional(),
     KAKAO_CLIENT_SECRET: z.string().trim().optional(),
+    GOOGLE_CLIENT_ID: z.string().trim().optional(),
+    GOOGLE_CLIENT_SECRET: z.string().trim().optional(),
     NEW_YEAR_START: z.iso.date().default("2027-01-01"),
     NEW_YEAR_END: z.iso.date().default("2027-02-28"),
   })
@@ -36,10 +38,18 @@ const envSchema = z
     path: ["KAKAO_CLIENT_SECRET"],
     message: "KAKAO_REST_API_KEY와 KAKAO_CLIENT_SECRET은 함께 적어야 한다",
   })
-  .refine((env) => !env.KAKAO_REST_API_KEY || env.PUBLIC_ORIGIN !== undefined, {
+  .refine((env) => !env.GOOGLE_CLIENT_ID === !env.GOOGLE_CLIENT_SECRET, {
+    path: ["GOOGLE_CLIENT_SECRET"],
+    message: "GOOGLE_CLIENT_ID와 GOOGLE_CLIENT_SECRET은 함께 적어야 한다",
+  })
+  .refine((env) => !(env.KAKAO_REST_API_KEY || env.GOOGLE_CLIENT_ID) || env.PUBLIC_ORIGIN !== undefined, {
     path: ["PUBLIC_ORIGIN"],
-    message: "카카오 로그인을 켜려면 PUBLIC_ORIGIN이 필요하다",
+    message: "로그인을 켜려면 PUBLIC_ORIGIN이 필요하다",
   });
+
+function keysOf(clientId: string | undefined, clientSecret: string | undefined) {
+  return clientId && clientSecret ? { clientId, clientSecret } : undefined;
+}
 
 export function loadConfig(env: Record<string, string | undefined>) {
   const parsed = envSchema.safeParse(env);
@@ -55,10 +65,8 @@ export function loadConfig(env: Record<string, string | undefined>) {
     languages: values.LANGUAGES,
     backupDir: values.BACKUP_DIR,
     maxRequestsPerSecond: values.MAX_REQUESTS_PER_SECOND,
-    kakao:
-      values.KAKAO_REST_API_KEY && values.KAKAO_CLIENT_SECRET
-        ? { restApiKey: values.KAKAO_REST_API_KEY, clientSecret: values.KAKAO_CLIENT_SECRET }
-        : undefined,
+    kakao: keysOf(values.KAKAO_REST_API_KEY, values.KAKAO_CLIENT_SECRET),
+    google: keysOf(values.GOOGLE_CLIENT_ID, values.GOOGLE_CLIENT_SECRET),
     /** 새해 첫 운세 기간. 한국 시간 날짜이고 양 끝을 포함한다. */
     newYear: { start: values.NEW_YEAR_START, end: values.NEW_YEAR_END },
   };

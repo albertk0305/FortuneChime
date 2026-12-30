@@ -8,28 +8,40 @@ export interface Stats {
   lastWeekTopCategory?: Category;
 }
 
-export type LoginProvider = "kakao" | "google";
+export const LOGIN_PROVIDERS = ["kakao", "google"] as const;
+export type LoginProvider = (typeof LOGIN_PROVIDERS)[number];
 
 export interface LoginState {
   /** 켜 둔 로그인 방법. 비어 있으면 로그인을 보여주지 않는다. */
   providers: LoginProvider[];
-  /** 로그인한 방법. 비회원이면 없다. */
-  current?: LoginProvider;
+  /** 이 계정에 연결한 로그인 방법. 비회원이면 비어 있다. */
+  linked: LoginProvider[];
 }
 
 export interface LoginStartRequest {
-  action: "login" | "withdraw";
+  /** link는 로그인한 계정에 다른 로그인 방법을 더한다. */
+  action: "login" | "link" | "withdraw";
   /** 만 14세 이상인지. 로그인할 때 꼭 필요하다. */
   over14?: boolean;
 }
 
 export interface LoginStartResponse {
-  /** 이동할 카카오 로그인 화면 */
+  /** 이동할 로그인 화면 */
   url: string;
 }
 
 /** 로그인 화면에서 돌아왔을 때 주소의 login 값 */
-export const LOGIN_RESULTS = ["done", "withdrawn", "canceled", "expired", "failed", "mismatch"] as const;
+export const LOGIN_RESULTS = [
+  "done",
+  "linked",
+  "taken",
+  "withdrawn",
+  "unfinished",
+  "canceled",
+  "expired",
+  "failed",
+  "mismatch",
+] as const;
 export type LoginResult = (typeof LOGIN_RESULTS)[number];
 
 export interface StateResponse {

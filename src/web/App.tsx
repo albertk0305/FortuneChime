@@ -240,7 +240,7 @@ export function App() {
             {canOpenOptions && canOpenAccount && (
               <button
                 type="button"
-                className={login.current ? "options-open logged-in" : "options-open"}
+                className={login.linked.length > 0 ? "options-open logged-in" : "options-open"}
                 aria-label={messagesOf(language).account.title}
                 onClick={() => setShowAccount(true)}
               >

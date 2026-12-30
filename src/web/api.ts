@@ -7,6 +7,7 @@ import type {
   ErrorCode,
   ErrorResponse,
   KeepsResponse,
+  LoginProvider,
   LoginStartRequest,
   LoginStartResponse,
   StateResponse,
@@ -72,8 +73,11 @@ export function postChoice(drawId: string, body: ChoiceRequest): Promise<ChoiceR
   return post(`/api/draws/${encodeURIComponent(drawId)}/choice`, body);
 }
 
-export function postLoginStart(body: LoginStartRequest): Promise<LoginStartResponse> {
-  return post("/api/auth/kakao/start", body);
+export function postLoginStart(
+  provider: LoginProvider,
+  body: LoginStartRequest,
+): Promise<LoginStartResponse> {
+  return post(`/api/auth/${provider}/start`, body);
 }
 
 export const postLogout = () => post<{ ok: true }>("/api/auth/logout", {});

@@ -8,7 +8,7 @@ import { backupBeforeMigration, startBackups } from "./backup.ts";
 import { loadConfig } from "./config.ts";
 import { loadFortunes, loadLuckyItems } from "./content.ts";
 import { migrate, openDb } from "./db.ts";
-import { createKakao } from "./kakao.ts";
+import { createGoogle, createKakao } from "./login-services.ts";
 
 const fromRoot = (path: string) => fileURLToPath(new URL(`../../${path}`, import.meta.url));
 
@@ -21,9 +21,12 @@ await backupBeforeMigration(db, config.backupDir, migrationsDir);
 migrate(db, migrationsDir);
 const stopBackups = startBackups(db, config.backupDir);
 const stopGuestCleanup = startGuestCleanup(db);
-const kakao =
-  config.kakao && createKakao(config.kakao, `${config.publicOrigin}/api/auth/kakao/callback`);
-const app = createApp({ config, db, fortunes, luckyItems, kakao });
+const callbackUrl = (provider: string) => `${config.publicOrigin}/api/auth/${provider}/callback`;
+const logins = {
+  kakao: config.kakao && createKakao(config.kakao, callbackUrl("kakao")),
+  google: config.google && createGoogle(config.google, callbackUrl("google")),
+};
+const app = createApp({ config, db, fortunes, luckyItems, logins });
 
 // 개발할 때는 Vite가 화면을 내보내므로 빌드한 파일이 없어도 된다.
 const webDir = fromRoot("dist/web");

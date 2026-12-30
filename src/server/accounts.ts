@@ -9,17 +9,26 @@ const GUEST_DAYS = 400;
 type UserId = number | bigint;
 
 export interface Account {
-  provider: LoginProvider;
+  providers: LoginProvider[];
   luckySeed: Buffer;
 }
+
+export type WithdrawResult =
+  | { status: "removed" | "mismatch" }
+  /** 이 로그인 방법만 뗐고, 남은 것도 확인해야 기록을 지운다. */
+  | { status: "remaining"; next: LoginProvider };
 
 export function createAccountStore(db: Db) {
   const selectUser = db.prepare<[Buffer], { user_id: number }>(
     "SELECT user_id FROM browsers WHERE token_hash = ?",
   );
-  const selectAccount = db.prepare<[Buffer], Account>(
-    `SELECT provider, lucky_seed AS luckySeed FROM logins
-     WHERE user_id = (SELECT user_id FROM browsers WHERE token_hash = ?)`,
+  const selectLogins = db.prepare<[Buffer], { provider: LoginProvider; lucky_seed: Buffer }>(
+    `SELECT provider, lucky_seed FROM logins
+     WHERE user_id = (SELECT user_id FROM browsers WHERE token_hash = ?)
+     ORDER BY provider = 'google'`,
+  );
+  const deleteLogin = db.prepare<[LoginProvider, string]>(
+    "DELETE FROM logins WHERE provider = ? AND provider_id = ?",
   );
   const selectLogin = db.prepare<[LoginProvider, string], { user_id: number }>(
     "SELECT user_id FROM logins WHERE provider = ? AND provider_id = ?",
@@ -79,6 +88,17 @@ export function createAccountStore(db: Db) {
     "DELETE FROM users WHERE id = ?",
   ].map((sql) => db.prepare<[UserId]>(sql));
 
+  function find(tokenHash: Buffer): Account | undefined {
+    const rows = selectLogins.all(tokenHash);
+    if (!rows[0]) return undefined;
+    return { providers: rows.map((row) => row.provider), luckySeed: rows[0].lucky_seed };
+  }
+
+  function owns(provider: LoginProvider, providerId: string, tokenHash: Buffer): boolean {
+    const userId = selectLogin.get(provider, providerId)?.user_id;
+    return userId !== undefined && userId === selectUser.get(tokenHash)?.user_id;
+  }
+
   function removeUser(userId: UserId): void {
     for (const step of removeSteps) step.run(userId);
   }
@@ -127,10 +147,27 @@ export function createAccountStore(db: Db) {
   );
 
   const withdraw = db.transaction(
-    (provider: LoginProvider, providerId: string, tokenHash: Buffer): boolean => {
-      const userId = selectLogin.get(provider, providerId)?.user_id;
-      if (userId === undefined || userId !== selectUser.get(tokenHash)?.user_id) return false;
-      removeUser(userId);
+    (provider: LoginProvider, providerId: string, tokenHash: Buffer): WithdrawResult => {
+      if (!owns(provider, providerId, tokenHash)) return { status: "mismatch" };
+      const next = find(tokenHash)?.providers.find((item) => item !== provider);
+      if (next) {
+        deleteLogin.run(provider, providerId);
+        return { status: "remaining", next };
+      }
+      removeUser(selectUser.get(tokenHash)!.user_id);
+      return { status: "removed" };
+    },
+  );
+
+  const link = db.transaction(
+    (provider: LoginProvider, providerId: string, tokenHash: Buffer, now: number): boolean => {
+      if (owns(provider, providerId, tokenHash)) return true;
+      const account = find(tokenHash);
+      // 이미 다른 기록이 있는 계정이거나, 같은 서비스의 다른 계정을 연결해 둔 경우
+      if (!account || account.providers.includes(provider)) return false;
+      if (selectLogin.get(provider, providerId)) return false;
+      const { user_id: userId } = selectUser.get(tokenHash)!;
+      insertLogin.run(provider, providerId, userId, account.luckySeed, now);
       return true;
     },
   );
@@ -142,20 +179,19 @@ export function createAccountStore(db: Db) {
   });
 
   return {
-    find: (tokenHash: Buffer): Account | undefined => selectAccount.get(tokenHash),
+    find,
     logIn: logIn.immediate,
+    /** 로그인한 계정에 다른 로그인 방법을 더한다. 더할 수 없으면 false. */
+    link: link.immediate,
     /** 이 브라우저만 로그아웃한다. 비회원의 토큰은 지우지 않는다. */
     logOut(tokenHash: Buffer): boolean {
-      if (!selectAccount.get(tokenHash)) return false;
+      if (!find(tokenHash)) return false;
       deleteBrowser.run(tokenHash);
       return true;
     },
     /** 이 브라우저에 로그인한 계정이 맞는지 확인한다. */
-    owns: (provider: LoginProvider, providerId: string, tokenHash: Buffer): boolean => {
-      const userId = selectLogin.get(provider, providerId)?.user_id;
-      return userId !== undefined && userId === selectUser.get(tokenHash)?.user_id;
-    },
-    /** 계정과 모든 기록을 지운다. 이 브라우저에 로그인한 계정이 아니면 지우지 않는다. */
+    owns,
+    /** 로그인 방법을 떼고, 마지막 하나였으면 계정과 모든 기록을 지운다. */
     withdraw: withdraw.immediate,
     touch: (tokenHash: Buffer, now: number): void => {
       updateSeen.run(now, tokenHash, now - DAY_MS);

@@ -12,13 +12,15 @@ services:
       LANGUAGES: ${LANGUAGES:-ko}
       # 12월 28일 부하 테스트에서 DS223은 초당 200개까지 버텼다. 바꾸려면 .env에 적는다.
       MAX_REQUESTS_PER_SECOND: ${MAX_REQUESTS_PER_SECOND:-140}
-      # 카카오 로그인. .env에 두 값을 적으면 켜지고, 없으면 로그인이 보이지 않는다.
+      # 로그인. .env에 서비스마다 두 값을 적으면 켜지고, 없으면 보이지 않는다.
       KAKAO_REST_API_KEY: ${KAKAO_REST_API_KEY:-}
       KAKAO_CLIENT_SECRET: ${KAKAO_CLIENT_SECRET:-}
+      GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID:-}
+      GOOGLE_CLIENT_SECRET: ${GOOGLE_CLIENT_SECRET:-}
     volumes:
       - ./data:/data
       - ./backup:/backup
-    # 로그인할 때 카카오 서버와 통신해야 해서 outside에도 연결한다. 포트는 열지 않는다.
+    # 로그인할 때 카카오, 구글 서버와 통신해야 해서 outside에도 연결한다. 포트는 열지 않는다.
     networks:
       - inside
       - outside

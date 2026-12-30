@@ -406,6 +406,21 @@ button {
   padding-top: max(58px, calc(env(safe-area-inset-top) + 50px));
 }
 
+/* 화면 코드를 받기 전, 그리고 스크립트 없이 읽는 검색 엔진과 구글 인증 검사에 보이는 소개 */
+.first-page {
+  display: grid;
+  place-content: center;
+  gap: 10px;
+  min-height: 100dvh;
+  padding: 24px;
+  text-align: center;
+  word-break: keep-all;
+}
+
+.first-page a {
+  color: var(--ink-soft);
+}
+
 /* 연결 전 */
 .offline {
   justify-content: center;
@@ -1835,8 +1850,8 @@ button.slot:hover {
   accent-color: var(--vermilion);
 }
 
-/* 색과 모양은 카카오 로그인 디자인 가이드를 따른다. */
-.kakao-login {
+/* 색과 모양은 카카오와 구글의 로그인 버튼 디자인 가이드를 따른다. */
+.login-button {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1844,13 +1859,22 @@ button.slot:hover {
   min-height: 48px;
   border: 0;
   border-radius: 12px;
-  background: #fee500;
-  color: rgb(0 0 0 / 0.85);
   font-weight: 600;
   cursor: pointer;
 }
 
-.kakao-login:disabled {
+.login-button.kakao {
+  background: #fee500;
+  color: rgb(0 0 0 / 0.85);
+}
+
+.login-button.google {
+  border: 1px solid #747775;
+  background: #fff;
+  color: #1f1f1f;
+}
+
+.login-button:disabled {
   opacity: 0.5;
   cursor: default;
 }
