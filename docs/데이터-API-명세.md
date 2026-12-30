@@ -24,14 +24,14 @@
 | 값 | `general` | `love` | `work` | `money` | `health` | `study` |
 |---|---|---|---|---|---|---|
 | 한국어 | 종합 | 연애 | 일 | 재물 | 건강 | 학업 |
-| 영어 (제안) | General | Love | Work | Money | Health | Study |
+| 영어 | General | Love | Work | Money | Health | Study |
 
 **등급** (종류마다 번호 20개)
 
 | 값 | `daikichi` | `kichi` | `chukichi` | `shokichi` | `suekichi` | `kyo` | `daikyo` |
 |---|---|---|---|---|---|---|---|
 | 한국어 | 대길 | 길 | 중길 | 소길 | 말길 | 흉 | 대흉 |
-| 영어 (제안) | Great Luck | Good Luck | Fair Luck | Small Luck | Late Luck | Bad Luck | Worst Luck |
+| 영어 | Great Luck | Good Luck | Fair Luck | Small Luck | Late Luck | Bad Luck | Worst Luck |
 | 번호 수 | 3 | 5 | 3 | 3 | 2 | 3 | 1 |
 
 영어 등급은 묶인 운세지처럼 좁은 곳에서 첫 단어(Great, Bad)만 쓴다. 종류와 등급의 이름은 화면이 언어에 맞춰 표시하고, API는 위의 값만 보낸다.
@@ -72,7 +72,7 @@
 ```
 
 - **같은 종류와 번호는 모든 콘셉트에서 등급이 같다.** 어떤 콘셉트로 뽑아도 확률이 같고, 도감에서 한 칸으로 세기 위해서다. 다르면 서버가 켜지지 않는다.
-- 두 언어를 한곳에 두어 나란히 검토한다. `en`은 영어를 켜기 전까지 비워 둘 수 있다. 영어를 켜려면 모든 콘셉트에 `en`이 있어야 한다.
+- 두 언어를 한곳에 두어 나란히 검토한다. 영어를 켜려면 모든 콘셉트에 `en`이 있어야 한다.
 - 꽃말은 "소녀의 순정"처럼 명사로 끝나는 짧은 말로 쓴다.
 - `summary`는 속담이나 격언 같은 짧은 문구 한 줄이다. 가장 좁은 화면(360px)에서 한 줄에 17자쯤 들어가고, 길면 두세 줄로 나뉜다.
 - `detail`은 문구의 풀이다. 두세 문장, 120자 안쪽으로 쓴다. 문구가 두 줄이 되면 110자 안쪽으로 줄인다. 이보다 길면 작은 휴대폰(360×640)에서 스크롤이 생긴다.

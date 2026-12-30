@@ -2699,6 +2699,66 @@ button.cell:hover {
   }
 }
 
+/* 영어는 같은 뜻이라도 글이 길고 낱말 중간에서 줄을 바꾸면 읽기 어렵다. 글자와 간격을 조금 줄인다. */
+:lang(en) .detail {
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+
+@media (max-width: 899px) {
+  :lang(en) .category,
+  :lang(en) .place-button {
+    padding-inline: 4px;
+    font-size: clamp(0.78rem, 3.7vw, 1rem);
+    overflow-wrap: normal;
+  }
+
+  :lang(en) .category-label,
+  :lang(en) .place-button {
+    gap: 4px;
+  }
+
+  :lang(en) .knot-text {
+    padding-inline: 1px;
+  }
+}
+
+@media (max-width: 899px) and (max-height: 740px) {
+  :lang(en) .result .paper-text {
+    gap: 6px;
+    padding: 22px 22px 20px;
+  }
+
+  :lang(en) .result .detail {
+    font-size: 0.88rem;
+    line-height: 1.5;
+  }
+
+  :lang(en) .result .flower {
+    gap: 10px;
+  }
+
+  :lang(en) .result .flower-image {
+    width: 72px;
+    height: 72px;
+  }
+
+  :lang(en) .result .flower-name {
+    font-size: 1.1rem;
+    line-height: 1.25;
+  }
+
+  :lang(en) .result .flower-meaning {
+    font-size: 0.88rem;
+    line-height: 1.35;
+  }
+
+  :lang(en) .result .comment .bubble {
+    font-size: 0.85rem;
+    line-height: 1.4;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .intro-overlay {
     display: none;

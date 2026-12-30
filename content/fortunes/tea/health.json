@@ -8,6 +8,12 @@
         "meaning": "몸과 마음에 생기가 돕니다.",
         "image": "omija",
         "detail": "오늘은 몸과 마음에 맑은 기운이 차오르는 날입니다. 미뤄 두었던 가벼운 운동과 충분한 휴식을 균형 있게 챙겨보세요. 작은 활력이 쌓여 하루 전체의 컨디션을 환하게 끌어올립니다."
+      },
+      "en": {
+        "summary": "Omija Tea",
+        "meaning": "Body and mind come alive.",
+        "image": "omija",
+        "detail": "Clear energy fills your body and mind today. Balance the light exercise you have been putting off with plenty of rest. Little bursts of energy will add up and brighten your whole day."
       }
     }
   },
@@ -20,6 +26,12 @@
         "meaning": "기본을 지키면 무난합니다.",
         "image": "deodeok",
         "detail": "은은한 숲 향기가 마음을 가라앉히듯, 특별한 변화보다 평소의 생활 리듬을 지킬 때 편안한 하루입니다. 제때 식사를 챙기고 짧은 휴식을 거르지 않는 것만으로도 충분합니다. 기본을 지키는 평온함이 오늘의 든든한 복입니다."
+      },
+      "en": {
+        "summary": "Deodeok Tea",
+        "meaning": "Keep to the basics and all is well.",
+        "image": "deodeok",
+        "detail": "Like a soft forest scent that calms you, today goes best when you keep your usual rhythm. Eating on time and not skipping short breaks is enough. The peace of simple habits is today's good fortune."
       }
     }
   },
@@ -32,6 +44,12 @@
         "meaning": "서두르면 오히려 지칩니다.",
         "image": "mint",
         "detail": "시원한 박하 향이 잠깐 기운을 올려주지만, 의욕이 앞서 평소보다 무리하지 않도록 주의하세요. 운동이나 활동은 오늘의 체력에 맞춰 강도를 한 단계 낮추는 편이 좋습니다. 피로가 쌓이기 전에 미리 쉬어 가는 지혜가 필요합니다."
+      },
+      "en": {
+        "summary": "Mint Tea",
+        "meaning": "Hurrying will only tire you.",
+        "image": "mint",
+        "detail": "Cool mint lifts you for a moment, but don't let eagerness push you too far. Lower the intensity of today's exercise by one level to match your strength. Be wise and rest before fatigue builds up."
       }
     }
   },
@@ -44,6 +62,12 @@
         "meaning": "꾸준한 돌봄이 큰 힘이 됩니다.",
         "image": "doraji",
         "detail": "깊은 뿌리가 맑은 기운을 머금듯, 평소 나를 돌보아 온 습관이 든든한 힘으로 돌아옵니다. 몸이 보내는 작은 신호에 다정하게 귀를 기울여 보세요. 무리하지 않고 건강한 리듬을 이어가면 한결 가벼운 일상이 열립니다."
+      },
+      "en": {
+        "summary": "Balloon Flower Root Tea",
+        "meaning": "Steady care becomes great strength.",
+        "image": "doraji",
+        "detail": "Like deep roots holding clear energy, the care you have given yourself comes back as strength. Listen kindly to your body's small signals. Keep a healthy rhythm without strain, and each day will feel lighter."
       }
     }
   },
@@ -56,6 +80,12 @@
         "meaning": "따뜻한 여유가 회복을 돕습니다.",
         "image": "yuja",
         "detail": "달콤하고 향긋한 유자 온기가 몸을 감싸듯, 바쁜 일정 속에서도 잠깐의 여유가 빠른 회복을 부릅니다. 쫓기듯 움직이기보다 따뜻한 물과 차를 곁에 두고 숨을 고르세요. 자신을 다정하게 챙기는 시간이 하루의 균형을 지켜줍니다."
+      },
+      "en": {
+        "summary": "Yuja Tea",
+        "meaning": "Warm moments help you recover.",
+        "image": "yuja",
+        "detail": "Like sweet, fragrant yuja warming you all over, a short break on a busy day helps you recover. Don't move as if chased. Keep something warm to drink nearby and breathe. Kind time for yourself keeps you balanced."
       }
     }
   },
@@ -68,6 +98,12 @@
         "meaning": "목소리와 몸을 아껴 주세요.",
         "image": "quince",
         "detail": "향긋한 모과청이 마른 목을 부드럽게 감싸듯, 오늘은 목과 호흡기를 따뜻하게 아껴 주는 날입니다. 실내 공기가 건조하거나 쉽게 피로해진다면 수분과 휴식부터 충분히 챙겨보세요. 불편함이 길어진다면 참지 말고 적절한 도움을 받는 것이 좋습니다."
+      },
+      "en": {
+        "summary": "Quince Tea",
+        "meaning": "Go easy on your voice and body.",
+        "image": "quince",
+        "detail": "Like quince syrup soothing a dry throat, today is for keeping your throat warm and rested. If the air is dry or you tire easily, get plenty of water and rest. If discomfort lasts, don't just bear it. Seek help."
       }
     }
   },
@@ -80,6 +116,12 @@
         "meaning": "무리한 일정은 피하는 편이 좋습니다.",
         "image": "dandelion-root",
         "detail": "구수하면서도 쌉싸름한 끝맛처럼, 오늘은 평소보다 체력이 빠르게 소진될 수 있는 날입니다. 해야 할 일을 모두 끝내려 애쓰기보다 우선순위를 줄이고 쉴 시간을 먼저 확보하세요. 욕심을 덜어내는 것이 건강을 지키는 가장 좋은 방법입니다."
+      },
+      "en": {
+        "summary": "Dandelion Root Tea",
+        "meaning": "Better to avoid a heavy schedule.",
+        "image": "dandelion-root",
+        "detail": "Like a toasty tea with a bitter finish, your strength may run out faster than usual today. Don't struggle to finish everything. Shorten the list and set aside time to rest first. Wanting less protects your health."
       }
     }
   },
@@ -92,6 +134,12 @@
         "meaning": "무너진 균형을 서서히 되찾습니다.",
         "image": "tangerine-peel",
         "detail": "은은한 귤껍질 향이 더부룩한 속을 편안히 달래주듯, 치우쳤던 생활 습관을 천천히 바로잡아 가는 날입니다. 당장 컨디션이 확 좋아지지 않더라도 조급해하지 말고 식사와 휴식의 균형을 맞춰보세요. 조금씩 회복되는 흐름이 내일을 든든하게 열어줍니다."
+      },
+      "en": {
+        "summary": "Tangerine Peel Tea",
+        "meaning": "Slowly regaining lost balance.",
+        "image": "tangerine-peel",
+        "detail": "Like a soft citrus scent easing a heavy stomach, you are slowly correcting habits that had tipped to one side. Don't worry if you don't feel better at once. Balance your meals and rest, and tomorrow will be stronger."
       }
     }
   },
@@ -104,6 +152,12 @@
         "meaning": "따뜻한 온기로 체력을 채워보세요.",
         "image": "jujube",
         "detail": "천천히 달여낼수록 은근한 온기가 퍼지는 대추차처럼, 급히 기운을 끌어올리기보다 차분히 몸을 녹일 때입니다. 차가운 음식이나 늦은 야식을 줄이고 몸을 따뜻하게 감싸 주세요. 작고 다정한 돌봄이 내일의 컨디션을 조용히 끌어올립니다."
+      },
+      "en": {
+        "summary": "Jujube Tea",
+        "meaning": "Fill up on gentle warmth.",
+        "image": "jujube",
+        "detail": "Like jujube tea simmered slowly, this is a time to warm up calmly rather than force your energy. Cut down on cold food and late snacks, and keep yourself warm. Small, kind care quietly lifts tomorrow."
       }
     }
   },
@@ -116,6 +170,12 @@
         "meaning": "생활 습관에 좋은 흐름이 깃듭니다.",
         "image": "sword-bean",
         "detail": "구수하고 순하게 넘어가는 찻물처럼, 건강을 위한 작은 실천이 부드럽게 자리 잡는 날입니다. 물을 충분히 마시고 식사와 수면 시간을 일정하게 맞춰 보세요. 사소해 보이는 기본기가 몸을 가장 단단하게 받쳐줍니다."
+      },
+      "en": {
+        "summary": "Sword Bean Tea",
+        "meaning": "Good habits are taking hold.",
+        "image": "sword-bean",
+        "detail": "Like a mild, toasty tea that goes down easily, small healthy steps settle gently into your day. Drink plenty of water and keep regular hours for meals and sleep. These simple basics support your body best."
       }
     }
   },
@@ -128,6 +188,12 @@
         "meaning": "편안한 하루를 맞이합니다.",
         "image": "liriope",
         "detail": "은은하고 부드러운 단맛이 목을 적시듯, 서두르지 않고 내 속도에 맞출수록 컨디션이 좋아집니다. 버거운 일정은 조금 덜어 내고 몸이 편안하다고 느끼는 선택을 해보세요. 무리 없는 하루가 가장 건강한 하루입니다."
+      },
+      "en": {
+        "summary": "Liriope Tea",
+        "meaning": "A comfortable day is here.",
+        "image": "liriope",
+        "detail": "Like a soft sweetness soothing your throat, you feel better the more you keep to your own pace. Drop a little from a heavy schedule and choose what feels comfortable. A day without strain is the healthiest one."
       }
     }
   },
@@ -140,6 +206,12 @@
         "meaning": "몸의 신호를 가볍게 넘기지 마세요.",
         "image": "chaga-mushroom",
         "detail": "진하고 묵직하게 우러나는 찻물처럼, 이어지는 피로나 작은 불편함을 대수롭지 않게 넘기지 않는 것이 중요합니다. 무리해서 버티기보다 지금 내 몸이 무엇을 원하는지 정직하게 살펴보세요. 증상이 지속된다면 전문가의 조언을 구하는 편이 안전합니다."
+      },
+      "en": {
+        "summary": "Chaga Mushroom Tea",
+        "meaning": "Don't ignore your body's signals.",
+        "image": "chaga-mushroom",
+        "detail": "Like this dark, heavy brew, ongoing fatigue or small discomforts deserve your attention. Don't just push through. Look honestly at what your body wants now. If symptoms go on, it is safer to ask a professional."
       }
     }
   },
@@ -152,6 +224,12 @@
         "meaning": "마음의 긴장이 부드럽게 풀립니다.",
         "image": "lemon-balm",
         "detail": "산뜻한 레몬 향 허브가 지친 신경을 어루만지듯, 잔뜩 뭉쳐 있던 마음의 긴장이 서서히 녹아내립니다. 생각이 많아 쉽게 피곤했다면 잠시 화면을 멀리하고 조용한 시간을 가져보세요. 마음의 여백이 곧 몸의 회복으로 이어집니다."
+      },
+      "en": {
+        "summary": "Lemon Balm Tea",
+        "meaning": "Tension gently melts away.",
+        "image": "lemon-balm",
+        "detail": "Like a fresh lemon herb soothing tired nerves, tightness in your mind slowly dissolves. If too many thoughts have worn you out, step away from screens and enjoy some quiet. Space in your mind helps your body recover."
       }
     }
   },
@@ -164,6 +242,12 @@
         "meaning": "쌓인 피로와 냉기를 조심하세요.",
         "image": "ginger",
         "detail": "알싸한 기운이 몸을 일깨우듯, 그동안 쌓여 있던 피로나 컨디션 난조가 갑자기 드러날 수 있습니다. 괜찮다며 일정을 밀어붙이기보다 불필요한 약속을 덜어내고 몸을 따뜻하게 쉬게 해주세요. 지금 한 박자 멈추는 것이 더 큰 탈을 막아줍니다."
+      },
+      "en": {
+        "summary": "Ginger Tea",
+        "meaning": "Beware of built-up fatigue and chill.",
+        "image": "ginger",
+        "detail": "Like a sharp heat that wakes you, tiredness you have stored up may suddenly show. Don't insist you are fine and press on. Drop needless plans and rest somewhere warm. A pause now prevents bigger trouble."
       }
     }
   },
@@ -176,6 +260,12 @@
         "meaning": "몸의 리듬을 다시 점검하세요.",
         "image": "beet",
         "detail": "선명한 붉은빛이 활력을 일깨우듯, 흐트러지기 쉬운 생활 패턴을 한 번 점검해 볼 때입니다. 식사와 수면 시간을 무리하게 바꾸기보다 가능한 범위에서 규칙성을 되찾아 보세요. 작은 리듬만 바로잡아도 몸이 한결 가벼워집니다."
+      },
+      "en": {
+        "summary": "Beet Tea",
+        "meaning": "Check your body's rhythm again.",
+        "image": "beet",
+        "detail": "Like a vivid red that wakes your energy, today is for checking a routine that slips easily. Don't change your meals and sleep all at once. Bring back what order you can, and your body will feel lighter."
       }
     }
   },
@@ -188,6 +278,12 @@
         "meaning": "차분하게 컨디션을 살피세요.",
         "image": "solomon-seal",
         "detail": "오늘은 몸 상태가 평소와 다른 곳은 없는지 천천히 살펴보세요. 조금이라도 피곤함이 느껴진다면 일정을 가볍게 조정하는 편이 좋습니다. 일찍 쉬어 가는 선택이 내일의 활력을 지켜줍니다."
+      },
+      "en": {
+        "summary": "Solomon's Seal Tea",
+        "meaning": "Calmly check how you feel.",
+        "image": "solomon-seal",
+        "detail": "Take your time today and notice if anything in your body feels different. If you are even a little tired, it is better to lighten your schedule. Choosing to rest early will protect tomorrow's energy."
       }
     }
   },
@@ -200,6 +296,12 @@
         "meaning": "맑은 기운이 가득합니다.",
         "image": "pine-needle",
         "detail": "푸른 솔향이 가슴 속까지 시원하게 퍼지듯, 답답했던 컨디션을 상쾌하게 환기하기 좋은 날입니다. 잠시 바깥 공기를 쐬거나 편안한 산책을 하며 굳은 몸을 풀어보세요. 맑은 호흡 하나만으로도 몸과 마음이 가볍게 정돈됩니다."
+      },
+      "en": {
+        "summary": "Pine Needle Tea",
+        "meaning": "Full of clear energy.",
+        "image": "pine-needle",
+        "detail": "Like a pine scent spreading cool through your chest, today is good for refreshing yourself. Step outside for some air or an easy walk, and loosen a stiff body. One clear breath can put body and mind in order."
       }
     }
   },
@@ -212,6 +314,12 @@
         "meaning": "오늘은 회복과 안전이 우선입니다.",
         "image": "mulberry-leaf",
         "detail": "담백하고 차분한 찻잎처럼, 오늘은 모든 욕심을 비우고 오직 회복과 안전을 최우선에 두어야 합니다. 무리한 운동이나 과로, 갑작스러운 생활 습관 변화는 잠시 멈춰 두세요. 몸 상태가 좋지 않다면 일정을 미루고 충분히 쉬며, 증상이 심하거나 지속되면 꼭 진료를 받으세요."
+      },
+      "en": {
+        "summary": "White Mulberry Leaf Tea",
+        "meaning": "Recovery and safety come first today.",
+        "image": "mulberry-leaf",
+        "detail": "Like plain, quiet leaves, set all ambition aside today. Pause hard exercise, overwork and sudden changes in routine. If you feel unwell, put off your plans and rest. See a doctor if symptoms are severe or last."
       }
     }
   },
@@ -224,6 +332,12 @@
         "meaning": "활기찬 움직임이 복을 부릅니다.",
         "image": "rosemary",
         "detail": "청량한 허브 향이 굳은 몸을 깨워주듯, 가볍게 몸을 움직이기 딱 좋은 컨디션입니다. 무리한 고강도 운동보다 산책이나 스트레칭처럼 부담 없는 활동으로 시작해 보세요. 기분 좋은 땀방울이 하루의 리듬을 상쾌하게 살려줍니다."
+      },
+      "en": {
+        "summary": "Rosemary Tea",
+        "meaning": "Lively movement brings good luck.",
+        "image": "rosemary",
+        "detail": "Like a brisk herb scent waking a stiff body, you are in just the right shape to move lightly. Start with a walk or some stretching rather than an intense workout. A pleasant sweat will freshen your day."
       }
     }
   },
@@ -236,6 +350,12 @@
         "meaning": "작은 습관이 하루를 지킵니다.",
         "image": "licorice",
         "detail": "여러 약재의 균형을 부드럽게 맞춰주듯, 건강을 위해 거창한 결심을 세울 필요는 없습니다. 잠들기 전 스마트폰을 조금 일찍 내려놓는 것처럼 쉬운 습관 하나부터 실천해 보세요. 작은 조율이 하루의 컨디션을 편안하게 바꿉니다."
+      },
+      "en": {
+        "summary": "Licorice Tea",
+        "meaning": "Small habits protect your day.",
+        "image": "licorice",
+        "detail": "Like licorice that gently balances other herbs, health doesn't need a grand resolution. Start with one easy habit, such as putting your phone down a bit earlier at night. A small adjustment will bring you ease."
       }
     }
   }

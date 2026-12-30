@@ -8,6 +8,12 @@
         "meaning": "무관심",
         "image": "mustard-blossom",
         "detail": "돌보지 않은 갓꽃 밭에 풀이 자라듯 관심이 멀어진 사이 빈틈이 생기는 날입니다. 자꾸 미루는 과목을 십 분만 들여다보세요. 풀은 작을 때 뽑는 편이 쉽습니다."
+      },
+      "en": {
+        "summary": "Mustard Blossom",
+        "meaning": "Indifference",
+        "image": "mustard-blossom",
+        "detail": "Gaps appear today where you stopped paying attention, like weeds in an untended field. Look at the subject you keep putting off, just for ten minutes. Weeds are easier to pull while small."
       }
     }
   },
@@ -20,6 +26,12 @@
         "meaning": "소중한 추억",
         "image": "edelweiss",
         "detail": "높은 산의 꽃을 보려면 쉬어가며 올라야 합니다. 진도가 느려도 걸어온 길은 남아 있습니다. 예전에 쓴 공책을 펼쳐보면 늘어난 실력이 보입니다."
+      },
+      "en": {
+        "summary": "Edelweiss",
+        "meaning": "Precious memories",
+        "image": "edelweiss",
+        "detail": "To see a flower on a high mountain, you must rest along the way. Progress may be slow, but the path you walked remains. Open an old notebook and you will see how much you have grown."
       }
     }
   },
@@ -32,6 +44,12 @@
         "meaning": "행복의 열쇠",
         "image": "primrose",
         "detail": "열쇠 꾸러미를 닮은 꽃이 닫힌 문 앞에 피었습니다. 기초 하나를 알면 다음 내용이 열립니다. 어려운 단원보다 바로 앞 단원을 먼저 펼쳐보세요."
+      },
+      "en": {
+        "summary": "Primrose",
+        "meaning": "The key to happiness",
+        "image": "primrose",
+        "detail": "A flower like a bunch of keys has bloomed before a closed door. Learn one basic idea and the next will open. Before the hard chapter, go back to the one just before it."
       }
     }
   },
@@ -44,6 +62,12 @@
         "meaning": "억측",
         "image": "velvetleaf",
         "detail": "어저귀를 다른 꽃으로 잘못 보듯 안다고 여긴 것이 틀리기 쉬운 날입니다. 문제를 짐작으로 풀지 마세요. 끝까지 읽고 한 번 더 확인하면 아까운 실수를 막을 수 있습니다."
+      },
+      "en": {
+        "summary": "Velvetleaf",
+        "meaning": "Guesswork",
+        "image": "velvetleaf",
+        "detail": "What you think you know may be wrong today, like mistaking one flower for another. Don't solve problems by guessing. Read to the end and check again to avoid careless mistakes."
       }
     }
   },
@@ -56,6 +80,12 @@
         "meaning": "기억",
         "image": "rosemary",
         "detail": "로즈메리 향이 스치듯 배운 것이 또렷하게 떠오릅니다. 외운 것이 오래 남는 날입니다. 자기 전에 오늘 배운 내용을 소리 내어 말해보세요."
+      },
+      "en": {
+        "summary": "Rosemary",
+        "meaning": "Remembrance",
+        "image": "rosemary",
+        "detail": "What you learned comes back clearly, like a passing scent of rosemary. Things you memorize today will stay with you. Before bed, say out loud what you learned."
       }
     }
   },
@@ -68,6 +98,12 @@
         "meaning": "기지",
         "image": "ragged-robin",
         "detail": "잘게 갈라진 꽃잎처럼 생각이 여러 갈래로 뻗는 날입니다. 막힌 문제도 다른 방법으로 풀립니다. 떠오른 생각은 사라지기 전에 바로 적어두세요."
+      },
+      "en": {
+        "summary": "Ragged Robin",
+        "meaning": "Quick wit",
+        "image": "ragged-robin",
+        "detail": "Your thoughts branch out today, like these finely split petals. A different approach will solve the problem you were stuck on. Write ideas down right away, before they vanish."
       }
     }
   },
@@ -80,6 +116,12 @@
         "meaning": "열심",
         "image": "elderflower",
         "detail": "자잘한 흰 꽃이 모여 구름처럼 피어오릅니다. 매일 들인 시간이 눈에 보이는 실력이 됩니다. 오늘 분량을 마쳤다면 딱 한 쪽만 더 나아가 보세요."
+      },
+      "en": {
+        "summary": "Elderflower",
+        "meaning": "Enthusiasm",
+        "image": "elderflower",
+        "detail": "Tiny white flowers gather and rise like a cloud. The time you put in every day becomes skill you can see. If you have finished today's share, go just one page further."
       }
     }
   },
@@ -92,6 +134,12 @@
         "meaning": "미묘한 아름다움",
         "image": "rose-of-sharon",
         "detail": "무궁화는 여름내 날마다 새로운 꽃을 피웁니다. 하루치 공부를 꼼꼼히 채우면 흐름이 이어집니다. 어제 못한 것은 잊고 오늘 것부터 해보세요."
+      },
+      "en": {
+        "summary": "Rose of Sharon",
+        "meaning": "Subtle beauty",
+        "image": "rose-of-sharon",
+        "detail": "All summer long, this tree opens new flowers each day. Finish one day's study carefully and the flow will continue. Forget what you missed yesterday and begin with today."
       }
     }
   },
@@ -104,6 +152,12 @@
         "meaning": "반가운 초대",
         "image": "jacobs-ladder",
         "detail": "찾아와 달라고 말하는 꽃이 있습니다. 도움도 먼저 청해야 찾아옵니다. 함께 공부할 사람을 구하거나 질문을 하나 올려보세요. 작은 실마리를 얻습니다."
+      },
+      "en": {
+        "summary": "Jacob's Ladder",
+        "meaning": "A warm invitation",
+        "image": "jacobs-ladder",
+        "detail": "Some flowers seem to say, please come and visit. Help also comes when you ask for it first. Find someone to study with or post a question. You will get a small clue."
       }
     }
   },
@@ -116,6 +170,12 @@
         "meaning": "젊은 날의 슬픔",
         "image": "cowslip",
         "detail": "노력한 만큼 나오지 않아 속상한 날입니다. 고개를 숙인 채 피는 이 꽃도 어엿한 봄꽃입니다. 오늘은 책을 덮고 쉬세요. 한 번의 결과가 당신을 정하지 않습니다."
+      },
+      "en": {
+        "summary": "Cowslip",
+        "meaning": "The sorrow of youth",
+        "image": "cowslip",
+        "detail": "Your results may not match your effort, and that hurts. This flower blooms with its head down, yet it is a true spring flower. Close the book and rest today. One result doesn't define you."
       }
     }
   },
@@ -128,6 +188,12 @@
         "meaning": "길잡이",
         "image": "yarrow",
         "detail": "톱풀꽃이 길가에서 방향을 일러주듯 좋은 스승이나 선배를 만나는 날입니다. 혼자 헤매던 부분이 말 한마디에 풀립니다. 궁금한 것을 미리 적어 가면 얻는 것이 더 많습니다."
+      },
+      "en": {
+        "summary": "Yarrow",
+        "meaning": "A guide",
+        "image": "yarrow",
+        "detail": "Today you may meet a good teacher or mentor, like a flower pointing the way by the road. One word will clear up what puzzled you. Write down your questions beforehand and you will gain more."
       }
     }
   },
@@ -140,6 +206,12 @@
         "meaning": "끊임없는 생각",
         "image": "mecardonia",
         "detail": "작은 노란 꽃을 쉼 없이 피우는 메카도니아처럼 생각을 이어가 보세요. 바로 풀리지 않아도 답에 가까워지고 있습니다. 해설을 보기 전에 오 분만 더 고민해보세요."
+      },
+      "en": {
+        "summary": "Mecardonia",
+        "meaning": "Ceaseless thought",
+        "image": "mecardonia",
+        "detail": "Keep your thoughts going, like a plant that never stops opening small yellow flowers. It may not click at once, but you are getting closer. Think for five more minutes before you check the solution."
       }
     }
   },
@@ -152,6 +224,12 @@
         "meaning": "인내",
         "image": "plum-blossom",
         "detail": "눈 속에서 추위를 견딘 매화가 가장 먼저 봄을 알립니다. 더디게 느껴져도 실력은 쌓이고 있습니다. 어제 막힌 곳을 한 번 더 펼쳐보세요."
+      },
+      "en": {
+        "summary": "Plum Blossom",
+        "meaning": "Patience",
+        "image": "plum-blossom",
+        "detail": "Having endured the cold in the snow, the plum tree is first to announce spring. It may feel slow, but your skill is building up. Open the page where you got stuck yesterday once more."
       }
     }
   },
@@ -164,6 +242,12 @@
         "meaning": "천재",
         "image": "plane-tree",
         "detail": "큰 나무가 하늘로 뻗듯 재능이 활짝 펼쳐집니다. 어렵던 내용이 한눈에 들어오는 날입니다. 평소보다 한 단계 높은 문제에 도전해보세요."
+      },
+      "en": {
+        "summary": "Plane Tree",
+        "meaning": "Genius",
+        "image": "plane-tree",
+        "detail": "Your talent spreads wide, like a great tree reaching for the sky. Things that seemed hard make sense at a glance today. Try a problem one level above your usual."
       }
     }
   },
@@ -176,6 +260,12 @@
         "meaning": "진실",
         "image": "white-chrysanthemum",
         "detail": "흰 국화처럼 꾸밈없는 태도가 힘이 됩니다. 아는 것과 모르는 것을 솔직하게 나누어보세요. 모르는 쪽부터 채우면 실력이 고르게 올라갑니다."
+      },
+      "en": {
+        "summary": "White Chrysanthemum",
+        "meaning": "Truth",
+        "image": "white-chrysanthemum",
+        "detail": "Honesty is your strength, plain as a white chrysanthemum. Sort out what you know and what you don't. Start by filling in what you don't know, and your skills will rise evenly."
       }
     }
   },
@@ -188,6 +278,12 @@
         "meaning": "승리",
         "image": "parsley-blossom",
         "detail": "수수한 파슬리꽃이 뜻밖에도 승리를 품고 있습니다. 준비한 시험이나 발표에서 웃게 됩니다. 아는 것을 차분히 보여주기만 하면 됩니다. 자신을 믿으세요."
+      },
+      "en": {
+        "summary": "Parsley Blossom",
+        "meaning": "Victory",
+        "image": "parsley-blossom",
+        "detail": "The plain parsley flower holds an unexpected victory. The exam or presentation you prepared for will end in a smile. Just calmly show what you know. Believe in yourself."
       }
     }
   },
@@ -200,6 +296,12 @@
         "meaning": "자존심",
         "image": "daffodil",
         "detail": "수선화는 다른 꽃을 부러워하지 않고 제자리에서 핍니다. 남의 점수에 마음 쓰면 힘이 빠집니다. 나에게 맞는 속도를 찾으면 조금씩 앞으로 나아갑니다."
+      },
+      "en": {
+        "summary": "Daffodil",
+        "meaning": "Pride",
+        "image": "daffodil",
+        "detail": "A daffodil blooms where it stands and envies no other flower. Worrying about others' scores will drain you. Find the pace that suits you and you will move forward little by little."
       }
     }
   },
@@ -212,6 +314,12 @@
         "meaning": "대담",
         "image": "larch-blossom",
         "detail": "곧게 솟은 낙엽송처럼 당당하게 나아갈 때입니다. 손을 들고 답하는 용기가 실력을 키웁니다. 틀려도 괜찮으니 먼저 말해보세요."
+      },
+      "en": {
+        "summary": "Larch Blossom",
+        "meaning": "Boldness",
+        "image": "larch-blossom",
+        "detail": "It is time to go forward proudly, like a tall, straight larch. The courage to raise your hand will build your skill. It is fine to be wrong, so speak up first."
       }
     }
   },
@@ -224,6 +332,12 @@
         "meaning": "커다란 희망",
         "image": "mountain-laurel",
         "detail": "주름 잡힌 봉오리가 활짝 펴지듯 가능성이 크게 열립니다. 꿈꾸던 목표가 손에 잡힐 만큼 가까워집니다. 가장 가고 싶은 곳의 이름을 크게 적어보세요."
+      },
+      "en": {
+        "summary": "Mountain Laurel",
+        "meaning": "Great hope",
+        "image": "mountain-laurel",
+        "detail": "Possibilities open wide, like a pleated bud unfolding. The goal you dreamed of comes close enough to touch. Write down in big letters the place you most want to go."
       }
     }
   },
@@ -236,6 +350,12 @@
         "meaning": "반항심",
         "image": "lingonberry-blossom",
         "detail": "월귤꽃이 고개를 돌리듯 하라고 하면 더 하기 싫어지는 날입니다. 억지로 붙잡기보다 순서나 장소를 바꿔보세요. 스스로 고른 한 가지를 해내면 마음이 다시 돌아옵니다."
+      },
+      "en": {
+        "summary": "Lingonberry Blossom",
+        "meaning": "Defiance",
+        "image": "lingonberry-blossom",
+        "detail": "Being told to do something makes you want to do it even less today. Rather than forcing it, change the order or the place. Finish one thing you chose yourself and your heart will come back to it."
       }
     }
   }

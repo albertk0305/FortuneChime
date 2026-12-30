@@ -8,6 +8,12 @@
         "meaning": "차곡차곡 쌓이는 재산을 담았습니다.",
         "image": "buckwheat",
         "detail": "메밀 알갱이가 모여 한 잔의 차가 되듯, 작은 절약이 모여 든든한 자산이 됩니다. 큰돈을 한 번에 얻으려 하기보다 매일의 소비 습관을 차분히 살펴보세요. 오늘 세운 작은 저축 습관이 훗날 큰 보탬으로 돌아옵니다."
+      },
+      "en": {
+        "summary": "Buckwheat Tea",
+        "meaning": "A cup of savings, grain by grain.",
+        "image": "buckwheat",
+        "detail": "Grains of buckwheat gather into a cup of tea, and small savings gather into solid wealth. Rather than chasing a large sum, look calmly at your daily spending. A little habit today will be a great help later."
       }
     }
   },
@@ -20,6 +26,12 @@
         "meaning": "성급한 이익을 경계하세요.",
         "image": "turmeric",
         "detail": "오늘은 큰 수익을 약속하는 이야기에 솔깃할 수 있습니다. 충분히 확인하지 않은 투자나 거래는 잠시 멈추고 거리를 두는 편이 안전합니다. 달콤한 제안일수록 조건과 위험을 차분히 따져보세요."
+      },
+      "en": {
+        "summary": "Turmeric Tea",
+        "meaning": "Beware of quick profits.",
+        "image": "turmeric",
+        "detail": "You may be tempted today by talk of large returns. It is safer to pause and keep your distance from any investment or deal you haven't fully checked. The sweeter the offer, the closer you should look at its risks."
       }
     }
   },
@@ -32,6 +44,12 @@
         "meaning": "꾸준한 노력이 자산의 뿌리가 됩니다.",
         "image": "burdock",
         "detail": "땅속 깊이 뿌리내린 우엉처럼, 눈에 띄지 않는 성실함이 재물의 단단한 기반을 만듭니다. 당장 통장 잔고가 크게 늘지 않더라도 실력과 경험을 쌓는 데 시간을 투자해 보세요. 오늘 다져둔 뿌리가 머지않아 든든한 수입으로 자라납니다."
+      },
+      "en": {
+        "summary": "Burdock Tea",
+        "meaning": "Steady effort is the root of wealth.",
+        "image": "burdock",
+        "detail": "Like burdock rooted deep in the earth, diligence no one sees builds a firm base. Even if your balance isn't growing yet, spend time on skills and experience. Today's roots will grow into solid income."
       }
     }
   },
@@ -44,6 +62,12 @@
         "meaning": "새어나가는 돈을 조심하세요.",
         "image": "acorn",
         "detail": "도토리 한 알도 소중히 여겨야 하듯, 작은 지출이 겹쳐 예상보다 큰 부담이 될 수 있는 날입니다. 즉흥적인 구매나 가볍게 빌려주는 돈은 한 번 더 신중히 생각해 보세요. 지갑을 열기 전 꼭 필요한 지출인지 묻는 습관이 손해를 막아줍니다."
+      },
+      "en": {
+        "summary": "Acorn Tea",
+        "meaning": "Watch for money slipping away.",
+        "image": "acorn",
+        "detail": "Every acorn counts, and small expenses today may add up to more than you expect. Think again before you buy on impulse or lend lightly. Asking whether you really need it will save you from a loss."
       }
     }
   },
@@ -56,6 +80,12 @@
         "meaning": "돈의 쓰임을 다시 살펴보세요.",
         "image": "cassia-seed",
         "detail": "맑은 차 한 잔으로 시야를 정돈하듯, 평소 소비 습관을 차분히 돌아볼 때입니다. 꼭 필요하지 않은 물건에 마음이 흔들릴 수 있으니 결제 전 잠시 멈춰 생각해 보세요. 오늘의 지출 점검이 내일의 부담을 가볍게 줄여줍니다."
+      },
+      "en": {
+        "summary": "Cassia Seed Tea",
+        "meaning": "Look again at where your money goes.",
+        "image": "cassia-seed",
+        "detail": "Like a clear cup that freshens your eyes, today is for reviewing how you spend. Things you don't need may tempt you, so pause before you pay. Today's check will lighten tomorrow's load."
       }
     }
   },
@@ -68,6 +98,12 @@
         "meaning": "불필요한 지출을 덜어냅니다.",
         "image": "corn-silk",
         "detail": "지갑 속 불필요한 지출을 정리하기 좋은 날입니다. 구독 서비스나 충동구매처럼 무심코 빠져나가는 돈이 없는지 확인해 보세요. 새는 돈을 막는 것만으로도 재물운은 한결 단단해집니다."
+      },
+      "en": {
+        "summary": "Corn Silk Tea",
+        "meaning": "Trim what you don't need.",
+        "image": "corn-silk",
+        "detail": "Today is good for clearing needless costs out of your wallet. Check for money that slips away unnoticed, such as subscriptions and impulse buys. Just stopping the leaks will strengthen your fortune."
       }
     }
   },
@@ -80,6 +116,12 @@
         "meaning": "큰 욕심보다 손실을 막으세요.",
         "image": "tartary-buckwheat",
         "detail": "쌉싸름한 맛이 오래 남는 차처럼, 금전 문제로 마음이 무거워질 수 있는 하루입니다. 손실을 만회하려고 무리하게 돈을 움직이거나 급히 빚을 내는 선택은 꼭 피하세요. 오늘은 새로운 이익을 좇기보다 가진 돈과 약속을 안전하게 지키는 데 집중하세요."
+      },
+      "en": {
+        "summary": "Tartary Buckwheat Tea",
+        "meaning": "Prevent losses before wanting more.",
+        "image": "tartary-buckwheat",
+        "detail": "Like a bitter taste that lingers, money may weigh on your mind today. Don't move money rashly or borrow in a hurry to win back a loss. Focus on keeping your money and your promises safe."
       }
     }
   },
@@ -92,6 +134,12 @@
         "meaning": "작은 절약이 힘이 됩니다.",
         "image": "mulberry-leaf",
         "detail": "소박한 잎차처럼 오늘의 재물운은 화려하지 않지만 잔잔하고 안정적입니다. 큰 수익을 바라기보다 식비나 생활비에서 줄일 수 있는 작은 틈을 찾아보세요. 소소한 절약을 꾸준히 이어가는 것이 가장 현실적인 이득입니다."
+      },
+      "en": {
+        "summary": "Mulberry Leaf Tea",
+        "meaning": "Small savings become strength.",
+        "image": "mulberry-leaf",
+        "detail": "Like a simple leaf tea, your money luck is not flashy but calm and stable. Don't hope for a big profit. Look for little gaps in food and living costs. Saving a bit at a time is the most realistic gain."
       }
     }
   },
@@ -104,6 +152,12 @@
         "meaning": "소박하게 모은 한 푼이 빛납니다.",
         "image": "barley",
         "detail": "화려하진 않아도 늘 곁을 지켜주는 구수한 보리차처럼, 오늘은 크지 않아도 알찬 실속을 챙기는 날입니다. 당장의 수익을 기대하기보다 통장과 고정 지출을 차분히 정리해 보세요. 소박하게 아낀 작은 돈이 머지않아 든든한 종잣돈이 되어줍니다."
+      },
+      "en": {
+        "summary": "Barley Tea",
+        "meaning": "Every humble coin shines.",
+        "image": "barley",
+        "detail": "Like toasty barley tea that is always there, today brings modest but solid benefits. Rather than expecting profit, tidy up your accounts and fixed costs. Small savings will soon become a seed fund."
       }
     }
   },
@@ -116,6 +170,12 @@
         "meaning": "풍요로운 기회가 찾아옵니다.",
         "image": "calendula",
         "detail": "황금빛 꽃잎이 찻잔을 환하게 물들이듯, 재물운에도 밝고 반가운 기회가 찾아옵니다. 미뤄두었던 제안이나 새로운 수입의 가능성을 발견할 수 있는 날입니다. 좋은 기회가 보인다면 조건을 꼼꼼히 살핀 뒤 자신 있게 잡아보세요."
+      },
+      "en": {
+        "summary": "Calendula Tea",
+        "meaning": "A chance for abundance arrives.",
+        "image": "calendula",
+        "detail": "Like golden petals lighting up the cup, a bright chance comes to your finances. You may find promise in a delayed offer or a new source of income. Check the terms closely, then take it with confidence."
       }
     }
   },
@@ -128,6 +188,12 @@
         "meaning": "무리하지 않는 살림을 담았습니다.",
         "image": "kabocha-squash",
         "detail": "부드럽고 담백한 단호박처럼, 오늘은 욕심을 조금 덜어낼수록 마음이 편안해집니다. 계획에 없던 지출이나 주변의 소비 분위기에 휩쓸리지 않도록 중심을 잡으세요. 자신의 형편에 맞춰 쓰고 남기는 습관이 삶을 넉넉하게 만듭니다."
+      },
+      "en": {
+        "summary": "Kabocha Squash Tea",
+        "meaning": "A cup of living within your means.",
+        "image": "kabocha-squash",
+        "detail": "Like mild, soft squash, the less you crave today, the easier you will feel. Keep your balance and don't be swept up by unplanned costs or others' spending. Living within your means will make life feel ample."
       }
     }
   },
@@ -140,6 +206,12 @@
         "meaning": "든든한 밑천을 마련합니다.",
         "image": "black-bean",
         "detail": "단단한 콩알처럼 작은 돈도 소중히 모으면 흔들리지 않는 밑천이 됩니다. 오늘은 저축 계획을 세우거나 장기적인 재무 목표를 점검하기에 잘 어울립니다. 눈앞의 작은 이익보다 오래 지킬 수 있는 재정 습관을 선택해 보세요."
+      },
+      "en": {
+        "summary": "Black Bean Tea",
+        "meaning": "You are building a solid base.",
+        "image": "black-bean",
+        "detail": "Like firm little beans, small sums saved with care become a base that won't shake. Today is good for making a savings plan or checking long-term goals. Choose habits that last over a quick, small gain."
       }
     }
   },
@@ -152,6 +224,12 @@
         "meaning": "평범한 수입을 알차게 지킵니다.",
         "image": "brown-rice",
         "detail": "고소한 현미 향처럼 익숙하고 안정적인 금전 흐름이 이어지는 하루입니다. 큰 횡재를 기대하기보다 정해진 수입 안에서 생활의 균형을 맞추기 좋습니다. 지출 내역을 한 번 정리하고 꼭 필요한 곳부터 알뜰히 챙겨보세요."
+      },
+      "en": {
+        "summary": "Brown Rice Tea",
+        "meaning": "Keep an ordinary income well.",
+        "image": "brown-rice",
+        "detail": "Like the nutty scent of brown rice, a familiar and stable flow of money continues. Don't expect a windfall. Balance your life within what you earn. Review your spending and take care of the essentials first."
       }
     }
   },
@@ -164,6 +242,12 @@
         "meaning": "작은 이득을 놓치지 마세요.",
         "image": "persimmon-leaf",
         "detail": "가을 감잎이 차분히 물들듯 소소한 이익이 천천히 눈에 들어옵니다. 할인이나 포인트, 환급처럼 작아 보여 지나치기 쉬운 혜택을 꼼꼼히 확인해 보세요. 작은 이득도 모이면 제법 든든한 여유가 되어줍니다."
+      },
+      "en": {
+        "summary": "Persimmon Leaf Tea",
+        "meaning": "Don't miss the small gains.",
+        "image": "persimmon-leaf",
+        "detail": "Like leaves slowly turning in autumn, small benefits come into view. Check discounts, points and refunds that are easy to overlook because they seem minor. Together, they can give you some welcome room."
       }
     }
   },
@@ -176,6 +260,12 @@
         "meaning": "작은 결실이 큰 복으로 이어집니다.",
         "image": "goji-berry",
         "detail": "붉은 구기자 열매가 차곡차곡 모이듯, 그동안 쌓아온 노력이 알찬 결실로 돌아옵니다. 예상하지 못한 보너스나 반가운 금전 소식이 들려올 수도 있습니다. 들어온 복을 가볍게 흘려보내지 말고 현명하게 모아보세요."
+      },
+      "en": {
+        "summary": "Goji Berry Tea",
+        "meaning": "Small fruits lead to great luck.",
+        "image": "goji-berry",
+        "detail": "Like red berries gathering one by one, your past effort returns as a full harvest. You may even hear of an unexpected bonus or happy money news. Don't let this luck slip away. Save it wisely."
       }
     }
   },
@@ -188,6 +278,12 @@
         "meaning": "재물의 흐름이 따뜻하게 열립니다.",
         "image": "cinnamon",
         "detail": "계피의 깊고 따뜻한 향처럼 막혀 있던 금전 흐름에 기분 좋은 온기가 돕니다. 계획했던 거래나 정산이 순조롭게 풀리고, 수입과 지출의 균형도 안정적으로 잡히는 날입니다. 기회를 맞이하되 무리한 욕심보다 단단한 선택을 우선하세요."
+      },
+      "en": {
+        "summary": "Cinnamon Tea",
+        "meaning": "Wealth warms up and flows.",
+        "image": "cinnamon",
+        "detail": "Like cinnamon's deep, warm scent, a pleasant warmth returns to blocked finances. Planned deals and payments go smoothly, and income and spending find a balance. Welcome the chance, but put sound choices over greed."
       }
     }
   },
@@ -200,6 +296,12 @@
         "meaning": "기다림 끝에 실속을 얻습니다.",
         "image": "quince",
         "detail": "모과의 깊은 향이 천천히 우러나듯, 금전적인 성과도 조금 더 기다려야 제맛이 납니다. 서두르면 오히려 좋은 조건을 놓칠 수 있으니 계약이나 구매는 한 번 더 비교해 보세요. 느리더라도 실속 있는 선택이 결국 유리합니다."
+      },
+      "en": {
+        "summary": "Quince Tea",
+        "meaning": "Waiting brings real gains.",
+        "image": "quince",
+        "detail": "Quince gives up its deep scent slowly, and financial results need a little more time too. Rushing may cost you good terms, so compare again before you sign or buy. A slow but solid choice wins in the end."
       }
     }
   },
@@ -212,6 +314,12 @@
         "meaning": "넉넉한 마음과 복을 담았습니다.",
         "image": "jujube",
         "detail": "잘 익은 대추의 은은한 단맛처럼 소소하지만 기분 좋은 금전 소식이 찾아옵니다. 빌려준 돈을 돌려받거나 잊고 있던 환급과 정산을 확인하게 될 수도 있습니다. 들어온 돈은 감사히 여기고 필요한 곳에 알맞게 나누어 쓰세요."
+      },
+      "en": {
+        "summary": "Jujube Tea",
+        "meaning": "A cup of plenty and good luck.",
+        "image": "jujube",
+        "detail": "Like the soft sweetness of a ripe jujube, small but happy money news arrives. A loan may be repaid, or a forgotten refund may turn up. Be thankful for what comes in, and use it where it is needed."
       }
     }
   },
@@ -224,6 +332,12 @@
         "meaning": "욕심을 덜고 이익을 지킵니다.",
         "image": "lotus-leaf",
         "detail": "물방울을 고스란히 머금은 연잎처럼, 오늘은 가진 것을 잘 지키는 지혜가 빛납니다. 무리한 수익을 좇기보다 손실 가능성을 먼저 차분히 살펴보세요. 냉정하게 따져 내린 결정이 내 자산을 안전하게 지켜줍니다."
+      },
+      "en": {
+        "summary": "Lotus Leaf Tea",
+        "meaning": "Want less and keep your gains.",
+        "image": "lotus-leaf",
+        "detail": "Like a lotus leaf cradling a drop of water, today it is wise to look after what you have. Consider possible losses before you chase a big return. A cool-headed decision will keep your assets safe."
       }
     }
   },
@@ -236,6 +350,12 @@
         "meaning": "달콤한 소비 유혹을 주의하세요.",
         "image": "grapefruit",
         "detail": "상큼한 향 뒤에 쌉싸름한 끝맛이 남듯, 겉보기엔 매력적인 할인이나 거래 뒤에 의외의 부담이 숨어 있을 수 있습니다. 주변의 권유나 분위기에 휩쓸려 급히 결제하지 않도록 한 박자 멈춰 보세요. 오늘의 신중한 거절이 내일의 여유를 지켜줍니다."
+      },
+      "en": {
+        "summary": "Grapefruit Tea",
+        "meaning": "Beware of sweet spending traps.",
+        "image": "grapefruit",
+        "detail": "Like a bitter finish after a fresh scent, an attractive sale or deal may hide a surprise burden. Pause a beat so you don't pay in a hurry because others urge you. A careful no today protects tomorrow's ease."
       }
     }
   }

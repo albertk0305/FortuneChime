@@ -7,6 +7,11 @@
         "summary": "건강은 첫 번째 재산이다",
         "source": "랠프 월도 에머슨, 《처세론》",
         "detail": "몸과 마음에 활력이 넘치는 최고의 시기입니다. 지금의 좋은 컨디션을 바탕으로 미뤄 두었던 목표에 힘차게 도전해 보세요. 건강은 무엇과도 바꿀 수 없는 소중한 자산입니다."
+      },
+      "en": {
+        "summary": "The first wealth is health",
+        "source": "Ralph Waldo Emerson, The Conduct of Life",
+        "detail": "Your body and mind are full of energy. Use this fine condition to take on a goal you have been putting off. Your health is a treasure nothing else can replace."
       }
     }
   },
@@ -18,6 +23,11 @@
         "summary": "지나친 것은 모자람만 못하다",
         "source": "《논어》 (과유불급)",
         "detail": "건강을 챙기려는 의욕이 앞서 오히려 무리하기 쉬운 시기입니다. 갑작스러운 고강도 운동이나 과한 식단 조절은 잠시 속도를 늦춰 보세요. 적당함과 꾸준함의 균형을 지킬 때 몸이 가장 편안해집니다."
+      },
+      "en": {
+        "summary": "Too much is as bad as too little",
+        "source": "The Analects of Confucius",
+        "detail": "In your eagerness to be healthy, you may push too hard. Slow down on sudden intense workouts or strict diets. Your body feels best when you balance moderation with consistency."
       }
     }
   },
@@ -29,6 +39,11 @@
         "summary": "입에 쓴 약이 몸에 좋다",
         "source": "한국 속담",
         "detail": "당장은 귀찮거나 달갑지 않은 습관이 오히려 몸을 지켜 주는 시기입니다. 단 음식이나 늦잠의 유혹보다 조금 번거롭더라도 바른 생활을 택해 보세요. 작은 습관의 변화가 건강한 생활을 만드는 밑거름이 됩니다."
+      },
+      "en": {
+        "summary": "Bitter medicine is good for the body",
+        "source": "Korean proverb",
+        "detail": "A habit that feels like a chore may be just what protects you. Choose a sound routine over sweets and sleeping in, even if it takes some effort. Small changes lay the ground for healthy living."
       }
     }
   },
@@ -40,6 +55,11 @@
         "summary": "건강한 몸에 건강한 정신이 깃든다",
         "source": "유베날리스의 시구에서 유래한 격언",
         "detail": "신체 리듬과 마음의 균형이 조화롭게 어우러지는 때입니다. 가벼운 산책이나 운동으로 몸을 움직이면 생각까지 한결 맑아집니다. 규칙적인 움직임이 건강한 일상을 만들어 줍니다."
+      },
+      "en": {
+        "summary": "A sound mind in a sound body",
+        "source": "From a poem by Juvenal",
+        "detail": "Your body's rhythm and your state of mind are in harmony. A light walk or some exercise will clear your thoughts as well. Moving regularly makes for healthy days."
       }
     }
   },
@@ -51,6 +71,11 @@
         "summary": "잠이 보약이다",
         "source": "한국 속담",
         "detail": "충분한 수면과 휴식이 몸의 회복력을 크게 높여 주는 때입니다. 피곤함을 참으며 무리하기보다 규칙적인 시간에 일찍 잠자리에 들어 보세요. 깊고 편안한 잠이 내일의 활력을 온전히 채워 줍니다."
+      },
+      "en": {
+        "summary": "Sleep is the best tonic",
+        "source": "Korean proverb",
+        "detail": "Good sleep and rest will help your body recover. Rather than pushing through tiredness, go to bed early and at a regular time. Deep, easy sleep will fill you with energy for tomorrow."
       }
     }
   },
@@ -62,6 +87,11 @@
         "summary": "예방이 치료보다 낫다",
         "source": "서양 격언",
         "detail": "큰 문제는 없지만 미리 점검하고 대비할수록 안심할 수 있는 때입니다. 미뤄 두었던 건강검진이나 가벼운 진료 일정을 챙겨 보세요. 사소한 관리가 앞으로의 걱정을 미리 덜어 줍니다."
+      },
+      "en": {
+        "summary": "Prevention is better than cure",
+        "source": "Western saying",
+        "detail": "There is no big problem, and checking ahead will give you peace of mind. Book the checkup or visit you have been putting off. A little care now takes away worries later."
       }
     }
   },
@@ -73,6 +103,11 @@
         "summary": "호미로 막을 것을 가래로 막는다",
         "source": "한국 속담",
         "detail": "작은 통증이나 피로 신호를 대수롭지 않게 넘기기 쉬운 시기입니다. 괜찮아지겠지 하며 방치하면 회복에 더 오랜 시간이 걸릴 수 있습니다. 이상이 느껴질 때 지체하지 말고 바로 쉬거나 살피세요."
+      },
+      "en": {
+        "summary": "What a hoe could fix now needs a shovel",
+        "source": "Korean proverb",
+        "detail": "It is easy to shrug off small aches and signs of fatigue. If you leave them and hope they pass, recovery may take longer. When something feels wrong, rest or have it looked at right away."
       }
     }
   },
@@ -84,6 +119,11 @@
         "summary": "병을 알아야 약을 쓴다",
         "source": "한국 속담",
         "detail": "이유 모를 피로감이나 작은 불편이 느껴져 다소 답답할 수 있는 시기입니다. 무작정 버티기보다 수면, 식사, 스트레스 중 무엇이 원인인지 차분히 살펴보세요. 원인을 정확히 짚어내면 회복의 길도 자연스럽게 열립니다."
+      },
+      "en": {
+        "summary": "Know the illness before choosing the cure",
+        "source": "Korean proverb",
+        "detail": "Tiredness or a small discomfort without a clear cause may frustrate you. Instead of just enduring it, look at your sleep, meals and stress. Once you find the cause, the way to recovery will open."
       }
     }
   },
@@ -95,6 +135,11 @@
         "summary": "병은 자랑해야 낫는다",
         "source": "한국 속담",
         "detail": "몸이 다소 무겁거나 컨디션이 떨어지는 시기입니다. 불편한 증상을 혼자 참기보다 가족이나 주변 사람에게 솔직하게 이야기해 보세요. 필요한 도움을 구하는 용기가 건강을 지키는 첫걸음이 됩니다."
+      },
+      "en": {
+        "summary": "Speak of an illness and it will heal",
+        "source": "Korean proverb",
+        "detail": "Your body may feel a bit heavy or out of sorts. Rather than bearing it alone, tell your family or someone near you honestly. Having the courage to ask for help is the first step to good health."
       }
     }
   },
@@ -106,6 +151,11 @@
         "summary": "밥이 보약이다",
         "source": "한국 속담",
         "detail": "규칙적이고 정성스러운 한 끼가 몸의 기운을 탄탄하게 세워 주는 시기입니다. 바쁘다는 이유로 끼니를 거르지 말고 제때 영양을 챙겨 보세요. 잘 챙겨 먹은 하루가 지치지 않는 체력의 밑바탕이 됩니다."
+      },
+      "en": {
+        "summary": "A good meal is the best medicine",
+        "source": "Korean proverb",
+        "detail": "Regular meals made with care will build up your strength. Don't skip them because you are busy. Eat on time and eat well. A day of proper food is the base of lasting energy."
       }
     }
   },
@@ -117,6 +167,11 @@
         "summary": "약보보다 식보, 식보보다 행보",
         "source": "옛 격언",
         "detail": "특별한 보양식보다 균형 잡힌 식사와 가벼운 걷기가 큰 힘을 발휘하는 때입니다. 하루에 잠깐이라도 바깥 공기를 마시며 천천히 걸어 보세요. 꾸준한 식사와 걷기가 건강을 지키는 든든한 밑거름이 됩니다."
+      },
+      "en": {
+        "summary": "Food beats tonics, and walking beats food",
+        "source": "Old saying",
+        "detail": "Balanced meals and light walks do more for you now than any special remedy. Step outside for some fresh air and a slow walk, even briefly. Eating well and walking often will keep you strong."
       }
     }
   },
@@ -128,6 +183,11 @@
         "summary": "가랑비에 옷 젖는 줄 모른다",
         "source": "한국 속담",
         "detail": "사소한 야근이나 수면 부족이 조금씩 쌓여 몸이 지쳐 가는 때입니다. 당장은 버틸 만해 보여도 피로가 한꺼번에 몰려올 수 있습니다. 무리가 더 커지기 전에 의식적으로 휴식 시간을 확보하세요."
+      },
+      "en": {
+        "summary": "You don't notice a drizzle soaking your clothes",
+        "source": "Korean proverb",
+        "detail": "Late nights and lost sleep are slowly wearing you down. You may feel fine now, but the fatigue could hit all at once. Make time to rest on purpose before the strain grows."
       }
     }
   },
@@ -139,6 +199,11 @@
         "summary": "구르는 돌에는 이끼가 끼지 않는다",
         "source": "서양 속담",
         "detail": "몸을 부지런히 움직일수록 체력과 활력이 자연스럽게 따라오는 시기입니다. 거창한 계획보다 가벼운 스트레칭이나 계단 오르기로 시동을 걸어 보세요. 꾸준한 움직임이 몸에 활력을 더해 줍니다."
+      },
+      "en": {
+        "summary": "A rolling stone gathers no moss",
+        "source": "Western proverb",
+        "detail": "The more you move, the more strength and energy will follow. Rather than a grand plan, start with a light stretch or by taking the stairs. Steady movement will liven up your body."
       }
     }
   },
@@ -150,6 +215,11 @@
         "summary": "병은 입으로 들어가고 화는 입에서 나온다",
         "source": "동양 고전 격언",
         "detail": "자극적인 음식이나 불규칙한 식습관이 컨디션을 흔들기 쉬운 시기입니다. 폭식이나 과음, 지나친 카페인은 잠시 멀리해 보세요. 식습관을 조금씩 개선하는 것만으로도 큰 도움이 됩니다."
+      },
+      "en": {
+        "summary": "Illness enters by the mouth, trouble leaves by it",
+        "source": "Classical East Asian saying",
+        "detail": "Heavy food or irregular meals may upset your condition. Stay away from overeating, too much alcohol and too much caffeine for a while. Even small improvements in how you eat will help a lot."
       }
     }
   },
@@ -161,6 +231,11 @@
         "summary": "건강은 건강할 때 지켜라",
         "source": "널리 쓰이는 격언",
         "detail": "별다른 이상이 없어 방심하기 쉽지만 지금의 관리가 중요한 시기입니다. 컨디션이 괜찮을 때일수록 수분 섭취와 스트레칭 같은 기본을 놓치지 마세요. 평소의 작은 신경 씀이 잔병치레를 막아 줍니다."
+      },
+      "en": {
+        "summary": "Look after your health while you have it",
+        "source": "Common saying",
+        "detail": "Nothing is wrong, so it is easy to get careless, but care matters now. Keep up the basics like water and stretching, most of all when you feel fine. A little attention keeps small ailments away."
       }
     }
   },
@@ -172,6 +247,11 @@
         "summary": "급히 먹는 밥이 체한다",
         "source": "한국 속담",
         "detail": "바쁜 일정에 쫓겨 몸의 리듬을 놓치기 쉬운 때입니다. 식사할 때만큼은 스마트폰을 내려놓고 천천히 꼭꼭 씹어 보세요. 조금 여유를 두는 습관이 속의 부담과 피로를 크게 줄여 줍니다."
+      },
+      "en": {
+        "summary": "Eat in haste and it will not sit well",
+        "source": "Korean proverb",
+        "detail": "A busy schedule may throw off your body's rhythm. At least during meals, put down your phone and chew slowly. Allowing yourself a little time will ease your stomach and your tiredness."
       }
     }
   },
@@ -183,6 +263,11 @@
         "summary": "한 번 웃으면 한 번 젊어지고, 한 번 화내면 한 번 늙는다",
         "source": "동양 격언(일소일소 일노일노)",
         "detail": "밝은 표정과 여유로운 마음이 몸의 기운까지 맑게 이끌어 주는 시기입니다. 좋아하는 사람들과 자주 웃고 긍정적인 에너지를 나누어 보세요. 웃음과 긍정적인 마음이 일상에 활력을 더해 줍니다."
+      },
+      "en": {
+        "summary": "Laugh once, grow younger. Rage once, grow older",
+        "source": "East Asian saying",
+        "detail": "A bright face and an easy mind are lifting your whole body. Laugh often with the people you like and share your good energy. Laughter and a positive heart will bring life to your days."
       }
     }
   },
@@ -194,6 +279,11 @@
         "summary": "소 잃고 외양간 고친다",
         "source": "한국 속담",
         "detail": "작은 이상 신호를 가볍게 여기다 건강 관리의 시기를 놓치기 쉬운 때입니다. 바쁘다는 이유로 몸의 불편함을 외면하지 마세요. 문제가 커지기 전에 충분히 쉬고 필요한 건강 관리를 시작하는 것이 중요합니다."
+      },
+      "en": {
+        "summary": "Fixing the barn after losing the cow",
+        "source": "Korean proverb",
+        "detail": "You may take a small warning sign lightly and miss the right time for care. Don't ignore discomfort because you are busy. Rest well and start looking after yourself before it gets worse."
       }
     }
   },
@@ -205,6 +295,11 @@
         "summary": "머리는 차갑게, 발은 따뜻하게",
         "source": "동양 양생 격언(두한족열)",
         "detail": "몸과 마음의 균형을 되찾기에 좋은 시기입니다. 복잡한 생각은 잠시 내려놓고 따뜻한 차나 반신욕으로 여유를 가져 보세요. 충분한 휴식과 편안한 생활 습관이 건강한 하루를 만들어 줍니다."
+      },
+      "en": {
+        "summary": "Keep your head cool and your feet warm",
+        "source": "East Asian wellness saying",
+        "detail": "A good time to restore balance to your body and mind. Set complicated thoughts aside and relax with warm tea or a foot bath. Enough rest and gentle habits make for a healthy day."
       }
     }
   },
@@ -216,6 +311,11 @@
         "summary": "배가 팔 할 찰 때 수저를 놓아라",
         "source": "동양 양생 격언",
         "detail": "전반적인 컨디션은 무난하지만 과식이나 늦은 야식은 피하는 편이 좋습니다. 배가 부르기 전에 식사를 마치는 습관이 몸을 한결 편안하게 합니다. 소박하고 담백한 식습관이 안정적인 하루를 이어 줍니다."
+      },
+      "en": {
+        "summary": "Put down your spoon when you are eighty percent full",
+        "source": "East Asian wellness saying",
+        "detail": "You are in fair shape overall, but avoid overeating and late snacks. Finishing before you are full will leave your body at ease. Simple, light meals keep your days steady."
       }
     }
   }

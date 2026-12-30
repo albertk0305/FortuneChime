@@ -148,7 +148,7 @@ export function AccountDialog({ login, result, onLoggedOut, onClose }: Props) {
             {t.closeDialog}
           </button>
           <p className="account-links">
-            <a href="/privacy.html">{t.privacy}</a>
+            <a href={t.privacyUrl}>{t.privacy}</a>
             {login.linked.length > 0 && (
               <button type="button" onClick={() => setWithdrawing(true)}>
                 {t.account.withdraw}

@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { type Choice, type DrawResponse, LOGIN_RESULTS, type LoginResult } from "../shared/api.ts";
-import type { Category, Concept, Language } from "../shared/fortune.ts";
+import { type Category, type Concept, type Language, LANGUAGES } from "../shared/fortune.ts";
 import { AccountDialog } from "./AccountDialog.tsx";
 import { type ApiErrorCode, createRequestId, errorCode, postChoice, postDraw } from "./api.ts";
 import { Backdrop } from "./Art.tsx";
@@ -71,10 +71,13 @@ export function App() {
   /** 결과를 받지 못한 요청. 같은 ID로 다시 보내야 서버가 뽑은 결과를 받을 수 있다. */
   const unanswered = useRef(new Map<Category, string>());
 
-  const languages = today?.languages ?? ["ko"];
+  // 서버의 답을 받기 전에 나오는 입장 화면과 오류 화면도 보는 사람의 언어로 보여준다.
+  const languages = today?.languages ?? LANGUAGES;
   const language = chooseLanguage(languages, savedLanguage, navigator.language);
   const canSwitchLanguage =
-    languages.length > 1 && (screen.name === "main" || screen.name === "result");
+    today !== undefined &&
+    languages.length > 1 &&
+    (screen.name === "main" || screen.name === "result");
   const login = today?.login;
   const canOpenAccount = login !== undefined && login.providers.length > 0;
   const canOpenOptions = screen.name === "main" && today !== undefined;
@@ -219,6 +222,7 @@ export function App() {
         drawn={today.drawnToday.filter((item) => !unanswered.current.has(item))}
         luckyItem={today.luckyItem}
         stats={today.stats}
+        nextResetAt={today.nextResetAt}
         failure={failure}
         cookiesBlocked={failure === "NO_TOKEN" || !navigator.cookieEnabled}
         onSelect={selectCategory}

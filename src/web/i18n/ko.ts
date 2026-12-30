@@ -67,7 +67,7 @@ export const ko = {
     selectedCategory: (category: string) => `${category} 운세`,
     tomorrow: "내일 다시",
     drawnHint: "이 운세는 오늘 이미 뽑았어요",
-    allDrawnHint: "한국 시간 자정에 다시 뽑을 수 있어요",
+    allDrawnHint: (_nextResetAt: number) => "한국 시간 자정에 다시 뽑을 수 있어요",
   },
   drawing: {
     shaking: "운세통을 흔드는 중",
@@ -173,6 +173,7 @@ export const ko = {
     },
   },
   privacy: "개인정보처리방침",
+  privacyUrl: "/privacy.html",
   toMain: "메인으로",
   goDraw: "운세 뽑으러 가기",
   closeDialog: "닫기",

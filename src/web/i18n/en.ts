@@ -1,6 +1,16 @@
 import type { Messages } from "./index.ts";
 
-/** 새해에는 꺼 두고 1월에 다듬는다. 빠진 글자가 있으면 타입 검사에서 실패한다. */
+const KST_OFFSET_MINUTES = -540;
+
+/** 한국 밖에서는 자정이 몇 시인지 알기 어려우므로 그 기기의 시각도 함께 적는다. */
+function localTime(at: number): string {
+  const date = new Date(at);
+  if (date.getTimezoneOffset() === KST_OFFSET_MINUTES) return "";
+  const time = date.toLocaleString("en-US", { weekday: "short", hour: "numeric", minute: "2-digit" });
+  return ` (${time} your time)`;
+}
+
+/** 빠진 글자가 있으면 타입 검사에서 실패한다. */
 export const en: Messages = {
   categories: {
     general: "General",
@@ -41,15 +51,15 @@ export const en: Messages = {
     ],
     ready: [
       (category: string) => `${category} fortune! I wonder what will come out?`,
-      (category: string) => `How exciting! Go ahead and tap the ${category} box.`,
+      (category: string) => `How exciting! Give the ${category} box a shake.`,
       (category: string) => `What story awaits in your ${category} fortune? Let's see!`,
     ],
     comments: {
-      good: ["Wow, that is a good one! Why not keep it?", "Congratulations! Something nice is coming."],
+      good: ["Wow, what a lovely fortune! Why not keep it?", "Congratulations! Something nice is on its way."],
       normal: ["A calm and gentle fortune.", "Take it slow and it will work out."],
-      bad: ["It is all right. You can tie it here and leave it.", "Do not worry. Leave the bad luck with us."],
+      bad: ["It's all right. You can tie it here and leave it behind.", "Don't worry. Tie the bad luck here and walk on."],
     },
-    allDrawn: "You have drawn every fortune for today. See you tomorrow.",
+    allDrawn: "You've drawn every fortune for today. See you tomorrow!",
   },
   main: {
     chooseCategory: "Fortune type",
@@ -62,7 +72,7 @@ export const en: Messages = {
     selectedCategory: (category: string) => `${category} fortune`,
     tomorrow: "Tomorrow",
     drawnHint: "You already drew this one today",
-    allDrawnHint: "You can draw again at midnight KST",
+    allDrawnHint: (nextResetAt) => `You can draw again at midnight KST${localTime(nextResetAt)}`,
   },
   drawing: {
     shaking: "Shaking the fortune box",
@@ -73,7 +83,7 @@ export const en: Messages = {
     skip: "Tap anywhere to skip",
   },
   result: {
-    notice: "Leave without choosing and this fortune is gone",
+    notice: "If you leave without choosing, this fortune will be gone",
     tie: "Tie",
     keep: "Keep",
     close: "Close",
@@ -168,6 +178,7 @@ export const en: Messages = {
     },
   },
   privacy: "Privacy policy",
+  privacyUrl: "/privacy-en.html",
   toMain: "Back to main",
   goDraw: "Draw a fortune",
   closeDialog: "Close",

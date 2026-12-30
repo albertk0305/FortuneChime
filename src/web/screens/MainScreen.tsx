@@ -14,6 +14,8 @@ interface Props {
   drawn: readonly Category[];
   luckyItem: LuckyItem;
   stats: Stats;
+  /** 다음 한국 시간 자정 */
+  nextResetAt: number;
   /** 뽑기나 선택이 실패한 이유 */
   failure: ApiErrorCode | undefined;
   cookiesBlocked: boolean;
@@ -30,6 +32,7 @@ export function MainScreen({
   drawn,
   luckyItem,
   stats,
+  nextResetAt,
   failure,
   cookiesBlocked,
   onSelect,
@@ -61,7 +64,7 @@ export function MainScreen({
   function chooseHint(): string | undefined {
     if (cookiesBlocked) return t.errors.cookies;
     if (failure) return errorText(failure, t);
-    if (allDrawn) return t.main.allDrawnHint;
+    if (allDrawn) return t.main.allDrawnHint(nextResetAt);
     if (pickedDrawn && isDrawn) return t.main.drawnHint;
     return undefined;
   }
@@ -208,7 +211,7 @@ export function MainScreen({
         {statsLine && <p className="small-note stats-note">{statsLine}</p>}
         <p className="small-note notes-line">
           <span>{t.main.cookies}</span>
-          <a href="/privacy.html">{t.privacy}</a>
+          <a href={t.privacyUrl}>{t.privacy}</a>
         </p>
       </div>
     </main>

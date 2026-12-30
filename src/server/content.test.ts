@@ -7,7 +7,7 @@ const love = (): Entry[] => JSON.parse(readFileSync("content/fortunes/proverb/lo
 
 describe("운세 문구 파일", () => {
   it("레포의 콘셉트마다 문구 120개가 검사를 통과한다", () => {
-    const fortunes = loadFortunes("content/fortunes", ["ko"]);
+    const fortunes = loadFortunes("content/fortunes", ["ko", "en"]);
     expect(Object.values(fortunes).map((map) => map.size)).toEqual([20, 20, 20, 20, 20, 20]);
   });
 

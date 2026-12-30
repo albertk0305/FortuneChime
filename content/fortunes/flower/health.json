@@ -8,6 +8,12 @@
         "meaning": "불로장생",
         "image": "pine-blossom",
         "detail": "사철 푸른 소나무처럼 기운이 넘치는 날입니다. 몸이 가볍고 하는 일마다 힘이 붙습니다. 이 좋은 흐름을 살려 하고 싶던 운동을 시작해보세요."
+      },
+      "en": {
+        "summary": "Pine Blossom",
+        "meaning": "Eternal youth",
+        "image": "pine-blossom",
+        "detail": "You are full of energy today, like the evergreen pine. Your body feels light and there is strength in all you do. Use this good flow to start the exercise you have wanted to try."
       }
     }
   },
@@ -20,6 +26,12 @@
         "meaning": "담백",
         "image": "cherry-blossom",
         "detail": "옅은 벚꽃 빛처럼 담백한 하루가 몸에 맞습니다. 자극을 조금 줄이면 속이 편안해집니다. 오늘 한 끼는 싱겁고 소박하게 차려보세요."
+      },
+      "en": {
+        "summary": "Cherry Blossom",
+        "meaning": "Simplicity",
+        "image": "cherry-blossom",
+        "detail": "A day as light as pale cherry blossoms suits your body. Cut down a little on strong flavors and your stomach will feel at ease. Make one meal today mild and simple."
       }
     }
   },
@@ -32,6 +44,12 @@
         "meaning": "자중",
         "image": "sedge",
         "detail": "몸을 낮춘 풀은 센 바람에도 무사합니다. 의욕이 앞서도 조금 모자란 듯 움직이는 편이 좋습니다. 운동도 약속도 하나만 골라 가볍게 해보세요."
+      },
+      "en": {
+        "summary": "Sedge",
+        "meaning": "Prudence",
+        "image": "sedge",
+        "detail": "Grass that bends low stays safe in a strong wind. Even if you feel eager, it is better to do slightly less than you could. Choose just one workout or one plan, and take it easy."
       }
     }
   },
@@ -44,6 +62,12 @@
         "meaning": "행복감",
         "image": "cornflower",
         "detail": "맑은 하늘빛 꽃처럼 몸도 마음도 환하게 갭니다. 잘 먹고 잘 웃는 하루가 기운을 북돋습니다. 좋아하는 사람과 바깥바람을 쐬어보세요."
+      },
+      "en": {
+        "summary": "Cornflower",
+        "meaning": "A sense of happiness",
+        "image": "cornflower",
+        "detail": "Your body and mind both clear up, like a flower the color of a bright sky. Eating well and laughing well will lift your energy. Get some fresh air with someone you like."
       }
     }
   },
@@ -56,6 +80,12 @@
         "meaning": "풍부한 향기",
         "image": "lavender",
         "detail": "라벤더 향이 번지는 저녁처럼 편안한 쉼이 찾아옵니다. 푹 자고 나면 내일이 한결 가볍습니다. 오늘은 휴대폰을 일찍 내려놓고 불을 꺼보세요."
+      },
+      "en": {
+        "summary": "Lavender",
+        "meaning": "Rich fragrance",
+        "image": "lavender",
+        "detail": "Easy rest comes to you, like an evening filled with lavender. After a sound sleep, tomorrow will feel much lighter. Put your phone down early tonight and turn off the light."
       }
     }
   },
@@ -68,6 +98,12 @@
         "meaning": "역경 속의 힘",
         "image": "chamomile",
         "detail": "밟힐수록 향기가 짙어지는 캐모마일처럼 지친 몸이 조금씩 힘을 되찾습니다. 서두르면 회복이 더뎌지니 무리는 금물입니다. 따뜻한 차 한 잔과 이른 잠이 약이 됩니다."
+      },
+      "en": {
+        "summary": "Chamomile",
+        "meaning": "Strength in adversity",
+        "image": "chamomile",
+        "detail": "Chamomile smells sweeter the more it is stepped on, and your tired body is slowly regaining strength. Rushing will slow your recovery. A cup of warm tea and an early night will do you good."
       }
     }
   },
@@ -80,6 +116,12 @@
         "meaning": "예민한 마음",
         "image": "sensitive-plant",
         "detail": "살짝만 닿아도 잎을 접는 미모사처럼 몸과 마음이 움츠러드는 날입니다. 예민한 것은 쉬고 싶다는 신호이기도 합니다. 소리와 화면을 줄이고 조용히 쉬어보세요."
+      },
+      "en": {
+        "summary": "Sensitive Plant",
+        "meaning": "A sensitive heart",
+        "image": "sensitive-plant",
+        "detail": "Your body and mind may fold up today, like leaves that close at a touch. Being sensitive can also be a sign that you want to rest. Turn down the noise and screens, and have a quiet time."
       }
     }
   },
@@ -92,6 +134,12 @@
         "meaning": "위로",
         "image": "corn-poppy",
         "detail": "종잇장 같은 꽃잎도 비가 그치면 다시 펴집니다. 몸이 무거워도 조금씩 나아지는 중입니다. 힘들다는 말을 삼키지 말고 가까운 사람에게 털어놓으세요."
+      },
+      "en": {
+        "summary": "Corn Poppy",
+        "meaning": "Comfort",
+        "image": "corn-poppy",
+        "detail": "Even paper-thin petals open again when the rain stops. Your body may feel heavy, but you are getting better little by little. Don't swallow your troubles. Tell someone close to you."
       }
     }
   },
@@ -104,6 +152,12 @@
         "meaning": "강한 자제력",
         "image": "scilla",
         "detail": "무릇은 알뿌리에 힘을 모았다가 늦여름에 꽃대를 올립니다. 지금은 쓰기보다 모을 때입니다. 야식과 늦잠을 하나씩 줄이면 몸이 서서히 답합니다."
+      },
+      "en": {
+        "summary": "Scilla",
+        "meaning": "Strong self-control",
+        "image": "scilla",
+        "detail": "Scilla gathers strength in its bulb and sends up a stem in late summer. Now is a time to save energy, not spend it. Cut one late snack and one late morning, and your body will slowly respond."
       }
     }
   },
@@ -116,6 +170,12 @@
         "meaning": "청순한 마음",
         "image": "water-lily",
         "detail": "잔잔한 못에 뜬 수련처럼 마음이 맑고 고요한 날입니다. 복잡하던 생각이 가라앉으며 몸도 풀립니다. 따뜻한 물에 몸을 담그고 천천히 쉬어보세요."
+      },
+      "en": {
+        "summary": "Water Lily",
+        "meaning": "A pure heart",
+        "image": "water-lily",
+        "detail": "Your mind is clear and quiet today, like a water lily on a still pond. Tangled thoughts settle and your body loosens too. Soak in warm water and rest slowly."
       }
     }
   },
@@ -128,6 +188,12 @@
         "meaning": "청명",
         "image": "larkspur",
         "detail": "맑게 갠 하늘을 닮은 꽃처럼 머리가 개운한 날입니다. 허리를 곧게 펴기만 해도 기분이 달라집니다. 한 시간에 한 번씩 하늘을 올려다보세요."
+      },
+      "en": {
+        "summary": "Larkspur",
+        "meaning": "Clear and bright",
+        "image": "larkspur",
+        "detail": "Your head feels fresh today, like a flower the color of a clear sky. Just straightening your back will change your mood. Look up at the sky once every hour."
       }
     }
   },
@@ -140,6 +206,12 @@
         "meaning": "염려",
         "image": "maple-blossom",
         "detail": "단풍나무에도 봄이면 작은 꽃이 피지만 놓치기 쉽습니다. 걱정에 마음을 뺏겨 몸을 돌보지 못하는 날입니다. 불편한 곳이 있으면 미루지 말고 살펴보세요."
+      },
+      "en": {
+        "summary": "Maple Blossom",
+        "meaning": "Worry",
+        "image": "maple-blossom",
+        "detail": "Maples have small flowers in spring, but they are easy to miss. Worry may keep you from caring for your body today. If something feels uncomfortable, don't put it off. Have it looked at."
       }
     }
   },
@@ -152,6 +224,12 @@
         "meaning": "친숙한 자연",
         "image": "wildflowers",
         "detail": "길가의 들꽃이 발걸음을 반겨주는 날입니다. 걷는 만큼 기분이 좋아지고 입맛도 살아납니다. 한 정거장 먼저 내려 천천히 걸으며 꽃을 찾아보세요."
+      },
+      "en": {
+        "summary": "Wildflowers",
+        "meaning": "Friendly nature",
+        "image": "wildflowers",
+        "detail": "Wildflowers along the road welcome your steps today. The more you walk, the better your mood and appetite. Get off one stop early and walk slowly, looking for flowers."
       }
     }
   },
@@ -164,6 +242,12 @@
         "meaning": "나태",
         "image": "ice-plant",
         "detail": "볕이 없으면 꽃잎을 닫는 송엽국처럼 몸이 자꾸 늘어지는 날입니다. 누워만 있으면 오히려 더 무거워집니다. 커튼을 걷고 오 분만 몸을 움직여보세요."
+      },
+      "en": {
+        "summary": "Ice Plant",
+        "meaning": "Idleness",
+        "image": "ice-plant",
+        "detail": "Your body wants to droop today, like an ice plant closing without sun. Lying around will only make you feel heavier. Open the curtains and move for just five minutes."
       }
     }
   },
@@ -176,6 +260,12 @@
         "meaning": "빛나는 마음",
         "image": "wood-sorrel",
         "detail": "작은 괭이밥은 해가 들면 꽃을 열고 밤이면 잎을 접습니다. 볕을 쬐는 짧은 시간이 기운을 줍니다. 점심을 먹고 십 분만 밖에 서 있어보세요."
+      },
+      "en": {
+        "summary": "Wood Sorrel",
+        "meaning": "A shining heart",
+        "image": "wood-sorrel",
+        "detail": "Little wood sorrel opens its flowers in the sun and folds its leaves at night. A short time in the light will give you energy. After lunch, stand outside for just ten minutes."
       }
     }
   },
@@ -188,6 +278,12 @@
         "meaning": "침착",
         "image": "hosta",
         "detail": "해 질 무렵 천천히 벌어지는 옥잠화처럼 느긋함이 이로운 날입니다. 바쁠수록 숨을 길게 내쉬어보세요. 세 번만 되풀이해도 마음이 차분해집니다."
+      },
+      "en": {
+        "summary": "Hosta",
+        "meaning": "Composure",
+        "image": "hosta",
+        "detail": "A relaxed pace serves you well today, like a hosta slowly opening at dusk. The busier you are, the longer you should breathe out. Do it just three times and your mind will grow calm."
       }
     }
   },
@@ -200,6 +296,12 @@
         "meaning": "청춘의 환희",
         "image": "yellow-crocus",
         "detail": "햇살을 가득 담은 꽃잔처럼 싱그러운 활력이 차오릅니다. 묵은 피로가 가시고 몸이 먼저 움직이고 싶어 합니다. 신나는 노래에 맞춰 몸을 흔들어보세요."
+      },
+      "en": {
+        "summary": "Yellow Crocus",
+        "meaning": "The joy of youth",
+        "image": "yellow-crocus",
+        "detail": "Fresh energy fills you up, like a flower cup brimming with sunlight. Old fatigue fades and your body wants to move. Put on a lively song and dance along."
       }
     }
   },
@@ -212,6 +314,12 @@
         "meaning": "슬픔까지 안아주는 사랑",
         "image": "gentian",
         "detail": "시든 가을 들에 홀로 푸른 용담처럼 쓸쓸하고 기운이 나지 않는 날입니다. 애써 괜찮은 척하지 않아도 됩니다. 슬픈 모습까지 아껴주는 이에게 기대어 쉬어가세요."
+      },
+      "en": {
+        "summary": "Gentian",
+        "meaning": "Love that embraces even sorrow",
+        "image": "gentian",
+        "detail": "Today may feel lonely and low, like a gentian standing blue in a faded autumn field. You don't have to pretend to be fine. Lean on someone who cares for you even when you are sad."
       }
     }
   },
@@ -224,6 +332,12 @@
         "meaning": "천진난만",
         "image": "freesia",
         "detail": "노란 프리지아처럼 천진한 웃음이 기운을 채워줍니다. 아무 생각 없이 노는 시간이 좋은 쉼이 됩니다. 어릴 때 좋아하던 놀이를 다시 해보세요."
+      },
+      "en": {
+        "summary": "Freesia",
+        "meaning": "Innocence",
+        "image": "freesia",
+        "detail": "Carefree laughter refills your energy, like a yellow freesia. Time spent playing without a thought is good rest. Go back to a game you loved as a child."
       }
     }
   },
@@ -236,6 +350,12 @@
         "meaning": "가정의 덕",
         "image": "sage-blossom",
         "detail": "부엌에서도 사랑받는 허브처럼 집 안의 작은 습관이 힘이 됩니다. 제때 먹고 제때 치우면 몸이 가뿐합니다. 오늘은 집에서 한 끼를 챙겨보세요."
+      },
+      "en": {
+        "summary": "Sage Blossom",
+        "meaning": "Virtue of the home",
+        "image": "sage-blossom",
+        "detail": "Small habits at home give you strength, like an herb loved in the kitchen. Eat on time and tidy up on time, and your body will feel light. Have one good meal at home today."
       }
     }
   }

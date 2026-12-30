@@ -1,3 +1,6 @@
+import { mkdtempSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import { expect, it } from "vitest";
 import { loadLuckyItems } from "./content.ts";
 import { pickLuckyItem } from "./lucky.ts";
@@ -41,5 +44,8 @@ it("같은 날 특정 아이템에 몰리지 않는다", () => {
 });
 
 it("켜 둔 언어의 이름이 없으면 켜지지 않는다", () => {
-  expect(() => loadLuckyItems("content/lucky-items.json", ["ko", "en"])).toThrow("en 이름이 없습니다");
+  expect(loadLuckyItems("content/lucky-items.json", ["ko", "en"])).toHaveLength(items.length);
+  const path = join(mkdtempSync(join(tmpdir(), "lucky-")), "items.json");
+  writeFileSync(path, JSON.stringify([{ ko: "안경", image: "glasses" }]));
+  expect(() => loadLuckyItems(path, ["ko", "en"])).toThrow("en 이름이 없습니다");
 });

@@ -8,6 +8,12 @@
         "meaning": "산만함을 경계해야 합니다.",
         "image": "hibiscus",
         "detail": "여러 일을 동시에 벌이면 중요한 핵심을 놓치기 쉽습니다. 스마트폰 알림과 주변 방해 요소를 잠시 멀리 두고 한 가지 공부에만 시선을 고정해 보세요. 시선을 모으는 것만으로 오늘의 시행착오를 크게 줄일 수 있습니다."
+      },
+      "en": {
+        "summary": "Hibiscus Tea",
+        "meaning": "Beware of distraction.",
+        "image": "hibiscus",
+        "detail": "Do several things at once and you may miss the important point. Put phone alerts and other distractions away, and fix your eyes on one subject. Simply gathering your attention will save you much trial and error today."
       }
     }
   },
@@ -20,6 +26,12 @@
         "meaning": "성실함이 조용한 밑거름이 됩니다.",
         "image": "brown-rice",
         "detail": "고소한 현미가 천천히 우러나듯, 당장 눈에 띄는 성적이나 성과가 없어도 공부의 힘은 차곡차곡 쌓이고 있습니다. 오늘 정성껏 적어 둔 필기와 오답 정리가 머지않아 큰 역할을 해줍니다. 조급해하지 말고 오늘의 한 페이지를 묵묵히 채워보세요."
+      },
+      "en": {
+        "summary": "Brown Rice Tea",
+        "meaning": "Diligence quietly feeds your growth.",
+        "image": "brown-rice",
+        "detail": "Like brown rice steeping slowly, your strength is building even if your grades don't show it yet. The notes and corrections you write with care today will soon matter. Don't fret. Quietly fill today's page."
       }
     }
   },
@@ -32,6 +44,12 @@
         "meaning": "계획을 너무 빽빽하게 세우지 마세요.",
         "image": "chicory",
         "detail": "은근한 쌉싸름함이 균형을 잡듯, 무리하게 공부량을 늘리기보다 현실적인 분량으로 조정할 때 마음이 편해집니다. 꼭 해야 할 핵심 과제부터 우선순위를 정해 하나씩 비워내 보세요. 여백이 있어야 집중력도 끝까지 유지됩니다."
+      },
+      "en": {
+        "summary": "Chicory Tea",
+        "meaning": "Don't pack your plan too tightly.",
+        "image": "chicory",
+        "detail": "Like a mild bitterness that brings balance, you will feel better with a realistic amount to study. Set priorities and clear the key tasks one at a time. Leave some space, and your focus will last to the end."
       }
     }
   },
@@ -44,6 +62,12 @@
         "meaning": "모르는 부분을 미루지 마세요.",
         "image": "ginger",
         "detail": "알싸한 끝맛이 남듯, 이해되지 않는 대목을 대충 넘기면 뒤에서 더 큰 부담으로 돌아올 수 있습니다. 막히는 문제가 있다면 지금 질문하거나 자료를 찾아 작게라도 짚고 넘어가세요. 작은 구멍을 미리 메워두면 다음 단계가 훨씬 수월해집니다."
+      },
+      "en": {
+        "summary": "Ginger Tea",
+        "meaning": "Don't put off what you don't know.",
+        "image": "ginger",
+        "detail": "Like a sharp aftertaste, a part you skip over may come back as a bigger burden. If you are stuck, ask or look it up now, even briefly. Fill small holes early and the next stage will be much easier."
       }
     }
   },
@@ -56,6 +80,12 @@
         "meaning": "차근차근 쌓은 지식이 힘이 됩니다.",
         "image": "puer-tea",
         "detail": "시간을 들여 깊어지는 찻물처럼, 한 번에 많은 양을 끝내기보다 계획한 분량을 꾸준히 해낼 때 빛이 납니다. 어제 정리한 개념이 오늘의 문제와 자연스럽게 연결됩니다. 작은 진도가 모여 만족스러운 성취로 이어집니다."
+      },
+      "en": {
+        "summary": "Pu'er Tea",
+        "meaning": "Step-by-step knowledge is strength.",
+        "image": "puer-tea",
+        "detail": "Like tea that deepens with time, you shine when you keep to your plan rather than cram. Yesterday's idea connects naturally with today's problem. Small progress adds up to a satisfying achievement."
       }
     }
   },
@@ -68,6 +98,12 @@
         "meaning": "집중할수록 답이 보입니다.",
         "image": "white-tea",
         "detail": "주변의 소음만 줄여도 집중이 잘되는 날입니다. 짧은 시간이라도 온전히 몰입한다면 생각보다 많은 내용을 깔끔하게 정리할 수 있습니다. 책상 위를 단정히 비우고 시작해 보세요."
+      },
+      "en": {
+        "summary": "White Tea",
+        "meaning": "The more you focus, the more you see.",
+        "image": "white-tea",
+        "detail": "Just cut down the noise around you and focus will come easily today. Even a short time of full attention will let you sort out more than you expect. Clear your desk before you begin."
       }
     }
   },
@@ -80,6 +116,12 @@
         "meaning": "균형 잡힌 공부가 흐름을 만듭니다.",
         "image": "oolong-tea",
         "detail": "반발효 차가 맛과 향의 균형을 이루듯, 암기와 이해 그리고 휴식의 조화가 잘 맞는 하루입니다. 한 과목에만 매달리기보다 공부 순서를 유연하게 조절하면 효율이 한결 높아집니다. 나만의 리듬을 따라가면 끝까지 지치지 않습니다."
+      },
+      "en": {
+        "summary": "Oolong Tea",
+        "meaning": "Balanced study creates the flow.",
+        "image": "oolong-tea",
+        "detail": "Like oolong balancing taste and scent, memory, understanding and rest work well together today. Don't cling to one subject. Change the order freely and you will get more done. Your own rhythm will carry you to the end."
       }
     }
   },
@@ -92,6 +134,12 @@
         "meaning": "평소의 페이스를 유지하세요.",
         "image": "chrysanthemum",
         "detail": "은은한 국화 향이 머리를 맑게 비워주듯, 특별히 흔들림 없이 무난하게 흘러가는 공부 운입니다. 욕심내어 속도를 올리기보다 정해 둔 계획을 차분히 따라가는 편이 좋습니다. 잔잔한 하루를 성실히 채우는 것이 가장 확실한 진전입니다."
+      },
+      "en": {
+        "summary": "Chrysanthemum Tea",
+        "meaning": "Keep to your usual pace.",
+        "image": "chrysanthemum",
+        "detail": "Like a soft scent that clears the head, your studies go along evenly today. Rather than speeding up, calmly follow the plan you set. Filling a quiet day with honest work is the surest progress."
       }
     }
   },
@@ -104,6 +152,12 @@
         "meaning": "마음이 급할수록 천천히 확인하세요.",
         "image": "rooibos",
         "detail": "차분하게 가라앉는 붉은 찻물처럼, 시험이나 과제에서 사소한 실수를 줄이려면 한 박자 여유가 필요합니다. 문제의 조건과 제출 형식을 끝까지 꼼꼼히 읽어보세요. 답을 적은 뒤 한 번 더 검토하는 습관이 점수를 든든하게 지켜줍니다."
+      },
+      "en": {
+        "summary": "Rooibos Tea",
+        "meaning": "The more you hurry, the slower you should check.",
+        "image": "rooibos",
+        "detail": "Like red tea settling calmly, tests and assignments need an extra beat to avoid small mistakes. Read the conditions and the format to the end. Reviewing your answers once more will protect your score."
       }
     }
   },
@@ -116,6 +170,12 @@
         "meaning": "무리한 벼락치기는 피하세요.",
         "image": "mint",
         "detail": "강한 박하 향으로 졸음을 억지로 쫓아내듯, 무리한 밤샘이나 급한 계획 변경은 오히려 컨디션을 무너뜨릴 수 있습니다. 다급한 마음에 모든 범위를 한꺼번에 훑으려 하지 말고 핵심만 추려내세요. 오늘 충분히 잠을 챙기는 것이 내일 실력을 지키는 가장 현명한 선택입니다."
+      },
+      "en": {
+        "summary": "Mint Tea",
+        "meaning": "Avoid last-minute cramming.",
+        "image": "mint",
+        "detail": "Like strong mint forcing sleep away, all-nighters and sudden changes of plan may wear you down. Don't try to skim everything. Pick out the key points. Good sleep tonight is the wisest way to do well tomorrow."
       }
     }
   },
@@ -128,6 +188,12 @@
         "meaning": "발표와 표현에 자신감이 생깁니다.",
         "image": "black-tea",
         "detail": "진하고 선명하게 우러나는 찻빛처럼, 자신이 알고 있는 내용을 말이나 글로 또렷하게 전달할 수 있습니다. 발표나 토론, 보고서 작성이 있다면 핵심을 미리 정리해 차분히 풀어내 보세요. 분명한 논리가 좋은 평가로 이어집니다."
+      },
+      "en": {
+        "summary": "Black Tea",
+        "meaning": "You express yourself with confidence.",
+        "image": "black-tea",
+        "detail": "Like a deep, clear color in the cup, you can say or write what you know with precision. For a talk, debate or report, outline the key points first and explain them calmly. Clear logic will earn you praise."
       }
     }
   },
@@ -140,6 +206,12 @@
         "meaning": "잠깐의 휴식이 집중을 되살립니다.",
         "image": "chamomile",
         "detail": "부드러운 꽃향기가 긴장을 풀어주듯, 오래 앉아 있는 것만으로 공부가 잘되는 것은 아닙니다. 머리가 무겁게 느껴진다면 자리에서 일어나 잠깐 숨을 돌려보세요. 짧고 온전한 쉼표가 다음 시간의 몰입을 두 배로 키워줍니다."
+      },
+      "en": {
+        "summary": "Chamomile Tea",
+        "meaning": "A short rest revives your focus.",
+        "image": "chamomile",
+        "detail": "Like a soft floral scent easing tension, sitting for hours isn't the same as studying well. If your head feels heavy, get up and take a breath. A short, true pause will double your focus afterward."
       }
     }
   },
@@ -152,6 +224,12 @@
         "meaning": "작은 목표부터 시작해 보세요.",
         "image": "corn",
         "detail": "구수하고 부담 없는 한 잔처럼, 해야 할 일이 많아 막막할 때는 가장 쉬운 항목부터 가볍게 끝내보세요. 작은 체크 표시가 하나씩 늘어날수록 흐트러졌던 집중력도 서서히 살아납니다. 가벼운 첫걸음이 오늘의 공부를 끝까지 이끌어 줍니다."
+      },
+      "en": {
+        "summary": "Corn Tea",
+        "meaning": "Begin with a small goal.",
+        "image": "corn",
+        "detail": "Like an easy, toasty cup, start with the simplest item when there is too much to do. As the check marks grow, your scattered focus will return. A light first step will carry today's study to the end."
       }
     }
   },
@@ -164,6 +242,12 @@
         "meaning": "배움의 감각이 또렷해집니다.",
         "image": "matcha",
         "detail": "곱게 갠 선명한 초록빛처럼, 새로운 내용을 빠르게 이해하고 핵심을 짚어내기 좋은 날입니다. 낯선 개념도 머릿속에 깔끔하게 정리되어 공부하는 재미가 살아납니다. 자신감을 가지고 도전한다면 쌓아 온 지식이 빛나는 결과로 이어집니다."
+      },
+      "en": {
+        "summary": "Matcha",
+        "meaning": "Your sense for learning sharpens.",
+        "image": "matcha",
+        "detail": "Like the vivid green of finely whisked tea, today you grasp new things quickly and catch the main point. Even unfamiliar ideas fall into place, and studying is fun again. Go for it with confidence and you will shine."
       }
     }
   },
@@ -176,6 +260,12 @@
         "meaning": "복습이 기억을 단단하게 합니다.",
         "image": "marigold",
         "detail": "따뜻한 황금빛 꽃잎이 천천히 퍼지듯, 새로운 진도를 늘리기보다 이전에 배운 내용을 되새기기 좋은 날입니다. 틀렸던 문제와 헷갈렸던 개념을 다시 꺼내어 눈으로 익혀보세요. 꼼꼼한 복습이 흐릿한 기억을 오래가는 실력으로 바꿉니다."
+      },
+      "en": {
+        "summary": "Marigold Tea",
+        "meaning": "Review makes memory strong.",
+        "image": "marigold",
+        "detail": "Like golden petals slowly spreading, today suits going over old lessons more than starting new ones. Take out the problems you missed and the ideas that confused you. Careful review turns faint memory into lasting skill."
       }
     }
   },
@@ -188,6 +278,12 @@
         "meaning": "노력이 실력으로 빛납니다.",
         "image": "green-tea",
         "detail": "맑게 우러난 첫물 녹차처럼, 그동안 꾸준히 공부해 온 내용이 자연스럽게 떠오르는 날입니다. 배운 것을 스스로 설명하거나 문제에 적용해 보면 실력이 한층 단단해집니다. 맑은 집중력을 믿고 한 단계 높은 과제에도 도전해 보세요."
+      },
+      "en": {
+        "summary": "Green Tea",
+        "meaning": "Effort shines as real skill.",
+        "image": "green-tea",
+        "detail": "Like the first clear brew of green tea, what you have studied steadily comes to mind with ease. Explain it to yourself or use it on a problem to make it stronger. Trust your focus and try something harder."
       }
     }
   },
@@ -200,6 +296,12 @@
         "meaning": "흐릿한 개념에 서서히 초점이 맞습니다.",
         "image": "cassia-seed",
         "detail": "눈을 맑게 씻어주는 결명자처럼, 처음엔 잘 잡히지 않던 내용도 천천히 들여다보면 서서히 윤곽이 드러납니다. 진도가 더디다고 자책하기보다 오늘 이해한 한 가지를 확실히 내 것으로 만들어 보세요. 느려 보여도 깊이 새긴 지식이 가장 오래 남습니다."
+      },
+      "en": {
+        "summary": "Cassia Seed Tea",
+        "meaning": "Blurry ideas come into focus.",
+        "image": "cassia-seed",
+        "detail": "Like tea said to clear the eyes, what was hard to grasp shows its outline if you look slowly. Don't blame yourself for slow progress. Make one thing truly yours today. What you learn deeply stays the longest."
       }
     }
   },
@@ -212,6 +314,12 @@
         "meaning": "기초를 다지면 실수가 줄어듭니다.",
         "image": "buckwheat",
         "detail": "담백하고 구수한 메밀 향처럼, 화려한 응용보다 기본 개념과 풀이 과정을 점검할 때 실력이 단단해집니다. 어려운 문제에 바로 뛰어들기보다 기초 원리를 다시 짚어보세요. 탄탄히 다져둔 기본기가 시험장에서 든든한 버팀목이 됩니다."
+      },
+      "en": {
+        "summary": "Buckwheat Tea",
+        "meaning": "Firm basics mean fewer mistakes.",
+        "image": "buckwheat",
+        "detail": "Like plain, toasty buckwheat, checking the basics makes you stronger than showy tricks. Before you dive into a hard problem, go over the principle again. A solid foundation will hold you up in the exam room."
       }
     }
   },
@@ -224,6 +332,12 @@
         "meaning": "좋은 발상이 길을 엽니다.",
         "image": "earl-grey",
         "detail": "화사하게 퍼지는 베르가못 향처럼, 막혀 있던 과제나 공부에 참신한 접근법이 떠오릅니다. 익숙한 풀이만 고집하지 말고 다른 관점으로 살펴보면 의외의 해답이 보입니다. 반짝이는 아이디어를 놓치지 말고 바로 메모해 두세요."
+      },
+      "en": {
+        "summary": "Earl Grey",
+        "meaning": "A good idea opens the way.",
+        "image": "earl-grey",
+        "detail": "Like bergamot spreading brightly, a fresh approach to a stuck task comes to mind. Don't insist on the usual method. Look from another angle and an unexpected answer will appear. Write down bright ideas at once."
       }
     }
   },
@@ -236,6 +350,12 @@
         "meaning": "잠시 씁쓸한 슬럼프가 스칩니다.",
         "image": "mugwort",
         "detail": "첫 모금이 유난히 쓰게 느껴지듯, 책이 손에 잘 잡히지 않고 의욕이 떨어질 수 있는 날입니다. 억지로 무거운 분량을 밀어붙이기보다 가벼운 요약 정리로 공부의 끈만 이어가 보세요. 쓴 고비를 무리 없이 넘기면 내일은 다시 집중력이 돌아옵니다."
+      },
+      "en": {
+        "summary": "Mugwort Tea",
+        "meaning": "A brief, bitter slump may pass by.",
+        "image": "mugwort",
+        "detail": "Like a first sip that tastes extra bitter, you may not feel like opening a book today. Don't force a heavy load. A light summary will keep the thread going. Get past this gently and your focus will be back tomorrow."
       }
     }
   }

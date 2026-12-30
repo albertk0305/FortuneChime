@@ -8,6 +8,12 @@
         "meaning": "사랑의 고백",
         "image": "red-tulip",
         "detail": "봉오리가 열리듯 마음을 전할 때가 왔습니다. 꾸민 말보다 솔직한 한마디가 더 깊이 닿습니다. 오늘은 먼저 다가가 보세요."
+      },
+      "en": {
+        "summary": "Red Tulip",
+        "meaning": "A confession of love",
+        "image": "red-tulip",
+        "detail": "The time has come to share your heart, just as a bud opens. One honest line reaches deeper than decorated words. Be the first to come closer today."
       }
     }
   },
@@ -20,6 +26,12 @@
         "meaning": "소녀의 순정",
         "image": "cosmos",
         "detail": "바람에 흔들려도 코스모스는 좀처럼 꺾이지 않습니다. 확신이 없어 흔들려도 마음만은 진짜입니다. 답을 재촉하지 말고 오늘의 설렘을 즐겨보세요."
+      },
+      "en": {
+        "summary": "Cosmos",
+        "meaning": "Innocent young love",
+        "image": "cosmos",
+        "detail": "Cosmos sways in the wind, yet it rarely breaks. You may waver without certainty, but what you feel is real. Don't press for an answer. Enjoy today's flutter."
       }
     }
   },
@@ -32,6 +44,12 @@
         "meaning": "한결같은 그리움",
         "image": "italian-white-sunflower",
         "detail": "크림빛 해바라기 이탈리안 화이트처럼 은은한 마음이 이어집니다. 상대도 문득문득 당신을 떠올리고 있습니다. 생각났을 때 바로 짧은 안부를 보내보세요."
+      },
+      "en": {
+        "summary": "Italian White Sunflower",
+        "meaning": "Constant longing",
+        "image": "italian-white-sunflower",
+        "detail": "Gentle feelings go on, like this cream-colored sunflower. The other person thinks of you now and then, too. When they come to mind, send a short hello right away."
       }
     }
   },
@@ -44,6 +62,12 @@
         "meaning": "사랑스러움",
         "image": "jasmine",
         "detail": "보이지 않아도 향기로 아는 꽃처럼 당신의 다정함은 티가 납니다. 사소한 배려를 상대가 기억하고 있습니다. 좋아하는 것을 하나 물어보고 챙겨주세요."
+      },
+      "en": {
+        "summary": "Jasmine",
+        "meaning": "Loveliness",
+        "image": "jasmine",
+        "detail": "Like a flower you know by its scent, your warmth shows even when you say nothing. Someone remembers your small kindnesses. Ask what they like and bring it to them."
       }
     }
   },
@@ -56,6 +80,12 @@
         "meaning": "모든 것을 바치는 사랑",
         "image": "shepherds-purse",
         "detail": "좁쌀만 한 냉이꽃도 가진 것을 다해 봄을 엽니다. 값비싼 선물보다 정성이 마음을 움직이는 날입니다. 상대의 이야기를 끝까지 들어주세요."
+      },
+      "en": {
+        "summary": "Shepherd's Purse",
+        "meaning": "Love that gives its all",
+        "image": "shepherds-purse",
+        "detail": "Even this tiny flower gives all it has to open the spring. Today, care moves a heart more than an expensive gift. Listen to their story all the way to the end."
       }
     }
   },
@@ -68,6 +98,12 @@
         "meaning": "사랑의 싹",
         "image": "lilac",
         "detail": "라일락 향기가 퍼지는 밤처럼 마음이 간질간질한 날입니다. 편하게 지내던 사이에 새로운 감정이 돋아납니다. 함께 걷자고 가볍게 청해보세요."
+      },
+      "en": {
+        "summary": "Lilac",
+        "meaning": "The first shoots of love",
+        "image": "lilac",
+        "detail": "Your heart tingles today, like a night filled with the scent of lilacs. A new feeling is growing between two people who have always been at ease. Casually ask them to take a walk with you."
       }
     }
   },
@@ -80,6 +116,12 @@
         "meaning": "취할 듯한 사랑, 환영",
         "image": "wisteria",
         "detail": "주렁주렁 늘어진 등나무꽃이 두 팔 벌려 반깁니다. 설레는 마음에 흠뻑 취해도 좋은 날입니다. 망설이던 자리에 나가보세요. 반겨주는 사람이 기다립니다."
+      },
+      "en": {
+        "summary": "Wisteria",
+        "meaning": "Intoxicating love, welcome",
+        "image": "wisteria",
+        "detail": "Hanging clusters of wisteria greet you with open arms. It is a good day to be swept up in the excitement. Go to the gathering you were unsure about. Someone will be glad to see you."
       }
     }
   },
@@ -92,6 +134,12 @@
         "meaning": "질투",
         "image": "yellow-rose",
         "detail": "작은 의심이 마음을 찌르기 쉬운 날입니다. 넘겨짚기 전에 차분히 물어보세요. 가시를 거두면 꽃은 여전히 곱습니다."
+      },
+      "en": {
+        "summary": "Yellow Rose",
+        "meaning": "Jealousy",
+        "image": "yellow-rose",
+        "detail": "Small doubts can prick the heart today. Ask calmly before you jump to a conclusion. Put away the thorns and the flower is still lovely."
       }
     }
   },
@@ -104,6 +152,12 @@
         "meaning": "영원한 사랑",
         "image": "red-gerbera",
         "detail": "곧은 줄기 끝에 활짝 핀 거베라처럼 한결같은 사랑이 찾아옵니다. 서로의 마음이 같다는 것을 알게 되는 날입니다. 두 사람만의 약속을 하나 만들어보세요."
+      },
+      "en": {
+        "summary": "Red Gerbera",
+        "meaning": "Eternal love",
+        "image": "red-gerbera",
+        "detail": "Steady love comes to you, like a gerbera in full bloom on a straight stem. Today you may learn that your feelings are the same. Make a promise that belongs only to the two of you."
       }
     }
   },
@@ -116,6 +170,12 @@
         "meaning": "변하기 쉬운 마음",
         "image": "hydrangea",
         "detail": "수국은 피어 있는 동안에도 빛깔이 달라집니다. 상대의 기분이 바뀌어도 당신 탓으로 여기지 마세요. 오늘은 답을 정하지 말고 며칠 더 지켜보는 편이 좋습니다."
+      },
+      "en": {
+        "summary": "Hydrangea",
+        "meaning": "A changeable heart",
+        "image": "hydrangea",
+        "detail": "Hydrangeas change color even while they bloom. If the other person's mood shifts, don't blame yourself. It is better not to settle on an answer today. Watch for a few more days."
       }
     }
   },
@@ -128,6 +188,12 @@
         "meaning": "사랑",
         "image": "rose",
         "detail": "활짝 핀 장미처럼 당신의 매력이 돋보이는 날입니다. 건네는 다정함이 그대로 돌아옵니다. 특별한 날이 아니어도 작은 선물을 준비해보세요."
+      },
+      "en": {
+        "summary": "Rose",
+        "meaning": "Love",
+        "image": "rose",
+        "detail": "Your charm stands out today like a rose in full bloom. The warmth you give comes right back to you. Prepare a small gift, even if it isn't a special occasion."
       }
     }
   },
@@ -140,6 +206,12 @@
         "meaning": "엇갈린 인연, 재회",
         "image": "red-spider-lily",
         "detail": "피안화는 꽃이 져야 잎이 돋아 둘이 만나지 못합니다. 엇갈린 마음에 아픈 날이니 붙잡기보다 쉬어가세요. 진 자리에서 다시 피듯 새로운 인연도 돌아옵니다."
+      },
+      "en": {
+        "summary": "Red Spider Lily",
+        "meaning": "Crossed paths, reunion",
+        "image": "red-spider-lily",
+        "detail": "Its leaves come only after the flower is gone, so the two never meet. Crossed feelings may hurt today, so rest rather than hold on. New bonds return, as flowers bloom again where others fell."
       }
     }
   },
@@ -152,6 +224,12 @@
         "meaning": "잊히지 않을 추억",
         "image": "sweet-pea",
         "detail": "금방 날아갈 듯한 스위트피가 잊지 말아 달라고 속삭입니다. 지금은 소식이 뜸해도 인연이 끝난 것은 아닙니다. 부담 없는 인사로 다시 물꼬를 터보세요."
+      },
+      "en": {
+        "summary": "Sweet Pea",
+        "meaning": "Memories never forgotten",
+        "image": "sweet-pea",
+        "detail": "A sweet pea, light enough to fly away, whispers not to forget it. You may hear little from them now, but the bond isn't over. Open the way again with an easy hello."
       }
     }
   },
@@ -164,6 +242,12 @@
         "meaning": "순진무구한 사랑",
         "image": "violet",
         "detail": "발밑의 작은 바이올렛처럼 소박한 만남이 마음에 들어옵니다. 꾸미지 않은 모습이 오히려 호감을 줍니다. 잘 보이려 애쓰지 말고 편안하게 대해보세요."
+      },
+      "en": {
+        "summary": "Violet",
+        "meaning": "Innocent love",
+        "image": "violet",
+        "detail": "A simple meeting enters your heart, like a little violet at your feet. Being unpolished makes you more likable. Don't try hard to impress. Just be at ease."
       }
     }
   },
@@ -176,6 +260,12 @@
         "meaning": "내성적, 수줍음",
         "image": "cyclamen",
         "detail": "아래를 보며 피는 시클라멘처럼 마음이 부끄러워 숨는 날입니다. 상대도 말을 못 꺼내고 있을지 모릅니다. 눈이 마주치면 피하지 말고 살짝 웃어주세요."
+      },
+      "en": {
+        "summary": "Cyclamen",
+        "meaning": "Shy and reserved",
+        "image": "cyclamen",
+        "detail": "Your heart hides bashfully today, like a cyclamen that blooms looking down. The other person may also be struggling to speak. If your eyes meet, don't look away. Give a little smile."
       }
     }
   },
@@ -188,6 +278,12 @@
         "meaning": "순수한 사랑",
         "image": "white-gerbera",
         "detail": "티 없이 하얀 거베라처럼 꾸밈없는 마음이 통하는 날입니다. 재지 않고 건넨 말이 상대를 웃게 합니다. 고맙다, 보고 싶다는 말을 아끼지 마세요."
+      },
+      "en": {
+        "summary": "White Gerbera",
+        "meaning": "Pure love",
+        "image": "white-gerbera",
+        "detail": "An honest heart gets through today, like a spotless white gerbera. Words said without calculation will make someone smile. Don't hold back your thanks or your \"I miss you.\""
       }
     }
   },
@@ -200,6 +296,12 @@
         "meaning": "마음속에 감춘 사랑",
         "image": "marguerite",
         "detail": "꽃잎을 하나씩 떼며 점치던 마음은 누구에게나 있습니다. 혼자 짐작하기보다 작은 신호를 보내보세요. 짧은 안부 하나면 충분합니다."
+      },
+      "en": {
+        "summary": "Marguerite",
+        "meaning": "Love hidden in the heart",
+        "image": "marguerite",
+        "detail": "Everyone has pulled petals one by one to guess at someone's heart. Instead of wondering alone, send a small signal. One short hello is enough."
       }
     }
   },
@@ -212,6 +314,12 @@
         "meaning": "포기하지 않는 사랑",
         "image": "blue-rose",
         "detail": "파란 장미는 오래도록 피울 수 없는 꽃으로 불렸습니다. 지금은 멀어 보여도 마음을 접기에는 이릅니다. 서두르지 말고 나를 가꾸며 때를 기다려보세요."
+      },
+      "en": {
+        "summary": "Blue Rose",
+        "meaning": "Love that never gives up",
+        "image": "blue-rose",
+        "detail": "For ages, a blue rose was called a flower that couldn't exist. It may seem far away now, but it is too early to give up. Don't hurry. Take care of yourself and wait for the right time."
       }
     }
   },
@@ -224,6 +332,12 @@
         "meaning": "덧없는 사랑",
         "image": "morning-glory",
         "detail": "금세 타오른 마음은 금세 식기도 합니다. 분위기에 휩쓸려 큰 약속을 하지는 마세요. 나팔꽃은 내일 아침 또 새로 피니 천천히 알아가도 늦지 않습니다."
+      },
+      "en": {
+        "summary": "Morning Glory",
+        "meaning": "Fleeting love",
+        "image": "morning-glory",
+        "detail": "A heart that catches fire quickly can cool just as fast. Don't make big promises in the mood of the moment. Morning glories open anew each day, so there is time to get to know each other."
       }
     }
   },
@@ -236,6 +350,12 @@
         "meaning": "사랑의 인연",
         "image": "honeysuckle",
         "detail": "추위를 견딘 덩굴이 서로를 감고 꽃을 피웁니다. 오래 엇갈리던 마음이 드디어 이어집니다. 문득 떠오르는 사람이 있다면 오늘 만나자고 말해보세요."
+      },
+      "en": {
+        "summary": "Honeysuckle",
+        "meaning": "A bond of love",
+        "image": "honeysuckle",
+        "detail": "Vines that endured the cold wind around each other and bloom. Two hearts that kept missing each other finally meet. If someone comes to mind, ask to see them today."
       }
     }
   }

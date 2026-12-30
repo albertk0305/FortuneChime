@@ -9,7 +9,7 @@ services:
     environment:
       PUBLIC_ORIGIN: ${PUBLIC_ORIGIN:?.env에 PUBLIC_ORIGIN을 적어주세요}
       COOKIE_SECURE: "true"
-      LANGUAGES: ${LANGUAGES:-ko}
+      LANGUAGES: ${LANGUAGES:-ko,en}
       # 12월 28일 부하 테스트에서 DS223은 초당 200개까지 버텼다. 바꾸려면 .env에 적는다.
       MAX_REQUESTS_PER_SECOND: ${MAX_REQUESTS_PER_SECOND:-140}
       # 로그인. .env에 서비스마다 두 값을 적으면 켜지고, 없으면 보이지 않는다.
