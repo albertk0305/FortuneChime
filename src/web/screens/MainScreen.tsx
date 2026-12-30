@@ -98,18 +98,7 @@ export function MainScreen({
         {inReadyStep ? (
           <p>{pick(t.mascot.ready)(t.categories[category])}</p>
         ) : (
-          <>
-            <p>{allDrawn ? t.mascot.allDrawn : pick(t.mascot.greetings)}</p>
-            {luckyItem && (
-              <div className="bubble-lucky">
-                <img src={fortunePicture(luckyItem.image)} alt="" width={52} height={52} />
-                <p>
-                  <small>{t.luckyItem.label}</small>
-                  <strong>{pickLanguage(luckyItem, language)}</strong>
-                </p>
-              </div>
-            )}
-          </>
+          <p>{allDrawn ? t.mascot.allDrawn : pick(t.mascot.greetings)}</p>
         )}
       </div>
 
@@ -155,6 +144,15 @@ export function MainScreen({
             </div>
           ) : (
             <div className="choose-panel">
+              {luckyItem && (
+                <div className="lucky-card">
+                  <img src={fortunePicture(luckyItem.image)} alt="" width={52} height={52} />
+                  <p>
+                    <small>{t.luckyItem.label}</small>
+                    <strong>{pickLanguage(luckyItem, language)}</strong>
+                  </p>
+                </div>
+              )}
               <div className="categories" role="group" aria-label={t.main.chooseCategory}>
                 {CATEGORIES.map((item) => {
                   const itemDrawn = drawn.includes(item);
