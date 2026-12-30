@@ -1,6 +1,7 @@
 import { expect, it } from "vitest";
 import { loadLuckyItems } from "./content.ts";
 import { pickLuckyItem } from "./lucky.ts";
+import { hashToken } from "./token.ts";
 
 const items = loadLuckyItems("content/lucky-items.json", ["ko"]);
 
@@ -11,7 +12,7 @@ it("목록에 같은 아이템이 두 번 나오지 않는다", () => {
 const dayAfter = (start: string, days: number) =>
   new Date(Date.parse(start) + days * 86_400_000).toISOString().slice(0, 10);
 const cycleOf = (userId: number, start: string) =>
-  items.map((_, index) => pickLuckyItem(items, userId, dayAfter(start, index)).ko);
+  items.map((_, index) => pickLuckyItem(items, hashToken(`${userId}`), dayAfter(start, index)).ko);
 
 it("같은 사람은 같은 날 늘 같은 것이 나오고, 언제 시작해도 목록을 다 돌 때까지 겹치지 않는다", () => {
   for (const start of ["2027-01-01", "2027-02-17"]) {
@@ -32,7 +33,7 @@ it("도는 순서가 사람마다 다르다", () => {
 it("같은 날 특정 아이템에 몰리지 않는다", () => {
   const counts = new Map<string | undefined, number>();
   for (let userId = 1; userId <= 10_000; userId++) {
-    const { ko } = pickLuckyItem(items, userId, "2027-01-01");
+    const { ko } = pickLuckyItem(items, hashToken(`${userId}`), "2027-01-01");
     counts.set(ko, (counts.get(ko) ?? 0) + 1);
   }
   expect(counts.size).toBe(items.length);

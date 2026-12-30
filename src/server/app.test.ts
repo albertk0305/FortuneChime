@@ -101,6 +101,7 @@ describe("GET /api/state", () => {
       nextResetAt: kst("2027-01-11T00:00:00"),
       drawnToday: [],
       languages: ["ko"],
+      luckyItem: { ko: expect.any(String), image: expect.stringMatching(/^lucky\//) },
       stats: { today: 0 },
     });
     expect(count("users")).toBe(0);
@@ -115,23 +116,16 @@ describe("GET /api/state", () => {
 });
 
 describe("행운 아이템", () => {
-  it("하나라도 뽑은 날에만 주고, 같은 날에는 같다", async () => {
+  it("뽑기 전부터 주고, 뽑은 뒤에도 자정까지 같다", async () => {
     const { clock, visitor } = setup({ at: "2027-01-10T23:59:59" });
     const me = await visitor();
-    expect((await me.state()).luckyItem).toBeUndefined();
-
-    await me.draw("love");
     const { luckyItem } = await me.state();
-    expect(luckyItem).toEqual({ ko: expect.any(String), image: expect.stringMatching(/^lucky\//) });
-    await me.draw("work");
+    expect((await me.state()).luckyItem).toEqual(luckyItem);
+    await me.draw("love");
     expect((await me.state()).luckyItem).toEqual(luckyItem);
 
     clock.now += 1000;
-    expect((await me.state()).luckyItem).toBeUndefined();
-    await me.draw("study");
-    const next = await me.state();
-    expect(next.luckyItem).toBeDefined();
-    expect(next.luckyItem).not.toEqual(luckyItem);
+    expect((await me.state()).luckyItem).not.toEqual(luckyItem);
   });
 });
 

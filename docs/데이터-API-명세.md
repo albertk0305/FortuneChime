@@ -238,7 +238,7 @@ WHERE choice = 'tie' AND chosen_at > :since;
 
 `stats`는 모두가 뽑은 기록의 통계다. 지난주에 뽑힌 운세가 없으면 `lastWeekTopCategory`가 없다.
 
-`luckyItem`은 오늘의 행운 아이템이다. 오늘 하나라도 뽑은 사람에게만 주고, 자정까지 같다. `image`는 그림의 이름이다.
+`luckyItem`은 오늘의 행운 아이템이다. 뽑기 전에도 주고, 같은 브라우저에서는 자정까지 같다. `image`는 그림의 이름이다.
 
 `languages`는 켜 둔 언어다. 하나뿐이면 언어 버튼을 숨긴다. `nextResetAt`은 다음 한국 시간 자정이다. 그 시각이 지나거나 화면으로 돌아왔을 때 다시 부른다.
 

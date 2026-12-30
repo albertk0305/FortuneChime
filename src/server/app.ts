@@ -21,6 +21,7 @@ import type { Db } from "./db.ts";
 import { type ChoiceResult, createDrawStore } from "./draws.ts";
 import { kstDate, nextKstMidnight } from "./kst.ts";
 import { clientIp, createRateLimiter } from "./rate-limit.ts";
+import { pickLuckyItem } from "./lucky.ts";
 import { createToken, hashToken, readToken, writeToken } from "./token.ts";
 
 interface Options {
@@ -79,7 +80,6 @@ export function createApp({
   const store = createDrawStore({
     db,
     fortunes,
-    luckyItems,
     newYear: config.newYear,
     pickNumber,
   });
@@ -159,13 +159,13 @@ export function createApp({
 
     const time = now();
     const tokenHash = hashToken(token);
-    const drawnToday = store.drawnCategories(tokenHash, time);
+    const today = kstDate(time);
     return c.json({
-      today: kstDate(time),
+      today,
       nextResetAt: nextKstMidnight(time),
-      drawnToday,
+      drawnToday: store.drawnCategories(tokenHash, time),
       languages: config.languages,
-      luckyItem: drawnToday.length > 0 ? store.luckyItem(tokenHash, time) : undefined,
+      luckyItem: pickLuckyItem(luckyItems, tokenHash, today),
       stats: store.stats(time),
     } satisfies StateResponse);
   });

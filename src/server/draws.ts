@@ -10,12 +10,11 @@ import {
   type KeepsResponse,
   type TiedResponse,
 } from "../shared/api.ts";
-import type { Category, Concept, Language, LocalizedText, LuckyItem } from "../shared/fortune.ts";
+import type { Category, Concept, Language, LocalizedText } from "../shared/fortune.ts";
 import type { Config } from "./config.ts";
 import type { Fortunes } from "./content.ts";
 import type { Db } from "./db.ts";
 import { kstDate } from "./kst.ts";
-import { pickLuckyItem } from "./lucky.ts";
 import { createStats } from "./stats.ts";
 
 interface DrawRow {
@@ -41,13 +40,12 @@ export type DrawResult =
 interface Dependencies {
   db: Db;
   fortunes: Fortunes;
-  luckyItems: readonly LuckyItem[];
   newYear: Config["newYear"];
   /** 1~20 중 하나를 같은 확률로 돌려준다. */
   pickNumber: () => number;
 }
 
-export function createDrawStore({ db, fortunes, luckyItems, newYear, pickNumber }: Dependencies) {
+export function createDrawStore({ db, fortunes, newYear, pickNumber }: Dependencies) {
   const stats = createStats(db);
 
   const selectUser = db.prepare<[Buffer], { user_id: number }>(
@@ -238,10 +236,6 @@ export function createDrawStore({ db, fortunes, luckyItems, newYear, pickNumber 
     }),
     drawnCategories: (tokenHash: Buffer, now: number): Category[] =>
       selectDrawnCategories.all(tokenHash, kstDate(now)).map((row) => row.category),
-    luckyItem: (tokenHash: Buffer, now: number): LuckyItem | undefined => {
-      const user = selectUser.get(tokenHash);
-      return user && pickLuckyItem(luckyItems, Number(user.user_id), kstDate(now));
-    },
     draw: (tokenHash: Buffer, request: DrawRequest, now: number): DrawResult => {
       const result = draw.immediate(tokenHash, request, now);
       if (result.status === "created") stats.add(result.draw.drawDate);

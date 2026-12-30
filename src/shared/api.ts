@@ -15,8 +15,8 @@ export interface StateResponse {
   nextResetAt: number;
   drawnToday: Category[];
   languages: Language[];
-  /** 오늘의 행운 아이템. 오늘 하나라도 뽑은 사람에게만 있다. */
-  luckyItem?: LuckyItem;
+  /** 오늘의 행운 아이템 */
+  luckyItem: LuckyItem;
   stats: Stats;
 }
 

@@ -12,11 +12,11 @@ function seededRandom(seed: number): () => number {
 }
 
 /**
- * 그날의 행운 아이템. 사람과 날짜로 계산해서 저장하지 않는다.
+ * 그날의 행운 아이템. 쿠키 토큰의 해시와 날짜로 계산해서 저장하지 않는다. 아직 뽑지 않은 사람에게도 줄 수 있다.
  * 사람마다 다르게 섞은 순서로 날마다 하나씩 넘어가므로, 목록을 한 바퀴 돌기 전에는 같은 것이 다시 나오지 않는다.
  */
-export function pickLuckyItem<T>(items: readonly T[], userId: number, date: string): T {
-  const random = seededRandom(userId);
+export function pickLuckyItem<T>(items: readonly T[], tokenHash: Buffer, date: string): T {
+  const random = seededRandom(tokenHash.readInt32BE());
   const order = [...items];
   for (let last = order.length - 1; last > 0; last--) {
     const picked = Math.floor(random() * (last + 1));

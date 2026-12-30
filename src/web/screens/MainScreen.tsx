@@ -12,8 +12,7 @@ import { useRandomPick } from "../random.ts";
 interface Props {
   category: Category;
   drawn: readonly Category[];
-  /** 오늘 하나라도 뽑은 뒤에만 있다. */
-  luckyItem: LuckyItem | undefined;
+  luckyItem: LuckyItem;
   stats: Stats;
   /** 뽑기나 선택이 실패한 이유 */
   failure: ApiErrorCode | undefined;
@@ -144,7 +143,8 @@ export function MainScreen({
             </div>
           ) : (
             <div className="choose-panel">
-              {luckyItem && (
+              {/* 쿠키가 막히면 들어올 때마다 달라지므로 보여주지 않는다. */}
+              {!cookiesBlocked && (
                 <div className="lucky-card">
                   <img src={fortunePicture(luckyItem.image)} alt="" width={52} height={52} />
                   <p>
