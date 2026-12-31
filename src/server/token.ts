@@ -44,6 +44,29 @@ export function takeLoginState(c: Context, secure: boolean): string | undefined 
   return deleteCookie(c, loginCookieName(secure), { secure, path: "/" });
 }
 
+/** 이 브라우저에서 오늘 처음 본 행운 아이템. 로그인하거나 로그아웃해 토큰이 바뀌어도 자정까지 같은 것을 보여준다. */
+const luckyCookieName = (secure: boolean) => (secure ? "__Host-fc_lucky" : "fc_lucky");
+
+/** 오늘 적어 둔 그림 이름을 돌려준다. 기기 시계가 틀려 쿠키가 남아 있어도 날짜가 다르면 쓰지 않는다. */
+export function readLuckyImage(c: Context, secure: boolean, today: string): string | undefined {
+  const [date, image] = getCookie(c, luckyCookieName(secure))?.split(":") ?? [];
+  return date === today ? image : undefined;
+}
+
+export function writeLuckyImage(
+  c: Context,
+  secure: boolean,
+  { today, image, maxAge }: { today: string; image: string; maxAge: number },
+): void {
+  setCookie(c, luckyCookieName(secure), `${today}:${image}`, {
+    httpOnly: true,
+    secure,
+    sameSite: "Lax",
+    path: "/",
+    maxAge,
+  });
+}
+
 export function createToken(): string {
   return randomBytes(32).toString("base64url");
 }

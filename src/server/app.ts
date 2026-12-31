@@ -31,9 +31,11 @@ import { pickLuckyItem } from "./lucky.ts";
 import {
   createToken,
   hashToken,
+  readLuckyImage,
   readToken,
   takeLoginState,
   writeLoginState,
+  writeLuckyImage,
   writeToken,
 } from "./token.ts";
 
@@ -177,21 +179,32 @@ export function createApp({
     }
   });
 
+  /** 오늘 이 브라우저에서 처음 본 아이템을 자정까지 유지한다. 목록에서 빠진 아이템이면 새로 고른다. */
+  function luckyItemFor(c: Context, seed: Buffer, time: number): LuckyItem {
+    const today = kstDate(time);
+    const seen = readLuckyImage(c, config.cookieSecure, today);
+    const kept = luckyItems.find((item) => item.image === seen);
+    if (kept) return kept;
+    const item = pickLuckyItem(luckyItems, seed, today);
+    const maxAge = Math.ceil((nextKstMidnight(time) - time) / 1000);
+    writeLuckyImage(c, config.cookieSecure, { today, image: item.image, maxAge });
+    return item;
+  }
+
   app.get("/api/state", (c) => {
     const token = readToken(c, config.cookieSecure) ?? createToken();
     writeToken(c, config.cookieSecure, token);
 
     const time = now();
     const tokenHash = hashToken(token);
-    const today = kstDate(time);
     const account = accounts.find(tokenHash);
     accounts.touch(tokenHash, time);
     return c.json({
-      today,
+      today: kstDate(time),
       nextResetAt: nextKstMidnight(time),
       drawnToday: store.drawnCategories(tokenHash, time),
       languages: config.languages,
-      luckyItem: pickLuckyItem(luckyItems, account?.luckySeed ?? tokenHash, today),
+      luckyItem: luckyItemFor(c, account?.luckySeed ?? tokenHash, time),
       stats: store.stats(time),
       login: { providers: enabledProviders, linked: account?.providers ?? [] },
     } satisfies StateResponse);

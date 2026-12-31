@@ -135,7 +135,7 @@ describe("카카오 로그인", () => {
   });
 
   it("다른 기기에서 로그인하면 기록을 합치고, 겹치면 계정 기록을 남긴다", async () => {
-    const { visitor, count, db } = setup();
+    const { visitor, clock, count, db } = setup();
     const phone = await visitor();
     const love = await phone.draw("love", "keep");
     await phone.logIn("100");
@@ -151,10 +151,42 @@ describe("카카오 로그인", () => {
         [2, work.id],
       ]);
     }
-    expect((await phone.state()).luckyItem).toEqual((await pc.state()).luckyItem);
     expect((await pc.state()).stats.today).toBe(2);
     expect([count("users"), count("browsers"), count("draws")]).toEqual([1, 2, 2]);
     expect(db.pragma("foreign_key_check")).toEqual([]);
+
+    clock.now += DAY_MS;
+    expect((await phone.state()).luckyItem).toEqual((await pc.state()).luckyItem);
+  });
+
+  it("비회원, 로그인, 로그아웃을 오가도 행운 아이템은 자정까지 같다", async () => {
+    const { visitor, clock } = setup();
+    const phone = await visitor();
+    await phone.logIn("100");
+    // 우연히 같은 아이템이 나온 것이 아니도록, 계정의 것과 다른 브라우저로 확인한다.
+    const accountItem = (await phone.state()).luckyItem;
+    let pc = await visitor();
+    while ((await pc.state()).luckyItem.image === accountItem.image) pc = await visitor();
+
+    const { luckyItem } = await pc.state();
+    for (let i = 0; i < 2; i++) {
+      await pc.logIn("100");
+      expect((await pc.state()).luckyItem).toEqual(luckyItem);
+      await pc.send("/api/auth/logout", {});
+      expect((await pc.state()).luckyItem).toEqual(luckyItem);
+    }
+
+    // 다음 날부터는 로그인한 기기끼리 같다.
+    clock.now += DAY_MS;
+    await pc.logIn("100");
+    expect((await pc.state()).luckyItem).toEqual((await phone.state()).luckyItem);
+  });
+
+  it("행운 아이템 쿠키의 값이 목록에 없으면 새로 고른다", async () => {
+    const { visitor } = setup();
+    const me = await visitor();
+    me.jar.set("__Host-fc_lucky", "2027-01-10:lucky/unknown");
+    expect((await me.state()).luckyItem.image).toMatch(/^lucky\/(?!unknown)/);
   });
 
   it("보관함이 넘치면 도감에만 남고, 새해 첫 운세는 종류마다 하나만 남는다", async () => {
@@ -234,7 +266,7 @@ describe("카카오 로그인", () => {
 
 describe("카카오와 구글 함께 쓰기", () => {
   it("연결하면 어느 쪽으로 로그인해도 같은 기록이 보인다", async () => {
-    const { visitor } = setup();
+    const { visitor, clock } = setup();
     const phone = await visitor();
     const kept = await phone.draw("love", "keep");
     await phone.logIn("100");
@@ -244,6 +276,7 @@ describe("카카오와 구글 함께 쓰기", () => {
     const pc = await visitor();
     expect(await pc.logIn("g1", "google")).toBe("/?login=done");
     expect((await pc.keeps()).items[0]!.draw.id).toBe(kept.id);
+    clock.now += DAY_MS;
     expect((await pc.state()).luckyItem).toEqual((await phone.state()).luckyItem);
   });
 
