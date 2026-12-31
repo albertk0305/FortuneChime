@@ -57,6 +57,8 @@ export const ko = {
     allDrawn: "오늘 운세는 모두 뽑으셨네요. 내일 또 만나요.",
   },
   main: {
+    concept: "운세 문구 고르기",
+    conceptShort: "문구",
     chooseCategory: "운세 종류",
     cookies: "뽑은 운세를 기억하려고 쿠키를 사용해요",
     draw: (category: string) => `${category} 운세 뽑기`,
@@ -131,17 +133,14 @@ export const ko = {
     notice: "이 브라우저에서만 이어져요. 쿠키를 지우면 사라져요",
   },
   concepts: {
-    proverb: { name: "속담과 격언", description: "옛말 한 줄과 풀이" },
-    flower: { name: "꽃말", description: "꽃과 꽃말, 그리고 풀이" },
-    tea: { name: "차", description: "오늘의 차와 한 줄 문구, 그리고 풀이" },
-  },
-  options: {
-    title: "옵션",
-    concept: "운세 콘셉트",
-    notice: "다음에 뽑는 운세부터 바뀌어요. 이미 뽑은 운세는 그대로예요",
+    proverb: "속담과 격언",
+    flower: "꽃말",
+    tea: "차",
   },
   account: {
     title: "계정",
+    open: "로그인",
+    invite: "하면 쿠키가 지워져도 기록이 이어져요",
     providers: { kakao: "카카오", google: "구글" },
     benefit: "로그인하면 쿠키가 지워져도, 다른 기기에서도 보관함과 도감이 이어져요",
     over14: "만 14세 이상이에요",

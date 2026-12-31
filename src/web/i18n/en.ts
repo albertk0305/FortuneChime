@@ -62,6 +62,8 @@ export const en: Messages = {
     allDrawn: "You've drawn every fortune for today. See you tomorrow!",
   },
   main: {
+    concept: "Choose a fortune theme",
+    conceptShort: "Theme",
     chooseCategory: "Fortune type",
     cookies: "We use a cookie to remember your fortunes",
     draw: (category) => `Draw a ${category} fortune`,
@@ -136,17 +138,14 @@ export const en: Messages = {
     notice: "Kept only in this browser. Clearing cookies removes it",
   },
   concepts: {
-    proverb: { name: "Proverbs", description: "An old saying and its meaning" },
-    flower: { name: "Flowers", description: "A flower, its meaning and a message" },
-    tea: { name: "Teas", description: "A tea, a short line and a message" },
-  },
-  options: {
-    title: "Options",
-    concept: "Fortune style",
-    notice: "Applies to your next draw. Fortunes you already drew stay the same",
+    proverb: "Proverbs",
+    flower: "Flowers",
+    tea: "Teas",
   },
   account: {
     title: "Account",
+    open: "Log in",
+    invite: " to keep your fortunes for good",
     providers: { kakao: "Kakao", google: "Google" },
     benefit: "Log in to keep your fortunes on any device, even after cookies are cleared",
     over14: "I am 14 or older",

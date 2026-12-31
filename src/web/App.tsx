@@ -12,10 +12,9 @@ import {
   messagesOf,
   saveLanguage,
 } from "./i18n/index.ts";
-import { AccountIcon, OptionsIcon } from "./Icons.tsx";
+import { AccountIcon } from "./Icons.tsx";
 import { IntroOverlay } from "./IntroOverlay.tsx";
 import { LanguageSwitch } from "./LanguageSwitch.tsx";
-import { OptionsDialog } from "./OptionsDialog.tsx";
 import { CollectionScreen } from "./screens/CollectionScreen.tsx";
 import { DrawingScreen } from "./screens/DrawingScreen.tsx";
 import { KeepsScreen } from "./screens/KeepsScreen.tsx";
@@ -65,7 +64,6 @@ export function App() {
   const [failure, setFailure] = useState<ApiErrorCode>();
   const [savedLanguage, setSavedLanguage] = useState(loadSavedLanguage);
   const [concept, setConcept] = useState(loadSavedConcept);
-  const [showOptions, setShowOptions] = useState(false);
   const [loginResult, setLoginResult] = useState(loginResultOnLoad);
   const [showAccount, setShowAccount] = useState(loginResultOnLoad !== undefined);
   /** 결과를 받지 못한 요청. 같은 ID로 다시 보내야 서버가 뽑은 결과를 받을 수 있다. */
@@ -80,7 +78,8 @@ export function App() {
     (screen.name === "main" || screen.name === "result");
   const login = today?.login;
   const canOpenAccount = login !== undefined && login.providers.length > 0;
-  const canOpenOptions = screen.name === "main" && today !== undefined;
+  const isMember = login !== undefined && login.linked.length > 0;
+  const showAccountButton = screen.name === "main" && canOpenAccount;
 
   useEffect(() => {
     document.documentElement.lang = language;
@@ -226,7 +225,9 @@ export function App() {
         failure={failure}
         cookiesBlocked={failure === "NO_TOKEN" || !navigator.cookieEnabled}
         onSelect={selectCategory}
+        onConceptChange={changeConcept}
         onDraw={() => void startDraw()}
+        onLogIn={canOpenAccount && !isMember ? () => setShowAccount(true) : undefined}
         onOpen={(name) => openPlace({ name })}
       />
     );
@@ -236,37 +237,25 @@ export function App() {
     <LanguageProvider value={language}>
       <ConceptProvider value={concept}>
         <Backdrop place={screen.name === "tied" ? "tie" : "main"} />
-        {(canSwitchLanguage || canOpenOptions) && (
+        {(canSwitchLanguage || showAccountButton) && (
           <div className={canSwitchLanguage ? "top-actions with-language" : "top-actions"}>
             {canSwitchLanguage && (
               <LanguageSwitch languages={languages} onChange={changeLanguage} />
             )}
-            {canOpenOptions && canOpenAccount && (
+            {showAccountButton && (
               <button
                 type="button"
-                className={login.linked.length > 0 ? "options-open logged-in" : "options-open"}
-                aria-label={messagesOf(language).account.title}
+                className={isMember ? "account-open logged-in" : "account-open"}
+                aria-label={isMember ? messagesOf(language).account.title : undefined}
                 onClick={() => setShowAccount(true)}
               >
                 <AccountIcon />
-              </button>
-            )}
-            {canOpenOptions && (
-              <button
-                type="button"
-                className="options-open"
-                aria-label={messagesOf(language).options.title}
-                onClick={() => setShowOptions(true)}
-              >
-                <OptionsIcon />
+                {!isMember && <span>{messagesOf(language).account.open}</span>}
               </button>
             )}
           </div>
         )}
         {renderScreen()}
-        {canOpenOptions && showOptions && (
-          <OptionsDialog onConceptChange={changeConcept} onClose={() => setShowOptions(false)} />
-        )}
         {canOpenAccount && showAccount && (
           <AccountDialog
             login={login}

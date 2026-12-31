@@ -127,17 +127,6 @@ export function ActionIcon({
   }
 }
 
-/** 옵션: 조절 막대 */
-export function OptionsIcon({ className = "icon" }: IconProps) {
-  return (
-    <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true">
-      <path d="M4 7.5h9M17.5 7.5H20M4 16.5h2.5M11 16.5h9" />
-      <circle cx="15.2" cy="7.5" r="2.3" />
-      <circle cx="8.8" cy="16.5" r="2.3" />
-    </svg>
-  );
-}
-
 /** 로그인과 계정 */
 export function AccountIcon({ className = "icon" }: IconProps) {
   return (

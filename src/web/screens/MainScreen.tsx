@@ -1,8 +1,9 @@
 import { useState } from "react";
-import { CATEGORIES, type Category, type LuckyItem } from "../../shared/fortune.ts";
+import { CATEGORIES, type Category, type Concept, type LuckyItem } from "../../shared/fortune.ts";
 import type { Stats } from "../../shared/api.ts";
 import type { ApiErrorCode } from "../api.ts";
 import { Mascot, Tube } from "../Art.tsx";
+import { ConceptSwitch } from "../ConceptSwitch.tsx";
 import { errorText } from "../errors.ts";
 import { CategoryIcon, PlaceIcon, ToriiMark } from "../Icons.tsx";
 import { pickLanguage, useLanguage, useMessages } from "../i18n/index.ts";
@@ -20,7 +21,10 @@ interface Props {
   failure: ApiErrorCode | undefined;
   cookiesBlocked: boolean;
   onSelect: (category: Category) => void;
+  onConceptChange: (concept: Concept) => void;
   onDraw: () => void;
+  /** 로그인할 수 있는 비회원에게만 있다. */
+  onLogIn: (() => void) | undefined;
   onOpen: (place: "tied" | "keeps" | "collection") => void;
 }
 
@@ -36,7 +40,9 @@ export function MainScreen({
   failure,
   cookiesBlocked,
   onSelect,
+  onConceptChange,
   onDraw,
+  onLogIn,
   onOpen,
 }: Props) {
   const t = useMessages();
@@ -95,6 +101,8 @@ export function MainScreen({
         <ToriiMark className="torii-mark" />
         <h1>Fortune Chime</h1>
       </header>
+
+      <ConceptSwitch onChange={onConceptChange} />
 
       <div className="bubble main-bubble" role="status">
         {inReadyStep ? (
@@ -209,6 +217,14 @@ export function MainScreen({
       </nav>
       <div className="main-notes">
         {statsLine && <p className="small-note stats-note">{statsLine}</p>}
+        {onLogIn && (
+          <p className="small-note login-note">
+            <button type="button" onClick={onLogIn}>
+              {t.account.open}
+            </button>
+            {t.account.invite}
+          </p>
+        )}
         <p className="small-note notes-line">
           <span>{t.main.cookies}</span>
           <a href={t.privacyUrl}>{t.privacy}</a>

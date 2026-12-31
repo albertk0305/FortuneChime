@@ -70,7 +70,7 @@ export function AccountDialog({ login, result, onLoggedOut, onClose }: Props) {
 
   return (
     <Dialog label={t.account.title} onClose={onClose}>
-      <h2 className="options-title">{t.account.title}</h2>
+      <h2 className="dialog-title">{t.account.title}</h2>
       {result && !withdrawing && (
         <p className="account-result" role="status">
           {t.account.results[result]}
