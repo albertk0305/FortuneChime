@@ -63,7 +63,6 @@ export const ko = {
     cookies: "뽑은 운세를 기억하려고 쿠키를 사용해요",
     draw: (category: string) => `${category} 운세 뽑기`,
     drawnCount: (n: number) => `오늘 뽑힌 운세 ${n.toLocaleString("ko")}개`,
-    lastWeekTop: (category: string) => `지난주 인기 ${category}`,
     hint: "운세통을 눌러 주세요",
     changeCategory: "다른 운세 고르기",
     selectedCategory: (category: string) => `${category} 운세`,

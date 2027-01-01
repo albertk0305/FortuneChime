@@ -20,8 +20,10 @@ import {
   loadSoundSettings,
   playChimeSound,
   playDrawerSound,
+  playTubeRattleSound,
   saveSoundSettings,
   type SoundSettings,
+  stopTubeRattleSound,
   syncBgm,
   tryUnlockBgm,
 } from "./sound.ts";
@@ -157,6 +159,9 @@ export function App() {
     saveSoundSettings(next);
     setSound(next);
     syncBgm(next, true);
+    if (next.muted || next.sfxVolume === 0) {
+      stopTubeRattleSound();
+    }
   }
 
   function changeConcept(next: Concept) {
@@ -172,7 +177,7 @@ export function App() {
   }
 
   async function startDraw() {
-    playChimeSound(sound);
+    playTubeRattleSound(sound);
     const requestId = unanswered.current.get(category) ?? createRequestId();
     unanswered.current.set(category, requestId);
     setFailure(undefined);
@@ -229,6 +234,7 @@ export function App() {
       return (
         <DrawingScreen
           draw={drawn?.draw}
+          onReveal={() => playChimeSound(soundRef.current)}
           onFinish={() => drawn && setScreen({ name: "result", drawn })}
         />
       );
@@ -305,7 +311,7 @@ export function App() {
             onClose={closeAccount}
           />
         )}
-        {showIntro && <IntroOverlay onDone={() => setShowIntro(false)} />}
+        {showIntro && <IntroOverlay sound={sound} onDone={() => setShowIntro(false)} />}
       </ConceptProvider>
     </LanguageProvider>
   );

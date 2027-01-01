@@ -68,7 +68,6 @@ export const en: Messages = {
     cookies: "We use a cookie to remember your fortunes",
     draw: (category) => `Draw a ${category} fortune`,
     drawnCount: (n) => `Drawn today: ${n.toLocaleString("en")}`,
-    lastWeekTop: (category) => `Last week's favorite: ${category}`,
     hint: "Tap the fortune box",
     changeCategory: "Choose another",
     selectedCategory: (category: string) => `${category} fortune`,

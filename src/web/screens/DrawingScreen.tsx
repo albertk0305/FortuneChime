@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import type { Draw } from "../../shared/api.ts";
 import { Stick, Tube } from "../Art.tsx";
 import { useMessages } from "../i18n/index.ts";
+import { stopTubeRattleSound } from "../sound.ts";
 
 const SHAKE_MS = 1200;
 const STICK_MS = 1300;
@@ -9,10 +10,11 @@ const STICK_MS = 1300;
 interface Props {
   /** 서버가 답하기 전에는 비어 있다. */
   draw: Draw | undefined;
+  onReveal?: () => void;
   onFinish: (draw: Draw) => void;
 }
 
-export function DrawingScreen({ draw, onFinish }: Props) {
+export function DrawingScreen({ draw, onReveal, onFinish }: Props) {
   const t = useMessages();
   const [shaken, setShaken] = useState(
     () => window.matchMedia("(prefers-reduced-motion: reduce)").matches,
@@ -24,6 +26,14 @@ export function DrawingScreen({ draw, onFinish }: Props) {
     const timer = setTimeout(() => setShaken(true), SHAKE_MS);
     return () => clearTimeout(timer);
   }, []);
+
+  useEffect(() => () => stopTubeRattleSound(), []);
+
+  useEffect(() => {
+    if (!showStick || skipped) return;
+    onReveal?.();
+    // onReveal은 그릴 때마다 새로 만들어지므로 showStick이 바뀔 때만 울린다.
+  }, [showStick, skipped]);
 
   useEffect(() => {
     if (!draw) return;

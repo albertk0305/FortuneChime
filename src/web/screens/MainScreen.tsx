@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { type CSSProperties, useState } from "react";
 import { CATEGORIES, type Category, type Concept, type LuckyItem } from "../../shared/fortune.ts";
 import type { Stats } from "../../shared/api.ts";
 import type { ApiErrorCode } from "../api.ts";
@@ -9,6 +9,28 @@ import { CategoryIcon, PlaceIcon, ToriiMark } from "../Icons.tsx";
 import { pickLanguage, useLanguage, useMessages } from "../i18n/index.ts";
 import { fortunePicture } from "../pictures.ts";
 import { useRandomPick } from "../random.ts";
+
+interface MainPetalSpec {
+  id: number;
+  left: number;
+  size: number;
+  duration: number;
+  delay: number;
+  sway: number;
+  spin: number;
+  alpha: number;
+  blur: number;
+  tone: "pale" | "blush" | "rose";
+}
+
+// 메인 화면에서 가끔씩 한두 잎씩 천천히 흩날리는 벚꽃잎 (각 주기의 앞 28% 동안만 낙하)
+const MAIN_PETALS: readonly MainPetalSpec[] = [
+  { id: 1, left: 17, size: 17, duration: 38, delay: 1.0, sway: -68, spin: 310, alpha: 0.84, blur: 0, tone: "blush" },
+  { id: 2, left: 80, size: 14, duration: 41, delay: 9.5, sway: -82, spin: -280, alpha: 0.78, blur: 0.4, tone: "pale" },
+  { id: 3, left: 46, size: 19, duration: 39, delay: 19.0, sway: -54, spin: 340, alpha: 0.8, blur: 0.6, tone: "rose" },
+  { id: 4, left: 88, size: 15, duration: 42, delay: 28.5, sway: -92, spin: -320, alpha: 0.82, blur: 0, tone: "blush" },
+  { id: 5, left: 28, size: 16, duration: 40, delay: 35.0, sway: -60, spin: 260, alpha: 0.74, blur: 0.5, tone: "pale" },
+];
 
 interface Props {
   category: Category;
@@ -60,12 +82,7 @@ export function MainScreen({
 
   const inReadyStep = step === "ready" && !isDrawn && !cookiesBlocked && !allDrawn;
 
-  const statsLine = [
-    stats.today > 0 && t.main.drawnCount(stats.today),
-    stats.lastWeekTopCategory && t.main.lastWeekTop(t.categories[stats.lastWeekTopCategory]),
-  ]
-    .filter(Boolean)
-    .join(" · ");
+  const statsLine = stats.today > 0 ? t.main.drawnCount(stats.today) : undefined;
 
   function chooseHint(): string | undefined {
     if (cookiesBlocked) return t.errors.cookies;
@@ -97,11 +114,44 @@ export function MainScreen({
 
   return (
     <main className="screen main">
+      <div className="main-petals" aria-hidden="true">
+        {MAIN_PETALS.map((petal) => {
+          const style = {
+            "--left": `${petal.left}%`,
+            "--size": `${petal.size}px`,
+            "--dur": `${petal.duration}s`,
+            "--delay": `${petal.delay}s`,
+            "--sway": `${petal.sway}px`,
+            "--spin": `${petal.spin}deg`,
+            "--alpha": petal.alpha,
+            "--blur": `${petal.blur}px`,
+          } as CSSProperties;
+          return (
+            <svg
+              key={petal.id}
+              className={`main-petal ${petal.tone}`}
+              style={style}
+              viewBox="0 0 32 32"
+            >
+              <path
+                d="M16 29 C11 25 5 18 6 11 C7 6 11 4 14 6 L16 10 L18 6 C21 4 25 6 26 11 C27 18 21 25 16 29 Z"
+                fill="currentColor"
+              />
+              <path
+                d="M16 27 Q16 19 16 12"
+                fill="none"
+                stroke="#ffffff"
+                strokeWidth="1.2"
+                strokeLinecap="round"
+                opacity="0.45"
+              />
+            </svg>
+          );
+        })}
+      </div>
+
       <header className="shrine-brand">
         <ToriiMark className="torii-mark" />
-        <span className="brand-mikuji" aria-hidden="true">
-          みくじ ·
-        </span>
         <h1>Fortune Chime</h1>
       </header>
 

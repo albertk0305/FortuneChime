@@ -141,7 +141,183 @@ export function playDrawerSound(settings: SoundSettings): void {
   osc.stop(now + 0.09);
 }
 
-/** 신사 방울·풍경(Chime) 효과음 (뽑기 시 재생) */
+let rattleNoiseBuffer: { ctx: AudioContext; buffer: AudioBuffer } | undefined;
+let activeRattle:
+  | {
+      ctx: AudioContext;
+      gain: GainNode;
+      nodes: AudioScheduledSourceNode[];
+      timer: ReturnType<typeof setTimeout>;
+    }
+  | undefined;
+
+function getNoiseBuffer(ctx: AudioContext): AudioBuffer {
+  if (rattleNoiseBuffer && rattleNoiseBuffer.ctx === ctx) {
+    return rattleNoiseBuffer.buffer;
+  }
+  const length = Math.max(1, Math.floor(ctx.sampleRate * 0.12));
+  const buffer = ctx.createBuffer(1, length, ctx.sampleRate);
+  const data = buffer.getChannelData(0);
+  for (let i = 0; i < length; i += 1) {
+    data[i] = Math.random() * 2 - 1;
+  }
+  rattleNoiseBuffer = { ctx, buffer };
+  return buffer;
+}
+
+/** 재생 중인 운세통 달그락 효과음을 부드럽게 멈춘다. */
+export function stopTubeRattleSound(): void {
+  const current = activeRattle;
+  if (!current) return;
+  activeRattle = undefined;
+  clearTimeout(current.timer);
+
+  const now = current.ctx.currentTime;
+  try {
+    current.gain.gain.cancelScheduledValues(now);
+    current.gain.gain.setValueAtTime(Math.max(0.0001, current.gain.gain.value), now);
+    current.gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.035);
+    for (const node of current.nodes) {
+      try {
+        node.stop(now + 0.04);
+      } catch {
+        // 이미 끝난 노드는 무시한다.
+      }
+    }
+  } catch {
+    // 닫힌 오디오 컨텍스트는 무시한다.
+  }
+}
+
+/** 나무 운세통 흔들기(달그락) 효과음 (Web Audio 합성) */
+export function playTubeRattleSound(settings: SoundSettings): void {
+  stopTubeRattleSound();
+  if (settings.muted || settings.sfxVolume === 0) return;
+  const ctx = getSfxContext();
+  if (!ctx) return;
+
+  const now = ctx.currentTime;
+  const level = (settings.sfxVolume / 100) * 0.55;
+  const noiseBuffer = getNoiseBuffer(ctx);
+  const reducedMotion =
+    typeof window !== "undefined" &&
+    window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+
+  const master = ctx.createGain();
+  master.gain.setValueAtTime(level, now);
+
+  // 저역 뭉침과 고역 치찰음을 다듬어 마른 나무·대나무 질감을 살린다.
+  const highpass = ctx.createBiquadFilter();
+  highpass.type = "highpass";
+  highpass.frequency.setValueAtTime(190, now);
+
+  const lowpass = ctx.createBiquadFilter();
+  lowpass.type = "lowpass";
+  lowpass.frequency.setValueAtTime(4500, now);
+
+  master.connect(highpass);
+  highpass.connect(lowpass);
+  lowpass.connect(ctx.destination);
+
+  const nodes: AudioScheduledSourceNode[] = [];
+
+  function scheduleWoodHit(
+    offset: number,
+    intensity: number,
+    pitch: number,
+    wallKnock: boolean,
+  ): void {
+    const start = now + Math.max(0, offset);
+
+    // 1) 대나무 막대끼리 부딪히는 짧은 목질 어택(필터 노이즈)
+    const noise = ctx.createBufferSource();
+    noise.buffer = noiseBuffer;
+    const filter = ctx.createBiquadFilter();
+    filter.type = "bandpass";
+    filter.frequency.setValueAtTime((wallKnock ? 1650 : 2250) * pitch, start);
+    filter.Q.setValueAtTime(wallKnock ? 4.2 : 6.0, start);
+
+    const noiseGain = ctx.createGain();
+    const clickDur = wallKnock ? 0.024 : 0.017;
+    noiseGain.gain.setValueAtTime(0.0001, start);
+    noiseGain.gain.linearRampToValueAtTime(intensity * 0.62, start + 0.002);
+    noiseGain.gain.exponentialRampToValueAtTime(0.0001, start + clickDur);
+
+    noise.connect(filter);
+    filter.connect(noiseGain);
+    noiseGain.connect(master);
+    const bufferOffset = Math.random() * 0.07;
+    noise.start(start, bufferOffset, clickDur + 0.01);
+    nodes.push(noise);
+
+    // 2) 속이 빈 나무통·대나무 공명음
+    const osc = ctx.createOscillator();
+    const oscGain = ctx.createGain();
+    osc.type = "triangle";
+    const baseFreq = (wallKnock ? 520 : 1240) * pitch;
+    const bodyDur = wallKnock ? 0.038 : 0.024;
+    osc.frequency.setValueAtTime(baseFreq, start);
+    osc.frequency.exponentialRampToValueAtTime(baseFreq * 0.84, start + bodyDur);
+
+    oscGain.gain.setValueAtTime(0.0001, start);
+    oscGain.gain.linearRampToValueAtTime(intensity * (wallKnock ? 0.34 : 0.19), start + 0.002);
+    oscGain.gain.exponentialRampToValueAtTime(0.0001, start + bodyDur);
+
+    osc.connect(oscGain);
+    oscGain.connect(master);
+    osc.start(start);
+    osc.stop(start + bodyDur + 0.006);
+    nodes.push(osc);
+  }
+
+  const jitter = () => (Math.random() - 0.5) * 0.012;
+  const pitchJitter = () => 0.92 + Math.random() * 0.16;
+
+  // CSS .shaking(0.28s 주기)에 맞춰 흔들릴 때마다 대나무 막대가 달그락거리는 패턴
+  const cycles = reducedMotion ? [0.01] : [0.01, 0.29, 0.57, 0.85];
+  const strengths = [0.95, 1.0, 0.96, 0.84];
+
+  for (let i = 0; i < cycles.length; i += 1) {
+    const base = cycles[i] ?? 0;
+    const strength = strengths[i] ?? 0.9;
+
+    // 아래로 흔드는 타격: 통 벽면 울림 + 막대 2~3개 연쇄 충돌
+    scheduleWoodHit(base + jitter(), strength * 0.95, pitchJitter(), true);
+    scheduleWoodHit(base + 0.024 + jitter(), strength * 0.68, pitchJitter() * 1.08, false);
+    scheduleWoodHit(base + 0.052 + jitter(), strength * 0.54, pitchJitter() * 0.96, false);
+    if (!reducedMotion && i < 3) {
+      scheduleWoodHit(base + 0.08 + jitter(), strength * 0.4, pitchJitter() * 1.15, false);
+    }
+
+    // 반동으로 되돌아오는 타격
+    if (!reducedMotion) {
+      const rebound = base + 0.14;
+      scheduleWoodHit(rebound + jitter(), strength * 0.78, pitchJitter() * 1.04, true);
+      scheduleWoodHit(rebound + 0.025 + jitter(), strength * 0.58, pitchJitter() * 1.12, false);
+      scheduleWoodHit(rebound + 0.055 + jitter(), strength * 0.42, pitchJitter() * 0.94, false);
+    }
+  }
+
+  // 마지막에 막대 하나가 구멍에 걸리며 멈추는 짧은 '탁' 소리
+  const settleAt = reducedMotion ? 0.14 : 1.09;
+  scheduleWoodHit(settleAt, 0.72, 1.06, false);
+  scheduleWoodHit(settleAt + 0.018, 0.52, 0.92, true);
+
+  const totalMs = Math.ceil((settleAt + 0.12) * 1000);
+  const entry = {
+    ctx,
+    gain: master,
+    nodes,
+    timer: setTimeout(() => {
+      if (activeRattle === entry) {
+        activeRattle = undefined;
+      }
+    }, totalMs),
+  };
+  activeRattle = entry;
+}
+
+/** 신사 방울·풍경(Chime) 효과음 (뽑기 결과 막대 등장 시 재생) */
 export function playChimeSound(settings: SoundSettings): void {
   if (settings.muted || settings.sfxVolume === 0) return;
   const ctx = getSfxContext();
@@ -170,4 +346,133 @@ export function playChimeSound(settings: SoundSettings): void {
     osc.start(now);
     osc.stop(now + duration + 0.02);
   }
+}
+
+/**
+ * 첫 진입 연출용 유리 풍경(후린) 종 효과음.
+ * 처마 아래 여러 종이 바람에 차례로 울리는 맑은 유리 배음을 합성한다.
+ */
+export function playIntroChimeSound(settings: SoundSettings): {
+  cancel: () => void;
+  hasStarted: () => boolean;
+} {
+  const noop = { cancel: () => {}, hasStarted: () => false };
+  if (settings.muted || settings.sfxVolume === 0) return noop;
+  const ctx = getSfxContext();
+  if (!ctx) return noop;
+
+  let cancelled = false;
+  let started = false;
+  let master: GainNode | undefined;
+  const nodes: AudioScheduledSourceNode[] = [];
+
+  function schedule(audioCtx: AudioContext): void {
+    if (cancelled || started) return;
+    started = true;
+
+    const now = audioCtx.currentTime;
+    const level = (settings.sfxVolume / 100) * 0.13;
+    const noiseBuffer = getNoiseBuffer(audioCtx);
+
+    const bus = audioCtx.createGain();
+    bus.gain.setValueAtTime(1, now);
+    bus.connect(audioCtx.destination);
+    master = bus;
+
+    // 처마 아래 유리 풍경 4개가 바람결을 따라 차례로 울리는 화음 (B6 · E7 · F#7 · A6/E7)
+    const strikes: readonly [offset: number, freq: number, strength: number, decay: number][] = [
+      [0.08, 1975.53, 0.72, 1.35], // B6 (오른쪽 풍경)
+      [0.34, 2637.02, 1.0, 1.55], // E7 (가운데 대표 풍경)
+      [0.62, 2959.96, 0.76, 1.25], // F#7 (왼쪽 풍경)
+      [0.98, 1760.0, 0.58, 1.3], // A6 (잔향 화음)
+      [1.04, 2637.02, 0.48, 1.25], // E7 (여운)
+    ];
+
+    for (const [offset, freq, strength, decay] of strikes) {
+      const start = now + offset;
+
+      // 1) 유리 추(설)가 유리 갓에 닿는 찰나의 맑은 '팅' 어택
+      const tink = audioCtx.createBufferSource();
+      tink.buffer = noiseBuffer;
+      const tinkFilter = audioCtx.createBiquadFilter();
+      tinkFilter.type = "bandpass";
+      tinkFilter.frequency.setValueAtTime(Math.min(7200, freq * 2.4), start);
+      tinkFilter.Q.setValueAtTime(10, start);
+
+      const tinkGain = audioCtx.createGain();
+      tinkGain.gain.setValueAtTime(0.0001, start);
+      tinkGain.gain.linearRampToValueAtTime(level * strength * 0.45, start + 0.0015);
+      tinkGain.gain.exponentialRampToValueAtTime(0.0001, start + 0.014);
+
+      tink.connect(tinkFilter);
+      tinkFilter.connect(tinkGain);
+      tinkGain.connect(bus);
+      tink.start(start, Math.random() * 0.05, 0.02);
+      nodes.push(tink);
+
+      // 2) 유리 풍경 특유의 미세한 맥놀이(shimmer)와 고차 비정수 배음
+      const partials: readonly [ratio: number, weight: number, dur: number][] = [
+        [1, 0.85, decay],
+        [1.0019, 0.42, decay * 0.92],
+        [2.01, 0.24, decay * 0.52],
+        [2.76, 0.14, decay * 0.32],
+      ];
+
+      for (const [ratio, weight, dur] of partials) {
+        const partialFreq = freq * ratio;
+        if (partialFreq > audioCtx.sampleRate * 0.45) continue;
+
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(partialFreq, start);
+
+        gain.gain.setValueAtTime(0.0001, start);
+        gain.gain.linearRampToValueAtTime(level * strength * weight, start + 0.006);
+        gain.gain.exponentialRampToValueAtTime(0.0001, start + dur);
+
+        osc.connect(gain);
+        gain.connect(bus);
+        osc.start(start);
+        osc.stop(start + dur + 0.03);
+        nodes.push(osc);
+      }
+    }
+  }
+
+  if (ctx.state === "running") {
+    schedule(ctx);
+  } else {
+    void ctx
+      .resume()
+      .then(() => {
+        if (!cancelled && ctx.state === "running") {
+          schedule(ctx);
+        }
+      })
+      .catch(() => {});
+  }
+
+  return {
+    hasStarted: () => started,
+    cancel: () => {
+      cancelled = true;
+      if (!master) return;
+      const now = ctx.currentTime;
+      try {
+        master.gain.cancelScheduledValues(now);
+        master.gain.setValueAtTime(Math.max(0.0001, master.gain.value), now);
+        master.gain.exponentialRampToValueAtTime(0.0001, now + 0.22);
+        for (const node of nodes) {
+          try {
+            node.stop(now + 0.24);
+          } catch {
+            // 이미 끝난 노드는 무시한다.
+          }
+        }
+      } catch {
+        // 닫힌 오디오 컨텍스트는 무시한다.
+      }
+    },
+  };
 }
