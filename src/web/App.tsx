@@ -15,6 +15,16 @@ import {
 import { AccountIcon } from "./Icons.tsx";
 import { IntroOverlay } from "./IntroOverlay.tsx";
 import { LanguageSwitch } from "./LanguageSwitch.tsx";
+import { SoundControl } from "./SoundControl.tsx";
+import {
+  loadSoundSettings,
+  playChimeSound,
+  playDrawerSound,
+  saveSoundSettings,
+  type SoundSettings,
+  syncBgm,
+  tryUnlockBgm,
+} from "./sound.ts";
 import { CollectionScreen } from "./screens/CollectionScreen.tsx";
 import { DrawingScreen } from "./screens/DrawingScreen.tsx";
 import { KeepsScreen } from "./screens/KeepsScreen.tsx";
@@ -64,6 +74,9 @@ export function App() {
   const [failure, setFailure] = useState<ApiErrorCode>();
   const [savedLanguage, setSavedLanguage] = useState(loadSavedLanguage);
   const [concept, setConcept] = useState(loadSavedConcept);
+  const [sound, setSound] = useState(loadSoundSettings);
+  const soundRef = useRef(sound);
+  soundRef.current = sound;
   const [loginResult, setLoginResult] = useState(loginResultOnLoad);
   const [showAccount, setShowAccount] = useState(loginResultOnLoad !== undefined);
   /** 결과를 받지 못한 요청. 같은 ID로 다시 보내야 서버가 뽑은 결과를 받을 수 있다. */
@@ -84,6 +97,24 @@ export function App() {
   useEffect(() => {
     document.documentElement.lang = language;
   }, [language]);
+
+  useEffect(() => {
+    syncBgm(sound);
+  }, [sound]);
+
+  useEffect(() => {
+    // 브라우저가 재생을 다시 막을 수 있으므로 한 번 성공한 뒤에도 계속 듣는다.
+    const unlock = () => tryUnlockBgm(soundRef.current);
+    const onVisibilityChange = () => syncBgm(soundRef.current);
+    window.addEventListener("pointerdown", unlock);
+    window.addEventListener("keydown", unlock);
+    document.addEventListener("visibilitychange", onVisibilityChange);
+    return () => {
+      window.removeEventListener("pointerdown", unlock);
+      window.removeEventListener("keydown", unlock);
+      document.removeEventListener("visibilitychange", onVisibilityChange);
+    };
+  }, []);
 
   useEffect(() => {
     const onPopState = () => {
@@ -122,17 +153,26 @@ export function App() {
     setSavedLanguage(next);
   }
 
+  function updateSound(next: SoundSettings) {
+    saveSoundSettings(next);
+    setSound(next);
+    syncBgm(next, true);
+  }
+
   function changeConcept(next: Concept) {
     saveConcept(next);
     setConcept(next);
+    playDrawerSound(sound);
   }
 
   function selectCategory(next: Category) {
     setCategory(next);
     setFailure(undefined);
+    playDrawerSound(sound);
   }
 
   async function startDraw() {
+    playChimeSound(sound);
     const requestId = unanswered.current.get(category) ?? createRequestId();
     unanswered.current.set(category, requestId);
     setFailure(undefined);
@@ -237,6 +277,7 @@ export function App() {
     <LanguageProvider value={language}>
       <ConceptProvider value={concept}>
         <Backdrop place={screen.name === "tied" ? "tie" : "main"} />
+        <SoundControl settings={sound} onChange={updateSound} />
         {(canSwitchLanguage || showAccountButton) && (
           <div className={canSwitchLanguage ? "top-actions with-language" : "top-actions"}>
             {canSwitchLanguage && (

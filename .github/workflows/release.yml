@@ -60,6 +60,38 @@ jobs:
           cp .art/web/* src/web/art/
           rm -rf .art
 
+      # 음원은 앱에 넣어 쓸 수 있지만 따로 배포할 수 없어, 공개 레포 대신 비공개 레포에 둔다.
+      - name: 사용할 음원의 버전 확인
+        id: audio
+        env:
+          KEY: ${{ secrets.ART_DEPLOY_KEY }}
+        run: |
+          ref="$(tr -d '[:space:]' < audio-ref.txt)"
+          if ! [[ "$ref" =~ ^[0-9a-f]{40}$ ]]; then
+            echo "::error::audio-ref.txt에는 FortuneChime-art의 커밋 값 40자를 적어야 합니다."
+            exit 1
+          fi
+          if [ -z "$KEY" ]; then
+            echo "::error::ART_DEPLOY_KEY가 없어 배경음악을 가져올 수 없습니다. 배포·운영 가이드 7절을 따라 등록하세요."
+            exit 1
+          fi
+          echo "ref=$ref" >> "$GITHUB_OUTPUT"
+
+      - name: 비공개 레포에서 음원 가져오기
+        uses: actions/checkout@v7
+        with:
+          repository: ${{ github.repository_owner }}/FortuneChime-art
+          ref: ${{ steps.audio.outputs.ref }}
+          ssh-key: ${{ secrets.ART_DEPLOY_KEY }}
+          persist-credentials: false
+          path: .audio
+
+      - name: 음원 넣기
+        run: |
+          mkdir -p src/web/audio
+          cp .audio/audio/bgm-shrine.mp3 src/web/audio/
+          rm -rf .audio
+
       - uses: actions/setup-node@v7
         with:
           node-version-file: .nvmrc

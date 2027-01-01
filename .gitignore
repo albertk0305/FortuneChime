@@ -1,5 +1,7 @@
 # 비공개 레포 FortuneChime-art에서 가져오는 그림
 src/web/art/
+# 비공개 레포에서 가져오는 음원. 음원만 따로 배포할 수 없다.
+src/web/audio/
 
 node_modules/
 dist/

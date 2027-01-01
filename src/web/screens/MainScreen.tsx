@@ -231,6 +231,7 @@ export function MainScreen({
         <p className="small-note notes-line">
           <span>{t.main.cookies}</span>
           <a href={t.privacyUrl}>{t.privacy}</a>
+          <a href={t.creditsUrl}>{t.credits}</a>
         </p>
       </div>
     </main>

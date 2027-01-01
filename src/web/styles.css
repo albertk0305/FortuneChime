@@ -375,6 +375,211 @@ button {
   box-shadow: none;
 }
 
+/* 왼쪽 상단 소리 설정: 우측 목패(에마) 버튼과 대칭 + 한지 볼륨 팝오버 */
+.sound-control {
+  position: fixed;
+  top: max(10px, env(safe-area-inset-top));
+  left: 12px;
+  z-index: 6;
+}
+
+.sound-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: 46px;
+  height: 44px;
+  padding: 0 13px;
+  border: 2px solid var(--cedar-frame);
+  border-radius: 10px;
+  background: linear-gradient(180deg, #e0b782 0%, #c18f58 100%);
+  box-shadow:
+    0 4px 12px rgb(22 10 4 / 0.36),
+    inset 0 1px 0 rgb(255 240 214 / 0.65),
+    inset 0 -2px 0 rgb(118 76 38 / 0.42);
+  color: var(--ink);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease;
+}
+
+.sound-toggle:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.04);
+}
+
+.sound-toggle.open {
+  border-color: var(--miko-teal);
+  box-shadow:
+    0 0 0 2px rgb(31 199 199 / 0.82),
+    0 0 16px rgb(31 199 199 / 0.42),
+    0 4px 12px rgb(22 10 4 / 0.36);
+}
+
+.sound-toggle.muted {
+  filter: saturate(0.75) brightness(0.94);
+}
+
+.sound-icon {
+  width: 19px;
+  height: 19px;
+}
+
+.sound-wave {
+  stroke: #13969a;
+}
+
+.sound-mute-x {
+  stroke: var(--vermilion-deep);
+}
+
+.sound-popover {
+  position: relative;
+  width: min(244px, calc(100vw - 24px));
+  margin-top: 10px;
+  padding: 13px 14px 14px;
+  border: 3px solid #593820;
+  border-radius: 10px;
+  background: linear-gradient(180deg, #fcf8ee 0%, #f3e8d3 100%);
+  box-shadow:
+    0 12px 28px rgb(18 8 3 / 0.46),
+    inset 0 0 0 2px rgb(255 252 245 / 0.84);
+  display: grid;
+  gap: 11px;
+  animation: stage-swap 0.16s ease both;
+}
+
+.sound-popover::before {
+  content: "";
+  position: absolute;
+  top: -8px;
+  left: 24px;
+  width: 12px;
+  height: 12px;
+  border-top: 3px solid #593820;
+  border-left: 3px solid #593820;
+  background: #fcf8ee;
+  transform: rotate(45deg);
+}
+
+.sound-popover-header {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding-bottom: 8px;
+  border-bottom: 1.5px solid rgb(186 154 116 / 0.55);
+  font-family: var(--serif);
+  font-size: 0.94rem;
+  color: var(--ink);
+}
+
+.sound-bell-icon {
+  width: 16px;
+  height: 16px;
+  color: var(--vermilion);
+}
+
+.sound-slider-row {
+  display: grid;
+  gap: 6px;
+}
+
+.sound-slider-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.sound-slider-head span {
+  font-size: 0.76rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-soft);
+}
+
+.sound-range {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 8px;
+  border: 1px solid #916c4a;
+  border-radius: 999px;
+  background: linear-gradient(
+    90deg,
+    var(--range-fill, var(--miko-teal)) 0%,
+    var(--range-fill, var(--miko-teal)) var(--pct, 65%),
+    #e2d0b4 var(--pct, 65%),
+    #e2d0b4 100%
+  );
+  cursor: pointer;
+}
+
+.sound-range-bgm {
+  --range-fill: var(--miko-teal);
+}
+
+.sound-range-sfx {
+  --range-fill: var(--vermilion);
+}
+
+.sound-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border: 2px solid #422612;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #e4b57e 0%, #986234 70%, #5c3518 100%);
+  box-shadow: 0 2px 5px rgb(18 8 3 / 0.45);
+}
+
+.sound-range::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border: 2px solid #422612;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #e4b57e 0%, #986234 70%, #5c3518 100%);
+  box-shadow: 0 2px 5px rgb(18 8 3 / 0.45);
+}
+
+.sound-mute-btn {
+  min-height: 36px;
+  padding: 5px 12px;
+  border: 1.5px solid #825c3a;
+  border-radius: 7px;
+  background: linear-gradient(180deg, #f6ebd6 0%, #e7d4b3 100%);
+  color: var(--ink);
+  font-size: 0.82rem;
+  font-weight: 700;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.sound-mute-btn:hover {
+  border-color: var(--vermilion);
+  background: #fbf3e4;
+}
+
+.sound-mute-btn.muted {
+  border-color: var(--vermilion-deep);
+  background: linear-gradient(180deg, #c9362e 0%, #99211c 100%);
+  color: #fffaf2;
+}
+
+@media (max-width: 480px) {
+  .sound-toggle {
+    padding: 0 11px;
+  }
+
+  .sound-toggle-label {
+    display: none;
+  }
+}
+
 /* 상단 언어 전환 & 로그인: 신사 목패(에마) 스타일 */
 .top-actions {
   position: fixed;
@@ -2610,7 +2815,8 @@ button.cell:hover {
     padding: 0.5rem 1.15rem;
   }
 
-  .account-open {
+  .account-open,
+  .sound-toggle {
     min-width: 2.9rem;
     height: 2.9rem;
     font-size: 0.9rem;
