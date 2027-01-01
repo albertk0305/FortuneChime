@@ -55,6 +55,10 @@ ol {
   margin: 0;
 }
 
+body {
+  overflow-x: clip;
+}
+
 button {
   font: inherit;
   color: inherit;
@@ -699,7 +703,6 @@ button {
   position: relative;
   justify-content: center;
   gap: 10px;
-  overflow-x: clip;
 }
 
 .main > :not(.main-petals):not(.main-stage) {
