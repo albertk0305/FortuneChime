@@ -87,13 +87,17 @@ export function Backdrop({ place }: { place: "main" | "tie" }) {
   );
 }
 
-export type Expression = "default" | "happy" | "comfort";
+export type Expression = "default" | "happy" | "comfort" | "surprised";
 
 const mascotDefaults: Record<Expression, string> = {
   default: mascotDefaultUrl,
   happy: mascotHappyUrl,
   comfort: mascotComfortUrl,
+  surprised: mascotHappyUrl,
 };
+
+/** 원화는 임시 그림보다 가로로 넓어 놓는 자리가 다르다. */
+export const mascotClass = findArt("mascot-default") ? "original" : "";
 
 export function Mascot({ expression }: { expression: Expression }) {
   return (

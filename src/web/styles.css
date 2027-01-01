@@ -1064,6 +1064,12 @@ button {
   transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
+.mascot.original {
+  aspect-ratio: 859 / 1180;
+  /* 몸의 중심이 임시 그림과 같은 자리에 오게 꼬리 쪽을 바깥으로 민다. */
+  margin-right: -26px;
+}
+
 .mascot .art {
   object-position: bottom center;
 }
@@ -1864,6 +1870,12 @@ button {
   height: auto;
   margin-left: -20%;
   margin-top: -1%;
+}
+
+.face.original .art {
+  width: 232%;
+  margin-left: -53%;
+  margin-top: 2%;
 }
 
 /* 결과 하단 고정 선택 바 */
@@ -3216,6 +3228,11 @@ button.cell:hover {
     width: auto;
     max-width: none;
     height: clamp(460px, 73dvh, 760px);
+  }
+
+  /* 말풍선이 고양이 귀를 가리지 않게 조금 낮춘다. */
+  .mascot.original {
+    height: clamp(440px, 70dvh, 730px);
   }
 
   .main .places,

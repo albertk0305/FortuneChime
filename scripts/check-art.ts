@@ -5,6 +5,7 @@ const REQUIRED = [
   "mascot-default",
   "mascot-happy",
   "mascot-comfort",
+  "mascot-surprised",
   "tube",
   "stick",
   "paper",

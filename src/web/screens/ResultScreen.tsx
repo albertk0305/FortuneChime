@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import type { Choice, DrawResponse } from "../../shared/api.ts";
 import type { Grade } from "../../shared/fortune.ts";
 import type { ApiErrorCode } from "../api.ts";
-import { type Expression, Mascot } from "../Art.tsx";
+import { type Expression, Mascot, mascotClass } from "../Art.tsx";
 import { errorText } from "../errors.ts";
 import { FortunePaper } from "../FortunePaper.tsx";
 import { ActionIcon } from "../Icons.tsx";
@@ -51,8 +51,8 @@ export function ResultScreen({ draw, onChoose }: Props) {
     <main className="screen result">
       <FortunePaper fortune={draw} headingRef={heading} />
       <div className="comment">
-        <div className="face">
-          <Mascot expression={expressions[mood]} />
+        <div className={`face ${mascotClass}`}>
+          <Mascot expression={draw.grade === "daikichi" ? "surprised" : expressions[mood]} />
         </div>
         <p className="bubble comment-bubble">{pick(t.mascot.comments[mood])}</p>
       </div>

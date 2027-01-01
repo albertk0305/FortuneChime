@@ -2,7 +2,7 @@ import { type CSSProperties, useState } from "react";
 import { CATEGORIES, type Category, type Concept, type LuckyItem } from "../../shared/fortune.ts";
 import type { Stats } from "../../shared/api.ts";
 import type { ApiErrorCode } from "../api.ts";
-import { Mascot, Tube } from "../Art.tsx";
+import { Mascot, mascotClass, Tube } from "../Art.tsx";
 import { ConceptSwitch } from "../ConceptSwitch.tsx";
 import { errorText } from "../errors.ts";
 import { CategoryIcon, PlaceIcon, ToriiMark } from "../Icons.tsx";
@@ -248,7 +248,7 @@ export function MainScreen({
         </div>
 
         <div className={inReadyStep ? "stage-right ready" : "stage-right"}>
-          <div className="mascot">
+          <div className={`mascot ${mascotClass}`}>
             <Mascot expression="default" />
           </div>
         </div>
