@@ -9,27 +9,32 @@
 :root {
   /* 휴대폰 야간모드에서 브라우저가 버튼과 종이 색을 마음대로 어둡게 바꾸지 못하게 한다. */
   color-scheme: only light;
-  --ink: #2f2529;
-  --ink-soft: #6f5d63;
-  --vermilion: #d14539;
-  --vermilion-deep: #a92f26;
+  --ink: #2b1d14;
+  --ink-soft: #6b5141;
+  --vermilion: #b82925;
+  --vermilion-deep: #8e1f1b;
+  --cedar-light: #b6814e;
+  --cedar: #8c5b32;
+  --cedar-deep: #5a371c;
+  --cedar-frame: #3e2310;
+  --miko-teal: #1fc7c7;
   --aizome: #385178;
-  --sakura: #f5b8c8;
-  --sakura-soft: #fdeef2;
-  --gold: #d4a348;
-  --gold-soft: #f0cf7b;
-  --paper: #fffcf7;
-  --paper-deep: #f7efe5;
-  --panel: rgb(255 251 247 / 0.88);
-  --line: #d9c5b8;
-  --line-strong: #c2a492;
-  --shadow-soft: 0 8px 22px rgb(47 31 38 / 0.11), 0 2px 6px rgb(47 31 38 / 0.06);
-  --shadow-paper: 0 16px 38px rgb(42 26 32 / 0.18), 0 2px 8px rgb(42 26 32 / 0.08);
+  --sakura: #e6c697;
+  --sakura-soft: #f7eedc;
+  --gold: #cfa04b;
+  --gold-soft: #f0d38c;
+  --paper: #faf4e8;
+  --paper-deep: #f0e4ce;
+  --panel: rgb(250 244 232 / 0.92);
+  --line: #c9ab88;
+  --line-strong: #9c7450;
+  --shadow-soft: 0 8px 22px rgb(30 16 8 / 0.22), 0 2px 6px rgb(30 16 8 / 0.14);
+  --shadow-paper: 0 16px 38px rgb(28 14 8 / 0.28), 0 2px 8px rgb(28 14 8 / 0.14);
   --serif: "Gowun Batang", "Batang", Georgia, serif;
   font-family:
     system-ui, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
   color: var(--ink);
-  background: #f2e6e1;
+  background: #2f1d13;
   line-height: 1.5;
   word-break: keep-all;
   overflow-wrap: anywhere;
@@ -59,7 +64,7 @@ button {
 }
 
 :focus-visible {
-  outline: 3px solid var(--vermilion);
+  outline: 3px solid var(--miko-teal);
   outline-offset: 3px;
 }
 
@@ -104,12 +109,40 @@ button {
   object-position: center bottom;
 }
 
+.backdrop-main::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 6% 36%, rgb(255 186 84 / 0.22) 0%, transparent 28%),
+    radial-gradient(circle at 94% 36%, rgb(255 186 84 / 0.22) 0%, transparent 28%);
+  animation: lantern-breathe 4.2s ease-in-out infinite;
+  pointer-events: none;
+}
+
 .backdrop-main::after {
   content: "";
   position: absolute;
   inset: 0;
-  background: radial-gradient(circle at 50% 44%, rgb(255 250 244 / 0.16) 0%, transparent 62%);
+  background:
+    linear-gradient(180deg, rgb(26 14 8 / 0.24) 0%, transparent 20%, transparent 80%, rgb(34 12 8 / 0.24) 100%),
+    radial-gradient(circle at 50% 48%, rgb(255 244 220 / 0.06) 0%, rgb(28 16 10 / 0.16) 78%);
   pointer-events: none;
+}
+
+/* 실내 신사 부스 배경에서는 떨어지는 벚꽃잎 대신 은은한 등롱 불빛을 사용한다. */
+.backdrop-main .petals {
+  display: none;
+}
+
+@keyframes lantern-breathe {
+  0%,
+  100% {
+    opacity: 0.72;
+  }
+  50% {
+    opacity: 1;
+  }
 }
 
 .backdrop-tie::after {
@@ -279,7 +312,7 @@ button {
   padding: max(16px, env(safe-area-inset-top)) 16px max(16px, env(safe-area-inset-bottom));
 }
 
-/* 공통 버튼: 일본 애니 비주얼노벨 신사 화지·주홍 옻칠 스타일 */
+/* 공통 버튼: 신사 오미쿠지 부스 화지·목재 명패 스타일 */
 .button {
   display: inline-flex;
   align-items: center;
@@ -287,16 +320,15 @@ button {
   gap: 6px;
   min-height: 44px;
   padding: 8px 18px;
-  border: 1.5px solid rgb(194 164 146 / 0.78);
-  border-radius: 12px;
-  background: linear-gradient(180deg, rgb(255 253 250 / 0.96) 0%, rgb(253 245 238 / 0.92) 100%);
-  backdrop-filter: blur(8px);
+  border: 2px solid var(--cedar-deep);
+  border-radius: 10px;
+  background: linear-gradient(180deg, #fcf7ec 0%, #f1e3c9 100%);
   color: var(--ink);
-  font-weight: 600;
+  font-weight: 700;
   box-shadow:
-    0 4px 12px rgb(47 31 38 / 0.1),
-    inset 0 1.5px 0 rgb(255 255 255 / 0.95),
-    inset 0 -1px 0 rgb(235 206 196 / 0.45);
+    0 4px 12px rgb(26 12 6 / 0.28),
+    inset 0 0 0 1.5px rgb(255 251 242 / 0.88),
+    inset 0 -2px 0 rgb(186 150 108 / 0.45);
   transition:
     transform 0.16s cubic-bezier(0.22, 1, 0.36, 1),
     border-color 0.16s ease,
@@ -308,9 +340,9 @@ button {
   transform: translateY(-1.5px);
   border-color: var(--vermilion);
   box-shadow:
-    0 6px 16px rgb(209 69 57 / 0.18),
-    0 0 0 2px rgb(245 184 200 / 0.42),
-    inset 0 1.5px 0 rgb(255 255 255 / 0.95);
+    0 6px 16px rgb(26 12 6 / 0.34),
+    0 0 0 2px rgb(207 160 75 / 0.55),
+    inset 0 0 0 1.5px rgb(255 251 242 / 0.94);
 }
 
 .button:not(:disabled):active {
@@ -319,22 +351,22 @@ button {
 
 .button.primary {
   width: 100%;
-  border-color: var(--vermilion-deep);
-  background: linear-gradient(180deg, #e05547 0%, var(--vermilion) 60%, #be382d 100%);
-  color: #fffdfb;
+  border-color: #6b1512;
+  background: linear-gradient(180deg, #d13b33 0%, var(--vermilion) 60%, #98201c 100%);
+  color: #fffaf2;
   box-shadow:
-    0 6px 16px rgb(169 47 38 / 0.3),
-    inset 0 0 0 1.5px rgb(255 232 186 / 0.38),
-    inset 0 1.5px 0 rgb(255 235 220 / 0.45);
+    0 6px 16px rgb(34 10 8 / 0.38),
+    inset 0 0 0 1.5px rgb(255 224 166 / 0.38),
+    inset 0 1.5px 0 rgb(255 232 210 / 0.42);
 }
 
 .button.primary:not(:disabled):hover {
-  border-color: #8f221a;
-  background: linear-gradient(180deg, #e75e50 0%, #c83d31 100%);
+  border-color: #54100d;
+  background: linear-gradient(180deg, #dc433a 0%, #a82420 100%);
   box-shadow:
-    0 8px 20px rgb(169 47 38 / 0.36),
-    0 0 0 2px rgb(240 207 123 / 0.48),
-    inset 0 0 0 1.5px rgb(255 235 190 / 0.48);
+    0 8px 20px rgb(34 10 8 / 0.44),
+    0 0 0 2px rgb(240 211 140 / 0.55),
+    inset 0 0 0 1.5px rgb(255 230 180 / 0.48);
 }
 
 .button:disabled {
@@ -343,14 +375,14 @@ button {
   box-shadow: none;
 }
 
-/* 언어 전환: 화지 캡슐 */
+/* 상단 언어 전환 & 로그인: 신사 목패(에마) 스타일 */
 .top-actions {
   position: fixed;
   top: max(10px, env(safe-area-inset-top));
-  right: 10px;
-  z-index: 2;
+  right: 12px;
+  z-index: 5;
   display: flex;
-  gap: 6px;
+  gap: 8px;
 }
 
 .account-open {
@@ -359,51 +391,77 @@ button {
   justify-content: center;
   gap: 5px;
   min-width: 46px;
-  height: 46px;
-  padding: 0 11px;
-  border: 1px solid rgb(183 159 125 / 0.55);
-  border-radius: 999px;
-  background: rgb(250 246 237 / 0.84);
-  backdrop-filter: blur(8px);
-  box-shadow: 0 2px 10px rgb(36 24 16 / 0.08);
+  height: 44px;
+  padding: 0 13px;
+  border: 2px solid var(--cedar-frame);
+  border-radius: 10px;
+  background: linear-gradient(180deg, #e0b782 0%, #c18f58 100%);
+  box-shadow:
+    0 4px 12px rgb(22 10 4 / 0.36),
+    inset 0 1px 0 rgb(255 240 214 / 0.65),
+    inset 0 -2px 0 rgb(118 76 38 / 0.42);
   color: var(--ink);
   font-size: 0.8125rem;
-  font-weight: 600;
+  font-weight: 700;
   cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease;
+}
+
+.account-open:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.04);
 }
 
 .account-open .icon {
-  width: 22px;
-  height: 22px;
+  width: 20px;
+  height: 20px;
 }
 
 .language-switch {
   display: flex;
-  padding: 2px 4px;
-  border: 1px solid rgb(183 159 125 / 0.55);
-  border-radius: 999px;
-  background: rgb(250 246 237 / 0.84);
-  backdrop-filter: blur(8px);
-  box-shadow: 0 2px 10px rgb(36 24 16 / 0.08);
+  align-items: center;
+  padding: 2px 5px;
+  border: 2px solid var(--cedar-frame);
+  border-radius: 10px;
+  background: linear-gradient(180deg, #e0b782 0%, #c18f58 100%);
+  box-shadow:
+    0 4px 12px rgb(22 10 4 / 0.36),
+    inset 0 1px 0 rgb(255 240 214 / 0.65),
+    inset 0 -2px 0 rgb(118 76 38 / 0.42);
 }
 
 .language-switch button {
-  min-height: 40px;
-  padding: 0 10px;
+  min-height: 36px;
+  padding: 0 9px;
   border: 0;
-  border-radius: 999px;
+  border-radius: 7px;
   background: none;
-  color: var(--ink-soft);
+  color: #51331c;
   font-size: 0.8125rem;
-  font-weight: 500;
+  font-weight: 600;
+}
+
+.language-switch button + button {
+  position: relative;
+}
+
+.language-switch button + button::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 24%;
+  height: 52%;
+  width: 1px;
+  background: rgb(84 52 28 / 0.45);
 }
 
 .language-switch [aria-pressed="true"] {
-  color: var(--vermilion);
-  font-weight: 700;
+  color: var(--ink);
+  font-weight: 800;
   text-decoration: underline;
   text-underline-offset: 4px;
-  text-decoration-thickness: 1.5px;
+  text-decoration-thickness: 2px;
+  text-decoration-color: var(--vermilion-deep);
 }
 
 .top-actions.with-language + .screen {
@@ -431,93 +489,158 @@ button {
   gap: 16px;
 }
 
-/* 메인 신사 화면 (2단계: 종류 선택 -> 운세통 뽑기) */
+/* 메인 신사 부스 화면 (2단계: 서랍 선택 -> 운세통 뽑기) */
 .main {
   justify-content: center;
-  gap: 12px;
+  gap: 10px;
 }
 
+/* 전통 목재 액자 현판: みくじ · Fortune Chime */
 .shrine-brand {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  padding: 5px 16px;
-  border: 1.5px solid rgb(212 163 72 / 0.58);
-  border-radius: 999px;
-  background: linear-gradient(180deg, rgb(255 253 250 / 0.92) 0%, rgb(253 245 240 / 0.86) 100%);
-  backdrop-filter: blur(10px);
+  gap: 7px;
+  padding: 6px 20px;
+  border: 3.5px solid #593820;
+  border-radius: 5px;
+  outline: 1.5px solid #2b180b;
+  background: linear-gradient(180deg, #fcf8ee 0%, #f1e5ce 100%);
   box-shadow:
-    0 4px 12px rgb(47 31 38 / 0.09),
-    inset 0 1px 0 rgb(255 255 255 / 0.95);
+    0 6px 18px rgb(18 8 3 / 0.45),
+    inset 0 0 0 2px rgb(156 116 80 / 0.48),
+    inset 0 1px 0 rgb(255 255 255 / 0.9);
+}
+
+.brand-mikuji {
+  font-family: var(--serif);
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--ink);
 }
 
 .shrine-brand h1 {
   font-family: var(--serif);
-  font-size: 0.9375rem;
+  font-size: 0.98rem;
   font-weight: 700;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.06em;
   color: var(--ink);
 }
 
 .torii-mark {
-  width: 20px;
-  height: 16px;
+  width: 19px;
+  height: 15px;
   color: var(--vermilion);
 }
 
-/* 운세 문구 고르기: 메인에서 늘 보이는 한 줄 */
+/* 운세 문구 고르기: 처마 아래 걸린 3단 노렌(천 장식) 탭 */
 .concept-switch {
-  display: flex;
-  align-items: center;
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 7px;
   width: 100%;
-  padding: 3px 4px 3px 14px;
-  border: 1.5px solid rgb(212 163 72 / 0.58);
+  max-width: 380px;
+  padding: 9px 10px 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+}
+
+.concept-switch::before {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 0;
+  right: 0;
+  height: 6px;
+  border: 1px solid #3c2210;
   border-radius: 999px;
-  background: rgb(255 252 248 / 0.92);
-  backdrop-filter: blur(8px);
-  box-shadow: 0 4px 12px rgb(47 31 38 / 0.09);
+  background: linear-gradient(180deg, #c6915a 0%, #86562e 100%);
+  box-shadow: 0 3px 6px rgb(18 8 3 / 0.35);
 }
 
 .concept-switch > span {
-  flex: none;
-  margin-right: 8px;
-  color: var(--ink-soft);
-  font-size: 0.78rem;
-}
-
-.concept-switch button {
-  flex: 1 1 auto;
-  min-height: 40px;
-  padding: 0 8px;
-  border: 0;
-  border-radius: 999px;
-  background: none;
-  color: var(--ink);
-  font-size: 0.875rem;
-  font-weight: 600;
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
   white-space: nowrap;
 }
 
-.concept-switch [aria-pressed="true"] {
-  background: var(--vermilion);
-  color: #fff;
+.concept-switch button {
+  position: relative;
+  min-height: 40px;
+  padding: 6px 8px 8px;
+  border: 1.5px solid #8a6a4b;
+  border-top: 0;
+  border-radius: 0 0 6px 6px;
+  background: linear-gradient(180deg, #f8f1e2 0%, #ece0c7 100%);
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: 0.875rem;
+  font-weight: 700;
+  white-space: nowrap;
+  box-shadow:
+    0 5px 10px rgb(20 10 4 / 0.32),
+    inset 0 2px 3px rgb(80 48 22 / 0.14);
+  transition: transform 0.16s ease, background 0.16s ease, color 0.16s ease, box-shadow 0.16s ease;
 }
 
-/* 말풍선: 일본 애니 비주얼노벨 대화창 + 우측 캐릭터를 향하는 꼬리 */
+.concept-switch button::before,
+.concept-switch button::after {
+  content: "";
+  position: absolute;
+  top: -7px;
+  width: 7px;
+  height: 10px;
+  border: 1px solid #6f4e32;
+  border-radius: 2px;
+  background: #ede0c6;
+}
+
+.concept-switch button::before {
+  left: 14%;
+}
+
+.concept-switch button::after {
+  right: 14%;
+}
+
+.concept-switch button:hover {
+  transform: translateY(1.5px);
+}
+
+.concept-switch [aria-pressed="true"] {
+  border-color: #6f1814;
+  background: linear-gradient(180deg, #c9362e 0%, #99211c 100%);
+  color: #fffaf0;
+  box-shadow:
+    0 6px 14px rgb(24 8 4 / 0.42),
+    inset 0 2px 4px rgb(54 10 8 / 0.35);
+}
+
+.concept-switch [aria-pressed="true"]::before,
+.concept-switch [aria-pressed="true"]::after {
+  border-color: #631612;
+  background: #b92c25;
+}
+
+/* 말풍선: 깔끔한 화지 + 먹선 대화창 (우측 고양이 무녀를 향하는 꼬리) */
 .bubble {
   position: relative;
   width: 100%;
-  padding: 13px 18px;
-  border: 1.5px solid rgb(212 163 72 / 0.62);
-  border-top: 2.5px solid rgb(245 184 200 / 0.9);
-  border-radius: 18px;
-  background: linear-gradient(180deg, rgb(255 253 250 / 0.95) 0%, rgb(253 247 242 / 0.92) 100%);
-  backdrop-filter: blur(10px);
+  padding: 12px 18px;
+  border: 2px solid #593b25;
+  border-radius: 16px;
+  background: linear-gradient(180deg, #fdfaf2 0%, #f5ecdc 100%);
   box-shadow:
-    var(--shadow-soft),
-    inset 0 0 0 2px rgb(255 255 255 / 0.8);
+    0 6px 18px rgb(22 10 4 / 0.32),
+    inset 0 0 0 2px rgb(255 255 255 / 0.72);
   font-family: var(--serif);
   font-size: 0.96rem;
+  font-weight: 600;
   text-align: center;
   color: var(--ink);
 }
@@ -526,35 +649,36 @@ button {
   content: "";
   position: absolute;
   left: 74%;
-  bottom: -8px;
+  bottom: -9px;
   width: 14px;
   height: 14px;
-  border-right: 1.5px solid rgb(212 163 72 / 0.62);
-  border-bottom: 1.5px solid rgb(212 163 72 / 0.62);
-  background: rgb(253 247 242 / 0.95);
+  border-right: 2px solid #593b25;
+  border-bottom: 2px solid #593b25;
+  background: #f5ecdc;
   transform: translateX(-50%) rotate(45deg);
 }
 
-/* 오늘의 행운 아이템: 운세 종류 위에 두는 카드 */
+/* 오늘의 행운 아이템: 서랍장 위 한지 & 목재 액자 카드 */
 .lucky-card {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 8px;
   width: 100%;
-  padding: 5px 7px;
-  border: 1.5px solid rgb(212 163 72 / 0.62);
-  border-radius: 13px;
-  background: linear-gradient(180deg, rgb(255 253 250 / 0.95) 0%, rgb(253 245 226 / 0.92) 100%);
-  backdrop-filter: blur(8px);
-  box-shadow: 0 4px 12px rgb(47 31 38 / 0.1), inset 0 1.5px 0 rgb(255 255 255 / 0.95);
+  padding: 6px 10px;
+  border: 2.5px solid #6b4324;
+  border-radius: 8px;
+  background: linear-gradient(180deg, #fcf8ee 0%, #f3e8d3 100%);
+  box-shadow:
+    0 5px 14px rgb(20 10 4 / 0.34),
+    inset 0 0 0 2px rgb(255 252 245 / 0.85);
   font-family: var(--serif);
   line-height: 1.3;
 }
 
 .lucky-card img {
   flex: none;
-  width: 2.9rem;
-  height: 2.9rem;
+  width: 2.8rem;
+  height: 2.8rem;
 }
 
 .lucky-card small,
@@ -563,7 +687,7 @@ button {
 }
 
 .lucky-card small {
-  font-size: 0.7rem;
+  font-size: 0.72rem;
   letter-spacing: -0.02em;
   white-space: nowrap;
   color: var(--ink-soft);
@@ -571,7 +695,7 @@ button {
 
 .lucky-card strong {
   font-size: 1rem;
-  color: var(--vermilion-deep);
+  color: var(--ink);
 }
 
 /* 좌측(운세 종류 / 운세통) + 우측(큰 캐릭터) 2분할 스테이지 */
@@ -618,37 +742,37 @@ button {
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  padding: 5px 14px;
-  border: 1.5px solid rgb(245 184 200 / 0.85);
-  border-radius: 999px;
-  background: linear-gradient(180deg, rgb(255 253 250 / 0.95) 0%, rgb(253 238 242 / 0.92) 100%);
-  backdrop-filter: blur(8px);
+  padding: 6px 15px;
+  border: 2px solid var(--cedar-deep);
+  border-radius: 8px;
+  background: linear-gradient(180deg, #fcf8ee 0%, #f1e3c9 100%);
   font-family: var(--serif);
   font-size: 0.88rem;
   font-weight: 700;
   color: var(--vermilion-deep);
-  box-shadow: 0 3px 10px rgb(47 31 38 / 0.1), inset 0 1px 0 rgb(255 255 255 / 0.9);
+  box-shadow:
+    0 4px 12px rgb(22 10 4 / 0.32),
+    inset 0 0 0 1.5px rgb(255 252 245 / 0.85);
 }
 
 .back-category {
   min-height: 36px;
   padding: 4px 14px;
-  border: 1.2px solid rgb(194 164 146 / 0.72);
-  border-radius: 999px;
-  background: rgb(255 251 247 / 0.86);
-  backdrop-filter: blur(8px);
-  color: var(--ink-soft);
+  border: 1.5px solid var(--cedar-deep);
+  border-radius: 8px;
+  background: linear-gradient(180deg, #f9f1e2 0%, #eadac0 100%);
+  color: var(--ink);
   font-size: 0.8rem;
-  font-weight: 600;
-  box-shadow: 0 2px 8px rgb(47 31 38 / 0.08);
+  font-weight: 700;
+  box-shadow: 0 3px 10px rgb(22 10 4 / 0.25);
   transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease, transform 0.15s ease;
 }
 
 .back-category:hover {
   transform: translateY(-1px);
-  border-color: var(--vermilion);
+  border-color: var(--miko-teal);
   background: var(--paper);
-  color: var(--vermilion);
+  color: var(--vermilion-deep);
 }
 
 .stage-right {
@@ -661,11 +785,11 @@ button {
 }
 
 .mascot {
-  width: 112%;
-  max-width: 215px;
-  height: clamp(275px, 40dvh, 348px);
-  margin-bottom: -6px;
-  filter: drop-shadow(0 10px 18px rgb(44 31 20 / 0.18));
+  width: 118%;
+  max-width: 230px;
+  height: clamp(275px, 40dvh, 352px);
+  margin-bottom: -8px;
+  filter: drop-shadow(0 12px 20px rgb(24 10 4 / 0.36));
   transform-origin: bottom center;
   transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -678,7 +802,7 @@ button {
   transform: translateX(-4px) scale(1.04);
 }
 
-/* 운세 종류 선택: 에마·목패 스타일 */
+/* 운세 종류 선택: 기본(도감) + 메인 오미쿠지 삼나무 서랍장 */
 .categories {
   position: relative;
   z-index: 1;
@@ -688,15 +812,19 @@ button {
   width: 100%;
 }
 
+/* 메인 화면의 2x3 오미쿠지 나무 서랍장 케이스 */
 .main .categories {
   grid-template-columns: repeat(2, 1fr);
-  gap: 8px;
-}
-
-.main .category {
-  min-height: 62px;
-  padding: 6px 4px;
-  font-size: 0.9rem;
+  gap: 7px;
+  padding: 9px;
+  border: 3px solid var(--cedar-frame);
+  border-radius: 7px;
+  background:
+    linear-gradient(180deg, #744827 0%, #56341b 100%);
+  box-shadow:
+    0 12px 26px rgb(16 7 3 / 0.48),
+    inset 0 1px 0 rgb(236 196 138 / 0.42),
+    inset 0 0 0 1.5px rgb(180 128 74 / 0.38);
 }
 
 .category {
@@ -708,17 +836,16 @@ button {
   gap: 2px;
   min-height: 52px;
   padding: 6px 4px;
-  border: 1.5px solid rgb(196 164 144 / 0.74);
-  border-radius: 13px;
-  background: linear-gradient(180deg, rgb(255 253 250 / 0.94) 0%, rgb(252 243 238 / 0.88) 100%);
-  backdrop-filter: blur(8px);
+  border: 1.5px solid rgb(156 116 80 / 0.85);
+  border-radius: 10px;
+  background: linear-gradient(180deg, #fcf7ec 0%, #f1e3ca 100%);
   color: var(--ink);
-  font-weight: 600;
+  font-weight: 700;
   font-size: 0.9375rem;
   line-height: 1.25;
   box-shadow:
-    0 4px 12px rgb(47 31 38 / 0.1),
-    inset 0 1.5px 0 rgb(255 255 255 / 0.95);
+    0 4px 12px rgb(30 16 8 / 0.16),
+    inset 0 1.5px 0 rgb(255 255 255 / 0.9);
   transition:
     transform 0.16s cubic-bezier(0.22, 1, 0.36, 1),
     border-color 0.16s ease,
@@ -731,9 +858,78 @@ button {
   transform: translateY(-2px);
   border-color: var(--vermilion);
   box-shadow:
-    0 7px 18px rgb(209 69 57 / 0.18),
-    0 0 0 2px rgb(245 184 200 / 0.45),
+    0 7px 18px rgb(184 41 37 / 0.2),
+    0 0 0 2px rgb(207 160 75 / 0.42),
     inset 0 1.5px 0 rgb(255 255 255 / 0.95);
+}
+
+/* 메인 서랍장 개별 나무 서랍 버튼 (황동 코너 장식 + 나무 손잡이 + 청록 호버 글로우) */
+.main .category {
+  min-height: 62px;
+  padding: 8px 6px 7px;
+  border: 2px solid #472914;
+  border-radius: 4px;
+  background:
+    radial-gradient(circle at 6px 6px, #d7b269 0 2.5px, transparent 3px),
+    radial-gradient(circle at calc(100% - 6px) 6px, #d7b269 0 2.5px, transparent 3px),
+    radial-gradient(circle at 6px calc(100% - 6px), #c79e52 0 2.5px, transparent 3px),
+    radial-gradient(circle at calc(100% - 6px) calc(100% - 6px), #c79e52 0 2.5px, transparent 3px),
+    linear-gradient(180deg, #b3804e 0%, #926036 52%, #7d4e29 100%);
+  color: #fff8eb;
+  font-family: var(--serif);
+  font-size: 0.94rem;
+  text-shadow: 0 1px 2px rgb(26 12 4 / 0.72);
+  box-shadow:
+    inset 0 1px 0 rgb(255 228 184 / 0.42),
+    inset 0 -2px 3px rgb(46 24 10 / 0.45),
+    0 3px 6px rgb(16 7 3 / 0.36);
+}
+
+/* 서랍 중앙 원형 나무 손잡이 */
+.main .category::before {
+  content: "";
+  position: absolute;
+  top: 6px;
+  left: 50%;
+  width: 9px;
+  height: 9px;
+  border: 1px solid #351d0d;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #b58454 0%, #5a3519 72%, #3a200d 100%);
+  box-shadow: 0 2px 3px rgb(16 7 3 / 0.55);
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.main .category .category-label {
+  margin-top: 9px;
+}
+
+.main .category .category-icon {
+  color: #fae1a4;
+  opacity: 0.96;
+  filter: drop-shadow(0 1px 2px rgb(24 10 4 / 0.55));
+}
+
+.main .category:hover,
+.main .category:focus-visible {
+  transform: translateY(-2px) scale(1.015);
+  border-color: var(--miko-teal);
+  background:
+    radial-gradient(circle at 6px 6px, #f2d38a 0 2.5px, transparent 3px),
+    radial-gradient(circle at calc(100% - 6px) 6px, #f2d38a 0 2.5px, transparent 3px),
+    radial-gradient(circle at 6px calc(100% - 6px), #e3be6d 0 2.5px, transparent 3px),
+    radial-gradient(circle at calc(100% - 6px) calc(100% - 6px), #e3be6d 0 2.5px, transparent 3px),
+    linear-gradient(180deg, #c28e5a 0%, #a26d3f 52%, #8c5a31 100%);
+  box-shadow:
+    0 0 0 2px rgb(31 199 199 / 0.85),
+    0 0 18px rgb(31 199 199 / 0.45),
+    inset 0 0 12px rgb(31 199 199 / 0.22),
+    0 6px 14px rgb(14 6 2 / 0.42);
+}
+
+.main .category:active {
+  transform: translateY(0.5px) scale(0.99);
 }
 
 .category-label {
@@ -752,15 +948,35 @@ button {
 .category small {
   font-size: 0.7rem;
   font-weight: 500;
-  opacity: 0.88;
+  opacity: 0.9;
 }
 
 .category.drawn {
   border-style: dashed;
-  border-color: rgb(186 158 148 / 0.7);
-  background: rgb(252 246 242 / 0.68);
+  border-color: rgb(156 126 102 / 0.75);
+  background: rgb(246 238 224 / 0.72);
   color: var(--ink-soft);
   box-shadow: none;
+}
+
+.main .category.drawn {
+  border-style: solid;
+  border-color: #3d2413;
+  background: linear-gradient(180deg, #684930 0%, #523723 100%);
+  color: #ccb89f;
+  text-shadow: none;
+  box-shadow: inset 0 2px 6px rgb(20 10 4 / 0.45);
+}
+
+.main .category.drawn:hover {
+  transform: none;
+  border-color: #54341e;
+  box-shadow: inset 0 2px 6px rgb(20 10 4 / 0.45);
+}
+
+.main .category.drawn .category-icon {
+  color: #b49b7d;
+  opacity: 0.65;
 }
 
 .category.drawn:hover {
@@ -776,11 +992,26 @@ button {
 
 .category[aria-pressed="true"] {
   border-color: var(--vermilion-deep);
-  background: linear-gradient(180deg, #e05547 0%, var(--vermilion) 100%);
+  background: linear-gradient(180deg, #d13b33 0%, var(--vermilion) 100%);
   color: #fffdfb;
   box-shadow:
-    0 6px 16px rgb(169 47 38 / 0.3),
+    0 6px 16px rgb(142 31 27 / 0.3),
     inset 0 0 0 1.5px rgb(255 232 186 / 0.55);
+}
+
+.main .category[aria-pressed="true"] {
+  border-color: var(--miko-teal);
+  background:
+    radial-gradient(circle at 6px 6px, #f2d38a 0 2.5px, transparent 3px),
+    radial-gradient(circle at calc(100% - 6px) 6px, #f2d38a 0 2.5px, transparent 3px),
+    radial-gradient(circle at 6px calc(100% - 6px), #e3be6d 0 2.5px, transparent 3px),
+    radial-gradient(circle at calc(100% - 6px) calc(100% - 6px), #e3be6d 0 2.5px, transparent 3px),
+    linear-gradient(180deg, #c6915c 0%, #9f6a3c 55%, #87552d 100%);
+  color: #fffdf8;
+  box-shadow:
+    0 0 0 2px rgb(31 199 199 / 0.9),
+    0 0 18px rgb(31 199 199 / 0.5),
+    inset 0 0 12px rgb(31 199 199 / 0.25);
 }
 
 .category[aria-pressed="true"] .category-icon {
@@ -877,16 +1108,24 @@ button {
   box-shadow: 0 3px 10px rgb(47 31 38 / 0.09);
 }
 
-/* 메인의 이동 버튼 (묶는 곳, 보관함, 도감) */
+/* 메인의 이동 버튼 (묶는 곳, 보관함, 도감): 붉은 카운터 위 목재·한지 명패 */
 .places {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 8px;
   width: 100%;
+  padding: 8px;
+  border: 2px solid #591613;
+  border-radius: 10px;
+  background: linear-gradient(180deg, rgb(180 42 36 / 0.94) 0%, rgb(138 28 24 / 0.96) 100%);
+  box-shadow:
+    0 8px 20px rgb(18 6 4 / 0.45),
+    inset 0 1.5px 0 rgb(255 170 154 / 0.32);
 }
 
 .place-button {
   padding-inline: 6px;
+  font-family: var(--serif);
   font-size: 0.9rem;
 }
 
@@ -900,10 +1139,12 @@ button {
   display: grid;
   gap: 2px;
   padding: 7px 14px;
-  border: 1px solid rgb(217 197 184 / 0.52);
-  border-radius: 12px;
-  background: rgb(255 251 247 / 0.78);
-  backdrop-filter: blur(8px);
+  border: 2px solid #6f4929;
+  border-radius: 8px;
+  background: linear-gradient(180deg, rgb(249 240 220 / 0.94) 0%, rgb(238 223 196 / 0.94) 100%);
+  box-shadow:
+    0 4px 12px rgb(18 8 4 / 0.34),
+    inset 0 0 0 1.5px rgb(255 250 240 / 0.72);
   text-align: center;
 }
 
@@ -1318,23 +1559,23 @@ button {
   transform: translateY(-50%) rotate(45deg);
 }
 
-/* 상반신 그림에서 얼굴 부분만 보여준다. */
+/* 상반신 그림에서 검은 고양이 무녀 얼굴·귀 부분만 중앙에 맞춰 보여준다. */
 .face {
   flex: none;
   width: 76px;
   height: 76px;
   overflow: hidden;
-  border: 2px solid #b58d52;
+  border: 2.5px solid #6b4324;
   border-radius: 50%;
   background: radial-gradient(circle at 50% 40%, #fffdf8, #f2e2ce);
-  box-shadow: 0 0 0 3px rgb(250 246 237 / 0.92), 0 4px 12px rgb(36 24 16 / 0.18);
+  box-shadow: 0 0 0 3px rgb(250 244 232 / 0.92), 0 4px 12px rgb(30 16 8 / 0.28);
 }
 
 .face .art {
-  width: 148%;
+  width: 185%;
   height: auto;
-  margin-left: -16%;
-  margin-top: -5%;
+  margin-left: -36%;
+  margin-top: -8%;
 }
 
 /* 결과 하단 고정 선택 바 */
@@ -1414,22 +1655,21 @@ button {
   height: 100%;
 }
 
-/* 공통 화면 제목 (묶는 곳, 보관함, 도감) */
+/* 공통 화면 제목 (묶는 곳, 보관함, 도감): 목재 현판 톤 */
 .screen-title {
   position: relative;
   display: inline-flex;
   align-items: center;
   gap: 10px;
   padding: 7px 22px;
-  border-radius: 999px;
-  background: linear-gradient(180deg, rgb(255 253 250 / 0.94) 0%, rgb(253 245 240 / 0.88) 100%);
-  backdrop-filter: blur(10px);
-  border: 1.5px solid rgb(212 163 72 / 0.56);
+  border-radius: 6px;
+  background: linear-gradient(180deg, #fcf8ee 0%, #f1e4cd 100%);
+  border: 2.5px solid #593820;
   font-family: var(--serif);
   font-size: 1.32rem;
   font-weight: 700;
   letter-spacing: 0.08em;
-  box-shadow: 0 4px 14px rgb(47 31 38 / 0.1), inset 0 1px 0 rgb(255 255 255 / 0.9);
+  box-shadow: 0 5px 16px rgb(20 8 4 / 0.34), inset 0 0 0 1.5px rgb(255 252 245 / 0.85);
 }
 
 .screen-title::before,
@@ -2383,13 +2623,18 @@ button.cell:hover {
 
   /* 메인 */
   .main {
-    --stage-height: clamp(232px, 100dvh - 25.6rem, 36rem);
-    max-width: 46rem;
-    gap: 0.8rem;
+    --stage-height: clamp(232px, 100dvh - 26.2rem, 36rem);
+    max-width: 48rem;
+    gap: 0.72rem;
   }
 
+  .shrine-brand {
+    padding: 0.4rem 1.45rem;
+  }
+
+  .brand-mikuji,
   .shrine-brand h1 {
-    font-size: 1.1rem;
+    font-size: 1.15rem;
   }
 
   .bubble {
@@ -2398,21 +2643,18 @@ button.cell:hover {
   }
 
   .concept-switch {
-    max-width: 30rem;
-  }
-
-  .concept-switch > span {
-    font-size: 0.9rem;
+    max-width: 28rem;
+    gap: 0.55rem;
   }
 
   .concept-switch button {
-    min-height: 2.5rem;
+    min-height: 2.55rem;
     font-size: 1rem;
   }
 
   .main-stage {
     grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
-    gap: 1rem;
+    gap: 1.1rem;
     height: var(--stage-height);
     min-height: 0;
   }
@@ -2420,16 +2662,27 @@ button.cell:hover {
   .mascot {
     width: 100%;
     max-width: none;
-    height: calc(var(--stage-height) + 6px);
+    height: calc(var(--stage-height) + 10px);
   }
 
   .main .categories {
-    gap: 0.8rem;
+    gap: 0.65rem;
+    padding: 0.7rem;
   }
 
   .main .category {
-    min-height: min(6.5rem, (var(--stage-height) - 5rem) / 3);
-    font-size: 1.15rem;
+    min-height: min(6.2rem, (var(--stage-height) - 5.2rem) / 3);
+    font-size: 1.12rem;
+  }
+
+  .main .category::before {
+    top: 0.42rem;
+    width: 0.65rem;
+    height: 0.65rem;
+  }
+
+  .main .category .category-label {
+    margin-top: 0.55rem;
   }
 
   .lucky-card {
@@ -2811,6 +3064,13 @@ button.cell:hover {
 @media (prefers-reduced-motion: reduce) {
   .intro-overlay {
     display: none;
+  }
+
+  .backdrop-main::before,
+  .petals,
+  .tube-aura,
+  .chime-ripples {
+    animation: none;
   }
 
   .petals,

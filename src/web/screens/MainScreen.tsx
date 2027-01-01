@@ -99,6 +99,9 @@ export function MainScreen({
     <main className="screen main">
       <header className="shrine-brand">
         <ToriiMark className="torii-mark" />
+        <span className="brand-mikuji" aria-hidden="true">
+          みくじ ·
+        </span>
         <h1>Fortune Chime</h1>
       </header>
 
