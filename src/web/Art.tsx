@@ -126,15 +126,15 @@ export function Stick({ number }: { number: number }) {
           <svg className="art" viewBox="0 0 60 300" aria-hidden="true">
             <defs>
               <linearGradient id="bamboo-wc" x1="0" y1="0" x2="1" y2="0">
-                <stop offset="0" stopColor="#d9b47a" />
-                <stop offset="0.4" stopColor="#f6e3be" />
-                <stop offset="0.75" stopColor="#e8cb98" />
-                <stop offset="1" stopColor="#c49b62" />
+                <stop offset="0" stopColor="#e8c896" />
+                <stop offset="0.35" stopColor="#fdf2db" />
+                <stop offset="0.72" stopColor="#f2daa8" />
+                <stop offset="1" stopColor="#d6ad72" />
               </linearGradient>
               <linearGradient id="tip-red-wc" x1="0" y1="0" x2="1" y2="0">
-                <stop offset="0" stopColor="#a72d22" />
-                <stop offset="0.5" stopColor="#cf4537" />
-                <stop offset="1" stopColor="#94241a" />
+                <stop offset="0" stopColor="#c41212" />
+                <stop offset="0.45" stopColor="#e22424" />
+                <stop offset="1" stopColor="#a80e0e" />
               </linearGradient>
             </defs>
             <rect
@@ -144,12 +144,12 @@ export function Stick({ number }: { number: number }) {
               height="292"
               rx="7"
               fill="url(#bamboo-wc)"
-              stroke="#4d3726"
-              strokeWidth="2"
+              stroke="#2a2426"
+              strokeWidth="1.6"
             />
-            <path d="M7 12 Q7 4 15 4 H45 Q53 4 53 12 V32 H7 Z" fill="url(#tip-red-wc)" stroke="#4d3726" strokeWidth="2" />
-            <rect x="7" y="32" width="46" height="6" fill="#dfb559" stroke="#4d3726" strokeWidth="1.3" />
-            <g stroke="#9b7340" strokeWidth="1.1" opacity="0.42">
+            <path d="M7 12 Q7 4 15 4 H45 Q53 4 53 12 V32 H7 Z" fill="url(#tip-red-wc)" stroke="#2a2426" strokeWidth="1.6" />
+            <rect x="7" y="32" width="46" height="5.5" fill="#ebd07a" stroke="#2a2426" strokeWidth="1.2" />
+            <g stroke="#b89056" strokeWidth="0.9" opacity="0.34">
               <line x1="17" y1="44" x2="17" y2="288" />
               <line x1="25" y1="78" x2="25" y2="270" />
               <line x1="42" y1="44" x2="42" y2="288" />
@@ -245,13 +245,13 @@ export function Knot({ variant = 0 }: { variant?: number }) {
         <svg className="art" viewBox="0 0 96 100" preserveAspectRatio="xMidYMin meet" aria-hidden="true">
           <defs>
             <linearGradient id={`omikuji-paper-${kind}`} x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" stopColor="#fffdf7" />
-              <stop offset="0.65" stopColor="#f8f2e4" />
-              <stop offset="1" stopColor="#e9dec8" />
+              <stop offset="0" stopColor="#ffffff" />
+              <stop offset="0.65" stopColor="#faf7f2" />
+              <stop offset="1" stopColor="#ede8e1" />
             </linearGradient>
             <linearGradient id={`omikuji-shadow-${kind}`} x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stopColor="#ddd1ba" />
-              <stop offset="1" stopColor="#efe6d3" />
+              <stop offset="0" stopColor="#d8d2ca" />
+              <stop offset="1" stopColor="#eeeae3" />
             </linearGradient>
           </defs>
 
@@ -456,29 +456,29 @@ export function Rope() {
         <svg className="art" viewBox="0 0 420 20" preserveAspectRatio="none" aria-hidden="true">
           <defs>
             <linearGradient id="hemp-cord-wc" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stopColor="#efe0b8" />
-              <stop offset="0.45" stopColor="#cfa96a" />
-              <stop offset="1" stopColor="#7f5c2d" />
+              <stop offset="0" stopColor="#f7ebd0" />
+              <stop offset="0.45" stopColor="#dfc088" />
+              <stop offset="1" stopColor="#9f7a44" />
             </linearGradient>
           </defs>
-          {/* 자연스럽게 살짝 처진 수채화·먹선 삼베 줄 */}
+          {/* 자연스럽게 살짝 처진 삼베 줄 */}
           <path
             d="M0 7 Q210 14 420 7 L420 14 Q210 21 0 14 Z"
             fill="url(#hemp-cord-wc)"
-            stroke="#3a281c"
-            strokeWidth="1.4"
+            stroke="#2a2426"
+            strokeWidth="1.2"
           />
           {/* 꼬임 결선 */}
           <path
             d="M12 7 L20 15 M28 8 L36 16 M44 8 L52 16 M60 9 L68 17 M76 9 L84 17 M92 10 L100 18 M108 10 L116 18 M124 10 L132 18 M140 11 L148 19 M156 11 L164 19 M172 11 L180 19 M188 11 L196 19 M204 11 L212 19 M220 11 L228 19 M236 11 L244 19 M252 11 L260 19 M268 11 L276 19 M284 10 L292 18 M300 10 L308 18 M316 10 L324 18 M332 9 L340 17 M348 9 L356 17 M364 8 L372 16 M380 8 L388 16 M396 7 L404 15"
-            stroke="#593d20"
-            strokeWidth="1.5"
+            stroke="#73532a"
+            strokeWidth="1.2"
             strokeLinecap="round"
-            opacity="0.65"
+            opacity="0.58"
           />
           {/* 양끝 기둥에 감긴 매듭 */}
-          <rect x="0" y="5" width="9" height="11" rx="2" fill="#b89054" stroke="#3a281c" strokeWidth="1.3" />
-          <rect x="411" y="5" width="9" height="11" rx="2" fill="#b89054" stroke="#3a281c" strokeWidth="1.3" />
+          <rect x="0" y="5" width="9" height="11" rx="2" fill="#cfa96e" stroke="#2a2426" strokeWidth="1.15" />
+          <rect x="411" y="5" width="9" height="11" rx="2" fill="#cfa96e" stroke="#2a2426" strokeWidth="1.15" />
         </svg>
       }
     />
