@@ -60,14 +60,16 @@ export function DrawingScreen({ draw, onReveal, onFinish }: Props) {
             <span />
           </span>
         )}
-        {showStick && (
-          <span className="stick">
-            <Stick number={draw.number} />
-          </span>
-        )}
         <span className={showStick ? "shaker" : "shaker shaking"}>
           <Tube />
         </span>
+        {showStick && (
+          <span className="stick-slot">
+            <span className="stick">
+              <Stick number={draw.number} />
+            </span>
+          </span>
+        )}
       </span>
       <span className="skip">{t.drawing.skip}</span>
     </button>
