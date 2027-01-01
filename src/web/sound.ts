@@ -352,33 +352,34 @@ export function playChimeSound(settings: SoundSettings): void {
 
 let paperTieBuffer: { ctx: AudioContext; buffer: AudioBuffer } | undefined;
 
-/** 종이를 두 번 접고 꼬아 줄에 당겨 묶는 소리를 만든다. 한 번 만들면 다시 쓴다. */
+/** 얇은 종이가 스르륵 미끄러지며 줄에 감기는 소리를 만든다. 한 번 만들면 다시 쓴다. */
 function getPaperTieBuffer(ctx: AudioContext): AudioBuffer {
   if (paperTieBuffer?.ctx === ctx) return paperTieBuffer.buffer;
 
-  // 시작(초), 길이(초), 세기, 1초에 나는 바스락 알갱이 수
-  const strokes: readonly [start: number, duration: number, strength: number, crackles: number][] = [
-    [0, 0.17, 0.6, 130], // 반으로 접기
-    [0.2, 0.15, 0.75, 150], // 한 번 더 접기
-    [0.4, 0.26, 0.65, 220], // 꼬아서 줄에 두르기
-    [0.71, 0.09, 1, 320], // 꽉 당겨 매듭짓기
+  // 시작(초), 길이(초), 세기. 서로 겹쳐서 끊기지 않고 한 번에 쓸리는 소리로 들린다.
+  const slides: readonly [start: number, duration: number, strength: number][] = [
+    [0, 0.5, 0.75], // 종이를 손끝으로 쓸어 접기
+    [0.32, 0.58, 1], // 줄에 둘러 당기기
   ];
   const rate = ctx.sampleRate;
-  const buffer = ctx.createBuffer(1, Math.ceil(rate * 0.85), rate);
+  const buffer = ctx.createBuffer(1, Math.ceil(rate * 0.95), rate);
   const data = buffer.getChannelData(0);
 
-  for (const [start, duration, strength, crackles] of strokes) {
+  for (const [start, duration, strength] of slides) {
     const first = Math.floor(start * rate);
     const length = Math.floor(duration * rate);
-    // 종이가 꺾일 때마다 나는 짧은 바스락. 나자마자 빠르게 잦아든다.
-    let crackle = 0;
-    const fade = Math.exp(-1 / (rate * 0.0022));
+    // 종이 결에 걸리는 느낌. 세기를 천천히 흔들어 톡톡 튀는 소리 없이 '르륵'만 남긴다.
+    let grain = 0.5;
+    let target = 0.5;
+    const step = Math.floor(rate * 0.018);
+    const glide = 1 - Math.exp(-1 / (rate * 0.008));
     for (let i = 0; i < length; i += 1) {
-      if (Math.random() < crackles / rate) crackle = 0.35 + Math.random() * 0.65;
-      crackle *= fade;
-      const shape = Math.sin((Math.PI * i) / length) ** 0.7;
-      const noise = Math.random() * 2 - 1;
-      data[first + i] = noise * shape * strength * (0.13 + crackle);
+      if (i % step === 0) target = Math.random();
+      grain += (target - grain) * glide;
+      // 부드럽게 커졌다가 더 길게 잦아든다.
+      const shape = Math.sin(Math.PI * (i / length) ** 0.75) ** 2;
+      const sample = (Math.random() * 2 - 1) * shape * strength * (0.6 + 0.4 * grain);
+      data[first + i] = (data[first + i] ?? 0) + sample;
     }
   }
 
@@ -386,7 +387,7 @@ function getPaperTieBuffer(ctx: AudioContext): AudioBuffer {
   return buffer;
 }
 
-/** 운세 종이를 접어 묶는 효과음 (묶기를 고를 때 재생) */
+/** 운세 종이를 스르륵 접어 묶는 효과음 (묶기를 고를 때 재생) */
 export function playPaperTieSound(settings: SoundSettings): void {
   if (settings.muted || settings.sfxVolume === 0) return;
   const ctx = getSfxContext();
@@ -396,19 +397,22 @@ export function playPaperTieSound(settings: SoundSettings): void {
   const source = ctx.createBufferSource();
   source.buffer = getPaperTieBuffer(ctx);
 
-  // 낮은 울림과 날카로운 치찰음을 덜어 얇은 화지처럼 들리게 한다.
-  const highpass = ctx.createBiquadFilter();
-  highpass.type = "highpass";
-  highpass.frequency.setValueAtTime(900, now);
+  // 쓸리는 높이가 살짝 올라갔다 내려오고, 날카로운 고음은 덜어 낸다.
+  const sweep = ctx.createBiquadFilter();
+  sweep.type = "bandpass";
+  sweep.Q.setValueAtTime(0.7, now);
+  sweep.frequency.setValueAtTime(1500, now);
+  sweep.frequency.linearRampToValueAtTime(2600, now + 0.5);
+  sweep.frequency.linearRampToValueAtTime(1700, now + 0.9);
   const lowpass = ctx.createBiquadFilter();
   lowpass.type = "lowpass";
-  lowpass.frequency.setValueAtTime(6500, now);
+  lowpass.frequency.setValueAtTime(4200, now);
 
   const gain = ctx.createGain();
-  gain.gain.setValueAtTime((settings.sfxVolume / 100) * 0.5, now);
+  gain.gain.setValueAtTime((settings.sfxVolume / 100) * 0.3, now);
 
-  source.connect(highpass);
-  highpass.connect(lowpass);
+  source.connect(sweep);
+  sweep.connect(lowpass);
   lowpass.connect(gain);
   gain.connect(ctx.destination);
   source.start(now);
