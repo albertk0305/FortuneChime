@@ -1,10 +1,17 @@
 import { type CSSProperties, useEffect, useRef, useState } from "react";
 import bgMainUrl from "./assets/bg-main.webp";
 import { useMessages } from "./i18n/index.ts";
-import { playChimeSound, playIntroChimeSound, type SoundSettings } from "./sound.ts";
+import {
+  playIntroChimeSound,
+  probeSfxAutoplay,
+  type SoundSettings,
+  tryUnlockBgm,
+} from "./sound.ts";
 
-const INTRO_DURATION_MS = 2850;
+const INTRO_DURATION_MS = 2750;
 const SKIP_FADE_MS = 240;
+
+type Phase = "checking" | "waiting" | "ringing";
 
 type ChimeMotif = "hero" | "sakura" | "gold";
 
@@ -364,23 +371,47 @@ interface Props {
 
 export function IntroOverlay({ sound, onDone }: Props) {
   const t = useMessages();
+  const [phase, setPhase] = useState<Phase>(() =>
+    sound.muted || sound.sfxVolume === 0 ? "ringing" : "checking",
+  );
   const [skipping, setSkipping] = useState(false);
   const doneRef = useRef(onDone);
   doneRef.current = onDone;
   const soundRef = useRef(sound);
   soundRef.current = sound;
-  const chimeRef = useRef<{ cancel: () => void; hasStarted: () => boolean } | undefined>(undefined);
+  const startedRef = useRef(sound.muted || sound.sfxVolume === 0);
+
+  function startRinging(fromUserGesture: boolean) {
+    if (startedRef.current) return;
+    startedRef.current = true;
+    playIntroChimeSound(soundRef.current, fromUserGesture);
+    if (fromUserGesture) {
+      tryUnlockBgm(soundRef.current);
+    }
+    setPhase("ringing");
+  }
 
   useEffect(() => {
-    const chime = playIntroChimeSound(soundRef.current);
-    chimeRef.current = chime;
-    const timer = setTimeout(() => doneRef.current(), INTRO_DURATION_MS);
+    if (startedRef.current) return;
+    let cancelled = false;
+    void probeSfxAutoplay().then((allowed) => {
+      if (cancelled || startedRef.current) return;
+      if (allowed) {
+        startRinging(false);
+      } else {
+        setPhase("waiting");
+      }
+    });
     return () => {
-      clearTimeout(timer);
-      chime.cancel();
-      chimeRef.current = undefined;
+      cancelled = true;
     };
   }, []);
+
+  useEffect(() => {
+    if (phase !== "ringing") return;
+    const timer = setTimeout(() => doneRef.current(), INTRO_DURATION_MS);
+    return () => clearTimeout(timer);
+  }, [phase]);
 
   useEffect(() => {
     if (!skipping) return;
@@ -388,31 +419,43 @@ export function IntroOverlay({ sound, onDone }: Props) {
     return () => clearTimeout(timer);
   }, [skipping]);
 
-  function skipIntro() {
+  function handleInteract() {
     if (skipping) return;
-    if (!chimeRef.current?.hasStarted()) {
-      // 자동재생이 막혀 종소리가 아직 안 난 경우 탭 시점에 맑은 종소리를 한 번 울려준다.
-      playChimeSound(soundRef.current);
+    if (phase !== "ringing") {
+      startRinging(true);
+      return;
     }
     setSkipping(true);
   }
 
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape" || event.key === "Enter" || event.key === " ") {
-        skipIntro();
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        handleInteract();
+      } else if (event.key === "Escape") {
+        setSkipping(true);
       }
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [skipping]);
+  }, [phase, skipping]);
+
+  const isRinging = phase === "ringing";
+  const overlayClass = [
+    "intro-overlay",
+    isRinging ? "ringing" : "idle",
+    skipping ? "skipping" : "",
+  ]
+    .filter(Boolean)
+    .join(" ");
 
   return (
     <div
-      className={skipping ? "intro-overlay skipping" : "intro-overlay"}
+      className={overlayClass}
       role="dialog"
       aria-label={t.intro.label}
-      onClick={skipIntro}
+      onClick={handleInteract}
     >
       {/* 블러 처리된 메인 신사 배경 + 처마 아래 유리 풍경(후린) 열 */}
       <div className="intro-scene" aria-hidden="true">
@@ -434,46 +477,51 @@ export function IntroOverlay({ sound, onDone }: Props) {
         <p className="intro-brand">Fortune Chime</p>
       </div>
 
-      {/* 화면을 덮으며 지나가는 벚꽃잎 (사쿠라 후부키) + 연분홍 꽃보라 막 */}
-      <div className="intro-sakura-veil" aria-hidden="true" />
-      <div className="intro-sakura-flurry" aria-hidden="true">
-        {PETALS.map((petal) => {
-          const style = {
-            "--sx": `${petal.startX}vw`,
-            "--sy": `${petal.startY}dvh`,
-            "--dx": `${petal.driftX}vw`,
-            "--dy": `${petal.driftY}dvh`,
-            "--size": `${petal.size}px`,
-            "--delay": `${petal.delay}s`,
-            "--dur": `${petal.duration}s`,
-            "--spin": `${petal.spin}deg`,
-            "--blur": `${petal.blur}px`,
-          } as CSSProperties;
-          return (
-            <svg
-              key={petal.id}
-              className={`sakura-petal ${petal.tone}`}
-              style={style}
-              viewBox="0 0 32 32"
-            >
-              <path
-                d="M16 29 C11 25 5 18 6 11 C7 6 11 4 14 6 L16 10 L18 6 C21 4 25 6 26 11 C27 18 21 25 16 29 Z"
-                fill="currentColor"
-              />
-              <path
-                d="M16 27 Q16 19 16 12"
-                fill="none"
-                stroke="#ffffff"
-                strokeWidth="1.2"
-                strokeLinecap="round"
-                opacity="0.45"
-              />
-            </svg>
-          );
-        })}
-      </div>
+      {/* 종이 울리기 시작하면 벚꽃 폭풍(사쿠라 후부키) + 연분홍 꽃보라 막으로 메인 화면을 연다 */}
+      {isRinging && (
+        <>
+          <div className="intro-sakura-veil" aria-hidden="true" />
+          <div className="intro-sakura-flurry" aria-hidden="true">
+            {PETALS.map((petal) => {
+              const style = {
+                "--sx": `${petal.startX}vw`,
+                "--sy": `${petal.startY}dvh`,
+                "--dx": `${petal.driftX}vw`,
+                "--dy": `${petal.driftY}dvh`,
+                "--size": `${petal.size}px`,
+                "--delay": `${petal.delay}s`,
+                "--dur": `${petal.duration}s`,
+                "--spin": `${petal.spin}deg`,
+                "--blur": `${petal.blur}px`,
+              } as CSSProperties;
+              return (
+                <svg
+                  key={petal.id}
+                  className={`sakura-petal ${petal.tone}`}
+                  style={style}
+                  viewBox="0 0 32 32"
+                >
+                  <path
+                    d="M16 29 C11 25 5 18 6 11 C7 6 11 4 14 6 L16 10 L18 6 C21 4 25 6 26 11 C27 18 21 25 16 29 Z"
+                    fill="currentColor"
+                  />
+                  <path
+                    d="M16 27 Q16 19 16 12"
+                    fill="none"
+                    stroke="#ffffff"
+                    strokeWidth="1.2"
+                    strokeLinecap="round"
+                    opacity="0.45"
+                  />
+                </svg>
+              );
+            })}
+          </div>
+        </>
+      )}
 
-      <span className="intro-skip">{t.intro.skip}</span>
+      {phase === "waiting" && <span className="intro-enter">{t.intro.enter}</span>}
+      {isRinging && <span className="intro-skip">{t.intro.skip}</span>}
     </div>
   );
 }

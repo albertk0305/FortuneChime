@@ -76,6 +76,7 @@ export const ko = {
   },
   intro: {
     label: "신사 종을 울리며 입장하는 중",
+    enter: "화면을 눌러 종을 울리며 입장하기",
     skip: "화면을 누르면 건너뛰어요",
   },
   result: {

@@ -81,6 +81,7 @@ export const en: Messages = {
   },
   intro: {
     label: "Ringing the shrine bell to enter",
+    enter: "Tap to ring the chimes & enter",
     skip: "Tap anywhere to skip",
   },
   result: {

@@ -2596,7 +2596,10 @@ button.cell:hover {
   flex-direction: column;
   align-items: center;
   background: #23150e;
-  animation: intro-scene-fade 0.78s cubic-bezier(0.4, 0, 0.2, 1) 1.62s forwards;
+}
+
+.intro-overlay.ringing .intro-scene {
+  animation: intro-scene-fade 0.78s cubic-bezier(0.4, 0, 0.2, 1) 1.55s forwards;
 }
 
 .intro-backdrop-img {
@@ -2721,6 +2724,13 @@ button.cell:hover {
   flex-direction: column;
   align-items: center;
   transform-origin: 50% 0%;
+}
+
+.intro-overlay.idle .intro-chime-pivot {
+  animation: intro-chime-idle 4.2s ease-in-out var(--chime-delay) infinite;
+}
+
+.intro-overlay.ringing .intro-chime-pivot {
   animation: intro-chime-swing 2.15s cubic-bezier(0.32, 0.04, 0.28, 1) var(--chime-delay) both;
 }
 
@@ -2764,6 +2774,9 @@ button.cell:hover {
 
 .intro-furin-clapper {
   transform-origin: 50px 20px;
+}
+
+.intro-overlay.ringing .intro-furin-clapper {
   animation: intro-clapper-swing 1.75s cubic-bezier(0.36, 0, 0.26, 1) var(--chime-delay) both;
 }
 
@@ -2774,6 +2787,13 @@ button.cell:hover {
   margin-top: -11px;
   transform-origin: 50% 9.3%;
   filter: drop-shadow(0 8px 12px rgb(20 10 6 / 0.32));
+}
+
+.intro-overlay.idle .intro-tanzaku-svg {
+  animation: intro-tanzaku-idle 3.6s ease-in-out calc(var(--chime-delay) + 0.15s) infinite;
+}
+
+.intro-overlay.ringing .intro-tanzaku-svg {
   animation: intro-tanzaku-flutter 2.2s cubic-bezier(0.28, 0.08, 0.24, 1) calc(var(--chime-delay) + 0.06s) both;
 }
 
@@ -2811,12 +2831,35 @@ button.cell:hover {
   border-radius: 50%;
   box-shadow: 0 0 14px rgb(255 224 166 / 0.45);
   opacity: 0;
+}
+
+.intro-overlay.ringing .intro-chime-waves span {
   animation: intro-chime-wave 1.05s cubic-bezier(0.16, 1, 0.3, 1) var(--ring-delay) forwards;
 }
 
-.intro-chime-waves span:nth-child(2) {
+.intro-overlay.ringing .intro-chime-waves span:nth-child(2) {
   border-color: rgb(255 204 222 / 0.82);
   animation-delay: calc(var(--ring-delay) + 0.34s);
+}
+
+@keyframes intro-chime-idle {
+  0%,
+  100% {
+    transform: rotate(-2.4deg);
+  }
+  50% {
+    transform: rotate(2.4deg);
+  }
+}
+
+@keyframes intro-tanzaku-idle {
+  0%,
+  100% {
+    transform: rotate(-4deg) skewX(1deg);
+  }
+  50% {
+    transform: rotate(4deg) skewX(-1deg);
+  }
 }
 
 @keyframes intro-chime-wave {
@@ -3015,6 +3058,38 @@ button.cell:hover {
   }
 }
 
+.intro-enter {
+  position: absolute;
+  left: 50%;
+  bottom: max(18px, env(safe-area-inset-bottom));
+  z-index: 5;
+  transform: translateX(-50%);
+  padding: 7px 18px;
+  border: 1px solid rgb(252 224 164 / 0.65);
+  border-radius: 999px;
+  background: rgb(32 18 14 / 0.72);
+  backdrop-filter: blur(8px);
+  box-shadow: 0 4px 16px rgb(16 6 3 / 0.45), 0 0 14px rgb(255 222 156 / 0.22);
+  color: #fff5e0;
+  font-size: 0.86rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  animation: intro-enter-pulse 2.2s ease-in-out infinite;
+}
+
+@keyframes intro-enter-pulse {
+  0%,
+  100% {
+    opacity: 0.86;
+    transform: translateX(-50%) scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: translateX(-50%) scale(1.03);
+  }
+}
+
 .intro-skip {
   position: absolute;
   left: 50%;
@@ -3028,7 +3103,7 @@ button.cell:hover {
   color: rgb(252 246 236 / 0.88);
   font-size: 0.78rem;
   white-space: nowrap;
-  animation: intro-scene-fade 0.45s ease 1.55s forwards;
+  animation: intro-scene-fade 0.45s ease 1.5s forwards;
 }
 
 /*

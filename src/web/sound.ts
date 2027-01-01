@@ -351,17 +351,47 @@ export function playChimeSound(settings: SoundSettings): void {
 }
 
 /**
+ * 브라우저가 사용자 조작 없이 효과음을 자동 재생할 수 있는지 짧게 확인한다.
+ * 자동재생이 막혀 있으면 false를 돌려줘, 진입 화면에서 탭 후 종소리를 울리게 한다.
+ */
+export async function probeSfxAutoplay(): Promise<boolean> {
+  const context = getSfxContext();
+  if (!context) return false;
+  const ctx: AudioContext = context;
+  if (ctx.state === "running") return true;
+
+  return new Promise<boolean>((resolve) => {
+    let settled = false;
+    const finish = (ok: boolean) => {
+      if (settled) return;
+      settled = true;
+      clearTimeout(timer);
+      resolve(ok);
+    };
+    const timer = setTimeout(() => finish(ctx.state === "running"), 120);
+    void ctx
+      .resume()
+      .then(() => finish(ctx.state === "running"))
+      .catch(() => finish(false));
+  });
+}
+
+/**
  * 첫 진입 연출용 유리 풍경(후린) 종 효과음.
  * 처마 아래 여러 종이 바람에 차례로 울리는 맑은 유리 배음을 합성한다.
  */
-export function playIntroChimeSound(settings: SoundSettings): {
+export function playIntroChimeSound(
+  settings: SoundSettings,
+  fromUserGesture = false,
+): {
   cancel: () => void;
   hasStarted: () => boolean;
 } {
   const noop = { cancel: () => {}, hasStarted: () => false };
   if (settings.muted || settings.sfxVolume === 0) return noop;
-  const ctx = getSfxContext();
-  if (!ctx) return noop;
+  const context = getSfxContext();
+  if (!context) return noop;
+  const ctx: AudioContext = context;
 
   let cancelled = false;
   let started = false;
@@ -373,7 +403,7 @@ export function playIntroChimeSound(settings: SoundSettings): {
     started = true;
 
     const now = audioCtx.currentTime;
-    const level = (settings.sfxVolume / 100) * 0.13;
+    const level = (settings.sfxVolume / 100) * 0.24;
     const noiseBuffer = getNoiseBuffer(audioCtx);
 
     const bus = audioCtx.createGain();
@@ -381,13 +411,14 @@ export function playIntroChimeSound(settings: SoundSettings): {
     bus.connect(audioCtx.destination);
     master = bus;
 
-    // 처마 아래 유리 풍경 4개가 바람결을 따라 차례로 울리는 화음 (B6 · E7 · F#7 · A6/E7)
+    // 처마 아래 유리 풍경들이 바람결을 따라 차례로 울리는 맑은 화음 (G6 · B6 · E7 · F#7 · E6/E7)
     const strikes: readonly [offset: number, freq: number, strength: number, decay: number][] = [
-      [0.08, 1975.53, 0.72, 1.35], // B6 (오른쪽 풍경)
-      [0.34, 2637.02, 1.0, 1.55], // E7 (가운데 대표 풍경)
-      [0.62, 2959.96, 0.76, 1.25], // F#7 (왼쪽 풍경)
-      [0.98, 1760.0, 0.58, 1.3], // A6 (잔향 화음)
-      [1.04, 2637.02, 0.48, 1.25], // E7 (여운)
+      [0.03, 1567.98, 0.78, 1.35], // G6 (첫 바람결)
+      [0.22, 1975.53, 0.88, 1.45], // B6 (오른쪽 풍경)
+      [0.44, 2637.02, 1.0, 1.65], // E7 (가운데 대표 풍경)
+      [0.72, 2959.96, 0.78, 1.35], // F#7 (왼쪽 풍경)
+      [1.04, 1318.51, 0.62, 1.45], // E6 (따뜻한 잔향 화음)
+      [1.1, 2637.02, 0.52, 1.35], // E7 (맑은 여운)
     ];
 
     for (const [offset, freq, strength, decay] of strikes) {
@@ -399,25 +430,25 @@ export function playIntroChimeSound(settings: SoundSettings): {
       const tinkFilter = audioCtx.createBiquadFilter();
       tinkFilter.type = "bandpass";
       tinkFilter.frequency.setValueAtTime(Math.min(7200, freq * 2.4), start);
-      tinkFilter.Q.setValueAtTime(10, start);
+      tinkFilter.Q.setValueAtTime(9.5, start);
 
       const tinkGain = audioCtx.createGain();
       tinkGain.gain.setValueAtTime(0.0001, start);
-      tinkGain.gain.linearRampToValueAtTime(level * strength * 0.45, start + 0.0015);
-      tinkGain.gain.exponentialRampToValueAtTime(0.0001, start + 0.014);
+      tinkGain.gain.linearRampToValueAtTime(level * strength * 0.48, start + 0.0015);
+      tinkGain.gain.exponentialRampToValueAtTime(0.0001, start + 0.015);
 
       tink.connect(tinkFilter);
       tinkFilter.connect(tinkGain);
       tinkGain.connect(bus);
-      tink.start(start, Math.random() * 0.05, 0.02);
+      tink.start(start, Math.random() * 0.05, 0.022);
       nodes.push(tink);
 
       // 2) 유리 풍경 특유의 미세한 맥놀이(shimmer)와 고차 비정수 배음
       const partials: readonly [ratio: number, weight: number, dur: number][] = [
-        [1, 0.85, decay],
-        [1.0019, 0.42, decay * 0.92],
-        [2.01, 0.24, decay * 0.52],
-        [2.76, 0.14, decay * 0.32],
+        [1, 0.88, decay],
+        [1.0019, 0.44, decay * 0.92],
+        [2.01, 0.26, decay * 0.54],
+        [2.76, 0.14, decay * 0.34],
       ];
 
       for (const [ratio, weight, dur] of partials) {
@@ -430,7 +461,7 @@ export function playIntroChimeSound(settings: SoundSettings): {
         osc.frequency.setValueAtTime(partialFreq, start);
 
         gain.gain.setValueAtTime(0.0001, start);
-        gain.gain.linearRampToValueAtTime(level * strength * weight, start + 0.006);
+        gain.gain.linearRampToValueAtTime(level * strength * weight, start + 0.005);
         gain.gain.exponentialRampToValueAtTime(0.0001, start + dur);
 
         osc.connect(gain);
@@ -442,7 +473,7 @@ export function playIntroChimeSound(settings: SoundSettings): {
     }
   }
 
-  if (ctx.state === "running") {
+  if (fromUserGesture || ctx.state === "running") {
     schedule(ctx);
   } else {
     void ctx
