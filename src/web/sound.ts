@@ -193,8 +193,10 @@ export function stopTubeRattleSound(): void {
 export function playTubeRattleSound(settings: SoundSettings): void {
   stopTubeRattleSound();
   if (settings.muted || settings.sfxVolume === 0) return;
-  const ctx = getSfxContext();
-  if (!ctx) return;
+  const context = getSfxContext();
+  if (!context) return;
+  // 안쪽 함수에서도 값이 있다고 알 수 있게 다시 담는다.
+  const ctx: AudioContext = context;
 
   const now = ctx.currentTime;
   const level = (settings.sfxVolume / 100) * 0.55;
