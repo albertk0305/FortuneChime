@@ -350,6 +350,70 @@ export function playChimeSound(settings: SoundSettings): void {
   }
 }
 
+let paperTieBuffer: { ctx: AudioContext; buffer: AudioBuffer } | undefined;
+
+/** 종이를 두 번 접고 꼬아 줄에 당겨 묶는 소리를 만든다. 한 번 만들면 다시 쓴다. */
+function getPaperTieBuffer(ctx: AudioContext): AudioBuffer {
+  if (paperTieBuffer?.ctx === ctx) return paperTieBuffer.buffer;
+
+  // 시작(초), 길이(초), 세기, 1초에 나는 바스락 알갱이 수
+  const strokes: readonly [start: number, duration: number, strength: number, crackles: number][] = [
+    [0, 0.17, 0.6, 130], // 반으로 접기
+    [0.2, 0.15, 0.75, 150], // 한 번 더 접기
+    [0.4, 0.26, 0.65, 220], // 꼬아서 줄에 두르기
+    [0.71, 0.09, 1, 320], // 꽉 당겨 매듭짓기
+  ];
+  const rate = ctx.sampleRate;
+  const buffer = ctx.createBuffer(1, Math.ceil(rate * 0.85), rate);
+  const data = buffer.getChannelData(0);
+
+  for (const [start, duration, strength, crackles] of strokes) {
+    const first = Math.floor(start * rate);
+    const length = Math.floor(duration * rate);
+    // 종이가 꺾일 때마다 나는 짧은 바스락. 나자마자 빠르게 잦아든다.
+    let crackle = 0;
+    const fade = Math.exp(-1 / (rate * 0.0022));
+    for (let i = 0; i < length; i += 1) {
+      if (Math.random() < crackles / rate) crackle = 0.35 + Math.random() * 0.65;
+      crackle *= fade;
+      const shape = Math.sin((Math.PI * i) / length) ** 0.7;
+      const noise = Math.random() * 2 - 1;
+      data[first + i] = noise * shape * strength * (0.13 + crackle);
+    }
+  }
+
+  paperTieBuffer = { ctx, buffer };
+  return buffer;
+}
+
+/** 운세 종이를 접어 묶는 효과음 (묶기를 고를 때 재생) */
+export function playPaperTieSound(settings: SoundSettings): void {
+  if (settings.muted || settings.sfxVolume === 0) return;
+  const ctx = getSfxContext();
+  if (!ctx) return;
+
+  const now = ctx.currentTime;
+  const source = ctx.createBufferSource();
+  source.buffer = getPaperTieBuffer(ctx);
+
+  // 낮은 울림과 날카로운 치찰음을 덜어 얇은 화지처럼 들리게 한다.
+  const highpass = ctx.createBiquadFilter();
+  highpass.type = "highpass";
+  highpass.frequency.setValueAtTime(900, now);
+  const lowpass = ctx.createBiquadFilter();
+  lowpass.type = "lowpass";
+  lowpass.frequency.setValueAtTime(6500, now);
+
+  const gain = ctx.createGain();
+  gain.gain.setValueAtTime((settings.sfxVolume / 100) * 0.5, now);
+
+  source.connect(highpass);
+  highpass.connect(lowpass);
+  lowpass.connect(gain);
+  gain.connect(ctx.destination);
+  source.start(now);
+}
+
 /**
  * 브라우저가 사용자 조작 없이 효과음을 자동 재생할 수 있는지 짧게 확인한다.
  * 자동재생이 막혀 있으면 false를 돌려줘, 진입 화면에서 탭 후 종소리를 울리게 한다.

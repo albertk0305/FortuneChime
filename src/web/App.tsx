@@ -20,6 +20,7 @@ import {
   loadSoundSettings,
   playChimeSound,
   playDrawerSound,
+  playPaperTieSound,
   playTubeRattleSound,
   saveSoundSettings,
   type SoundSettings,
@@ -208,6 +209,8 @@ export function App() {
       returnToMain();
       return undefined;
     }
+    // 누르는 순간 들려야 하므로 서버의 답을 기다리지 않는다.
+    if (choice === "tie") playPaperTieSound(soundRef.current);
     try {
       await postChoice(draw.id, { choice, replaceDrawId });
     } catch (caught) {
