@@ -55,7 +55,8 @@ ol {
   margin: 0;
 }
 
-body {
+/* body에 주면 휴대폰에서 화면이 옆으로 밀리고 오른쪽 버튼이 잘린다. */
+#root {
   overflow-x: clip;
 }
 
