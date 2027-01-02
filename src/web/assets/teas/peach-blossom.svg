@@ -2,131 +2,131 @@
   <title>복숭아꽃 (Peach Blossom)</title>
   <defs>
     <radialGradient id="peach-blossom-petal" cx="50%" cy="85%" r="72%">
-      <stop offset="0%" stop-color="#D44D6B"/>
-      <stop offset="32%" stop-color="#F092A9"/>
-      <stop offset="78%" stop-color="#F9C6D2"/>
-      <stop offset="100%" stop-color="#FDE3EA"/>
+      <stop offset="0%" stop-color="#d84f6d" />
+      <stop offset="32%" stop-color="#f295aa" />
+      <stop offset="78%" stop-color="#fac7d1" />
+      <stop offset="100%" stop-color="#fde3e8" />
     </radialGradient>
     <radialGradient id="peach-blossom-center" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#A82C4A"/>
-      <stop offset="100%" stop-color="#D95674"/>
+      <stop offset="0%" stop-color="#ad2e4c" />
+      <stop offset="100%" stop-color="#dd5976" />
     </radialGradient>
     <linearGradient id="peach-blossom-leaf" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#8EB069"/>
-      <stop offset="55%" stop-color="#628848"/>
-      <stop offset="100%" stop-color="#456532"/>
+      <stop offset="0%" stop-color="#92b669" />
+      <stop offset="55%" stop-color="#658e48" />
+      <stop offset="100%" stop-color="#486a32" />
     </linearGradient>
     <linearGradient id="peach-blossom-twig" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#8C634E"/>
-      <stop offset="100%" stop-color="#5B3D2F"/>
+      <stop offset="0%" stop-color="#92654e" />
+      <stop offset="100%" stop-color="#3d261c" />
     </linearGradient>
   </defs>
 
-  <!-- Graceful peach branch -->
-  <g stroke="#3D2E24" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M26 164 C56 146 86 126 116 104 C138 88 156 70 172 50" fill="none" stroke="url(#peach-blossom-twig)" stroke-width="5.6"/>
-    <path d="M26 164 C56 146 86 126 116 104 C138 88 156 70 172 50" fill="none" stroke="#3D2E24" stroke-width="2.5"/>
+  
+  <g stroke="#331f15" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M26 164 C56 146 86 126 116 104 C138 88 156 70 172 50" fill="none" stroke="url(#peach-blossom-twig)" stroke-width="5.6" />
+    <path d="M26 164 C56 146 86 126 116 104 C138 88 156 70 172 50" fill="none" stroke="#331f15" stroke-width="2.5" />
   </g>
 
-  <!-- Signature slender lanceolate peach leaves (long, narrow, tapering gracefully) -->
-  <g stroke="#3D2E24" stroke-linecap="round" stroke-linejoin="round">
-    <!-- Upper-right slender leaf -->
-    <path d="M126 96 C138 72 153 49 170 30 C166 56 155 80 132 100 Z" fill="url(#peach-blossom-leaf)" stroke-width="2.4"/>
-    <path d="M129 96 C144 74 156 54 168 34" fill="none" stroke="#3D2E24" stroke-width="1.2" opacity="0.6"/>
-    <path d="M142 76 C149 71 154 67 159 63 M150 64 C155 60 159 56 163 52" fill="none" stroke="#3D2E24" stroke-width="1" opacity="0.45"/>
+  
+  <g stroke="#331f15" stroke-linecap="round" stroke-linejoin="round">
+    
+    <path d="M126 96 C138 72 153 49 170 30 C166 56 155 80 132 100 Z" fill="url(#peach-blossom-leaf)" stroke-width="2.4" />
+    <path d="M129 96 C144 74 156 54 168 34" fill="none" stroke="#331f15" stroke-width="1.2" opacity="0.6" />
+    <path d="M142 76 C149 71 154 67 159 63 M150 64 C155 60 159 56 163 52" fill="none" stroke="#331f15" stroke-width="1" opacity="0.45" />
 
-    <!-- Lower-right slender arching leaf -->
-    <path d="M114 108 C134 114 156 126 174 142 C152 142 128 134 109 114 Z" fill="url(#peach-blossom-leaf)" stroke-width="2.4"/>
-    <path d="M113 111 C134 121 152 131 170 140" fill="none" stroke="#3D2E24" stroke-width="1.2" opacity="0.6"/>
-    <path d="M129 118 C138 120 145 123 151 126 M142 125 C149 127 156 130 161 133" fill="none" stroke="#3D2E24" stroke-width="1" opacity="0.45"/>
-    <path d="M126 115 C140 119 152 126 163 134" fill="none" stroke="#FFFDF7" stroke-width="1.3" opacity="0.34"/>
+    
+    <path d="M114 108 C134 114 156 126 174 142 C152 142 128 134 109 114 Z" fill="url(#peach-blossom-leaf)" stroke-width="2.4" />
+    <path d="M113 111 C134 121 152 131 170 140" fill="none" stroke="#331f15" stroke-width="1.2" opacity="0.6" />
+    <path d="M129 118 C138 120 145 123 151 126 M142 125 C149 127 156 130 161 133" fill="none" stroke="#331f15" stroke-width="1" opacity="0.45" />
+    <path d="M126 115 C140 119 152 126 163 134" fill="none" stroke="#fffcf6" stroke-width="1.3" opacity="0.34" />
 
-    <!-- Lower-left slender leaf -->
-    <path d="M68 136 C54 146 39 154 25 156 C33 141 47 130 66 128 Z" fill="url(#peach-blossom-leaf)" stroke-width="2.3"/>
-    <path d="M65 133 C52 141 40 148 28 154" fill="none" stroke="#3D2E24" stroke-width="1.15" opacity="0.58"/>
+    
+    <path d="M68 136 C54 146 39 154 25 156 C33 141 47 130 66 128 Z" fill="url(#peach-blossom-leaf)" stroke-width="2.3" />
+    <path d="M65 133 C52 141 40 148 28 154" fill="none" stroke="#331f15" stroke-width="1.15" opacity="0.58" />
   </g>
 
-  <!-- Plump rosy peach bud on branch -->
-  <g stroke="#3D2E24" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M148 74 C144 65 147 54 155 51 C162 56 162 67 155 75 Z" fill="#EB7B96" stroke-width="2.3"/>
-    <path d="M146 73 C149 78 155 78 158 73 C155 70 149 70 146 73 Z" fill="#7D4950" stroke-width="2.1"/>
-    <path d="M153 57 C155 55 157 56 158 59" fill="none" stroke="#FFFDF7" stroke-width="1.2" opacity="0.55"/>
+  
+  <g stroke="#331f15" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M148 74 C144 65 147 54 155 51 C162 56 162 67 155 75 Z" fill="#ee7e97" stroke-width="2.3" />
+    <path d="M146 73 C149 78 155 78 158 73 C155 70 149 70 146 73 Z" fill="#834950" stroke-width="2.1" />
+    <path d="M153 57 C155 55 157 56 158 59" fill="none" stroke="#fffcf6" stroke-width="1.2" opacity="0.55" />
   </g>
 
-  <!-- Secondary smaller peach blossom (lower center-right) -->
-  <g transform="translate(132, 140) rotate(20) scale(0.62)" stroke="#3D2E24" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M0 0 C-17 -14 -24 -36 -10 -46 C-4 -50 4 -50 10 -46 C24 -36 17 -14 0 0 Z" fill="url(#peach-blossom-petal)" stroke-width="3.6"/>
-    <g transform="rotate(72)"><path d="M0 0 C-17 -14 -24 -36 -10 -46 C-4 -50 4 -50 10 -46 C24 -36 17 -14 0 0 Z" fill="url(#peach-blossom-petal)" stroke-width="3.6"/></g>
-    <g transform="rotate(144)"><path d="M0 0 C-17 -14 -24 -36 -10 -46 C-4 -50 4 -50 10 -46 C24 -36 17 -14 0 0 Z" fill="url(#peach-blossom-petal)" stroke-width="3.6"/></g>
-    <g transform="rotate(216)"><path d="M0 0 C-17 -14 -24 -36 -10 -46 C-4 -50 4 -50 10 -46 C24 -36 17 -14 0 0 Z" fill="url(#peach-blossom-petal)" stroke-width="3.6"/></g>
-    <g transform="rotate(288)"><path d="M0 0 C-17 -14 -24 -36 -10 -46 C-4 -50 4 -50 10 -46 C24 -36 17 -14 0 0 Z" fill="url(#peach-blossom-petal)" stroke-width="3.6"/></g>
-    <circle cx="0" cy="0" r="8" fill="url(#peach-blossom-center)" stroke="none"/>
-    <g stroke="#8F2D46" stroke-width="1.8">
-      <line x1="0" y1="0" x2="-9" y2="-18"/><line x1="0" y1="0" x2="11" y2="-16"/>
-      <line x1="0" y1="0" x2="18" y2="6"/><line x1="0" y1="0" x2="-2" y2="20"/>
-      <line x1="0" y1="0" x2="-18" y2="4"/>
+  
+  <g transform="translate(132, 140) rotate(20) scale(0.62)" stroke="#331f15" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M0 0 C-17 -14 -24 -36 -10 -46 C-4 -50 4 -50 10 -46 C24 -36 17 -14 0 0 Z" fill="url(#peach-blossom-petal)" stroke-width="3.6" />
+    <g transform="rotate(72)"><path d="M0 0 C-17 -14 -24 -36 -10 -46 C-4 -50 4 -50 10 -46 C24 -36 17 -14 0 0 Z" fill="url(#peach-blossom-petal)" stroke-width="3.6" /></g>
+    <g transform="rotate(144)"><path d="M0 0 C-17 -14 -24 -36 -10 -46 C-4 -50 4 -50 10 -46 C24 -36 17 -14 0 0 Z" fill="url(#peach-blossom-petal)" stroke-width="3.6" /></g>
+    <g transform="rotate(216)"><path d="M0 0 C-17 -14 -24 -36 -10 -46 C-4 -50 4 -50 10 -46 C24 -36 17 -14 0 0 Z" fill="url(#peach-blossom-petal)" stroke-width="3.6" /></g>
+    <g transform="rotate(288)"><path d="M0 0 C-17 -14 -24 -36 -10 -46 C-4 -50 4 -50 10 -46 C24 -36 17 -14 0 0 Z" fill="url(#peach-blossom-petal)" stroke-width="3.6" /></g>
+    <circle cx="0" cy="0" r="8" fill="url(#peach-blossom-center)" stroke="none" />
+    <g stroke="#942e47" stroke-width="1.8">
+      <line x1="0" y1="0" x2="-9" y2="-18" /><line x1="0" y1="0" x2="11" y2="-16" />
+      <line x1="0" y1="0" x2="18" y2="6" /><line x1="0" y1="0" x2="-2" y2="20" />
+      <line x1="0" y1="0" x2="-18" y2="4" />
     </g>
-    <g fill="#C83E59" stroke="#3D2E24" stroke-width="1.5">
-      <circle cx="-9" cy="-18" r="3"/><circle cx="11" cy="-16" r="3"/>
-      <circle cx="18" cy="6" r="3"/><circle cx="-2" cy="20" r="3"/>
-      <circle cx="-18" cy="4" r="3"/>
+    <g fill="#cd4051" stroke="#331f15" stroke-width="1.5">
+      <circle cx="-9" cy="-18" r="3" /><circle cx="11" cy="-16" r="3" />
+      <circle cx="18" cy="6" r="3" /><circle cx="-2" cy="20" r="3" />
+      <circle cx="-18" cy="4" r="3" />
     </g>
   </g>
 
-  <!-- Primary Hero Peach Blossom (5 rounded slightly pointed rosy petals, no notch) -->
-  <g transform="translate(86, 86) rotate(-12)" stroke="#3D2E24" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M0 0 C-18 -13 -25 -36 -11 -48 C-4 -53 4 -53 11 -48 C25 -36 18 -13 0 0 Z" fill="url(#peach-blossom-petal)" stroke-width="2.6"/>
+  
+  <g transform="translate(86, 86) rotate(-12)" stroke="#331f15" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M0 0 C-18 -13 -25 -36 -11 -48 C-4 -53 4 -53 11 -48 C25 -36 18 -13 0 0 Z" fill="url(#peach-blossom-petal)" stroke-width="2.6" />
     <g transform="rotate(72)">
-      <path d="M0 0 C-18 -13 -25 -36 -11 -48 C-4 -53 4 -53 11 -48 C25 -36 18 -13 0 0 Z" fill="url(#peach-blossom-petal)" stroke-width="2.6"/>
+      <path d="M0 0 C-18 -13 -25 -36 -11 -48 C-4 -53 4 -53 11 -48 C25 -36 18 -13 0 0 Z" fill="url(#peach-blossom-petal)" stroke-width="2.6" />
     </g>
     <g transform="rotate(144)">
-      <path d="M0 0 C-18 -13 -25 -36 -11 -48 C-4 -53 4 -53 11 -48 C25 -36 18 -13 0 0 Z" fill="url(#peach-blossom-petal)" stroke-width="2.6"/>
+      <path d="M0 0 C-18 -13 -25 -36 -11 -48 C-4 -53 4 -53 11 -48 C25 -36 18 -13 0 0 Z" fill="url(#peach-blossom-petal)" stroke-width="2.6" />
     </g>
     <g transform="rotate(216)">
-      <path d="M0 0 C-18 -13 -25 -36 -11 -48 C-4 -53 4 -53 11 -48 C25 -36 18 -13 0 0 Z" fill="url(#peach-blossom-petal)" stroke-width="2.6"/>
+      <path d="M0 0 C-18 -13 -25 -36 -11 -48 C-4 -53 4 -53 11 -48 C25 -36 18 -13 0 0 Z" fill="url(#peach-blossom-petal)" stroke-width="2.6" />
     </g>
     <g transform="rotate(288)">
-      <path d="M0 0 C-18 -13 -25 -36 -11 -48 C-4 -53 4 -53 11 -48 C25 -36 18 -13 0 0 Z" fill="url(#peach-blossom-petal)" stroke-width="2.6"/>
+      <path d="M0 0 C-18 -13 -25 -36 -11 -48 C-4 -53 4 -53 11 -48 C25 -36 18 -13 0 0 Z" fill="url(#peach-blossom-petal)" stroke-width="2.6" />
     </g>
 
-    <!-- Soft radiating rose veins & warm cream highlights -->
-    <g stroke="#B84360" stroke-width="1.15" opacity="0.45" fill="none">
-      <path d="M0 -10 L0 -36 M-4 -10 C-6 -20 -8 -28 -9 -35 M4 -10 C6 -20 8 -28 9 -35"/>
-      <path d="M9 -3 L34 -11 M8 3 L34 11"/>
-      <path d="M5 8 L21 30 M-5 8 L-21 30"/>
-      <path d="M-9 -3 L-34 -11"/>
+    
+    <g stroke="#bd4361" stroke-width="1.15" opacity="0.45" fill="none">
+      <path d="M0 -10 L0 -36 M-4 -10 C-6 -20 -8 -28 -9 -35 M4 -10 C6 -20 8 -28 9 -35" />
+      <path d="M9 -3 L34 -11 M8 3 L34 11" />
+      <path d="M5 8 L21 30 M-5 8 L-21 30" />
+      <path d="M-9 -3 L-34 -11" />
     </g>
-    <path d="M-11 -39 C-5 -46 5 -46 11 -39 M34 -17 C41 -11 41 -2 36 5 M25 26 C26 34 21 40 13 40" fill="none" stroke="#FFFDF7" stroke-width="1.5" opacity="0.52"/>
+    <path d="M-11 -39 C-5 -46 5 -46 11 -39 M34 -17 C41 -11 41 -2 36 5 M25 26 C26 34 21 40 13 40" fill="none" stroke="#fffcf6" stroke-width="1.5" opacity="0.52" />
 
-    <!-- Deep crimson-rose heart & red-tipped stamens -->
-    <circle cx="0" cy="0" r="9.5" fill="url(#peach-blossom-center)" stroke="none"/>
-    <g stroke="#8F2843" stroke-width="1.3">
-      <path d="M0 0 C-5 -9 -8 -16 -10 -22"/>
-      <path d="M0 0 C2 -10 4 -17 6 -23"/>
-      <path d="M0 0 C10 -7 17 -11 23 -13"/>
-      <path d="M0 0 C12 2 18 5 24 8"/>
-      <path d="M0 0 C7 10 11 16 14 22"/>
-      <path d="M0 0 C-2 11 -4 17 -5 23"/>
-      <path d="M0 0 C-10 8 -16 13 -22 16"/>
-      <path d="M0 0 C-12 -2 -18 -5 -23 -8"/>
-      <path d="M0 0 C-1 -8 0 -13 1 -17"/>
-      <path d="M0 0 C8 -1 13 -2 17 -2"/>
-      <path d="M0 0 C-8 2 -13 4 -17 6"/>
+    
+    <circle cx="0" cy="0" r="9.5" fill="url(#peach-blossom-center)" stroke="none" />
+    <g stroke="#932944" stroke-width="1.3">
+      <path d="M0 0 C-5 -9 -8 -16 -10 -22" />
+      <path d="M0 0 C2 -10 4 -17 6 -23" />
+      <path d="M0 0 C10 -7 17 -11 23 -13" />
+      <path d="M0 0 C12 2 18 5 24 8" />
+      <path d="M0 0 C7 10 11 16 14 22" />
+      <path d="M0 0 C-2 11 -4 17 -5 23" />
+      <path d="M0 0 C-10 8 -16 13 -22 16" />
+      <path d="M0 0 C-12 -2 -18 -5 -23 -8" />
+      <path d="M0 0 C-1 -8 0 -13 1 -17" />
+      <path d="M0 0 C8 -1 13 -2 17 -2" />
+      <path d="M0 0 C-8 2 -13 4 -17 6" />
     </g>
-    <!-- Crimson-red anthers with tiny pale pollen glints -->
-    <g fill="#C23152" stroke="#3D2E24" stroke-width="1.3">
-      <ellipse cx="-10" cy="-22" rx="2.6" ry="2.1" transform="rotate(-22 -10 -22)"/>
-      <ellipse cx="6" cy="-23" rx="2.6" ry="2.1" transform="rotate(15 6 -23)"/>
-      <ellipse cx="23" cy="-13" rx="2.6" ry="2.1" transform="rotate(55 23 -13)"/>
-      <ellipse cx="24" cy="8" rx="2.6" ry="2.1" transform="rotate(110 24 8)"/>
-      <ellipse cx="14" cy="22" rx="2.6" ry="2.1" transform="rotate(140 14 22)"/>
-      <ellipse cx="-5" cy="23" rx="2.6" ry="2.1" transform="rotate(-165 -5 23)"/>
-      <ellipse cx="-22" cy="16" rx="2.6" ry="2.1" transform="rotate(-125 -22 16)"/>
-      <ellipse cx="-23" cy="-8" rx="2.6" ry="2.1" transform="rotate(-70 -23 -8)"/>
-      <circle cx="1" cy="-17" r="2.1"/>
-      <circle cx="17" cy="-2" r="2.1"/>
-      <circle cx="-17" cy="6" r="2.1"/>
+    
+    <g fill="#c73354" stroke="#331f15" stroke-width="1.3">
+      <ellipse cx="-10" cy="-22" rx="2.6" ry="2.1" transform="rotate(-22 -10 -22)" />
+      <ellipse cx="6" cy="-23" rx="2.6" ry="2.1" transform="rotate(15 6 -23)" />
+      <ellipse cx="23" cy="-13" rx="2.6" ry="2.1" transform="rotate(55 23 -13)" />
+      <ellipse cx="24" cy="8" rx="2.6" ry="2.1" transform="rotate(110 24 8)" />
+      <ellipse cx="14" cy="22" rx="2.6" ry="2.1" transform="rotate(140 14 22)" />
+      <ellipse cx="-5" cy="23" rx="2.6" ry="2.1" transform="rotate(-165 -5 23)" />
+      <ellipse cx="-22" cy="16" rx="2.6" ry="2.1" transform="rotate(-125 -22 16)" />
+      <ellipse cx="-23" cy="-8" rx="2.6" ry="2.1" transform="rotate(-70 -23 -8)" />
+      <circle cx="1" cy="-17" r="2.1" />
+      <circle cx="17" cy="-2" r="2.1" />
+      <circle cx="-17" cy="6" r="2.1" />
     </g>
-    <circle cx="0" cy="0" r="3.2" fill="#E8C66A" stroke="#3D2E24" stroke-width="1.4"/>
+    <circle cx="0" cy="0" r="3.2" fill="#ebc86c" stroke="#331f15" stroke-width="1.4" />
   </g>
 </svg>

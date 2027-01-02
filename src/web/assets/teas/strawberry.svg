@@ -2,107 +2,107 @@
   <title>딸기 (Strawberry)</title>
   <defs>
     <radialGradient id="strawberry-body" cx="35%" cy="28%" r="72%">
-      <stop offset="0%" stop-color="#E8665E"/>
-      <stop offset="48%" stop-color="#C93A3A"/>
-      <stop offset="88%" stop-color="#962328"/>
-      <stop offset="100%" stop-color="#76191F"/>
+      <stop offset="0%" stop-color="#eb6a60" />
+      <stop offset="48%" stop-color="#ce3f3b" />
+      <stop offset="88%" stop-color="#9b2526" />
+      <stop offset="100%" stop-color="#7a1b1d" />
     </radialGradient>
     <linearGradient id="strawberry-calyx" x1="15%" y1="10%" x2="85%" y2="90%">
-      <stop offset="0%" stop-color="#92B362"/>
-      <stop offset="55%" stop-color="#61853C"/>
-      <stop offset="100%" stop-color="#456328"/>
+      <stop offset="0%" stop-color="#96b862" />
+      <stop offset="55%" stop-color="#648a3c" />
+      <stop offset="100%" stop-color="#486729" />
     </linearGradient>
     <radialGradient id="strawberry-petal" cx="50%" cy="50%" r="60%">
-      <stop offset="0%" stop-color="#FFFDF8"/>
-      <stop offset="100%" stop-color="#F2E7D5"/>
+      <stop offset="0%" stop-color="#fffcf6" />
+      <stop offset="100%" stop-color="#f3e8d4" />
     </radialGradient>
     <radialGradient id="strawberry-center" cx="38%" cy="35%" r="65%">
-      <stop offset="0%" stop-color="#FBE073"/>
-      <stop offset="100%" stop-color="#D99B2B"/>
+      <stop offset="0%" stop-color="#f9e078" />
+      <stop offset="100%" stop-color="#dd9e2d" />
     </radialGradient>
   </defs>
 
-  <!-- Soft ground shadow -->
-  <ellipse cx="101" cy="167" rx="52" ry="9" fill="#3D2E24" opacity="0.08"/>
+  
+  <ellipse cx="101" cy="167" rx="52" ry="9" fill="#331f15" opacity="0.08" />
 
-  <!-- Graceful stem arch connecting strawberry & blossom -->
-  <path d="M 88 47 C 92 32, 110 26, 124 38 C 136 49, 140 72, 138 92" fill="none" stroke="#3D2E24" stroke-width="2.5" stroke-linecap="round"/>
+  
+  <path d="M 88 47 C 92 32, 110 26, 124 38 C 136 49, 140 72, 138 92" fill="none" stroke="#331f15" stroke-width="2.5" stroke-linecap="round" />
 
-  <!-- Plump heart-conical warm ruby strawberry -->
+  
   <g transform="translate(86, 108) rotate(-14)">
-    <!-- Strawberry body -->
-    <path d="M 0 -48 C 28 -48, 48 -32, 46 -6 C 44 20, 22 50, 0 56 C -22 50, -44 20, -46 -6 C -48 -32, -28 -48, 0 -48 Z" fill="url(#strawberry-body)" stroke="#3D2E24" stroke-width="2.6" stroke-linejoin="round"/>
-    <!-- Underside shading -->
-    <path d="M -33 18 C -23 38, -8 50, 2 53 C 18 47, 36 24, 42 -2 C 32 22, 15 41, -3 43 C -15 44, -25 33, -33 18 Z" fill="#5D1216" opacity="0.28"/>
+    
+    <path d="M 0 -48 C 28 -48, 48 -32, 46 -6 C 44 20, 22 50, 0 56 C -22 50, -44 20, -46 -6 C -48 -32, -28 -48, 0 -48 Z" fill="url(#strawberry-body)" stroke="#331f15" stroke-width="2.6" stroke-linejoin="round" />
+    
+    <path d="M -33 18 C -23 38, -8 50, 2 53 C 18 47, 36 24, 42 -2 C 32 22, 15 41, -3 43 C -15 44, -25 33, -33 18 Z" fill="#5e1115" opacity="0.28" />
 
-    <!-- Golden tiny seed achenes in dimples -->
-    <g fill="#F3D078" stroke="#6B1B1D" stroke-width="0.9">
-      <ellipse cx="-24" cy="-22" rx="2" ry="3" transform="rotate(-12 -24 -22)"/>
-      <ellipse cx="-8" cy="-24" rx="2" ry="3"/>
-      <ellipse cx="9" cy="-24" rx="2" ry="3"/>
-      <ellipse cx="25" cy="-21" rx="2" ry="3" transform="rotate(12 25 -21)"/>
+    
+    <g fill="#f5d27a" stroke="#6f1c1b" stroke-width="0.9">
+      <ellipse cx="-24" cy="-22" rx="2" ry="3" transform="rotate(-12 -24 -22)" />
+      <ellipse cx="-8" cy="-24" rx="2" ry="3" />
+      <ellipse cx="9" cy="-24" rx="2" ry="3" />
+      <ellipse cx="25" cy="-21" rx="2" ry="3" transform="rotate(12 25 -21)" />
 
-      <ellipse cx="-32" cy="-5" rx="2" ry="3" transform="rotate(-16 -32 -5)"/>
-      <ellipse cx="-16" cy="-7" rx="2" ry="3" transform="rotate(-8 -16 -7)"/>
-      <ellipse cx="0" cy="-8" rx="2" ry="3"/>
-      <ellipse cx="16" cy="-7" rx="2" ry="3" transform="rotate(8 16 -7)"/>
-      <ellipse cx="32" cy="-5" rx="2" ry="3" transform="rotate(16 32 -5)"/>
+      <ellipse cx="-32" cy="-5" rx="2" ry="3" transform="rotate(-16 -32 -5)" />
+      <ellipse cx="-16" cy="-7" rx="2" ry="3" transform="rotate(-8 -16 -7)" />
+      <ellipse cx="0" cy="-8" rx="2" ry="3" />
+      <ellipse cx="16" cy="-7" rx="2" ry="3" transform="rotate(8 16 -7)" />
+      <ellipse cx="32" cy="-5" rx="2" ry="3" transform="rotate(16 32 -5)" />
 
-      <ellipse cx="-24" cy="11" rx="2" ry="3" transform="rotate(-15 -24 11)"/>
-      <ellipse cx="-8" cy="10" rx="2" ry="3" transform="rotate(-6 -8 10)"/>
-      <ellipse cx="8" cy="10" rx="2" ry="3" transform="rotate(6 8 10)"/>
-      <ellipse cx="24" cy="11" rx="2" ry="3" transform="rotate(15 24 11)"/>
+      <ellipse cx="-24" cy="11" rx="2" ry="3" transform="rotate(-15 -24 11)" />
+      <ellipse cx="-8" cy="10" rx="2" ry="3" transform="rotate(-6 -8 10)" />
+      <ellipse cx="8" cy="10" rx="2" ry="3" transform="rotate(6 8 10)" />
+      <ellipse cx="24" cy="11" rx="2" ry="3" transform="rotate(15 24 11)" />
 
-      <ellipse cx="-15" cy="27" rx="1.9" ry="2.8" transform="rotate(-12 -15 27)"/>
-      <ellipse cx="0" cy="27" rx="1.9" ry="2.8"/>
-      <ellipse cx="15" cy="27" rx="1.9" ry="2.8" transform="rotate(12 15 27)"/>
+      <ellipse cx="-15" cy="27" rx="1.9" ry="2.8" transform="rotate(-12 -15 27)" />
+      <ellipse cx="0" cy="27" rx="1.9" ry="2.8" />
+      <ellipse cx="15" cy="27" rx="1.9" ry="2.8" transform="rotate(12 15 27)" />
 
-      <ellipse cx="-7" cy="41" rx="1.7" ry="2.5" transform="rotate(-8 -7 41)"/>
-      <ellipse cx="7" cy="41" rx="1.7" ry="2.5" transform="rotate(8 7 41)"/>
+      <ellipse cx="-7" cy="41" rx="1.7" ry="2.5" transform="rotate(-8 -7 41)" />
+      <ellipse cx="7" cy="41" rx="1.7" ry="2.5" transform="rotate(8 7 41)" />
     </g>
 
-    <!-- Soft specular highlight -->
-    <path d="M -29 -24 C -35 -12, -35 4, -28 16" fill="none" stroke="#FFFDF7" stroke-width="4.2" stroke-linecap="round" opacity="0.38"/>
+    
+    <path d="M -29 -24 C -35 -12, -35 4, -28 16" fill="none" stroke="#fffcf6" stroke-width="4.2" stroke-linecap="round" opacity="0.38" />
 
-    <!-- Leafy green calyx crown -->
-    <path d="M 0 -46 C -10 -56, -26 -58, -36 -48 C -25 -46, -18 -40, -16 -34 C -24 -36, -34 -32, -40 -24 C -27 -24, -14 -28, -6 -36 C -8 -26, -4 -17, 0 -13 C 4 -17, 8 -26, 6 -36 C 14 -28, 27 -24, 40 -24 C 34 -32, 24 -36, 16 -34 C 18 -40, 25 -46, 36 -48 C 26 -58, 10 -56, 0 -46 Z" fill="url(#strawberry-calyx)" stroke="#3D2E24" stroke-width="2.4" stroke-linejoin="round"/>
-    <!-- Calyx vein lines -->
-    <path d="M 0 -44 L 0 -22 M -4 -42 L -24 -32 M 4 -42 L 24 -32" fill="none" stroke="#3D2E24" stroke-width="1.2" stroke-linecap="round" opacity="0.5"/>
-    <!-- Short green stem nub -->
-    <path d="M 0 -46 C 0 -56, 3 -63, 7 -66" fill="none" stroke="#3D2E24" stroke-width="3.2" stroke-linecap="round"/>
+    
+    <path d="M 0 -46 C -10 -56, -26 -58, -36 -48 C -25 -46, -18 -40, -16 -34 C -24 -36, -34 -32, -40 -24 C -27 -24, -14 -28, -6 -36 C -8 -26, -4 -17, 0 -13 C 4 -17, 8 -26, 6 -36 C 14 -28, 27 -24, 40 -24 C 34 -32, 24 -36, 16 -34 C 18 -40, 25 -46, 36 -48 C 26 -58, 10 -56, 0 -46 Z" fill="url(#strawberry-calyx)" stroke="#331f15" stroke-width="2.4" stroke-linejoin="round" />
+    
+    <path d="M 0 -44 L 0 -22 M -4 -42 L -24 -32 M 4 -42 L 24 -32" fill="none" stroke="#331f15" stroke-width="1.2" stroke-linecap="round" opacity="0.5" />
+    
+    <path d="M 0 -46 C 0 -56, 3 -63, 7 -66" fill="none" stroke="#331f15" stroke-width="3.2" stroke-linecap="round" />
   </g>
 
-  <!-- Charming white 5-petaled strawberry blossom beside it -->
+  
   <g transform="translate(143, 122) rotate(12)">
-    <!-- Tiny green sepals peeking behind petals -->
-    <path d="M -18 -14 L -26 -20 L -14 -22 M 18 -14 L 26 -20 L 14 -22 M 0 22 L 0 30" fill="none" stroke="#5E7E3A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-    <!-- 5 rounded petals -->
-    <g fill="url(#strawberry-petal)" stroke="#3D2E24" stroke-width="2.2" stroke-linejoin="round">
-      <ellipse cx="0" cy="-16" rx="10.5" ry="13"/>
-      <ellipse cx="15" cy="-5" rx="10.5" ry="13" transform="rotate(72 15 -5)"/>
-      <ellipse cx="9.5" cy="13" rx="10.5" ry="13" transform="rotate(144 9.5 13)"/>
-      <ellipse cx="-9.5" cy="13" rx="10.5" ry="13" transform="rotate(-144 -9.5 13)"/>
-      <ellipse cx="-15" cy="-5" rx="10.5" ry="13" transform="rotate(-72 -15 -5)"/>
+    
+    <path d="M -18 -14 L -26 -20 L -14 -22 M 18 -14 L 26 -20 L 14 -22 M 0 22 L 0 30" fill="none" stroke="#61833a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+    
+    <g fill="url(#strawberry-petal)" stroke="#331f15" stroke-width="2.2" stroke-linejoin="round">
+      <ellipse cx="0" cy="-16" rx="10.5" ry="13" />
+      <ellipse cx="15" cy="-5" rx="10.5" ry="13" transform="rotate(72 15 -5)" />
+      <ellipse cx="9.5" cy="13" rx="10.5" ry="13" transform="rotate(144 9.5 13)" />
+      <ellipse cx="-9.5" cy="13" rx="10.5" ry="13" transform="rotate(-144 -9.5 13)" />
+      <ellipse cx="-15" cy="-5" rx="10.5" ry="13" transform="rotate(-72 -15 -5)" />
     </g>
-    <!-- Delicate petal veins -->
-    <g stroke="#3D2E24" stroke-width="1" stroke-linecap="round" opacity="0.32">
-      <path d="M 0 -9 L 0 -19"/>
-      <path d="M 9 -3 L 18 -6"/>
-      <path d="M 6 8 L 11 16"/>
-      <path d="M -6 8 L -11 16"/>
-      <path d="M -9 -3 L -18 -6"/>
+    
+    <g stroke="#331f15" stroke-width="1" stroke-linecap="round" opacity="0.32">
+      <path d="M 0 -9 L 0 -19" />
+      <path d="M 9 -3 L 18 -6" />
+      <path d="M 6 8 L 11 16" />
+      <path d="M -6 8 L -11 16" />
+      <path d="M -9 -3 L -18 -6" />
     </g>
-    <!-- Golden blossom center -->
-    <circle cx="0" cy="0" r="8.2" fill="url(#strawberry-center)" stroke="#3D2E24" stroke-width="2"/>
-    <!-- Tiny stamen dots around center -->
-    <g fill="#B36D1B" opacity="0.85">
-      <circle cx="-4" cy="-9.5" r="1.2"/>
-      <circle cx="4" cy="-9.5" r="1.2"/>
-      <circle cx="9.5" cy="-3" r="1.2"/>
-      <circle cx="8" cy="5.5" r="1.2"/>
-      <circle cx="0" cy="10" r="1.2"/>
-      <circle cx="-8" cy="5.5" r="1.2"/>
-      <circle cx="-9.5" cy="-3" r="1.2"/>
+    
+    <circle cx="0" cy="0" r="8.2" fill="url(#strawberry-center)" stroke="#331f15" stroke-width="2" />
+    
+    <g fill="#b7701d" opacity="0.85">
+      <circle cx="-4" cy="-9.5" r="1.2" />
+      <circle cx="4" cy="-9.5" r="1.2" />
+      <circle cx="9.5" cy="-3" r="1.2" />
+      <circle cx="8" cy="5.5" r="1.2" />
+      <circle cx="0" cy="10" r="1.2" />
+      <circle cx="-8" cy="5.5" r="1.2" />
+      <circle cx="-9.5" cy="-3" r="1.2" />
     </g>
   </g>
 </svg>

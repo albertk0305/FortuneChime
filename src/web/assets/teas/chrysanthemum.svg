@@ -2,109 +2,109 @@
   <title>국화 (Chrysanthemum)</title>
   <defs>
     <linearGradient id="chrysanthemum-petal-outer" x1="50%" y1="100%" x2="50%" y2="0%">
-      <stop offset="0%" stop-color="#D48B1E"/>
-      <stop offset="50%" stop-color="#F2B834"/>
-      <stop offset="100%" stop-color="#FCE072"/>
+      <stop offset="0%" stop-color="#d88e20" />
+      <stop offset="50%" stop-color="#f5bb37" />
+      <stop offset="100%" stop-color="#f9df78" />
     </linearGradient>
     <linearGradient id="chrysanthemum-petal-inner" x1="50%" y1="100%" x2="50%" y2="0%">
-      <stop offset="0%" stop-color="#C87A18"/>
-      <stop offset="55%" stop-color="#EDAD29"/>
-      <stop offset="100%" stop-color="#F9D45C"/>
+      <stop offset="0%" stop-color="#cc7d1a" />
+      <stop offset="55%" stop-color="#f0b02c" />
+      <stop offset="100%" stop-color="#f8d561" />
     </linearGradient>
     <radialGradient id="chrysanthemum-center" cx="45%" cy="40%" r="60%">
-      <stop offset="0%" stop-color="#F2BA36"/>
-      <stop offset="55%" stop-color="#C97D19"/>
-      <stop offset="100%" stop-color="#8C4F0F"/>
+      <stop offset="0%" stop-color="#f5bd39" />
+      <stop offset="55%" stop-color="#cd801b" />
+      <stop offset="100%" stop-color="#905211" />
     </radialGradient>
     <linearGradient id="chrysanthemum-leaf" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#85A763"/>
-      <stop offset="55%" stop-color="#587C42"/>
-      <stop offset="100%" stop-color="#3C592D"/>
+      <stop offset="0%" stop-color="#89ad62" />
+      <stop offset="55%" stop-color="#5b8242" />
+      <stop offset="100%" stop-color="#3e5d2d" />
     </linearGradient>
   </defs>
 
-  <!-- Stem & iconic deeply lobed Korean chrysanthemum leaves -->
-  <g stroke="#3D2E24" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M98 122 C96 140 93 158 88 174" fill="none" stroke="#5E8245" stroke-width="5.6"/>
-    <path d="M98 122 C96 140 93 158 88 174" fill="none" stroke="#3D2E24" stroke-width="2.5"/>
+  
+  <g stroke="#331f15" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M98 122 C96 140 93 158 88 174" fill="none" stroke="#608744" stroke-width="5.6" />
+    <path d="M98 122 C96 140 93 158 88 174" fill="none" stroke="#331f15" stroke-width="2.5" />
 
-    <!-- Left deeply lobed chrysanthemum leaf -->
-    <path d="M94 146 C84 139 74 131 64 127 C65 133 65 138 62 141 C51 134 39 131 28 134 C33 141 39 146 47 149 C37 151 30 156 26 163 C38 164 51 162 61 156 C61 162 63 166 67 169 C75 164 84 157 94 146 Z" fill="url(#chrysanthemum-leaf)" stroke-width="2.4"/>
-    <path d="M92 147 C74 148 53 151 30 159" fill="none" stroke="#3D2E24" stroke-width="1.25" opacity="0.6"/>
-    <path d="M72 149 C64 143 52 138 37 136 M63 152 C59 156 54 160 48 162" fill="none" stroke="#3D2E24" stroke-width="1.05" opacity="0.48"/>
+    
+    <path d="M94 146 C84 139 74 131 64 127 C65 133 65 138 62 141 C51 134 39 131 28 134 C33 141 39 146 47 149 C37 151 30 156 26 163 C38 164 51 162 61 156 C61 162 63 166 67 169 C75 164 84 157 94 146 Z" fill="url(#chrysanthemum-leaf)" stroke-width="2.4" />
+    <path d="M92 147 C74 148 53 151 30 159" fill="none" stroke="#331f15" stroke-width="1.25" opacity="0.6" />
+    <path d="M72 149 C64 143 52 138 37 136 M63 152 C59 156 54 160 48 162" fill="none" stroke="#331f15" stroke-width="1.05" opacity="0.48" />
 
-    <!-- Right deeply lobed chrysanthemum leaf -->
-    <path d="M97 143 C109 134 121 126 134 122 C133 129 133 134 136 137 C148 131 161 129 172 134 C166 141 159 146 151 148 C161 151 168 156 171 163 C158 164 145 161 135 155 C134 161 131 165 127 168 C117 162 107 154 97 143 Z" fill="url(#chrysanthemum-leaf)" stroke-width="2.4"/>
-    <path d="M99 144 C119 146 141 150 166 159" fill="none" stroke="#3D2E24" stroke-width="1.25" opacity="0.6"/>
-    <path d="M122 147 C132 141 145 136 161 135 M133 150 C138 155 144 159 150 161" fill="none" stroke="#3D2E24" stroke-width="1.05" opacity="0.48"/>
-    <path d="M117 139 C130 135 143 133 155 134" fill="none" stroke="#FFFDF7" stroke-width="1.3" opacity="0.33"/>
+    
+    <path d="M97 143 C109 134 121 126 134 122 C133 129 133 134 136 137 C148 131 161 129 172 134 C166 141 159 146 151 148 C161 151 168 156 171 163 C158 164 145 161 135 155 C134 161 131 165 127 168 C117 162 107 154 97 143 Z" fill="url(#chrysanthemum-leaf)" stroke-width="2.4" />
+    <path d="M99 144 C119 146 141 150 166 159" fill="none" stroke="#331f15" stroke-width="1.25" opacity="0.6" />
+    <path d="M122 147 C132 141 145 136 161 135 M133 150 C138 155 144 159 150 161" fill="none" stroke="#331f15" stroke-width="1.05" opacity="0.48" />
+    <path d="M117 139 C130 135 143 133 155 134" fill="none" stroke="#fffcf6" stroke-width="1.3" opacity="0.33" />
 
-    <!-- Small golden bud on upper-right side stem -->
-    <path d="M120 112 C135 104 149 93 158 80" fill="none" stroke="#5E8245" stroke-width="2.8"/>
-    <path d="M120 112 C135 104 149 93 158 80" fill="none" stroke="#3D2E24" stroke-width="2"/>
-    <circle cx="161" cy="72" r="10.5" fill="#F0B733" stroke-width="2.3"/>
-    <path d="M153 75 C155 83 166 84 170 76 C165 78 158 78 153 75 Z" fill="url(#chrysanthemum-leaf)" stroke-width="2"/>
-    <path d="M157 67 C160 65 164 65 166 67" fill="none" stroke="#FFFDF7" stroke-width="1.2" opacity="0.55"/>
+    
+    <path d="M120 112 C135 104 149 93 158 80" fill="none" stroke="#608744" stroke-width="2.8" />
+    <path d="M120 112 C135 104 149 93 158 80" fill="none" stroke="#331f15" stroke-width="2" />
+    <circle cx="161" cy="72" r="10.5" fill="#f3ba36" stroke-width="2.3" />
+    <path d="M153 75 C155 83 166 84 170 76 C165 78 158 78 153 75 Z" fill="url(#chrysanthemum-leaf)" stroke-width="2" />
+    <path d="M157 67 C160 65 164 65 166 67" fill="none" stroke="#fffcf6" stroke-width="1.2" opacity="0.55" />
   </g>
 
-  <!-- Classic Korean Golden Tea Chrysanthemum Blossom (국화) -->
-  <g transform="translate(96, 82)" stroke="#3D2E24" stroke-linecap="round" stroke-linejoin="round">
-    <!-- Layer 1: Outer ring of 16 slender slightly spoon-tipped golden petals -->
+  
+  <g transform="translate(96, 82)" stroke="#331f15" stroke-linecap="round" stroke-linejoin="round">
+    
     <g fill="url(#chrysanthemum-petal-outer)" stroke-width="2.3">
-      <g transform="rotate(0)"><path d="M-4.5 -16 C-8 -31 -7 -47 0 -55 C7 -47 8 -31 4.5 -16 Z"/></g>
-      <g transform="rotate(22.5)"><path d="M-4.5 -16 C-8 -31 -7 -47 0 -55 C7 -47 8 -31 4.5 -16 Z"/></g>
-      <g transform="rotate(45)"><path d="M-4.5 -16 C-8 -31 -7 -47 0 -55 C7 -47 8 -31 4.5 -16 Z"/></g>
-      <g transform="rotate(67.5)"><path d="M-4.5 -16 C-8 -31 -7 -47 0 -55 C7 -47 8 -31 4.5 -16 Z"/></g>
-      <g transform="rotate(90)"><path d="M-4.5 -16 C-8 -31 -7 -47 0 -55 C7 -47 8 -31 4.5 -16 Z"/></g>
-      <g transform="rotate(112.5)"><path d="M-4.5 -16 C-8 -31 -7 -47 0 -55 C7 -47 8 -31 4.5 -16 Z"/></g>
-      <g transform="rotate(135)"><path d="M-4.5 -16 C-8 -31 -7 -47 0 -55 C7 -47 8 -31 4.5 -16 Z"/></g>
-      <g transform="rotate(157.5)"><path d="M-4.5 -16 C-8 -31 -7 -47 0 -55 C7 -47 8 -31 4.5 -16 Z"/></g>
-      <g transform="rotate(180)"><path d="M-4.5 -16 C-8 -31 -7 -47 0 -55 C7 -47 8 -31 4.5 -16 Z"/></g>
-      <g transform="rotate(202.5)"><path d="M-4.5 -16 C-8 -31 -7 -47 0 -55 C7 -47 8 -31 4.5 -16 Z"/></g>
-      <g transform="rotate(225)"><path d="M-4.5 -16 C-8 -31 -7 -47 0 -55 C7 -47 8 -31 4.5 -16 Z"/></g>
-      <g transform="rotate(247.5)"><path d="M-4.5 -16 C-8 -31 -7 -47 0 -55 C7 -47 8 -31 4.5 -16 Z"/></g>
-      <g transform="rotate(270)"><path d="M-4.5 -16 C-8 -31 -7 -47 0 -55 C7 -47 8 -31 4.5 -16 Z"/></g>
-      <g transform="rotate(292.5)"><path d="M-4.5 -16 C-8 -31 -7 -47 0 -55 C7 -47 8 -31 4.5 -16 Z"/></g>
-      <g transform="rotate(315)"><path d="M-4.5 -16 C-8 -31 -7 -47 0 -55 C7 -47 8 -31 4.5 -16 Z"/></g>
-      <g transform="rotate(337.5)"><path d="M-4.5 -16 C-8 -31 -7 -47 0 -55 C7 -47 8 -31 4.5 -16 Z"/></g>
+      <g transform="rotate(0)"><path d="M-4.5 -16 C-8 -31 -7 -47 0 -55 C7 -47 8 -31 4.5 -16 Z" /></g>
+      <g transform="rotate(22.5)"><path d="M-4.5 -16 C-8 -31 -7 -47 0 -55 C7 -47 8 -31 4.5 -16 Z" /></g>
+      <g transform="rotate(45)"><path d="M-4.5 -16 C-8 -31 -7 -47 0 -55 C7 -47 8 -31 4.5 -16 Z" /></g>
+      <g transform="rotate(67.5)"><path d="M-4.5 -16 C-8 -31 -7 -47 0 -55 C7 -47 8 -31 4.5 -16 Z" /></g>
+      <g transform="rotate(90)"><path d="M-4.5 -16 C-8 -31 -7 -47 0 -55 C7 -47 8 -31 4.5 -16 Z" /></g>
+      <g transform="rotate(112.5)"><path d="M-4.5 -16 C-8 -31 -7 -47 0 -55 C7 -47 8 -31 4.5 -16 Z" /></g>
+      <g transform="rotate(135)"><path d="M-4.5 -16 C-8 -31 -7 -47 0 -55 C7 -47 8 -31 4.5 -16 Z" /></g>
+      <g transform="rotate(157.5)"><path d="M-4.5 -16 C-8 -31 -7 -47 0 -55 C7 -47 8 -31 4.5 -16 Z" /></g>
+      <g transform="rotate(180)"><path d="M-4.5 -16 C-8 -31 -7 -47 0 -55 C7 -47 8 -31 4.5 -16 Z" /></g>
+      <g transform="rotate(202.5)"><path d="M-4.5 -16 C-8 -31 -7 -47 0 -55 C7 -47 8 -31 4.5 -16 Z" /></g>
+      <g transform="rotate(225)"><path d="M-4.5 -16 C-8 -31 -7 -47 0 -55 C7 -47 8 -31 4.5 -16 Z" /></g>
+      <g transform="rotate(247.5)"><path d="M-4.5 -16 C-8 -31 -7 -47 0 -55 C7 -47 8 -31 4.5 -16 Z" /></g>
+      <g transform="rotate(270)"><path d="M-4.5 -16 C-8 -31 -7 -47 0 -55 C7 -47 8 -31 4.5 -16 Z" /></g>
+      <g transform="rotate(292.5)"><path d="M-4.5 -16 C-8 -31 -7 -47 0 -55 C7 -47 8 -31 4.5 -16 Z" /></g>
+      <g transform="rotate(315)"><path d="M-4.5 -16 C-8 -31 -7 -47 0 -55 C7 -47 8 -31 4.5 -16 Z" /></g>
+      <g transform="rotate(337.5)"><path d="M-4.5 -16 C-8 -31 -7 -47 0 -55 C7 -47 8 -31 4.5 -16 Z" /></g>
     </g>
 
-    <!-- Layer 2: Mid ring of 12 fuller incurving golden petals -->
+    
     <g fill="url(#chrysanthemum-petal-inner)" stroke-width="2.2">
-      <g transform="rotate(11)"><path d="M-4.5 -12 C-7.5 -24 -6 -36 0 -43 C6 -36 7.5 -24 4.5 -12 Z"/></g>
-      <g transform="rotate(41)"><path d="M-4.5 -12 C-7.5 -24 -6 -36 0 -43 C6 -36 7.5 -24 4.5 -12 Z"/></g>
-      <g transform="rotate(71)"><path d="M-4.5 -12 C-7.5 -24 -6 -36 0 -43 C6 -36 7.5 -24 4.5 -12 Z"/></g>
-      <g transform="rotate(101)"><path d="M-4.5 -12 C-7.5 -24 -6 -36 0 -43 C6 -36 7.5 -24 4.5 -12 Z"/></g>
-      <g transform="rotate(131)"><path d="M-4.5 -12 C-7.5 -24 -6 -36 0 -43 C6 -36 7.5 -24 4.5 -12 Z"/></g>
-      <g transform="rotate(161)"><path d="M-4.5 -12 C-7.5 -24 -6 -36 0 -43 C6 -36 7.5 -24 4.5 -12 Z"/></g>
-      <g transform="rotate(191)"><path d="M-4.5 -12 C-7.5 -24 -6 -36 0 -43 C6 -36 7.5 -24 4.5 -12 Z"/></g>
-      <g transform="rotate(221)"><path d="M-4.5 -12 C-7.5 -24 -6 -36 0 -43 C6 -36 7.5 -24 4.5 -12 Z"/></g>
-      <g transform="rotate(251)"><path d="M-4.5 -12 C-7.5 -24 -6 -36 0 -43 C6 -36 7.5 -24 4.5 -12 Z"/></g>
-      <g transform="rotate(281)"><path d="M-4.5 -12 C-7.5 -24 -6 -36 0 -43 C6 -36 7.5 -24 4.5 -12 Z"/></g>
-      <g transform="rotate(311)"><path d="M-4.5 -12 C-7.5 -24 -6 -36 0 -43 C6 -36 7.5 -24 4.5 -12 Z"/></g>
-      <g transform="rotate(341)"><path d="M-4.5 -12 C-7.5 -24 -6 -36 0 -43 C6 -36 7.5 -24 4.5 -12 Z"/></g>
+      <g transform="rotate(11)"><path d="M-4.5 -12 C-7.5 -24 -6 -36 0 -43 C6 -36 7.5 -24 4.5 -12 Z" /></g>
+      <g transform="rotate(41)"><path d="M-4.5 -12 C-7.5 -24 -6 -36 0 -43 C6 -36 7.5 -24 4.5 -12 Z" /></g>
+      <g transform="rotate(71)"><path d="M-4.5 -12 C-7.5 -24 -6 -36 0 -43 C6 -36 7.5 -24 4.5 -12 Z" /></g>
+      <g transform="rotate(101)"><path d="M-4.5 -12 C-7.5 -24 -6 -36 0 -43 C6 -36 7.5 -24 4.5 -12 Z" /></g>
+      <g transform="rotate(131)"><path d="M-4.5 -12 C-7.5 -24 -6 -36 0 -43 C6 -36 7.5 -24 4.5 -12 Z" /></g>
+      <g transform="rotate(161)"><path d="M-4.5 -12 C-7.5 -24 -6 -36 0 -43 C6 -36 7.5 -24 4.5 -12 Z" /></g>
+      <g transform="rotate(191)"><path d="M-4.5 -12 C-7.5 -24 -6 -36 0 -43 C6 -36 7.5 -24 4.5 -12 Z" /></g>
+      <g transform="rotate(221)"><path d="M-4.5 -12 C-7.5 -24 -6 -36 0 -43 C6 -36 7.5 -24 4.5 -12 Z" /></g>
+      <g transform="rotate(251)"><path d="M-4.5 -12 C-7.5 -24 -6 -36 0 -43 C6 -36 7.5 -24 4.5 -12 Z" /></g>
+      <g transform="rotate(281)"><path d="M-4.5 -12 C-7.5 -24 -6 -36 0 -43 C6 -36 7.5 -24 4.5 -12 Z" /></g>
+      <g transform="rotate(311)"><path d="M-4.5 -12 C-7.5 -24 -6 -36 0 -43 C6 -36 7.5 -24 4.5 -12 Z" /></g>
+      <g transform="rotate(341)"><path d="M-4.5 -12 C-7.5 -24 -6 -36 0 -43 C6 -36 7.5 -24 4.5 -12 Z" /></g>
     </g>
 
-    <!-- Layer 3: Inner short incurved petals embracing center -->
-    <g fill="#F8CE52" stroke-width="2">
-      <g transform="rotate(26)"><path d="M-4 -9 C-6 -18 -4 -26 0 -29 C4 -26 6 -18 4 -9 Z"/></g>
-      <g transform="rotate(71)"><path d="M-4 -9 C-6 -18 -4 -26 0 -29 C4 -26 6 -18 4 -9 Z"/></g>
-      <g transform="rotate(116)"><path d="M-4 -9 C-6 -18 -4 -26 0 -29 C4 -26 6 -18 4 -9 Z"/></g>
-      <g transform="rotate(161)"><path d="M-4 -9 C-6 -18 -4 -26 0 -29 C4 -26 6 -18 4 -9 Z"/></g>
-      <g transform="rotate(206)"><path d="M-4 -9 C-6 -18 -4 -26 0 -29 C4 -26 6 -18 4 -9 Z"/></g>
-      <g transform="rotate(251)"><path d="M-4 -9 C-6 -18 -4 -26 0 -29 C4 -26 6 -18 4 -9 Z"/></g>
-      <g transform="rotate(296)"><path d="M-4 -9 C-6 -18 -4 -26 0 -29 C4 -26 6 -18 4 -9 Z"/></g>
-      <g transform="rotate(341)"><path d="M-4 -9 C-6 -18 -4 -26 0 -29 C4 -26 6 -18 4 -9 Z"/></g>
+    
+    <g fill="#f8cf57" stroke-width="2">
+      <g transform="rotate(26)"><path d="M-4 -9 C-6 -18 -4 -26 0 -29 C4 -26 6 -18 4 -9 Z" /></g>
+      <g transform="rotate(71)"><path d="M-4 -9 C-6 -18 -4 -26 0 -29 C4 -26 6 -18 4 -9 Z" /></g>
+      <g transform="rotate(116)"><path d="M-4 -9 C-6 -18 -4 -26 0 -29 C4 -26 6 -18 4 -9 Z" /></g>
+      <g transform="rotate(161)"><path d="M-4 -9 C-6 -18 -4 -26 0 -29 C4 -26 6 -18 4 -9 Z" /></g>
+      <g transform="rotate(206)"><path d="M-4 -9 C-6 -18 -4 -26 0 -29 C4 -26 6 -18 4 -9 Z" /></g>
+      <g transform="rotate(251)"><path d="M-4 -9 C-6 -18 -4 -26 0 -29 C4 -26 6 -18 4 -9 Z" /></g>
+      <g transform="rotate(296)"><path d="M-4 -9 C-6 -18 -4 -26 0 -29 C4 -26 6 -18 4 -9 Z" /></g>
+      <g transform="rotate(341)"><path d="M-4 -9 C-6 -18 -4 -26 0 -29 C4 -26 6 -18 4 -9 Z" /></g>
     </g>
 
-    <!-- Warm ochre-gold chrysanthemum center disk -->
-    <circle cx="0" cy="0" r="14" fill="url(#chrysanthemum-center)" stroke="#3D2E24" stroke-width="2.4"/>
-    <circle cx="0" cy="0" r="8.5" fill="none" stroke="#FCE283" stroke-width="1.8" stroke-dasharray="2 2.8" opacity="0.85"/>
-    <g fill="#7A400A" opacity="0.6" stroke="none">
-      <circle cx="-3.5" cy="-2.5" r="1.3"/><circle cx="3" cy="-3" r="1.3"/>
-      <circle cx="3.5" cy="2.5" r="1.3"/><circle cx="-3" cy="3" r="1.3"/>
-      <circle cx="0" cy="0" r="1.4"/>
+    
+    <circle cx="0" cy="0" r="14" fill="url(#chrysanthemum-center)" stroke="#331f15" stroke-width="2.4" />
+    <circle cx="0" cy="0" r="8.5" fill="none" stroke="#fae188" stroke-width="1.8" stroke-dasharray="2 2.8" opacity="0.85" />
+    <g fill="#7d430c" opacity="0.6" stroke="none">
+      <circle cx="-3.5" cy="-2.5" r="1.3" /><circle cx="3" cy="-3" r="1.3" />
+      <circle cx="3.5" cy="2.5" r="1.3" /><circle cx="-3" cy="3" r="1.3" />
+      <circle cx="0" cy="0" r="1.4" />
     </g>
-    <path d="M-8 -7 C-4 -10 3 -10 7 -7" fill="none" stroke="#FFFDF7" stroke-width="1.4" opacity="0.45"/>
+    <path d="M-8 -7 C-4 -10 3 -10 7 -7" fill="none" stroke="#fffcf6" stroke-width="1.4" opacity="0.45" />
   </g>
 </svg>

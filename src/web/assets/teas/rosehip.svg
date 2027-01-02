@@ -2,89 +2,89 @@
   <title>로즈힙 (Rosehip)</title>
   <defs>
     <radialGradient id="rosehip-fruit1" cx="32%" cy="28%" r="72%">
-      <stop offset="0%" stop-color="#F27C4E"/>
-      <stop offset="48%" stop-color="#D7482D"/>
-      <stop offset="88%" stop-color="#A1271B"/>
-      <stop offset="100%" stop-color="#7B1A13"/>
+      <stop offset="0%" stop-color="#f47f51" />
+      <stop offset="48%" stop-color="#db492f" />
+      <stop offset="88%" stop-color="#a52a1d" />
+      <stop offset="100%" stop-color="#7f1d14" />
     </radialGradient>
     <radialGradient id="rosehip-fruit2" cx="35%" cy="30%" r="70%">
-      <stop offset="0%" stop-color="#E86E43"/>
-      <stop offset="52%" stop-color="#C83E26"/>
-      <stop offset="100%" stop-color="#8B1F16"/>
+      <stop offset="0%" stop-color="#eb7145" />
+      <stop offset="52%" stop-color="#cc3f28" />
+      <stop offset="100%" stop-color="#8f2217" />
     </radialGradient>
     <linearGradient id="rosehip-leaf" x1="15%" y1="15%" x2="85%" y2="85%">
-      <stop offset="0%" stop-color="#96B268"/>
-      <stop offset="55%" stop-color="#658640"/>
-      <stop offset="100%" stop-color="#48652B"/>
+      <stop offset="0%" stop-color="#9ab868" />
+      <stop offset="55%" stop-color="#698b40" />
+      <stop offset="100%" stop-color="#4b692b" />
     </linearGradient>
     <linearGradient id="rosehip-stem" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#8C664A"/>
-      <stop offset="100%" stop-color="#5B3F2B"/>
+      <stop offset="0%" stop-color="#92694a" />
+      <stop offset="100%" stop-color="#3d271a" />
     </linearGradient>
   </defs>
 
-  <!-- Graceful curved thorny rose twig -->
-  <path d="M 38 172 C 56 140, 74 108, 92 78 C 102 62, 114 52, 128 45" fill="none" stroke="#3D2E24" stroke-width="5" stroke-linecap="round"/>
-  <path d="M 38 172 C 56 140, 74 108, 92 78 C 102 62, 114 52, 128 45" fill="none" stroke="url(#rosehip-stem)" stroke-width="2.3" stroke-linecap="round"/>
+  
+  <path d="M 38 172 C 56 140, 74 108, 92 78 C 102 62, 114 52, 128 45" fill="none" stroke="#331f15" stroke-width="5" stroke-linecap="round" />
+  <path d="M 38 172 C 56 140, 74 108, 92 78 C 102 62, 114 52, 128 45" fill="none" stroke="url(#rosehip-stem)" stroke-width="2.3" stroke-linecap="round" />
 
-  <!-- Characteristic curved rose thorns -->
-  <path d="M 54 146 L 43 142 L 50 154 Z" fill="#7D583D" stroke="#3D2E24" stroke-width="1.9" stroke-linejoin="round"/>
-  <path d="M 72 114 L 83 118 L 75 107 Z" fill="#7D583D" stroke="#3D2E24" stroke-width="1.9" stroke-linejoin="round"/>
+  
+  <path d="M 54 146 L 43 142 L 50 154 Z" fill="#835b3d" stroke="#331f15" stroke-width="1.9" stroke-linejoin="round" />
+  <path d="M 72 114 L 83 118 L 75 107 Z" fill="#835b3d" stroke="#331f15" stroke-width="1.9" stroke-linejoin="round" />
 
-  <!-- Serrated rose leaflet cluster (left) -->
+  
   <g>
-    <path d="M 62 128 C 46 122, 34 114, 28 104" fill="none" stroke="#3D2E24" stroke-width="2.1" stroke-linecap="round"/>
-    <!-- Left leaflet -->
-    <path d="M 48 122 C 38 122, 27 115, 24 104 C 33 101, 44 106, 48 122 Z" fill="url(#rosehip-leaf)" stroke="#3D2E24" stroke-width="2.1" stroke-linejoin="round"/>
-    <path d="M 46 120 C 39 115, 32 110, 27 106" fill="none" stroke="#3D2E24" stroke-width="1.1" stroke-linecap="round" opacity="0.55"/>
-    <!-- Upper-left leaflet -->
-    <path d="M 58 124 C 50 112, 46 98, 52 88 C 61 95, 65 109, 58 124 Z" fill="url(#rosehip-leaf)" stroke="#3D2E24" stroke-width="2.1" stroke-linejoin="round"/>
-    <path d="M 57 121 C 55 111, 53 101, 52 92" fill="none" stroke="#3D2E24" stroke-width="1.1" stroke-linecap="round" opacity="0.55"/>
-    <!-- Lower-left leaflet -->
-    <path d="M 56 127 C 46 136, 33 139, 24 134 C 31 124, 43 121, 56 127 Z" fill="url(#rosehip-leaf)" stroke="#3D2E24" stroke-width="2.1" stroke-linejoin="round"/>
-    <path d="M 54 128 C 44 130, 35 132, 28 133" fill="none" stroke="#3D2E24" stroke-width="1.1" stroke-linecap="round" opacity="0.55"/>
+    <path d="M 62 128 C 46 122, 34 114, 28 104" fill="none" stroke="#331f15" stroke-width="2.1" stroke-linecap="round" />
+    
+    <path d="M 48 122 C 38 122, 27 115, 24 104 C 33 101, 44 106, 48 122 Z" fill="url(#rosehip-leaf)" stroke="#331f15" stroke-width="2.1" stroke-linejoin="round" />
+    <path d="M 46 120 C 39 115, 32 110, 27 106" fill="none" stroke="#331f15" stroke-width="1.1" stroke-linecap="round" opacity="0.55" />
+    
+    <path d="M 58 124 C 50 112, 46 98, 52 88 C 61 95, 65 109, 58 124 Z" fill="url(#rosehip-leaf)" stroke="#331f15" stroke-width="2.1" stroke-linejoin="round" />
+    <path d="M 57 121 C 55 111, 53 101, 52 92" fill="none" stroke="#331f15" stroke-width="1.1" stroke-linecap="round" opacity="0.55" />
+    
+    <path d="M 56 127 C 46 136, 33 139, 24 134 C 31 124, 43 121, 56 127 Z" fill="url(#rosehip-leaf)" stroke="#331f15" stroke-width="2.1" stroke-linejoin="round" />
+    <path d="M 54 128 C 44 130, 35 132, 28 133" fill="none" stroke="#331f15" stroke-width="1.1" stroke-linecap="round" opacity="0.55" />
   </g>
 
-  <!-- Small serrated rose leaflet (lower right) -->
+  
   <g>
-    <path d="M 88 92 C 102 104, 114 118, 122 134" fill="none" stroke="#3D2E24" stroke-width="2.1" stroke-linecap="round"/>
-    <path d="M 105 110 C 118 106, 134 111, 141 122 C 128 127, 114 123, 105 110 Z" fill="url(#rosehip-leaf)" stroke="#3D2E24" stroke-width="2.1" stroke-linejoin="round"/>
-    <path d="M 107 111 C 118 114, 128 117, 137 121" fill="none" stroke="#3D2E24" stroke-width="1.1" stroke-linecap="round" opacity="0.55"/>
+    <path d="M 88 92 C 102 104, 114 118, 122 134" fill="none" stroke="#331f15" stroke-width="2.1" stroke-linecap="round" />
+    <path d="M 105 110 C 118 106, 134 111, 141 122 C 128 127, 114 123, 105 110 Z" fill="url(#rosehip-leaf)" stroke="#331f15" stroke-width="2.1" stroke-linejoin="round" />
+    <path d="M 107 111 C 118 114, 128 117, 137 121" fill="none" stroke="#331f15" stroke-width="1.1" stroke-linecap="round" opacity="0.55" />
 
-    <path d="M 114 122 C 112 136, 118 150, 129 156 C 134 143, 129 129, 114 122 Z" fill="url(#rosehip-leaf)" stroke="#3D2E24" stroke-width="2.1" stroke-linejoin="round"/>
-    <path d="M 116 124 C 120 134, 124 143, 128 152" fill="none" stroke="#3D2E24" stroke-width="1.1" stroke-linecap="round" opacity="0.55"/>
+    <path d="M 114 122 C 112 136, 118 150, 129 156 C 134 143, 129 129, 114 122 Z" fill="url(#rosehip-leaf)" stroke="#331f15" stroke-width="2.1" stroke-linejoin="round" />
+    <path d="M 116 124 C 120 134, 124 143, 128 152" fill="none" stroke="#331f15" stroke-width="1.1" stroke-linecap="round" opacity="0.55" />
   </g>
 
-  <!-- Fruiting stalks branching to 3 oblong rosehips -->
-  <path d="M 92 78 C 84 68, 78 62, 74 56 M 102 68 C 114 66, 126 68, 138 74 M 115 54 C 124 44, 132 38, 138 35" fill="none" stroke="#3D2E24" stroke-width="2.4" stroke-linecap="round"/>
+  
+  <path d="M 92 78 C 84 68, 78 62, 74 56 M 102 68 C 114 66, 126 68, 138 74 M 115 54 C 124 44, 132 38, 138 35" fill="none" stroke="#331f15" stroke-width="2.4" stroke-linecap="round" />
 
-  <!-- Rosehip 1 (upper left, tilted) -->
+  
   <g transform="translate(69, 54) rotate(-32)">
-    <path d="M 0 18 C 11 16, 17 4, 15 -10 C 13 -22, 6 -28, 0 -29 C -6 -28, -13 -22, -15 -10 C -17 4, -11 16, 0 18 Z" fill="url(#rosehip-fruit2)" stroke="#3D2E24" stroke-width="2.4" stroke-linejoin="round"/>
-    <!-- Wispy dried calyx sepals at tip (signature rosehip feature!) -->
-    <path d="M -3 -28 C -8 -35, -13 -37, -16 -36 M -1 -29 C -2 -37, -1 -41, 1 -43 M 2 -28 C 7 -35, 12 -37, 15 -35 M 0 -29 C 3 -34, 6 -38, 8 -41" fill="none" stroke="#3D2E24" stroke-width="1.9" stroke-linecap="round"/>
-    <path d="M -6 -16 C -10 -7, -10 3, -6 10" fill="none" stroke="#FFFDF7" stroke-width="2.8" stroke-linecap="round" opacity="0.52"/>
+    <path d="M 0 18 C 11 16, 17 4, 15 -10 C 13 -22, 6 -28, 0 -29 C -6 -28, -13 -22, -15 -10 C -17 4, -11 16, 0 18 Z" fill="url(#rosehip-fruit2)" stroke="#331f15" stroke-width="2.4" stroke-linejoin="round" />
+    
+    <path d="M -3 -28 C -8 -35, -13 -37, -16 -36 M -1 -29 C -2 -37, -1 -41, 1 -43 M 2 -28 C 7 -35, 12 -37, 15 -35 M 0 -29 C 3 -34, 6 -38, 8 -41" fill="none" stroke="#331f15" stroke-width="1.9" stroke-linecap="round" />
+    <path d="M -6 -16 C -10 -7, -10 3, -6 10" fill="none" stroke="#fffcf6" stroke-width="2.8" stroke-linecap="round" opacity="0.52" />
   </g>
 
-  <!-- Rosehip 2 (hero top-right, upright-tilted) -->
+  
   <g transform="translate(131, 56) rotate(36)">
-    <path d="M 0 24 C 14 22, 21 6, 19 -12 C 17 -26, 8 -34, 0 -35 C -8 -34, -17 -26, -19 -12 C -21 6, -14 22, 0 24 Z" fill="url(#rosehip-fruit1)" stroke="#3D2E24" stroke-width="2.5" stroke-linejoin="round"/>
-    <!-- Subtle dark underside curve -->
-    <path d="M 14 -6 C 17 8, 10 20, 0 22 C 6 16, 12 6, 14 -6 Z" fill="#63120B" opacity="0.25"/>
-    <!-- Wispy dried calyx crown -->
-    <path d="M -4 -34 C -10 -41, -15 -44, -20 -42 M -1 -35 C -3 -43, -2 -49, 0 -52 M 3 -34 C 9 -41, 15 -44, 19 -41 M 1 -35 C 5 -41, 8 -46, 11 -48" fill="none" stroke="#3D2E24" stroke-width="2" stroke-linecap="round"/>
-    <circle cx="0" cy="-34" r="2.6" fill="#4E3828" stroke="#3D2E24" stroke-width="1.3"/>
-    <!-- Glossy highlight -->
-    <path d="M -8 -18 C -13 -8, -13 4, -8 13" fill="none" stroke="#FFFDF7" stroke-width="3.6" stroke-linecap="round" opacity="0.55"/>
-    <ellipse cx="-3" cy="-24" rx="3.2" ry="1.8" transform="rotate(-18 -3 -24)" fill="#FFFDF7" opacity="0.55"/>
+    <path d="M 0 24 C 14 22, 21 6, 19 -12 C 17 -26, 8 -34, 0 -35 C -8 -34, -17 -26, -19 -12 C -21 6, -14 22, 0 24 Z" fill="url(#rosehip-fruit1)" stroke="#331f15" stroke-width="2.5" stroke-linejoin="round" />
+    
+    <path d="M 14 -6 C 17 8, 10 20, 0 22 C 6 16, 12 6, 14 -6 Z" fill="#64110a" opacity="0.25" />
+    
+    <path d="M -4 -34 C -10 -41, -15 -44, -20 -42 M -1 -35 C -3 -43, -2 -49, 0 -52 M 3 -34 C 9 -41, 15 -44, 19 -41 M 1 -35 C 5 -41, 8 -46, 11 -48" fill="none" stroke="#331f15" stroke-width="2" stroke-linecap="round" />
+    <circle cx="0" cy="-34" r="2.6" fill="#331f15" stroke="#331f15" stroke-width="1.3" />
+    
+    <path d="M -8 -18 C -13 -8, -13 4, -8 13" fill="none" stroke="#fffcf6" stroke-width="3.6" stroke-linecap="round" opacity="0.55" />
+    <ellipse cx="-3" cy="-24" rx="3.2" ry="1.8" transform="rotate(-18 -3 -24)" fill="#fffcf5" opacity="0.55" />
   </g>
 
-  <!-- Rosehip 3 (right, graceful angle) -->
+  
   <g transform="translate(149, 92) rotate(72)">
-    <path d="M 0 20 C 12 18, 18 5, 16 -10 C 14 -23, 6.5 -30, 0 -31 C -6.5 -30, -14 -23, -16 -10 C -18 5, -12 18, 0 20 Z" fill="url(#rosehip-fruit1)" stroke="#3D2E24" stroke-width="2.4" stroke-linejoin="round"/>
-    <!-- Wispy dried calyx crown -->
-    <path d="M -3.5 -30 C -9 -37, -14 -39, -18 -37 M 0 -31 C -1 -39, 0 -44, 2 -46 M 3 -30 C 8 -36, 13 -39, 17 -37" fill="none" stroke="#3D2E24" stroke-width="1.9" stroke-linecap="round"/>
-    <circle cx="0" cy="-30" r="2.3" fill="#4E3828" stroke="#3D2E24" stroke-width="1.2"/>
-    <path d="M -7 -15 C -11 -6, -10 3, -6 11" fill="none" stroke="#FFFDF7" stroke-width="3" stroke-linecap="round" opacity="0.52"/>
+    <path d="M 0 20 C 12 18, 18 5, 16 -10 C 14 -23, 6.5 -30, 0 -31 C -6.5 -30, -14 -23, -16 -10 C -18 5, -12 18, 0 20 Z" fill="url(#rosehip-fruit1)" stroke="#331f15" stroke-width="2.4" stroke-linejoin="round" />
+    
+    <path d="M -3.5 -30 C -9 -37, -14 -39, -18 -37 M 0 -31 C -1 -39, 0 -44, 2 -46 M 3 -30 C 8 -36, 13 -39, 17 -37" fill="none" stroke="#331f15" stroke-width="1.9" stroke-linecap="round" />
+    <circle cx="0" cy="-30" r="2.3" fill="#331f15" stroke="#331f15" stroke-width="1.2" />
+    <path d="M -7 -15 C -11 -6, -10 3, -6 11" fill="none" stroke="#fffcf6" stroke-width="3" stroke-linecap="round" opacity="0.52" />
   </g>
 </svg>

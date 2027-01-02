@@ -2,126 +2,114 @@
   <title>비파잎 (Loquat Leaf)</title>
   <defs>
     <linearGradient id="loquat-leaf-stem" x1="0%" y1="100%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#8B6443"/>
-      <stop offset="100%" stop-color="#C89E6F"/>
+      <stop offset="0%" stop-color="#916743" />
+      <stop offset="100%" stop-color="#cda16f" />
     </linearGradient>
     <linearGradient id="loquat-leaf-top" x1="15%" y1="85%" x2="88%" y2="15%">
-      <stop offset="0%" stop-color="#284A31"/>
-      <stop offset="45%" stop-color="#3E6B42"/>
-      <stop offset="82%" stop-color="#5B864E"/>
-      <stop offset="100%" stop-color="#487141"/>
+      <stop offset="0%" stop-color="#302a1c" />
+      <stop offset="45%" stop-color="#3f7042" />
+      <stop offset="82%" stop-color="#5d8c4e" />
+      <stop offset="100%" stop-color="#4a7641" />
     </linearGradient>
     <linearGradient id="loquat-leaf-small" x1="0%" y1="100%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#355B39"/>
-      <stop offset="65%" stop-color="#5A834B"/>
-      <stop offset="100%" stop-color="#769B5C"/>
+      <stop offset="0%" stop-color="#36603a" />
+      <stop offset="65%" stop-color="#5c894b" />
+      <stop offset="100%" stop-color="#79a15b" />
     </linearGradient>
     <linearGradient id="loquat-leaf-fuzzy" x1="0%" y1="100%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#B08456"/>
-      <stop offset="50%" stop-color="#D4AE7D"/>
-      <stop offset="100%" stop-color="#E6CA9E"/>
+      <stop offset="0%" stop-color="#b68756" />
+      <stop offset="50%" stop-color="#d8b17e" />
+      <stop offset="100%" stop-color="#e9cc9f" />
     </linearGradient>
   </defs>
 
-  <!-- Thick woolly tan petiole/twig -->
-  <g stroke="#3D2E24" stroke-linecap="round" fill="none">
-    <path d="M30 172 C40 162 49 152 57 142" stroke-width="7.4"/>
-    <path d="M30 172 C40 162 49 152 57 142" stroke="url(#loquat-leaf-stem)" stroke-width="4.2"/>
+  
+  <g stroke="#331f15" stroke-linecap="round" fill="none">
+    <path d="M30 172 C40 162 49 152 57 142" stroke-width="7.4" />
+    <path d="M30 172 C40 162 49 152 57 142" stroke="url(#loquat-leaf-stem)" stroke-width="4.2" />
   </g>
 
-  <!-- Small young companion loquat leaf tucking behind upper-left -->
+  
   <g>
-    <path d="M51 146
-             C40 128 36 105 40 83 L44 80 L43 71 L49 69 L51 60 L58 58 L64 49
-             C70 61 74 78 73 97 C72 117 65 135 55 147 Z"
-          fill="url(#loquat-leaf-small)" stroke="#3D2E24" stroke-width="2.3" stroke-linejoin="round"/>
-    <!-- Parallel ribbed veins on companion leaf -->
-    <g stroke="#3D2E24" stroke-width="1.15" opacity="0.55" stroke-linecap="round" fill="none">
-      <path d="M53 144 Q55 98 63 53"/>
-      <path d="M54 126 Q46 119 41 112"/>
-      <path d="M55 110 Q46 102 41 94"/>
-      <path d="M57 94 Q49 86 45 79"/>
-      <path d="M59 79 Q53 73 50 67"/>
-      <path d="M56 112 Q64 106 70 98"/>
-      <path d="M58 95 Q66 89 71 81"/>
+    <path d="M51 146              C40 128 36 105 40 83 L44 80 L43 71 L49 69 L51 60 L58 58 L64 49              C70 61 74 78 73 97 C72 117 65 135 55 147 Z" fill="url(#loquat-leaf-small)" stroke="#331f15" stroke-width="2.3" stroke-linejoin="round" />
+    
+    <g stroke="#331f15" stroke-width="1.15" opacity="0.55" stroke-linecap="round" fill="none">
+      <path d="M53 144 Q55 98 63 53" />
+      <path d="M54 126 Q46 119 41 112" />
+      <path d="M55 110 Q46 102 41 94" />
+      <path d="M57 94 Q49 86 45 79" />
+      <path d="M59 79 Q53 73 50 67" />
+      <path d="M56 112 Q64 106 70 98" />
+      <path d="M58 95 Q66 89 71 81" />
     </g>
-    <!-- Pale midrib line -->
-    <path d="M53 144 Q55 98 63 53" fill="none" stroke="#DFCA99" stroke-width="1.3" opacity="0.7" stroke-linecap="round"/>
+    
+    <path d="M53 144 Q55 98 63 53" fill="none" stroke="#e2cc99" stroke-width="1.3" opacity="0.7" stroke-linecap="round" />
   </g>
 
-  <!-- HERO Large Elongated Lance-Shaped Dark Leathery Loquat Leaf -->
+  
   <g>
-    <!-- Main dark leathery upper blade with subtle widely-spaced distal serrations -->
-    <path d="M53 146
-             C54 126 62 103 75 83 L79 81 L83 71 L89 69 L95 59 L102 57 L110 47 L118 46 L127 37 L135 37 L146 28 L154 29 L169 24
-             C168 38 164 52 157 66 L151 71 L149 80 L141 85 L137 96 L128 102 L122 114
-             C106 132 84 146 61 151 C57 151 54 149 53 146 Z"
-          fill="url(#loquat-leaf-top)" stroke="#3D2E24" stroke-width="2.7" stroke-linejoin="round"/>
+    
+    <path d="M53 146              C54 126 62 103 75 83 L79 81 L83 71 L89 69 L95 59 L102 57 L110 47 L118 46 L127 37 L135 37 L146 28 L154 29 L169 24              C168 38 164 52 157 66 L151 71 L149 80 L141 85 L137 96 L128 102 L122 114              C106 132 84 146 61 151 C57 151 54 149 53 146 Z" fill="url(#loquat-leaf-top)" stroke="#331f15" stroke-width="2.7" stroke-linejoin="round" />
 
-    <!-- Deeply ribbed upper-blade relief shadows between parallel lateral veins (signature loquat corrugation!) -->
-    <g fill="#193320" opacity="0.24">
-      <path d="M74 125 Q72 106 79 86 L87 74 Q82 95 85 114 Z"/>
-      <path d="M89 110 Q88 90 96 66 L105 56 Q99 78 101 98 Z"/>
-      <path d="M105 94 Q105 74 114 50 L123 43 Q117 64 117 82 Z"/>
-      <path d="M121 77 Q122 60 132 39 L141 34 Q134 51 132 66 Z"/>
-      <path d="M137 60 Q140 46 150 30 L158 28 Q150 41 147 50 Z"/>
+    
+    <g fill="#331f15" opacity="0.24">
+      <path d="M74 125 Q72 106 79 86 L87 74 Q82 95 85 114 Z" />
+      <path d="M89 110 Q88 90 96 66 L105 56 Q99 78 101 98 Z" />
+      <path d="M105 94 Q105 74 114 50 L123 43 Q117 64 117 82 Z" />
+      <path d="M121 77 Q122 60 132 39 L141 34 Q134 51 132 66 Z" />
+      <path d="M137 60 Q140 46 150 30 L158 28 Q150 41 147 50 Z" />
     </g>
 
-    <!-- Prominent warm fuzzy tan midrib running diagonally -->
-    <path d="M55 145 C86 116 124 76 165 28"
-          fill="none" stroke="#E0C38E" stroke-width="3.2" stroke-linecap="round"/>
-    <path d="M55 145 C86 116 124 76 165 28"
-          fill="none" stroke="#3D2E24" stroke-width="1.1" opacity="0.45" stroke-linecap="round"/>
+    
+    <path d="M55 145 C86 116 124 76 165 28" fill="none" stroke="#e3c58e" stroke-width="3.2" stroke-linecap="round" />
+    <path d="M55 145 C86 116 124 76 165 28" fill="none" stroke="#331f15" stroke-width="1.1" opacity="0.45" stroke-linecap="round" />
 
-    <!-- Deeply ribbed parallel lateral veins (bold corrugated herringbone pattern) -->
-    <g stroke="#3D2E24" stroke-width="1.45" opacity="0.65" stroke-linecap="round" fill="none">
-      <!-- Upper-left parallel ribs -->
-      <path d="M68 132 Q64 114 68 95"/>
-      <path d="M80 120 Q76 101 83 78"/>
-      <path d="M93 107 Q90 87 98 63"/>
-      <path d="M106 94 Q104 75 113 51"/>
-      <path d="M119 80 Q118 63 128 41"/>
-      <path d="M133 65 Q134 50 144 33"/>
-      <path d="M146 50 Q149 39 157 29"/>
-      <!-- Lower-right parallel ribs -->
-      <path d="M81 120 Q98 119 116 112"/>
-      <path d="M94 107 Q112 105 130 96"/>
-      <path d="M107 94 Q125 91 142 82"/>
-      <path d="M120 80 Q137 77 151 67"/>
-      <path d="M134 65 Q148 61 159 52"/>
-      <path d="M147 50 Q157 46 164 40"/>
+    
+    <g stroke="#331f15" stroke-width="1.45" opacity="0.65" stroke-linecap="round" fill="none">
+      
+      <path d="M68 132 Q64 114 68 95" />
+      <path d="M80 120 Q76 101 83 78" />
+      <path d="M93 107 Q90 87 98 63" />
+      <path d="M106 94 Q104 75 113 51" />
+      <path d="M119 80 Q118 63 128 41" />
+      <path d="M133 65 Q134 50 144 33" />
+      <path d="M146 50 Q149 39 157 29" />
+      
+      <path d="M81 120 Q98 119 116 112" />
+      <path d="M94 107 Q112 105 130 96" />
+      <path d="M107 94 Q125 91 142 82" />
+      <path d="M120 80 Q137 77 151 67" />
+      <path d="M134 65 Q148 61 159 52" />
+      <path d="M147 50 Q157 46 164 40" />
     </g>
 
-    <!-- Soft corrugated ridge highlights between ribs (glossy leathery loquat sheen) -->
-    <g stroke="#FFFDF7" stroke-width="1.5" opacity="0.34" stroke-linecap="round" fill="none">
-      <path d="M74 118 Q73 103 78 88"/>
-      <path d="M87 105 Q86 89 92 72"/>
-      <path d="M100 91 Q100 76 107 59"/>
-      <path d="M114 76 Q115 63 123 47"/>
-      <path d="M128 61 Q130 49 139 36"/>
+    
+    <g stroke="#fffcf6" stroke-width="1.5" opacity="0.34" stroke-linecap="round" fill="none">
+      <path d="M74 118 Q73 103 78 88" />
+      <path d="M87 105 Q86 89 92 72" />
+      <path d="M100 91 Q100 76 107 59" />
+      <path d="M114 76 Q115 63 123 47" />
+      <path d="M128 61 Q130 49 139 36" />
     </g>
 
-    <!-- Warm fuzzy tan tomentose underside folded gracefully along the lower-right edge! -->
-    <path d="M62 150
-             C86 154 114 146 136 126 C152 111 163 91 167 70
-             C158 84 144 98 126 111 C106 126 84 140 62 150 Z"
-          fill="url(#loquat-leaf-fuzzy)" stroke="#3D2E24" stroke-width="2.5" stroke-linejoin="round"/>
+    
+    <path d="M62 150              C86 154 114 146 136 126 C152 111 163 91 167 70              C158 84 144 98 126 111 C106 126 84 140 62 150 Z" fill="url(#loquat-leaf-fuzzy)" stroke="#331f15" stroke-width="2.5" stroke-linejoin="round" />
 
-    <!-- Soft ribbed underside veins & velvety felt texture flecks on tan fold -->
-    <g stroke="#8E653E" stroke-width="1.25" opacity="0.58" stroke-linecap="round" fill="none">
-      <path d="M84 146 Q99 136 110 123"/>
-      <path d="M102 142 Q117 131 129 115"/>
-      <path d="M119 134 Q134 121 146 102"/>
-      <path d="M135 122 Q148 108 158 88"/>
+    
+    <g stroke="#93673e" stroke-width="1.25" opacity="0.58" stroke-linecap="round" fill="none">
+      <path d="M84 146 Q99 136 110 123" />
+      <path d="M102 142 Q117 131 129 115" />
+      <path d="M119 134 Q134 121 146 102" />
+      <path d="M135 122 Q148 108 158 88" />
     </g>
-    <!-- Velvety fuzzy underside soft cream edge & tiny tomentose stipples -->
-    <path d="M76 149 C99 150 122 139 142 118" fill="none" stroke="#FFFDF7" stroke-width="1.6" opacity="0.45" stroke-linecap="round"/>
-    <g fill="#7A5432" opacity="0.35">
-      <circle cx="96" cy="143" r="0.9"/>
-      <circle cx="111" cy="135" r="0.9"/>
-      <circle cx="127" cy="126" r="0.9"/>
-      <circle cx="141" cy="112" r="0.9"/>
-      <circle cx="152" cy="96" r="0.9"/>
+    
+    <path d="M76 149 C99 150 122 139 142 118" fill="none" stroke="#fffcf6" stroke-width="1.6" opacity="0.45" stroke-linecap="round" />
+    <g fill="#7f5732" opacity="0.35">
+      <circle cx="96" cy="143" r="0.9" />
+      <circle cx="111" cy="135" r="0.9" />
+      <circle cx="127" cy="126" r="0.9" />
+      <circle cx="141" cy="112" r="0.9" />
+      <circle cx="152" cy="96" r="0.9" />
     </g>
   </g>
 </svg>

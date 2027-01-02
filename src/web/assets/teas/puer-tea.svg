@@ -2,133 +2,103 @@
   <title>보이차 — Aged Pu-erh Tea Cake (Bingcha)</title>
   <defs>
     <radialGradient id="puer-tea-cake-face" cx="38%" cy="32%" r="68%">
-      <stop offset="0%" stop-color="#7D5236"/>
-      <stop offset="46%" stop-color="#5B3824"/>
-      <stop offset="82%" stop-color="#3E2518"/>
-      <stop offset="100%" stop-color="#2D1A11"/>
+      <stop offset="0%" stop-color="#825536" />
+      <stop offset="46%" stop-color="#3d2519" />
+      <stop offset="82%" stop-color="#362016" />
+      <stop offset="100%" stop-color="#321e14" />
     </radialGradient>
     <linearGradient id="puer-tea-cake-rim" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#69422B"/>
-      <stop offset="50%" stop-color="#482B1B"/>
-      <stop offset="100%" stop-color="#2A180F"/>
+      <stop offset="0%" stop-color="#6e442b" />
+      <stop offset="50%" stop-color="#382216" />
+      <stop offset="100%" stop-color="#311d14" />
     </linearGradient>
     <linearGradient id="puer-tea-notch-inside" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#764B2F"/>
-      <stop offset="55%" stop-color="#4D2E1D"/>
-      <stop offset="100%" stop-color="#2E1B11"/>
+      <stop offset="0%" stop-color="#7b4e2f" />
+      <stop offset="55%" stop-color="#3a2317" />
+      <stop offset="100%" stop-color="#321e14" />
     </linearGradient>
     <linearGradient id="puer-tea-chunk-top" x1="15%" y1="10%" x2="85%" y2="90%">
-      <stop offset="0%" stop-color="#7B5034"/>
-      <stop offset="55%" stop-color="#553421"/>
-      <stop offset="100%" stop-color="#382115"/>
+      <stop offset="0%" stop-color="#805334" />
+      <stop offset="55%" stop-color="#3c2418" />
+      <stop offset="100%" stop-color="#342015" />
     </linearGradient>
     <linearGradient id="puer-tea-chunk-side" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#4A2C1C"/>
-      <stop offset="100%" stop-color="#2B1910"/>
+      <stop offset="0%" stop-color="#392217" />
+      <stop offset="100%" stop-color="#311e14" />
     </linearGradient>
     <radialGradient id="puer-tea-dimple" cx="50%" cy="50%" r="55%">
-      <stop offset="0%" stop-color="#26150D" stop-opacity="0.62"/>
-      <stop offset="70%" stop-color="#3B2316" stop-opacity="0.22"/>
-      <stop offset="100%" stop-color="#5B3824" stop-opacity="0"/>
+      <stop offset="0%" stop-color="#301c13" stop-opacity="0.62" />
+      <stop offset="70%" stop-color="#352015" stop-opacity="0.22" />
+      <stop offset="100%" stop-color="#3d2519" stop-opacity="0" />
     </radialGradient>
   </defs>
 
-  <!-- Soft grounded shadow beneath Pu-erh cake and broken chunk -->
-  <ellipse cx="94" cy="153" rx="64" ry="15" fill="#3D2E24" opacity="0.1"/>
-  <ellipse cx="147" cy="161" rx="26" ry="7" fill="#3D2E24" opacity="0.1"/>
+  
+  <ellipse cx="94" cy="153" rx="64" ry="15" fill="#331f15" opacity="0.1" />
+  <ellipse cx="147" cy="161" rx="26" ry="7" fill="#331f15" opacity="0.1" />
 
-  <!-- Round compressed Pu-erh tea cake (3/4 angled disc with thick compressed edge and small broken notch) -->
+  
   <g>
-    <!-- Bottom/side cylindrical compressed rim wall -->
-    <path d="M28 96
-             L28 112
-             C28 139, 57 156, 94 156
-             C109 156, 123 153, 134 148
-             L134 134
-             L119 124
-             L140 116
-             L156 122
-             L156 105
-             C156 79, 128 62, 92 62
-             C56 62, 28 78, 28 96 Z"
-          fill="url(#puer-tea-cake-rim)" stroke="#3D2E24" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+    
+    <path d="M28 96              L28 112              C28 139, 57 156, 94 156              C109 156, 123 153, 134 148              L134 134              L119 124              L140 116              L156 122              L156 105              C156 79, 128 62, 92 62              C56 62, 28 78, 28 96 Z" fill="url(#puer-tea-cake-rim)" stroke="#331f15" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
 
-    <!-- Exposed broken-edge interior face on right notch -->
-    <path d="M122 124 L134 134 L134 148 L120 137 Z"
-          fill="url(#puer-tea-notch-inside)" stroke="#3D2E24" stroke-width="2.2" stroke-linejoin="round"/>
-    <path d="M122 124 L144 115 L156 122 L156 108 L139 106 Z"
-          fill="#3C2316" stroke="#3D2E24" stroke-width="2" stroke-linejoin="round"/>
+    
+    <path d="M122 124 L134 134 L134 148 L120 137 Z" fill="url(#puer-tea-notch-inside)" stroke="#331f15" stroke-width="2.2" stroke-linejoin="round" />
+    <path d="M122 124 L144 115 L156 122 L156 108 L139 106 Z" fill="#331f15" stroke="#331f15" stroke-width="2" stroke-linejoin="round" />
 
-    <!-- Top domed compressed disc face (with neat broken bite missing on lower-right) -->
-    <path d="M28 96
-             C28 69, 57 52, 93 52
-             C128 52, 156 69, 156 95
-             C156 100, 155 104, 153 108
-             L139 109 L131 117 L122 118 L126 127 L133 134
-             C122 140, 108 143, 93 143
-             C57 143, 28 125, 28 96 Z"
-          fill="url(#puer-tea-cake-face)" stroke="#3D2E24" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+    
+    <path d="M28 96              C28 69, 57 52, 93 52              C128 52, 156 69, 156 95              C156 100, 155 104, 153 108              L139 109 L131 117 L122 118 L126 127 L133 134              C122 140, 108 143, 93 143              C57 143, 28 125, 28 96 Z" fill="url(#puer-tea-cake-face)" stroke="#331f15" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
 
-    <!-- Characteristic slight pressed central dimple (병차 와 / recessed center) -->
-    <ellipse cx="90" cy="94" rx="22" ry="14" fill="url(#puer-tea-dimple)"/>
+    
+    <ellipse cx="90" cy="94" rx="22" ry="14" fill="url(#puer-tea-dimple)" />
 
-    <!-- Warm bevel highlight along upper-left rounded crown -->
-    <path d="M39 87 C45 68, 70 57, 101 58 C117 58, 130 63, 139 70"
-          fill="none" stroke="#FFFDF7" stroke-width="2" opacity="0.24" stroke-linecap="round"/>
+    
+    <path d="M39 87 C45 68, 70 57, 101 58 C117 58, 130 63, 139 70" fill="none" stroke="#fffcf6" stroke-width="2" opacity="0.24" stroke-linecap="round" />
 
-    <!-- Layered compressed leaf striations around the vertical side edge -->
-    <path d="M34 114 C46 130, 69 142, 96 144 C109 144, 121 142, 130 138"
-          fill="none" stroke="#24130C" stroke-width="1.4" opacity="0.6" stroke-linecap="round"/>
-    <path d="M38 122 C52 137, 74 148, 100 149 C112 149, 122 147, 130 144"
-          fill="none" stroke="#8C5B3A" stroke-width="1.15" opacity="0.48" stroke-linecap="round"/>
-    <path d="M46 130 L52 141 M66 139 L70 151 M89 143 L91 154 M112 142 L114 152"
-          fill="none" stroke="#24130C" stroke-width="1.2" opacity="0.52" stroke-linecap="round"/>
+    
+    <path d="M34 114 C46 130, 69 142, 96 144 C109 144, 121 142, 130 138" fill="none" stroke="#331f15" stroke-width="1.4" opacity="0.6" stroke-linecap="round" />
+    <path d="M38 122 C52 137, 74 148, 100 149 C112 149, 122 147, 130 144" fill="none" stroke="#915d3a" stroke-width="1.15" opacity="0.48" stroke-linecap="round" />
+    <path d="M46 130 L52 141 M66 139 L70 151 M89 143 L91 154 M112 142 L114 152" fill="none" stroke="#331f15" stroke-width="1.2" opacity="0.52" stroke-linecap="round" />
 
-    <!-- Intricate compressed aged tea leaf texture across the cake face -->
+    
     <g fill="none" stroke-linecap="round">
-      <!-- Dark pressed leaf strands -->
-      <path d="M44 92 C54 83, 68 78, 82 78" stroke="#2A170F" stroke-width="1.5" opacity="0.62"/>
-      <path d="M51 106 C64 101, 77 100, 91 103" stroke="#2A170F" stroke-width="1.45" opacity="0.58"/>
-      <path d="M64 123 C79 121, 96 120, 112 124" stroke="#2A170F" stroke-width="1.45" opacity="0.6"/>
-      <path d="M98 71 C113 70, 128 75, 141 84" stroke="#2A170F" stroke-width="1.5" opacity="0.62"/>
-      <path d="M107 87 C120 88, 133 92, 144 98" stroke="#2A170F" stroke-width="1.4" opacity="0.58"/>
-      <path d="M71 67 C82 64, 95 64, 108 67" stroke="#2A170F" stroke-width="1.35" opacity="0.55"/>
-      <path d="M41 102 C48 112, 58 119, 71 124" stroke="#2A170F" stroke-width="1.35" opacity="0.54"/>
-      <path d="M84 95 C91 91, 99 92, 105 97" stroke="#24140D" stroke-width="1.35" opacity="0.56"/>
+      
+      <path d="M44 92 C54 83, 68 78, 82 78" stroke="#331f15" stroke-width="1.5" opacity="0.62" />
+      <path d="M51 106 C64 101, 77 100, 91 103" stroke="#331f15" stroke-width="1.45" opacity="0.58" />
+      <path d="M64 123 C79 121, 96 120, 112 124" stroke="#331f15" stroke-width="1.45" opacity="0.6" />
+      <path d="M98 71 C113 70, 128 75, 141 84" stroke="#331f15" stroke-width="1.5" opacity="0.62" />
+      <path d="M107 87 C120 88, 133 92, 144 98" stroke="#331f15" stroke-width="1.4" opacity="0.58" />
+      <path d="M71 67 C82 64, 95 64, 108 67" stroke="#331f15" stroke-width="1.35" opacity="0.55" />
+      <path d="M41 102 C48 112, 58 119, 71 124" stroke="#331f15" stroke-width="1.35" opacity="0.54" />
+      <path d="M84 95 C91 91, 99 92, 105 97" stroke="#331f15" stroke-width="1.35" opacity="0.56" />
 
-      <!-- Warm antique golden-ochre aged buds/veins pressed into the dark cake -->
-      <path d="M54 84 C61 79, 69 76, 77 75" stroke="#C89355" stroke-width="1.7" opacity="0.72"/>
-      <path d="M111 77 C120 79, 128 83, 134 88" stroke="#C89355" stroke-width="1.6" opacity="0.68"/>
-      <path d="M62 115 C71 113, 81 113, 90 116" stroke="#BA8246" stroke-width="1.6" opacity="0.65"/>
-      <path d="M96 107 C104 105, 112 105, 118 108" stroke="#C68E51" stroke-width="1.5" opacity="0.65"/>
-      <path d="M77 86 C83 83, 90 83, 96 85" stroke="#B67E44" stroke-width="1.4" opacity="0.6"/>
-      <path d="M47 97 C53 93, 59 91, 65 92" stroke="#B67E44" stroke-width="1.4" opacity="0.58"/>
-      <path d="M85 130 C95 131, 104 131, 112 129" stroke="#C0894D" stroke-width="1.5" opacity="0.62"/>
+      
+      <path d="M54 84 C61 79, 69 76, 77 75" stroke="#cd9655" stroke-width="1.7" opacity="0.72" />
+      <path d="M111 77 C120 79, 128 83, 134 88" stroke="#cd9655" stroke-width="1.6" opacity="0.68" />
+      <path d="M62 115 C71 113, 81 113, 90 116" stroke="#bf8545" stroke-width="1.6" opacity="0.65" />
+      <path d="M96 107 C104 105, 112 105, 118 108" stroke="#cb9151" stroke-width="1.5" opacity="0.65" />
+      <path d="M77 86 C83 83, 90 83, 96 85" stroke="#bb8143" stroke-width="1.4" opacity="0.6" />
+      <path d="M47 97 C53 93, 59 91, 65 92" stroke="#bb8143" stroke-width="1.4" opacity="0.58" />
+      <path d="M85 130 C95 131, 104 131, 112 129" stroke="#c58c4d" stroke-width="1.5" opacity="0.62" />
     </g>
   </g>
 
-  <!-- Broken-off irregular compressed Pu-erh chunk resting beside lower-right -->
+  
   <g>
-    <!-- Chunk side thickness -->
-    <path d="M126 144 L126 155 C135 161, 151 163, 165 159 L172 151 L172 141 L148 135 Z"
-          fill="url(#puer-tea-chunk-side)" stroke="#3D2E24" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-    <!-- Chunk rough top compressed face -->
-    <path d="M126 144
-             L135 133 L151 129 L166 135 L172 141
-             L162 149 L144 150 L132 148 Z"
-          fill="url(#puer-tea-chunk-top)" stroke="#3D2E24" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-    <!-- Compressed leaf texture on chunk -->
-    <path d="M136 140 C145 137, 154 137, 162 141" fill="none" stroke="#28160E" stroke-width="1.35" opacity="0.65" stroke-linecap="round"/>
-    <path d="M141 145 C148 144, 155 144, 161 146" fill="none" stroke="#C89355" stroke-width="1.4" opacity="0.7" stroke-linecap="round"/>
-    <path d="M132 152 C143 155, 154 155, 165 152" fill="none" stroke="#855536" stroke-width="1.15" opacity="0.5" stroke-linecap="round"/>
+    
+    <path d="M126 144 L126 155 C135 161, 151 163, 165 159 L172 151 L172 141 L148 135 Z" fill="url(#puer-tea-chunk-side)" stroke="#331f15" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+    
+    <path d="M126 144              L135 133 L151 129 L166 135 L172 141              L162 149 L144 150 L132 148 Z" fill="url(#puer-tea-chunk-top)" stroke="#331f15" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+    
+    <path d="M136 140 C145 137, 154 137, 162 141" fill="none" stroke="#331f15" stroke-width="1.35" opacity="0.65" stroke-linecap="round" />
+    <path d="M141 145 C148 144, 155 144, 161 146" fill="none" stroke="#cd9655" stroke-width="1.4" opacity="0.7" stroke-linecap="round" />
+    <path d="M132 152 C143 155, 154 155, 165 152" fill="none" stroke="#8a5736" stroke-width="1.15" opacity="0.5" stroke-linecap="round" />
   </g>
 
-  <!-- Loosened aged dark tea strands & tiny golden bud beside the broken piece -->
+  
   <g>
-    <path d="M106 164 C113 158, 121 157, 128 161 C122 166, 113 168, 106 164 Z"
-          fill="#4A2D1D" stroke="#3D2E24" stroke-width="1.8" stroke-linejoin="round"/>
-    <path d="M158 167 C164 162, 171 160, 177 162 C173 168, 165 170, 158 167 Z"
-          fill="#C48D4F" stroke="#3D2E24" stroke-width="1.7" stroke-linejoin="round"/>
-    <path d="M119 169 C125 166, 131 166, 136 169" fill="none" stroke="#3D2E24" stroke-width="2" stroke-linecap="round"/>
+    <path d="M106 164 C113 158, 121 157, 128 161 C122 166, 113 168, 106 164 Z" fill="#331f15" stroke="#331f15" stroke-width="1.8" stroke-linejoin="round" />
+    <path d="M158 167 C164 162, 171 160, 177 162 C173 168, 165 170, 158 167 Z" fill="#c99050" stroke="#331f15" stroke-width="1.7" stroke-linejoin="round" />
+    <path d="M119 169 C125 166, 131 166, 136 169" fill="none" stroke="#331f15" stroke-width="2" stroke-linecap="round" />
   </g>
 </svg>

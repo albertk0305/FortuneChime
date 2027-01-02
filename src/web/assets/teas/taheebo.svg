@@ -2,148 +2,105 @@
   <title>타히보 (Taheebo / Pau d'Arco Inner Bark)</title>
   <defs>
     <linearGradient id="taheebo-bark-1" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#B95D42"/>
-      <stop offset="50%" stop-color="#8C3B28"/>
-      <stop offset="100%" stop-color="#5B2116"/>
+      <stop offset="0%" stop-color="#bf5f42" />
+      <stop offset="50%" stop-color="#913d29" />
+      <stop offset="100%" stop-color="#3d2015" />
     </linearGradient>
     <linearGradient id="taheebo-bark-2" x1="0%" y1="100%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#6F2B1C"/>
-      <stop offset="50%" stop-color="#A14831"/>
-      <stop offset="100%" stop-color="#CC7254"/>
+      <stop offset="0%" stop-color="#732d1d" />
+      <stop offset="50%" stop-color="#a64a32" />
+      <stop offset="100%" stop-color="#d17555" />
     </linearGradient>
     <linearGradient id="taheebo-bark-inner" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#DF8F6C"/>
-      <stop offset="55%" stop-color="#B66041"/>
-      <stop offset="100%" stop-color="#843924"/>
+      <stop offset="0%" stop-color="#e2926d" />
+      <stop offset="55%" stop-color="#bc6241" />
+      <stop offset="100%" stop-color="#893b25" />
     </linearGradient>
     <linearGradient id="taheebo-flower" x1="15%" y1="10%" x2="85%" y2="90%">
-      <stop offset="0%" stop-color="#E78CB8"/>
-      <stop offset="52%" stop-color="#C8558D"/>
-      <stop offset="100%" stop-color="#922D60"/>
+      <stop offset="0%" stop-color="#ea8eb9" />
+      <stop offset="52%" stop-color="#cd578f" />
+      <stop offset="100%" stop-color="#972f62" />
     </linearGradient>
     <linearGradient id="taheebo-leaf" x1="0%" y1="100%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#567A44"/>
-      <stop offset="100%" stop-color="#8EB06D"/>
+      <stop offset="0%" stop-color="#598044" />
+      <stop offset="100%" stop-color="#92b66c" />
     </linearGradient>
   </defs>
 
-  <!-- Subtle ground shadow -->
-  <ellipse cx="101" cy="170" rx="64" ry="8.5" fill="#3D2E24" opacity="0.08"/>
+  
+  <ellipse cx="101" cy="170" rx="64" ry="8.5" fill="#331f15" opacity="0.08" />
 
-  <!-- Back layered strip of rich reddish-mahogany inner taheebo bark -->
-  <g stroke="#3D2E24" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M29,112
-             C49,88 78,64 114,47
-             C127,41 139,37 148,40
-             C152,43 152,51 146,56
-             C114,75 84,99 57,125
-             C47,134 36,136 30,130
-             C25,125 25,117 29,112 Z"
-          fill="url(#taheebo-bark-1)" stroke-width="2.5"/>
-    <!-- Warm fibrous wood-grain lines along back strip -->
-    <g fill="none" stroke="#3D2E24" opacity="0.5">
-      <path d="M38,116 C65,91 96,68 134,49" stroke-width="1.3"/>
-      <path d="M46,121 C73,97 104,75 141,54" stroke-width="1.2"/>
+  
+  <g stroke="#331f15" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M29,112              C49,88 78,64 114,47              C127,41 139,37 148,40              C152,43 152,51 146,56              C114,75 84,99 57,125              C47,134 36,136 30,130              C25,125 25,117 29,112 Z" fill="url(#taheebo-bark-1)" stroke-width="2.5" />
+    
+    <g fill="none" stroke="#331f15" opacity="0.5">
+      <path d="M38,116 C65,91 96,68 134,49" stroke-width="1.3" />
+      <path d="M46,121 C73,97 104,75 141,54" stroke-width="1.2" />
     </g>
   </g>
 
-  <!-- Secondary crossing curved bark ribbon (top-left to bottom-right) -->
-  <g stroke="#3D2E24" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M44,54
-             C56,47 71,52 87,64
-             C111,83 134,104 156,117
-             C166,123 173,131 170,139
-             C166,148 152,150 137,142
-             C111,128 84,104 59,83
-             C46,72 37,60 44,54 Z"
-          fill="url(#taheebo-bark-inner)" stroke-width="2.5"/>
-    <!-- Curled fibrous underside rim -->
-    <path d="M44,54 C54,60 66,71 80,82 C104,102 128,122 150,133 C159,138 166,139 170,137 C165,146 151,148 136,140 C110,126 84,103 59,82 C46,71 38,60 44,54 Z"
-          fill="#632316" opacity="0.34" stroke="none"/>
-    <g fill="none" stroke="#3D2E24" opacity="0.48">
-      <path d="M55,61 C81,82 110,106 144,126" stroke-width="1.3"/>
-      <path d="M64,58 C90,79 119,102 154,122" stroke-width="1.2"/>
-      <path d="M52,69 C78,90 107,114 140,134" stroke-width="1.1"/>
+  
+  <g stroke="#331f15" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M44,54              C56,47 71,52 87,64              C111,83 134,104 156,117              C166,123 173,131 170,139              C166,148 152,150 137,142              C111,128 84,104 59,83              C46,72 37,60 44,54 Z" fill="url(#taheebo-bark-inner)" stroke-width="2.5" />
+    
+    <path d="M44,54 C54,60 66,71 80,82 C104,102 128,122 150,133 C159,138 166,139 170,137 C165,146 151,148 136,140 C110,126 84,103 59,82 C46,71 38,60 44,54 Z" fill="#672517" opacity="0.34" stroke="none" />
+    <g fill="none" stroke="#331f15" opacity="0.48">
+      <path d="M55,61 C81,82 110,106 144,126" stroke-width="1.3" />
+      <path d="M64,58 C90,79 119,102 154,122" stroke-width="1.2" />
+      <path d="M52,69 C78,90 107,114 140,134" stroke-width="1.1" />
     </g>
-    <path d="M59,56 C83,75 110,96 142,115" fill="none" stroke="#FFFDF7" stroke-width="2.0" opacity="0.32"/>
+    <path d="M59,56 C83,75 110,96 142,115" fill="none" stroke="#fffcf6" stroke-width="2.0" opacity="0.32" />
   </g>
 
-  <!-- Hero foreground gracefully curled mahogany taheebo inner-bark strip -->
-  <g stroke="#3D2E24" stroke-linecap="round" stroke-linejoin="round">
-    <!-- Cast shadow beneath hero strip -->
-    <path d="M68,96 C95,90 120,98 132,112 C110,115 84,119 64,114 Z" fill="#3D2E24" opacity="0.22" stroke="none"/>
+  
+  <g stroke="#331f15" stroke-linecap="round" stroke-linejoin="round">
+    
+    <path d="M68,96 C95,90 120,98 132,112 C110,115 84,119 64,114 Z" fill="#331f15" opacity="0.22" stroke="none" />
 
-    <!-- Outer rich mahogany curved bark strip -->
-    <path d="M35,146
-             C45,127 68,108 98,94
-             C122,82 146,76 164,80
-             C173,82 178,89 175,97
-             C171,106 158,110 144,108
-             C127,106 108,113 89,127
-             C73,138 61,152 54,162
-             C48,169 39,170 34,165
-             C29,160 30,153 35,146 Z"
-          fill="url(#taheebo-bark-2)" stroke-width="2.7"/>
+    
+    <path d="M35,146              C45,127 68,108 98,94              C122,82 146,76 164,80              C173,82 178,89 175,97              C171,106 158,110 144,108              C127,106 108,113 89,127              C73,138 61,152 54,162              C48,169 39,170 34,165              C29,160 30,153 35,146 Z" fill="url(#taheebo-bark-2)" stroke-width="2.7" />
 
-    <!-- Inner curled-over brighter reddish-ochre lip at right tip -->
-    <path d="M144,108 C154,109 166,107 172,100 C176,95 175,88 168,85 C160,82 149,85 142,91 C148,92 155,95 157,99 C155,104 149,107 144,108 Z"
-          fill="url(#taheebo-bark-inner)" stroke-width="2.0"/>
+    
+    <path d="M144,108 C154,109 166,107 172,100 C176,95 175,88 168,85 C160,82 149,85 142,91 C148,92 155,95 157,99 C155,104 149,107 144,108 Z" fill="url(#taheebo-bark-inner)" stroke-width="2.0" />
 
-    <!-- Fibrous splintery wood-grain striations & warm highlights -->
-    <g fill="none" stroke="#3D2E24" opacity="0.52">
-      <path d="M41,151 C59,130 85,110 118,95 C135,88 150,84 162,85" stroke-width="1.4"/>
-      <path d="M46,157 C65,137 90,117 122,102 C135,96 146,93 154,93" stroke-width="1.3"/>
-      <path d="M56,144 C73,128 94,113 119,101" stroke-width="1.1"/>
-      <path d="M77,114 C94,104 112,95 132,89" stroke-width="1.1"/>
+    
+    <g fill="none" stroke="#331f15" opacity="0.52">
+      <path d="M41,151 C59,130 85,110 118,95 C135,88 150,84 162,85" stroke-width="1.4" />
+      <path d="M46,157 C65,137 90,117 122,102 C135,96 146,93 154,93" stroke-width="1.3" />
+      <path d="M56,144 C73,128 94,113 119,101" stroke-width="1.1" />
+      <path d="M77,114 C94,104 112,95 132,89" stroke-width="1.1" />
     </g>
-    <path d="M43,143 C61,123 87,104 120,90 C134,84 147,82 157,82"
-          fill="none" stroke="#FFFDF7" stroke-width="2.4" opacity="0.34"/>
+    <path d="M43,143 C61,123 87,104 120,90 C134,84 147,82 157,82" fill="none" stroke="#fffcf6" stroke-width="2.4" opacity="0.34" />
   </g>
 
-  <!-- Loose smaller shredded reddish-mahogany taheebo bark curls in foreground -->
-  <g stroke="#3D2E24" stroke-linecap="round" stroke-linejoin="round">
-    <!-- Foreground curved curl 1 -->
-    <path d="M79,153 C93,143 114,139 131,143 C139,145 142,151 138,156 C133,161 120,162 106,159 C95,157 86,161 81,165 C76,167 74,158 79,153 Z"
-          fill="url(#taheebo-bark-1)" stroke-width="2.3"/>
-    <path d="M86,154 C99,147 115,146 130,149" fill="none" stroke="#FFFDF7" stroke-width="1.6" opacity="0.28"/>
-    <path d="M87,158 C100,152 115,152 129,155" fill="none" stroke="#3D2E24" stroke-width="1.1" opacity="0.52"/>
+  
+  <g stroke="#331f15" stroke-linecap="round" stroke-linejoin="round">
+    
+    <path d="M79,153 C93,143 114,139 131,143 C139,145 142,151 138,156 C133,161 120,162 106,159 C95,157 86,161 81,165 C76,167 74,158 79,153 Z" fill="url(#taheebo-bark-1)" stroke-width="2.3" />
+    <path d="M86,154 C99,147 115,146 130,149" fill="none" stroke="#fffcf6" stroke-width="1.6" opacity="0.28" />
+    <path d="M87,158 C100,152 115,152 129,155" fill="none" stroke="#331f15" stroke-width="1.1" opacity="0.52" />
 
-    <!-- Foreground small sliver 2 -->
-    <path d="M126,163 C136,157 151,155 162,158 C166,160 165,165 159,167 C148,170 135,170 126,168 C123,167 123,165 126,163 Z"
-          fill="url(#taheebo-bark-inner)" stroke-width="2.1"/>
-    <path d="M132,164 C141,161 151,161 159,162" fill="none" stroke="#3D2E24" stroke-width="1.0" opacity="0.5"/>
+    
+    <path d="M126,163 C136,157 151,155 162,158 C166,160 165,165 159,167 C148,170 135,170 126,168 C123,167 123,165 126,163 Z" fill="url(#taheebo-bark-inner)" stroke-width="2.1" />
+    <path d="M132,164 C141,161 151,161 159,162" fill="none" stroke="#331f15" stroke-width="1.0" opacity="0.5" />
   </g>
 
-  <!-- Signature small magenta Lapacho / Taheebo trumpet-tree blossom accent at upper right -->
-  <g stroke="#3D2E24" stroke-linecap="round" stroke-linejoin="round">
-    <!-- Two tiny compound green leaves -->
-    <path d="M124,49 C117,39 114,30 118,23 C127,26 134,35 134,47 Z"
-          fill="url(#taheebo-leaf)" stroke-width="1.9"/>
-    <path d="M129,46 C125,38 122,32 120,27" fill="none" stroke-width="1.0" opacity="0.5"/>
-    <path d="M144,58 C153,55 163,56 170,62 C164,69 154,70 144,65 Z"
-          fill="url(#taheebo-leaf)" stroke-width="1.9"/>
-    <path d="M147,61 C154,60 160,61 166,63" fill="none" stroke-width="1.0" opacity="0.5"/>
+  
+  <g stroke="#331f15" stroke-linecap="round" stroke-linejoin="round">
+    
+    <path d="M124,49 C117,39 114,30 118,23 C127,26 134,35 134,47 Z" fill="url(#taheebo-leaf)" stroke-width="1.9" />
+    <path d="M129,46 C125,38 122,32 120,27" fill="none" stroke-width="1.0" opacity="0.5" />
+    <path d="M144,58 C153,55 163,56 170,62 C164,69 154,70 144,65 Z" fill="url(#taheebo-leaf)" stroke-width="1.9" />
+    <path d="M147,61 C154,60 160,61 166,63" fill="none" stroke-width="1.0" opacity="0.5" />
 
-    <!-- Ruffled 5-lobed magenta trumpet blossom (타히보 꽃) -->
-    <path d="M143,43
-             C141,34 146,25 154,24
-             C160,23 164,29 162,36
-             C169,34 176,38 176,45
-             C176,51 170,55 163,53
-             C166,60 162,67 155,67
-             C149,67 145,62 146,56
-             C140,60 132,59 130,52
-             C128,47 132,42 138,42
-             C134,36 136,28 142,27
-             C146,27 147,34 143,43 Z"
-          fill="url(#taheebo-flower)" stroke-width="2.2"/>
-    <!-- Warm golden trumpet throat -->
-    <circle cx="151" cy="46" r="6.2" fill="#F7D674" stroke="#3D2E24" stroke-width="1.5"/>
-    <circle cx="151" cy="46" r="2.6" fill="#D98D26" stroke="none"/>
-    <!-- Delicate petal crease lines & highlights -->
-    <path d="M151,40 L154,29 M157,45 L170,44 M154,52 L156,62 M146,50 L135,52"
-          fill="none" stroke="#6E1C46" stroke-width="1.0" opacity="0.45"/>
-    <path d="M150,31 C153,28 157,28 159,30 M167,40 C170,40 172,42 172,45"
-          fill="none" stroke="#FFFDF7" stroke-width="1.5" opacity="0.5"/>
+    
+    <path d="M143,43              C141,34 146,25 154,24              C160,23 164,29 162,36              C169,34 176,38 176,45              C176,51 170,55 163,53              C166,60 162,67 155,67              C149,67 145,62 146,56              C140,60 132,59 130,52              C128,47 132,42 138,42              C134,36 136,28 142,27              C146,27 147,34 143,43 Z" fill="url(#taheebo-flower)" stroke-width="2.2" />
+    
+    <circle cx="151" cy="46" r="6.2" fill="#f9d876" stroke="#331f15" stroke-width="1.5" />
+    <circle cx="151" cy="46" r="2.6" fill="#dd9028" stroke="none" />
+    
+    <path d="M151,40 L154,29 M157,45 L170,44 M154,52 L156,62 M146,50 L135,52" fill="none" stroke="#721d48" stroke-width="1.0" opacity="0.45" />
+    <path d="M150,31 C153,28 157,28 159,30 M167,40 C170,40 172,42 172,45" fill="none" stroke="#fffcf6" stroke-width="1.5" opacity="0.5" />
   </g>
 </svg>

@@ -2,153 +2,121 @@
   <title>강황 (Turmeric Rhizome)</title>
   <defs>
     <linearGradient id="turmeric-skin-1" x1="15%" y1="10%" x2="85%" y2="90%">
-      <stop offset="0%" stop-color="#EAB85D"/>
-      <stop offset="50%" stop-color="#CF9033"/>
-      <stop offset="100%" stop-color="#9A5F1A"/>
+      <stop offset="0%" stop-color="#edbb5f" />
+      <stop offset="50%" stop-color="#d49334" />
+      <stop offset="100%" stop-color="#9e621c" />
     </linearGradient>
     <linearGradient id="turmeric-skin-2" x1="10%" y1="15%" x2="90%" y2="85%">
-      <stop offset="0%" stop-color="#E0AA4E"/>
-      <stop offset="55%" stop-color="#BF8028"/>
-      <stop offset="100%" stop-color="#8A5214"/>
+      <stop offset="0%" stop-color="#e4ad50" />
+      <stop offset="55%" stop-color="#c48329" />
+      <stop offset="100%" stop-color="#8e5515" />
     </linearGradient>
     <radialGradient id="turmeric-flesh-1" cx="42%" cy="38%" r="60%">
-      <stop offset="0%" stop-color="#FFC745"/>
-      <stop offset="48%" stop-color="#F28E1D"/>
-      <stop offset="88%" stop-color="#D6620C"/>
-      <stop offset="100%" stop-color="#9C430A"/>
+      <stop offset="0%" stop-color="#f8c651" />
+      <stop offset="48%" stop-color="#f59120" />
+      <stop offset="88%" stop-color="#d9650f" />
+      <stop offset="100%" stop-color="#a0460c" />
     </radialGradient>
     <radialGradient id="turmeric-flesh-2" cx="44%" cy="40%" r="58%">
-      <stop offset="0%" stop-color="#FFBB38"/>
-      <stop offset="52%" stop-color="#E98118"/>
-      <stop offset="90%" stop-color="#C9560A"/>
-      <stop offset="100%" stop-color="#8F3B09"/>
+      <stop offset="0%" stop-color="#f7ba45" />
+      <stop offset="52%" stop-color="#ec841b" />
+      <stop offset="90%" stop-color="#cc590d" />
+      <stop offset="100%" stop-color="#923e0b" />
     </radialGradient>
     <linearGradient id="turmeric-leaf" x1="0%" y1="100%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#5B8042"/>
-      <stop offset="100%" stop-color="#92B86A"/>
+      <stop offset="0%" stop-color="#5e8642" />
+      <stop offset="100%" stop-color="#96bd6a" />
     </linearGradient>
   </defs>
 
-  <!-- Subtle ground shadow -->
-  <ellipse cx="101" cy="170" rx="62" ry="8.5" fill="#3D2E24" opacity="0.08"/>
+  
+  <ellipse cx="101" cy="170" rx="62" ry="8.5" fill="#331f15" opacity="0.08" />
 
-  <!-- Small fresh turmeric leaf sprout tucked behind upper rhizome for elegance -->
-  <g stroke="#3D2E24" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M56,64 C47,48 45,34 50,24 C63,29 73,42 74,59 Z"
-          fill="url(#turmeric-leaf)" stroke-width="2.1"/>
-    <path d="M64,58 C59,46 55,36 52,29" fill="none" stroke-width="1.1" opacity="0.5"/>
+  
+  <g stroke="#331f15" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M56,64 C47,48 45,34 50,24 C63,29 73,42 74,59 Z" fill="url(#turmeric-leaf)" stroke-width="2.1" />
+    <path d="M64,58 C59,46 55,36 52,29" fill="none" stroke-width="1.1" opacity="0.5" />
   </g>
 
-  <!-- Secondary upper-right slender finger turmeric rhizome -->
-  <g stroke="#3D2E24" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M88,69
-             C98,53 115,40 135,36
-             C146,34 156,40 155,50
-             C154,60 142,68 128,74
-             C117,79 107,84 97,87 Z"
-          fill="url(#turmeric-skin-2)" stroke-width="2.5"/>
-    <!-- Vivid saffron-orange snapped end at far right tip -->
-    <ellipse cx="149" cy="46" rx="5.8" ry="8.5" transform="rotate(-14 149 46)"
-             fill="url(#turmeric-flesh-1)" stroke-width="1.9"/>
-    <!-- Papery ring segments along upper finger -->
-    <g fill="none" stroke="#3D2E24" opacity="0.55">
-      <path d="M107,54 C109,62 113,70 119,76" stroke-width="1.4"/>
-      <path d="M120,45 C122,54 126,62 131,69" stroke-width="1.4"/>
-      <path d="M134,40 C135,48 138,56 142,62" stroke-width="1.3"/>
+  
+  <g stroke="#331f15" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M88,69              C98,53 115,40 135,36              C146,34 156,40 155,50              C154,60 142,68 128,74              C117,79 107,84 97,87 Z" fill="url(#turmeric-skin-2)" stroke-width="2.5" />
+    
+    <ellipse cx="149" cy="46" rx="5.8" ry="8.5" transform="rotate(-14 149 46)" fill="url(#turmeric-flesh-1)" stroke-width="1.9" />
+    
+    <g fill="none" stroke="#331f15" opacity="0.55">
+      <path d="M107,54 C109,62 113,70 119,76" stroke-width="1.4" />
+      <path d="M120,45 C122,54 126,62 131,69" stroke-width="1.4" />
+      <path d="M134,40 C135,48 138,56 142,62" stroke-width="1.3" />
     </g>
-    <path d="M103,51 C113,44 125,40 138,39" fill="none" stroke="#FFFDF7" stroke-width="2.0" opacity="0.4"/>
+    <path d="M103,51 C113,44 125,40 138,39" fill="none" stroke="#fffcf6" stroke-width="2.0" opacity="0.4" />
   </g>
 
-  <!-- Main iconic finger-like knobby golden-ochre turmeric rhizome -->
-  <g stroke="#3D2E24" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M29,92
-             C26,80 34,67 48,63
-             C59,60 69,62 79,66
-             C93,71 108,78 123,82
-             C136,86 151,87 161,94
-             C170,101 169,115 159,122
-             C148,129 131,128 114,122
-             C104,119 95,116 86,116
-             C81,124 72,130 61,129
-             C47,128 38,119 34,108
-             C31,102 30,97 29,92 Z"
-          fill="url(#turmeric-skin-1)" stroke-width="2.7"/>
+  
+  <g stroke="#331f15" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M29,92              C26,80 34,67 48,63              C59,60 69,62 79,66              C93,71 108,78 123,82              C136,86 151,87 161,94              C170,101 169,115 159,122              C148,129 131,128 114,122              C104,119 95,116 86,116              C81,124 72,130 61,129              C47,128 38,119 34,108              C31,102 30,97 29,92 Z" fill="url(#turmeric-skin-1)" stroke-width="2.7" />
 
-    <!-- Soft rich underside shade -->
-    <path d="M36,109 C44,121 57,127 71,125 C79,123 84,116 90,115 C106,118 125,126 144,124 C155,123 163,117 166,110 C162,122 150,128 135,127 C118,126 101,118 87,117 C77,129 59,132 45,122 C40,118 37,114 36,109 Z"
-          fill="#733E0A" opacity="0.32" stroke="none"/>
+    
+    <path d="M36,109 C44,121 57,127 71,125 C79,123 84,116 90,115 C106,118 125,126 144,124 C155,123 163,117 166,110 C162,122 150,128 135,127 C118,126 101,118 87,117 C77,129 59,132 45,122 C40,118 37,114 36,109 Z" fill="#76400b" opacity="0.32" stroke="none" />
 
-    <!-- Glowing vivid saffron-orange freshly cut end on right finger -->
-    <ellipse cx="158" cy="108" rx="9" ry="14" transform="rotate(14 158 108)"
-             fill="url(#turmeric-flesh-1)" stroke-width="2.2"/>
-    <ellipse cx="158" cy="108" rx="5.5" ry="9" transform="rotate(14 158 108)"
-             fill="none" stroke="#FFE07D" stroke-width="1.3" opacity="0.65"/>
+    
+    <ellipse cx="158" cy="108" rx="9" ry="14" transform="rotate(14 158 108)" fill="url(#turmeric-flesh-1)" stroke-width="2.2" />
+    <ellipse cx="158" cy="108" rx="5.5" ry="9" transform="rotate(14 158 108)" fill="none" stroke="#fade85" stroke-width="1.3" opacity="0.65" />
 
-    <!-- Warm specular highlight along top ridge -->
-    <path d="M38,74 C49,67 65,67 82,73 C98,79 116,86 135,90"
-          fill="none" stroke="#FFFDF7" stroke-width="2.6" opacity="0.45"/>
+    
+    <path d="M38,74 C49,67 65,67 82,73 C98,79 116,86 135,90" fill="none" stroke="#fffcf6" stroke-width="2.6" opacity="0.45" />
 
-    <!-- Prominent characteristic turmeric ring segments & papery leaf-scale scars -->
-    <g fill="none" stroke="#3D2E24" opacity="0.58">
-      <path d="M46,65 C43,78 44,96 51,115" stroke-width="1.5"/>
-      <path d="M62,64 C58,79 60,100 68,122" stroke-width="1.6"/>
-      <path d="M78,68 C74,83 76,101 82,115" stroke-width="1.5"/>
-      <path d="M94,74 C90,88 91,103 97,116" stroke-width="1.5"/>
-      <path d="M111,80 C107,94 108,108 114,121" stroke-width="1.5"/>
-      <path d="M128,85 C124,99 125,113 131,125" stroke-width="1.5"/>
-      <path d="M142,89 C139,102 140,115 144,125" stroke-width="1.4"/>
-      <!-- Fine horizontal skin creases -->
-      <path d="M48,86 C53,87 57,87 61,86" stroke-width="1.0" opacity="0.5"/>
-      <path d="M96,95 C101,96 105,97 109,96" stroke-width="1.0" opacity="0.5"/>
+    
+    <g fill="none" stroke="#331f15" opacity="0.58">
+      <path d="M46,65 C43,78 44,96 51,115" stroke-width="1.5" />
+      <path d="M62,64 C58,79 60,100 68,122" stroke-width="1.6" />
+      <path d="M78,68 C74,83 76,101 82,115" stroke-width="1.5" />
+      <path d="M94,74 C90,88 91,103 97,116" stroke-width="1.5" />
+      <path d="M111,80 C107,94 108,108 114,121" stroke-width="1.5" />
+      <path d="M128,85 C124,99 125,113 131,125" stroke-width="1.5" />
+      <path d="M142,89 C139,102 140,115 144,125" stroke-width="1.4" />
+      
+      <path d="M48,86 C53,87 57,87 61,86" stroke-width="1.0" opacity="0.5" />
+      <path d="M96,95 C101,96 105,97 109,96" stroke-width="1.0" opacity="0.5" />
     </g>
   </g>
 
-  <!-- Slice 1: Back-right glowing saffron-orange turmeric slice -->
-  <g stroke="#3D2E24" stroke-linecap="round" stroke-linejoin="round">
-    <!-- Ochre outer skin thickness -->
-    <path d="M115,146 C117,156 129,163 144,162 C158,161 169,153 169,144 L169,138 C169,147 158,155 144,156 C129,157 117,150 115,140 Z"
-          fill="url(#turmeric-skin-2)" stroke-width="2.3"/>
-    <!-- Vivid glowing saffron-orange cut face -->
-    <ellipse cx="142" cy="140" rx="27" ry="15.5" transform="rotate(-7 142 140)"
-             fill="url(#turmeric-flesh-2)" stroke-width="2.4"/>
-    <!-- Iconic lighter golden inner vascular ring -->
-    <ellipse cx="142" cy="140" rx="18" ry="10" transform="rotate(-7 142 140)"
-             fill="none" stroke="#FFE27A" stroke-width="1.6" opacity="0.65"/>
-    <ellipse cx="142" cy="140" rx="9" ry="5" transform="rotate(-7 142 140)"
-             fill="none" stroke="#A63F08" stroke-width="1.0" opacity="0.45"/>
-    <path d="M124,134 C131,129 141,127 151,128" fill="none" stroke="#FFFDF7" stroke-width="2.1" opacity="0.52"/>
+  
+  <g stroke="#331f15" stroke-linecap="round" stroke-linejoin="round">
+    
+    <path d="M115,146 C117,156 129,163 144,162 C158,161 169,153 169,144 L169,138 C169,147 158,155 144,156 C129,157 117,150 115,140 Z" fill="url(#turmeric-skin-2)" stroke-width="2.3" />
+    
+    <ellipse cx="142" cy="140" rx="27" ry="15.5" transform="rotate(-7 142 140)" fill="url(#turmeric-flesh-2)" stroke-width="2.4" />
+    
+    <ellipse cx="142" cy="140" rx="18" ry="10" transform="rotate(-7 142 140)" fill="none" stroke="#fae082" stroke-width="1.6" opacity="0.65" />
+    <ellipse cx="142" cy="140" rx="9" ry="5" transform="rotate(-7 142 140)" fill="none" stroke="#a8410a" stroke-width="1.0" opacity="0.45" />
+    <path d="M124,134 C131,129 141,127 151,128" fill="none" stroke="#fffcf6" stroke-width="2.1" opacity="0.52" />
   </g>
 
-  <!-- Slice 2: Hero foreground vivid golden-orange turmeric cross-section -->
-  <g stroke="#3D2E24" stroke-linecap="round" stroke-linejoin="round">
-    <!-- Skin thickness rim -->
-    <path d="M56,154 C58,165 73,173 91,172 C110,171 124,162 124,151 L124,145 C124,156 110,165 91,166 C73,167 58,159 56,148 Z"
-          fill="url(#turmeric-skin-2)" stroke-width="2.4"/>
-    <!-- Luminous saffron-orange cross-section face -->
-    <ellipse cx="90" cy="147" rx="34" ry="18.5" transform="rotate(-4 90 147)"
-             fill="url(#turmeric-flesh-1)" stroke-width="2.6"/>
-    <!-- Characteristic golden cortex ring & pith detail -->
-    <ellipse cx="90" cy="147" rx="23.5" ry="12.5" transform="rotate(-4 90 147)"
-             fill="none" stroke="#FFE78C" stroke-width="1.8" opacity="0.72"/>
-    <ellipse cx="90" cy="147" rx="14" ry="7.2" transform="rotate(-4 90 147)"
-             fill="none" stroke="#A94208" stroke-width="1.1" opacity="0.48" stroke-dasharray="5 3"/>
-    <g fill="#9E3B06" stroke="none" opacity="0.55">
-      <circle cx="82" cy="146" r="1.2"/>
-      <circle cx="93" cy="143" r="1.1"/>
-      <circle cx="101" cy="147" r="1.2"/>
-      <circle cx="92" cy="152" r="1.1"/>
-      <circle cx="77" cy="150" r="1.0"/>
+  
+  <g stroke="#331f15" stroke-linecap="round" stroke-linejoin="round">
+    
+    <path d="M56,154 C58,165 73,173 91,172 C110,171 124,162 124,151 L124,145 C124,156 110,165 91,166 C73,167 58,159 56,148 Z" fill="url(#turmeric-skin-2)" stroke-width="2.4" />
+    
+    <ellipse cx="90" cy="147" rx="34" ry="18.5" transform="rotate(-4 90 147)" fill="url(#turmeric-flesh-1)" stroke-width="2.6" />
+    
+    <ellipse cx="90" cy="147" rx="23.5" ry="12.5" transform="rotate(-4 90 147)" fill="none" stroke="#fbe593" stroke-width="1.8" opacity="0.72" />
+    <ellipse cx="90" cy="147" rx="14" ry="7.2" transform="rotate(-4 90 147)" fill="none" stroke="#ab440a" stroke-width="1.1" opacity="0.48" stroke-dasharray="5 3" />
+    <g fill="#9f3e0a" stroke="none" opacity="0.55">
+      <circle cx="82" cy="146" r="1.2" />
+      <circle cx="93" cy="143" r="1.1" />
+      <circle cx="101" cy="147" r="1.2" />
+      <circle cx="92" cy="152" r="1.1" />
+      <circle cx="77" cy="150" r="1.0" />
     </g>
-    <!-- Fresh glossy highlight -->
-    <path d="M68,140 C76,134 88,132 101,133" fill="none" stroke="#FFFDF7" stroke-width="2.5" opacity="0.58"/>
+    
+    <path d="M68,140 C76,134 88,132 101,133" fill="none" stroke="#fffcf6" stroke-width="2.5" opacity="0.58" />
   </g>
 
-  <!-- Slice 3: Small tilted orange turmeric round resting on left -->
-  <g stroke="#3D2E24" stroke-linecap="round" stroke-linejoin="round">
-    <ellipse cx="44" cy="141" rx="14.5" ry="9.5" transform="rotate(-24 44 141)"
-             fill="url(#turmeric-flesh-2)" stroke-width="2.2"/>
-    <ellipse cx="44" cy="141" rx="9" ry="5.6" transform="rotate(-24 44 141)"
-             fill="none" stroke="#FFE27A" stroke-width="1.3" opacity="0.65"/>
-    <path d="M36,139 C40,135 46,134 51,135" fill="none" stroke="#FFFDF7" stroke-width="1.6" opacity="0.48"/>
+  
+  <g stroke="#331f15" stroke-linecap="round" stroke-linejoin="round">
+    <ellipse cx="44" cy="141" rx="14.5" ry="9.5" transform="rotate(-24 44 141)" fill="url(#turmeric-flesh-2)" stroke-width="2.2" />
+    <ellipse cx="44" cy="141" rx="9" ry="5.6" transform="rotate(-24 44 141)" fill="none" stroke="#fae082" stroke-width="1.3" opacity="0.65" />
+    <path d="M36,139 C40,135 46,134 51,135" fill="none" stroke="#fffcf6" stroke-width="1.6" opacity="0.48" />
   </g>
 </svg>

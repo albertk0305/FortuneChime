@@ -2,135 +2,124 @@
   <title>결명자 (Cassia Seed)</title>
   <defs>
     <linearGradient id="cassia-seed-pod" x1="10%" y1="10%" x2="90%" y2="90%">
-      <stop offset="0%" stop-color="#C8B170"/>
-      <stop offset="50%" stop-color="#9A7E44"/>
-      <stop offset="100%" stop-color="#6B5127"/>
+      <stop offset="0%" stop-color="#cdb570" />
+      <stop offset="50%" stop-color="#a08244" />
+      <stop offset="100%" stop-color="#705428" />
     </linearGradient>
     <linearGradient id="cassia-seed-leaf" x1="10%" y1="0%" x2="90%" y2="100%">
-      <stop offset="0%" stop-color="#C8D695"/>
-      <stop offset="100%" stop-color="#7F9B58"/>
+      <stop offset="0%" stop-color="#cbd995" />
+      <stop offset="100%" stop-color="#83a157" />
     </linearGradient>
     <linearGradient id="cassia-seed-dark" x1="15%" y1="10%" x2="85%" y2="90%">
-      <stop offset="0%" stop-color="#9C602F"/>
-      <stop offset="48%" stop-color="#6E3B19"/>
-      <stop offset="100%" stop-color="#44210D"/>
+      <stop offset="0%" stop-color="#a16330" />
+      <stop offset="48%" stop-color="#723d1a" />
+      <stop offset="100%" stop-color="#372013" />
     </linearGradient>
     <linearGradient id="cassia-seed-amber" x1="15%" y1="10%" x2="85%" y2="90%">
-      <stop offset="0%" stop-color="#B6763E"/>
-      <stop offset="52%" stop-color="#834A20"/>
-      <stop offset="100%" stop-color="#532B11"/>
+      <stop offset="0%" stop-color="#bb793e" />
+      <stop offset="52%" stop-color="#874d21" />
+      <stop offset="100%" stop-color="#3b2214" />
     </linearGradient>
   </defs>
 
-  <!-- Soft ground shadow beneath seed pile -->
-  <ellipse cx="106" cy="166" rx="58" ry="9.5" fill="#3D2E24" opacity="0.1"/>
+  
+  <ellipse cx="106" cy="166" rx="58" ry="9.5" fill="#331f15" opacity="0.1" />
 
-  <!-- Small delicate paired cassia leaflets behind upper-left -->
+  
   <g>
-    <path d="M 48 64 C 34 54, 28 40, 36 30 C 48 34, 57 46, 54 62 Z"
-          fill="url(#cassia-seed-leaf)" stroke="#3D2E24" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
-    <path d="M 38 36 C 43 44, 48 52, 51 60" fill="none" stroke="#3D2E24" stroke-width="1.1" opacity="0.45" stroke-linecap="round"/>
-    <path d="M 55 58 C 58 42, 68 31, 80 31 C 80 43, 72 56, 58 62 Z"
-          fill="url(#cassia-seed-leaf)" stroke="#3D2E24" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
-    <path d="M 75 35 C 70 43, 64 51, 59 58" fill="none" stroke="#3D2E24" stroke-width="1.1" opacity="0.45" stroke-linecap="round"/>
+    <path d="M 48 64 C 34 54, 28 40, 36 30 C 48 34, 57 46, 54 62 Z" fill="url(#cassia-seed-leaf)" stroke="#331f15" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M 38 36 C 43 44, 48 52, 51 60" fill="none" stroke="#331f15" stroke-width="1.1" opacity="0.45" stroke-linecap="round" />
+    <path d="M 55 58 C 58 42, 68 31, 80 31 C 80 43, 72 56, 58 62 Z" fill="url(#cassia-seed-leaf)" stroke="#331f15" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M 75 35 C 70 43, 64 51, 59 58" fill="none" stroke="#331f15" stroke-width="1.1" opacity="0.45" stroke-linecap="round" />
   </g>
 
-  <!-- Iconic slender, gracefully curved sickle-shaped cassia seed pod (결명자 꼬투리) -->
+  
   <g>
-    <path d="M 34 90
-             C 56 62, 102 44, 146 47
-             C 161 48, 171 51, 175 56
-             C 170 61, 161 62, 147 61
-             C 106 58, 66 74, 45 98
-             C 40 103, 33 102, 31 97
-             C 30 94, 32 92, 34 90 Z"
-          fill="url(#cassia-seed-pod)" stroke="#3D2E24" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-    <!-- Pod stem attachment on left -->
-    <path d="M 33 95 C 28 84, 36 69, 53 60" fill="none" stroke="#3D2E24" stroke-width="2.1" stroke-linecap="round"/>
-    <!-- Characteristic beaded / segmented indentations along slender cassia pod -->
-    <path d="M 58 79 C 61 81, 63 84, 64 87 M 76 69 C 79 72, 81 75, 81 78 M 96 61 C 98 64, 100 67, 100 71 M 117 55 C 119 58, 120 62, 120 65 M 138 53 C 140 56, 140 60, 140 63 M 157 54 C 158 56, 158 59, 157 62"
-          fill="none" stroke="#3D2E24" stroke-width="1.35" stroke-linecap="round" opacity="0.52"/>
-    <!-- Longitudinal suture ridge & highlight -->
-    <path d="M 41 91 C 66 66, 108 51, 152 53 C 160 53, 167 54, 172 56"
-          fill="none" stroke="#FFFDF7" stroke-width="1.5" stroke-linecap="round" opacity="0.38"/>
+    <path d="M 34 90              C 56 62, 102 44, 146 47              C 161 48, 171 51, 175 56              C 170 61, 161 62, 147 61              C 106 58, 66 74, 45 98              C 40 103, 33 102, 31 97              C 30 94, 32 92, 34 90 Z" fill="url(#cassia-seed-pod)" stroke="#331f15" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+    
+    <path d="M 33 95 C 28 84, 36 69, 53 60" fill="none" stroke="#331f15" stroke-width="2.1" stroke-linecap="round" />
+    
+    <path d="M 58 79 C 61 81, 63 84, 64 87 M 76 69 C 79 72, 81 75, 81 78 M 96 61 C 98 64, 100 67, 100 71 M 117 55 C 119 58, 120 62, 120 65 M 138 53 C 140 56, 140 60, 140 63 M 157 54 C 158 56, 158 59, 157 62" fill="none" stroke="#331f15" stroke-width="1.35" stroke-linecap="round" opacity="0.52" />
+    
+    <path d="M 41 91 C 66 66, 108 51, 152 53 C 160 53, 167 54, 172 56" fill="none" stroke="#fffcf6" stroke-width="1.5" stroke-linecap="round" opacity="0.38" />
   </g>
 
-  <!-- PILE OF DISTINCTIVE DIAMOND/RHOMBOID GLOSSY CASSIA SEEDS WITH PALE DIAGONAL BAND -->
-  <!-- Back row -->
+  
+  
   <g transform="translate(86 116) rotate(-18)">
-    <path d="M -11 -4 L 0 -10 L 12 -3 L 10 6 L -1 10 L -12 4 Z" fill="url(#cassia-seed-dark)" stroke="#3D2E24" stroke-width="2.1" stroke-linejoin="round"/>
-    <path d="M -7 5 L 7 -5" stroke="#DEC28E" stroke-width="2.4" stroke-linecap="round" opacity="0.85"/>
+    <path d="M -11 -4 L 0 -10 L 12 -3 L 10 6 L -1 10 L -12 4 Z" fill="url(#cassia-seed-dark)" stroke="#331f15" stroke-width="2.1" stroke-linejoin="round" />
+    <path d="M -7 5 L 7 -5" stroke="#e1c48e" stroke-width="2.4" stroke-linecap="round" opacity="0.85" />
   </g>
 
   <g transform="translate(113 111) rotate(14)">
-    <path d="M -12 -4 L 0 -10.5 L 12 -3 L 10 6.5 L -1 10.5 L -12 4 Z" fill="url(#cassia-seed-amber)" stroke="#3D2E24" stroke-width="2.1" stroke-linejoin="round"/>
-    <path d="M -7 5 L 7 -5" stroke="#E4C894" stroke-width="2.6" stroke-linecap="round" opacity="0.88"/>
-    <ellipse cx="-3" cy="-4.5" rx="3.5" ry="1.4" fill="#FFFDF7" opacity="0.45"/>
+    <path d="M -12 -4 L 0 -10.5 L 12 -3 L 10 6.5 L -1 10.5 L -12 4 Z" fill="url(#cassia-seed-amber)" stroke="#331f15" stroke-width="2.1" stroke-linejoin="round" />
+    <path d="M -7 5 L 7 -5" stroke="#e7ca94" stroke-width="2.6" stroke-linecap="round" opacity="0.88" />
+    <ellipse cx="-3" cy="-4.5" rx="3.5" ry="1.4" fill="#fffcf5" opacity="0.45" />
   </g>
 
   <g transform="translate(139 118) rotate(32)">
-    <path d="M -11.5 -4 L 0 -10 L 12 -3 L 10 6 L -1 10 L -12 4 Z" fill="url(#cassia-seed-dark)" stroke="#3D2E24" stroke-width="2.1" stroke-linejoin="round"/>
-    <path d="M -7 5 L 7 -5" stroke="#DEC28E" stroke-width="2.4" stroke-linecap="round" opacity="0.85"/>
+    <path d="M -11.5 -4 L 0 -10 L 12 -3 L 10 6 L -1 10 L -12 4 Z" fill="url(#cassia-seed-dark)" stroke="#331f15" stroke-width="2.1" stroke-linejoin="round" />
+    <path d="M -7 5 L 7 -5" stroke="#e1c48e" stroke-width="2.4" stroke-linecap="round" opacity="0.85" />
   </g>
 
-  <!-- Mid row -->
+  
   <g transform="translate(69 133) rotate(-35)">
-    <path d="M -12.5 -4 L 0 -11 L 13 -3.5 L 11 6.5 L -1 11 L -13 4.5 Z" fill="url(#cassia-seed-amber)" stroke="#3D2E24" stroke-width="2.2" stroke-linejoin="round"/>
-    <path d="M -7.5 5.5 L 7.5 -5.5" stroke="#E4C894" stroke-width="2.8" stroke-linecap="round" opacity="0.9"/>
-    <ellipse cx="-3" cy="-4.5" rx="3.8" ry="1.5" fill="#FFFDF7" opacity="0.46"/>
+    <path d="M -12.5 -4 L 0 -11 L 13 -3.5 L 11 6.5 L -1 11 L -13 4.5 Z" fill="url(#cassia-seed-amber)" stroke="#331f15" stroke-width="2.2" stroke-linejoin="round" />
+    <path d="M -7.5 5.5 L 7.5 -5.5" stroke="#e7ca94" stroke-width="2.8" stroke-linecap="round" opacity="0.9" />
+    <ellipse cx="-3" cy="-4.5" rx="3.8" ry="1.5" fill="#fffcf5" opacity="0.46" />
   </g>
 
   <g transform="translate(97 129) rotate(8)">
-    <path d="M -13.5 -4.5 L 0 -11.5 L 13.5 -3.5 L 11.5 7 L -1 11.5 L -13.5 4.5 Z" fill="url(#cassia-seed-dark)" stroke="#3D2E24" stroke-width="2.3" stroke-linejoin="round"/>
-    <path d="M -8 6 L 8 -6" stroke="#E6CB96" stroke-width="3" stroke-linecap="round" opacity="0.92"/>
-    <path d="M -8 6 L 8 -6" stroke="#6E441F" stroke-width="0.9" stroke-linecap="round" opacity="0.5"/>
-    <ellipse cx="-3.5" cy="-5" rx="4" ry="1.6" fill="#FFFDF7" opacity="0.48"/>
+    <path d="M -13.5 -4.5 L 0 -11.5 L 13.5 -3.5 L 11.5 7 L -1 11.5 L -13.5 4.5 Z" fill="url(#cassia-seed-dark)" stroke="#331f15" stroke-width="2.3" stroke-linejoin="round" />
+    <path d="M -8 6 L 8 -6" stroke="#e9cd96" stroke-width="3" stroke-linecap="round" opacity="0.92" />
+    <path d="M -8 6 L 8 -6" stroke="#72461f" stroke-width="0.9" stroke-linecap="round" opacity="0.5" />
+    <ellipse cx="-3.5" cy="-5" rx="4" ry="1.6" fill="#fffcf5" opacity="0.48" />
   </g>
 
   <g transform="translate(125 130) rotate(-22)">
-    <path d="M -13 -4.5 L 0 -11.5 L 13 -3.5 L 11 7 L -1 11.5 L -13 4.5 Z" fill="url(#cassia-seed-amber)" stroke="#3D2E24" stroke-width="2.3" stroke-linejoin="round"/>
-    <path d="M -8 5.5 L 8 -5.5" stroke="#E6CB96" stroke-width="2.8" stroke-linecap="round" opacity="0.9"/>
-    <ellipse cx="-3" cy="-4.8" rx="4" ry="1.6" fill="#FFFDF7" opacity="0.46"/>
+    <path d="M -13 -4.5 L 0 -11.5 L 13 -3.5 L 11 7 L -1 11.5 L -13 4.5 Z" fill="url(#cassia-seed-amber)" stroke="#331f15" stroke-width="2.3" stroke-linejoin="round" />
+    <path d="M -8 5.5 L 8 -5.5" stroke="#e9cd96" stroke-width="2.8" stroke-linecap="round" opacity="0.9" />
+    <ellipse cx="-3" cy="-4.8" rx="4" ry="1.6" fill="#fffcf5" opacity="0.46" />
   </g>
 
   <g transform="translate(152 135) rotate(18)">
-    <path d="M -12 -4 L 0 -10.5 L 12.5 -3.5 L 10.5 6.5 L -1 10.5 L -12.5 4 Z" fill="url(#cassia-seed-dark)" stroke="#3D2E24" stroke-width="2.2" stroke-linejoin="round"/>
-    <path d="M -7.5 5 L 7.5 -5" stroke="#DFC38D" stroke-width="2.6" stroke-linecap="round" opacity="0.88"/>
-    <ellipse cx="-3" cy="-4.5" rx="3.5" ry="1.4" fill="#FFFDF7" opacity="0.42"/>
+    <path d="M -12 -4 L 0 -10.5 L 12.5 -3.5 L 10.5 6.5 L -1 10.5 L -12.5 4 Z" fill="url(#cassia-seed-dark)" stroke="#331f15" stroke-width="2.2" stroke-linejoin="round" />
+    <path d="M -7.5 5 L 7.5 -5" stroke="#e2c58d" stroke-width="2.6" stroke-linecap="round" opacity="0.88" />
+    <ellipse cx="-3" cy="-4.5" rx="3.5" ry="1.4" fill="#fffcf5" opacity="0.42" />
   </g>
 
-  <!-- Foreground hero rhomboid cassia seeds -->
+  
   <g transform="translate(59 152) rotate(14)">
-    <path d="M -13 -4.2 L 0 -11 L 13 -3.5 L 11 6.8 L -1 11 L -13 4.2 Z" fill="url(#cassia-seed-dark)" stroke="#3D2E24" stroke-width="2.3" stroke-linejoin="round"/>
-    <path d="M -8 5.5 L 8 -5.5" stroke="#E4C894" stroke-width="2.9" stroke-linecap="round" opacity="0.9"/>
-    <ellipse cx="-3.5" cy="-4.8" rx="4" ry="1.5" fill="#FFFDF7" opacity="0.45"/>
+    <path d="M -13 -4.2 L 0 -11 L 13 -3.5 L 11 6.8 L -1 11 L -13 4.2 Z" fill="url(#cassia-seed-dark)" stroke="#331f15" stroke-width="2.3" stroke-linejoin="round" />
+    <path d="M -8 5.5 L 8 -5.5" stroke="#e7ca94" stroke-width="2.9" stroke-linecap="round" opacity="0.9" />
+    <ellipse cx="-3.5" cy="-4.8" rx="4" ry="1.5" fill="#fffcf5" opacity="0.45" />
   </g>
 
   <g transform="translate(88 150) rotate(-14)">
-    <path d="M -15 -5 L 0 -12.5 L 15 -4 L 12.5 7.8 L -1 12.5 L -15 5 Z" fill="url(#cassia-seed-amber)" stroke="#3D2E24" stroke-width="2.4" stroke-linejoin="round"/>
-    <!-- Signature pale diagonal band (결명자 특유의 밝은 띠) -->
-    <path d="M -9 6.5 L 9 -6.5" stroke="#EAD29F" stroke-width="3.4" stroke-linecap="round" opacity="0.94"/>
-    <path d="M -9 6.5 L 9 -6.5" stroke="#6E441F" stroke-width="1" stroke-linecap="round" opacity="0.45"/>
-    <ellipse cx="-4" cy="-5.5" rx="4.5" ry="1.8" fill="#FFFDF7" opacity="0.52"/>
+    <path d="M -15 -5 L 0 -12.5 L 15 -4 L 12.5 7.8 L -1 12.5 L -15 5 Z" fill="url(#cassia-seed-amber)" stroke="#331f15" stroke-width="2.4" stroke-linejoin="round" />
+    
+    <path d="M -9 6.5 L 9 -6.5" stroke="#ecd49f" stroke-width="3.4" stroke-linecap="round" opacity="0.94" />
+    <path d="M -9 6.5 L 9 -6.5" stroke="#72461f" stroke-width="1" stroke-linecap="round" opacity="0.45" />
+    <ellipse cx="-4" cy="-5.5" rx="4.5" ry="1.8" fill="#fffcf5" opacity="0.52" />
   </g>
 
   <g transform="translate(119 152) rotate(22)">
-    <path d="M -15 -5 L 0 -12.5 L 15 -4 L 12.5 7.8 L -1 12.5 L -15 5 Z" fill="url(#cassia-seed-dark)" stroke="#3D2E24" stroke-width="2.4" stroke-linejoin="round"/>
-    <path d="M -9 6.5 L 9 -6.5" stroke="#EAD29F" stroke-width="3.4" stroke-linecap="round" opacity="0.94"/>
-    <path d="M -9 6.5 L 9 -6.5" stroke="#5E3715" stroke-width="1" stroke-linecap="round" opacity="0.45"/>
-    <ellipse cx="-4" cy="-5.5" rx="4.5" ry="1.8" fill="#FFFDF7" opacity="0.5"/>
+    <path d="M -15 -5 L 0 -12.5 L 15 -4 L 12.5 7.8 L -1 12.5 L -15 5 Z" fill="url(#cassia-seed-dark)" stroke="#331f15" stroke-width="2.4" stroke-linejoin="round" />
+    <path d="M -9 6.5 L 9 -6.5" stroke="#ecd49f" stroke-width="3.4" stroke-linecap="round" opacity="0.94" />
+    <path d="M -9 6.5 L 9 -6.5" stroke="#613915" stroke-width="1" stroke-linecap="round" opacity="0.45" />
+    <ellipse cx="-4" cy="-5.5" rx="4.5" ry="1.8" fill="#fffcf5" opacity="0.5" />
   </g>
 
   <g transform="translate(148 155) rotate(-28)">
-    <path d="M -13.5 -4.5 L 0 -11.5 L 13.5 -3.5 L 11.5 7 L -1 11.5 L -13.5 4.5 Z" fill="url(#cassia-seed-amber)" stroke="#3D2E24" stroke-width="2.3" stroke-linejoin="round"/>
-    <path d="M -8 5.8 L 8 -5.8" stroke="#E6CB96" stroke-width="3" stroke-linecap="round" opacity="0.92"/>
-    <ellipse cx="-3.5" cy="-5" rx="4" ry="1.6" fill="#FFFDF7" opacity="0.48"/>
+    <path d="M -13.5 -4.5 L 0 -11.5 L 13.5 -3.5 L 11.5 7 L -1 11.5 L -13.5 4.5 Z" fill="url(#cassia-seed-amber)" stroke="#331f15" stroke-width="2.3" stroke-linejoin="round" />
+    <path d="M -8 5.8 L 8 -5.8" stroke="#e9cd96" stroke-width="3" stroke-linecap="round" opacity="0.92" />
+    <ellipse cx="-3.5" cy="-5" rx="4" ry="1.6" fill="#fffcf5" opacity="0.48" />
   </g>
 
-  <!-- One loose glossy seed resting in very front -->
+  
   <g transform="translate(105 166) rotate(-6)">
-    <path d="M -12 -4 L 0 -10 L 12 -3.2 L 10 6 L -1 10 L -12 4 Z" fill="url(#cassia-seed-dark)" stroke="#3D2E24" stroke-width="2.2" stroke-linejoin="round"/>
-    <path d="M -7.5 5 L 7.5 -5" stroke="#E6CB96" stroke-width="2.8" stroke-linecap="round" opacity="0.92"/>
-    <ellipse cx="-3" cy="-4.5" rx="3.5" ry="1.4" fill="#FFFDF7" opacity="0.48"/>
+    <path d="M -12 -4 L 0 -10 L 12 -3.2 L 10 6 L -1 10 L -12 4 Z" fill="url(#cassia-seed-dark)" stroke="#331f15" stroke-width="2.2" stroke-linejoin="round" />
+    <path d="M -7.5 5 L 7.5 -5" stroke="#e9cd96" stroke-width="2.8" stroke-linecap="round" opacity="0.92" />
+    <ellipse cx="-3" cy="-4.5" rx="3.5" ry="1.4" fill="#fffcf5" opacity="0.48" />
   </g>
 </svg>

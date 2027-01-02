@@ -2,146 +2,103 @@
   <title>쑥 (Korean Mugwort)</title>
   <defs>
     <linearGradient id="mugwort-stem" x1="0%" y1="100%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#6B7E62"/>
-      <stop offset="55%" stop-color="#92A889"/>
-      <stop offset="100%" stop-color="#B8CBB0"/>
+      <stop offset="0%" stop-color="#6d8561" />
+      <stop offset="55%" stop-color="#94ae88" />
+      <stop offset="100%" stop-color="#bacfaf" />
     </linearGradient>
     <linearGradient id="mugwort-sage" x1="10%" y1="10%" x2="90%" y2="95%">
-      <stop offset="0%" stop-color="#87A67E"/>
-      <stop offset="55%" stop-color="#60825D"/>
-      <stop offset="100%" stop-color="#415E44"/>
+      <stop offset="0%" stop-color="#89ac7d" />
+      <stop offset="55%" stop-color="#61895c" />
+      <stop offset="100%" stop-color="#426344" />
     </linearGradient>
     <linearGradient id="mugwort-sage-light" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#9AB690"/>
-      <stop offset="55%" stop-color="#70926B"/>
-      <stop offset="100%" stop-color="#4E6E51"/>
+      <stop offset="0%" stop-color="#9cbb8f" />
+      <stop offset="55%" stop-color="#719969" />
+      <stop offset="100%" stop-color="#4e7451" />
     </linearGradient>
     <linearGradient id="mugwort-silver" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#E4ECE0"/>
-      <stop offset="60%" stop-color="#C3D3BC"/>
-      <stop offset="100%" stop-color="#9DB296"/>
+      <stop offset="0%" stop-color="#e5edde" />
+      <stop offset="60%" stop-color="#c5d6bb" />
+      <stop offset="100%" stop-color="#9fb795" />
     </linearGradient>
   </defs>
 
-  <!-- Central velvety sage-silver stem -->
-  <path d="M98 177 C96 150 97 122 100 94 C102 72 104 52 106 38"
-        fill="none" stroke="#3D2E24" stroke-width="5.6" stroke-linecap="round"/>
-  <path d="M98 177 C96 150 97 122 100 94 C102 72 104 52 106 38"
-        fill="none" stroke="url(#mugwort-stem)" stroke-width="2.8" stroke-linecap="round"/>
+  
+  <path d="M98 177 C96 150 97 122 100 94 C102 72 104 52 106 38" fill="none" stroke="#331f15" stroke-width="5.6" stroke-linecap="round" />
+  <path d="M98 177 C96 150 97 122 100 94 C102 72 104 52 106 38" fill="none" stroke="url(#mugwort-stem)" stroke-width="2.8" stroke-linecap="round" />
 
-  <!-- Lower-right deeply dissected feathery pinnatifid leaf -->
+  
   <g>
-    <path d="M99 144
-             C108 139 116 132 121 124 C124 126 125 130 123 134
-             C131 126 142 117 154 114 C150 122 144 128 137 132
-             C148 128 161 125 174 126 C165 134 154 139 143 142
-             C153 143 163 145 170 149 C158 153 145 153 134 150
-             C142 156 148 162 151 168 C139 165 129 158 123 151
-             C124 157 122 162 118 165 C112 160 107 152 99 146 Z"
-          fill="url(#mugwort-sage)" stroke="#3D2E24" stroke-width="2.4" stroke-linejoin="round"/>
-    <!-- Pale silvery-green underside curled along upper/lower lobe edges -->
-    <path d="M137 132 C148 128 161 125 174 126 C164 131 154 133 144 135 Z"
-          fill="url(#mugwort-silver)" stroke="#3D2E24" stroke-width="1.3" stroke-linejoin="round"/>
-    <path d="M134 150 C142 156 148 162 151 168 C142 163 135 158 130 153 Z"
-          fill="url(#mugwort-silver)" stroke="#3D2E24" stroke-width="1.3" stroke-linejoin="round"/>
-    <!-- Dissected feathery veins -->
-    <g stroke="#3D2E24" stroke-width="1.2" opacity="0.55" stroke-linecap="round" fill="none">
-      <path d="M101 144 Q134 138 168 129"/>
-      <path d="M119 141 Q134 128 150 117"/>
-      <path d="M126 141 Q146 144 164 148"/>
-      <path d="M118 143 Q131 153 144 162"/>
+    <path d="M99 144              C108 139 116 132 121 124 C124 126 125 130 123 134              C131 126 142 117 154 114 C150 122 144 128 137 132              C148 128 161 125 174 126 C165 134 154 139 143 142              C153 143 163 145 170 149 C158 153 145 153 134 150              C142 156 148 162 151 168 C139 165 129 158 123 151              C124 157 122 162 118 165 C112 160 107 152 99 146 Z" fill="url(#mugwort-sage)" stroke="#331f15" stroke-width="2.4" stroke-linejoin="round" />
+    
+    <path d="M137 132 C148 128 161 125 174 126 C164 131 154 133 144 135 Z" fill="url(#mugwort-silver)" stroke="#331f15" stroke-width="1.3" stroke-linejoin="round" />
+    <path d="M134 150 C142 156 148 162 151 168 C142 163 135 158 130 153 Z" fill="url(#mugwort-silver)" stroke="#331f15" stroke-width="1.3" stroke-linejoin="round" />
+    
+    <g stroke="#331f15" stroke-width="1.2" opacity="0.55" stroke-linecap="round" fill="none">
+      <path d="M101 144 Q134 138 168 129" />
+      <path d="M119 141 Q134 128 150 117" />
+      <path d="M126 141 Q146 144 164 148" />
+      <path d="M118 143 Q131 153 144 162" />
     </g>
   </g>
 
-  <!-- Lower-left deeply dissected feathery pinnatifid leaf -->
+  
   <g>
-    <path d="M96 141
-             C88 135 79 128 74 118 C71 121 70 126 72 130
-             C63 121 51 112 37 109 C42 118 49 125 57 129
-             C45 126 32 124 22 127 C31 135 43 140 55 142
-             C44 144 35 147 28 152 C41 156 54 154 65 150
-             C57 157 51 164 49 170 C61 166 71 158 76 150
-             C76 156 79 161 84 163 C89 158 92 150 96 143 Z"
-          fill="url(#mugwort-sage-light)" stroke="#3D2E24" stroke-width="2.4" stroke-linejoin="round"/>
-    <!-- Silvery-green underside curl -->
-    <path d="M57 129 C45 126 32 124 22 127 C32 132 42 134 52 135 Z"
-          fill="url(#mugwort-silver)" stroke="#3D2E24" stroke-width="1.3" stroke-linejoin="round"/>
-    <path d="M65 150 C57 157 51 164 49 170 C58 164 64 159 69 153 Z"
-          fill="url(#mugwort-silver)" stroke="#3D2E24" stroke-width="1.3" stroke-linejoin="round"/>
-    <g stroke="#3D2E24" stroke-width="1.2" opacity="0.55" stroke-linecap="round" fill="none">
-      <path d="M95 141 Q61 136 27 129"/>
-      <path d="M77 139 Q61 126 42 113"/>
-      <path d="M69 139 Q50 144 34 150"/>
-      <path d="M77 141 Q65 153 54 164"/>
+    <path d="M96 141              C88 135 79 128 74 118 C71 121 70 126 72 130              C63 121 51 112 37 109 C42 118 49 125 57 129              C45 126 32 124 22 127 C31 135 43 140 55 142              C44 144 35 147 28 152 C41 156 54 154 65 150              C57 157 51 164 49 170 C61 166 71 158 76 150              C76 156 79 161 84 163 C89 158 92 150 96 143 Z" fill="url(#mugwort-sage-light)" stroke="#331f15" stroke-width="2.4" stroke-linejoin="round" />
+    
+    <path d="M57 129 C45 126 32 124 22 127 C32 132 42 134 52 135 Z" fill="url(#mugwort-silver)" stroke="#331f15" stroke-width="1.3" stroke-linejoin="round" />
+    <path d="M65 150 C57 157 51 164 49 170 C58 164 64 159 69 153 Z" fill="url(#mugwort-silver)" stroke="#331f15" stroke-width="1.3" stroke-linejoin="round" />
+    <g stroke="#331f15" stroke-width="1.2" opacity="0.55" stroke-linecap="round" fill="none">
+      <path d="M95 141 Q61 136 27 129" />
+      <path d="M77 139 Q61 126 42 113" />
+      <path d="M69 139 Q50 144 34 150" />
+      <path d="M77 141 Q65 153 54 164" />
     </g>
-    <path d="M84 137 Q66 131 46 128" fill="none" stroke="#FFFDF7" stroke-width="1.15" opacity="0.38" stroke-linecap="round"/>
+    <path d="M84 137 Q66 131 46 128" fill="none" stroke="#fffcf6" stroke-width="1.15" opacity="0.38" stroke-linecap="round" />
   </g>
 
-  <!-- Mid-right silvery-backed curled mugwort leaf -->
+  
   <g>
-    <path d="M101 103
-             C109 94 117 85 123 76 C126 80 126 86 124 91
-             C133 81 146 72 160 69 C155 78 148 85 140 90
-             C152 86 164 85 175 88 C166 96 154 101 143 103
-             C153 105 162 108 168 114 C155 117 143 115 132 110
-             C138 117 143 123 144 128 C132 124 123 117 118 109
-             C112 111 106 109 101 105 Z"
-          fill="url(#mugwort-sage-light)" stroke="#3D2E24" stroke-width="2.4" stroke-linejoin="round"/>
-    <!-- Prominent pale silvery-celadon underside section showing mugwort's fuzzy back -->
-    <path d="M119 106 C133 104 151 105 167 113 C154 117 142 115 131 110 C137 116 142 122 143 127 C131 123 122 115 119 106 Z"
-          fill="url(#mugwort-silver)" stroke="#3D2E24" stroke-width="1.5" stroke-linejoin="round"/>
-    <g stroke="#3D2E24" stroke-width="1.2" opacity="0.55" stroke-linecap="round" fill="none">
-      <path d="M103 103 Q136 96 170 89"/>
-      <path d="M121 98 Q138 84 155 72"/>
-      <path d="M127 99 Q144 105 161 111"/>
-      <path d="M119 101 Q129 112 138 122"/>
+    <path d="M101 103              C109 94 117 85 123 76 C126 80 126 86 124 91              C133 81 146 72 160 69 C155 78 148 85 140 90              C152 86 164 85 175 88 C166 96 154 101 143 103              C153 105 162 108 168 114 C155 117 143 115 132 110              C138 117 143 123 144 128 C132 124 123 117 118 109              C112 111 106 109 101 105 Z" fill="url(#mugwort-sage-light)" stroke="#331f15" stroke-width="2.4" stroke-linejoin="round" />
+    
+    <path d="M119 106 C133 104 151 105 167 113 C154 117 142 115 131 110 C137 116 142 122 143 127 C131 123 122 115 119 106 Z" fill="url(#mugwort-silver)" stroke="#331f15" stroke-width="1.5" stroke-linejoin="round" />
+    <g stroke="#331f15" stroke-width="1.2" opacity="0.55" stroke-linecap="round" fill="none">
+      <path d="M103 103 Q136 96 170 89" />
+      <path d="M121 98 Q138 84 155 72" />
+      <path d="M127 99 Q144 105 161 111" />
+      <path d="M119 101 Q129 112 138 122" />
     </g>
-    <path d="M115 97 Q136 89 156 87" fill="none" stroke="#FFFDF7" stroke-width="1.2" opacity="0.4" stroke-linecap="round"/>
+    <path d="M115 97 Q136 89 156 87" fill="none" stroke="#fffcf6" stroke-width="1.2" opacity="0.4" stroke-linecap="round" />
   </g>
 
-  <!-- Mid-left deeply lobed mugwort leaf -->
+  
   <g>
-    <path d="M98 98
-             C91 88 83 78 77 69 C74 73 74 79 76 84
-             C66 74 53 65 39 63 C44 72 51 79 60 84
-             C47 81 35 81 24 85 C34 93 46 98 57 99
-             C47 102 39 106 34 112 C46 114 59 112 69 106
-             C64 113 60 119 60 124 C71 120 79 112 84 104
-             C90 105 95 103 98 98 Z"
-          fill="url(#mugwort-sage)" stroke="#3D2E24" stroke-width="2.4" stroke-linejoin="round"/>
-    <!-- Pale silvery underside tip fold -->
-    <path d="M60 84 C47 81 35 81 24 85 C34 89 45 91 56 91 Z"
-          fill="url(#mugwort-silver)" stroke="#3D2E24" stroke-width="1.35" stroke-linejoin="round"/>
-    <g stroke="#3D2E24" stroke-width="1.2" opacity="0.55" stroke-linecap="round" fill="none">
-      <path d="M96 98 Q63 92 29 86"/>
-      <path d="M78 94 Q61 80 44 66"/>
-      <path d="M72 95 Q55 102 40 109"/>
-      <path d="M80 96 Q71 107 64 118"/>
+    <path d="M98 98              C91 88 83 78 77 69 C74 73 74 79 76 84              C66 74 53 65 39 63 C44 72 51 79 60 84              C47 81 35 81 24 85 C34 93 46 98 57 99              C47 102 39 106 34 112 C46 114 59 112 69 106              C64 113 60 119 60 124 C71 120 79 112 84 104              C90 105 95 103 98 98 Z" fill="url(#mugwort-sage)" stroke="#331f15" stroke-width="2.4" stroke-linejoin="round" />
+    
+    <path d="M60 84 C47 81 35 81 24 85 C34 89 45 91 56 91 Z" fill="url(#mugwort-silver)" stroke="#331f15" stroke-width="1.35" stroke-linejoin="round" />
+    <g stroke="#331f15" stroke-width="1.2" opacity="0.55" stroke-linecap="round" fill="none">
+      <path d="M96 98 Q63 92 29 86" />
+      <path d="M78 94 Q61 80 44 66" />
+      <path d="M72 95 Q55 102 40 109" />
+      <path d="M80 96 Q71 107 64 118" />
     </g>
-    <path d="M83 92 Q64 84 48 82" fill="none" stroke="#FFFDF7" stroke-width="1.15" opacity="0.38" stroke-linecap="round"/>
+    <path d="M83 92 Q64 84 48 82" fill="none" stroke="#fffcf6" stroke-width="1.15" opacity="0.38" stroke-linecap="round" />
   </g>
 
-  <!-- Upper feathery crown cluster of tender Korean ssuk leaves -->
+  
   <g>
-    <!-- Upper-left silvery-tinted tender leaf -->
-    <path d="M102 68 C94 60 85 52 75 49 C78 55 81 59 85 62 C74 60 64 60 56 64 C65 70 76 72 86 71 C80 75 76 79 75 83 C86 81 95 75 102 68 Z"
-          fill="url(#mugwort-silver)" stroke="#3D2E24" stroke-width="2.1" stroke-linejoin="round"/>
-    <path d="M100 68 Q79 65 60 64" fill="none" stroke="#3D2E24" stroke-width="1.1" opacity="0.5" stroke-linecap="round"/>
+    
+    <path d="M102 68 C94 60 85 52 75 49 C78 55 81 59 85 62 C74 60 64 60 56 64 C65 70 76 72 86 71 C80 75 76 79 75 83 C86 81 95 75 102 68 Z" fill="url(#mugwort-silver)" stroke="#331f15" stroke-width="2.1" stroke-linejoin="round" />
+    <path d="M100 68 Q79 65 60 64" fill="none" stroke="#331f15" stroke-width="1.1" opacity="0.5" stroke-linecap="round" />
 
-    <!-- Upper-right tender dissected leaf -->
-    <path d="M105 66 C113 57 122 49 133 46 C129 52 126 57 121 60 C132 58 142 59 150 63 C140 69 129 71 119 70 C125 74 128 79 128 83 C118 80 110 74 105 66 Z"
-          fill="url(#mugwort-sage-light)" stroke="#3D2E24" stroke-width="2.1" stroke-linejoin="round"/>
-    <path d="M107 66 Q128 64 146 63" fill="none" stroke="#3D2E24" stroke-width="1.1" opacity="0.5" stroke-linecap="round"/>
+    
+    <path d="M105 66 C113 57 122 49 133 46 C129 52 126 57 121 60 C132 58 142 59 150 63 C140 69 129 71 119 70 C125 74 128 79 128 83 C118 80 110 74 105 66 Z" fill="url(#mugwort-sage-light)" stroke="#331f15" stroke-width="2.1" stroke-linejoin="round" />
+    <path d="M107 66 Q128 64 146 63" fill="none" stroke="#331f15" stroke-width="1.1" opacity="0.5" stroke-linecap="round" />
 
-    <!-- Central apical dissected shoot -->
-    <path d="M104 65
-             C96 56 90 45 87 34 C93 38 97 43 100 47
-             C99 37 101 27 106 21 C111 28 112 37 111 46
-             C115 41 120 37 126 34 C122 45 116 56 106 65 Z"
-          fill="url(#mugwort-sage)" stroke="#3D2E24" stroke-width="2.3" stroke-linejoin="round"/>
-    <!-- Silvery center bud highlight -->
-    <path d="M104 62 C101 49 102 35 106 24 C109 34 109 47 106 62 Z"
-          fill="url(#mugwort-silver)" opacity="0.6"/>
-    <path d="M105 62 Q105 43 106 25" fill="none" stroke="#3D2E24" stroke-width="1.15" opacity="0.55" stroke-linecap="round"/>
+    
+    <path d="M104 65              C96 56 90 45 87 34 C93 38 97 43 100 47              C99 37 101 27 106 21 C111 28 112 37 111 46              C115 41 120 37 126 34 C122 45 116 56 106 65 Z" fill="url(#mugwort-sage)" stroke="#331f15" stroke-width="2.3" stroke-linejoin="round" />
+    
+    <path d="M104 62 C101 49 102 35 106 24 C109 34 109 47 106 62 Z" fill="url(#mugwort-silver)" opacity="0.6" />
+    <path d="M105 62 Q105 43 106 25" fill="none" stroke="#331f15" stroke-width="1.15" opacity="0.55" stroke-linecap="round" />
   </g>
 </svg>

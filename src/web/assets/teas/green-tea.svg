@@ -2,121 +2,91 @@
   <title>녹차 찻잎 — Green Tea Leaves (Camellia sinensis)</title>
   <defs>
     <linearGradient id="green-tea-stem" x1="0%" y1="100%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#6F8C42"/>
-      <stop offset="55%" stop-color="#89AA4E"/>
-      <stop offset="100%" stop-color="#A8C663"/>
+      <stop offset="0%" stop-color="#739242" />
+      <stop offset="55%" stop-color="#8db04e" />
+      <stop offset="100%" stop-color="#acca64" />
     </linearGradient>
     <linearGradient id="green-tea-bud" x1="25%" y1="100%" x2="75%" y2="0%">
-      <stop offset="0%" stop-color="#76A446"/>
-      <stop offset="45%" stop-color="#A5CC5B"/>
-      <stop offset="85%" stop-color="#CFE082"/>
-      <stop offset="100%" stop-color="#E4ECA5"/>
+      <stop offset="0%" stop-color="#7aaa46" />
+      <stop offset="45%" stop-color="#a9d05c" />
+      <stop offset="85%" stop-color="#d2e383" />
+      <stop offset="100%" stop-color="#e6eda6" />
     </linearGradient>
     <linearGradient id="green-tea-leaf-left" x1="10%" y1="15%" x2="90%" y2="90%">
-      <stop offset="0%" stop-color="#7BB453"/>
-      <stop offset="45%" stop-color="#589340"/>
-      <stop offset="100%" stop-color="#3C6F31"/>
+      <stop offset="0%" stop-color="#7eb953" />
+      <stop offset="45%" stop-color="#5b9840" />
+      <stop offset="100%" stop-color="#3e7431" />
     </linearGradient>
     <linearGradient id="green-tea-leaf-right" x1="15%" y1="10%" x2="90%" y2="85%">
-      <stop offset="0%" stop-color="#82BC58"/>
-      <stop offset="50%" stop-color="#538D3D"/>
-      <stop offset="100%" stop-color="#36662D"/>
+      <stop offset="0%" stop-color="#85c158" />
+      <stop offset="50%" stop-color="#56923d" />
+      <stop offset="100%" stop-color="#386b2d" />
     </linearGradient>
     <linearGradient id="green-tea-leaf-small" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#8BC05F"/>
-      <stop offset="100%" stop-color="#4A7E36"/>
+      <stop offset="0%" stop-color="#8ec55f" />
+      <stop offset="100%" stop-color="#4c8336" />
     </linearGradient>
     <linearGradient id="green-tea-shine" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#FFFDF7" stop-opacity="0.62"/>
-      <stop offset="100%" stop-color="#FFFDF7" stop-opacity="0"/>
+      <stop offset="0%" stop-color="#fffcf5" stop-opacity="0.62" />
+      <stop offset="100%" stop-color="#fffcf5" stop-opacity="0" />
     </linearGradient>
   </defs>
 
-  <!-- Subtle airy shadow beneath shoot -->
-  <ellipse cx="96" cy="172" rx="44" ry="7" fill="#3D2E24" opacity="0.07"/>
+  
+  <ellipse cx="96" cy="172" rx="44" ry="7" fill="#331f15" opacity="0.07" />
 
-  <!-- Small nascent lower bract leaf on right side of stem -->
+  
   <g>
-    <path d="M97 148 C108 139, 123 137, 134 143 C124 152, 111 155, 97 151 Z"
-          fill="url(#green-tea-leaf-small)" stroke="#3D2E24" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-    <path d="M100 148 C111 146, 121 144, 129 143"
-          fill="none" stroke="#3D2E24" stroke-width="1.2" opacity="0.55" stroke-linecap="round"/>
+    <path d="M97 148 C108 139, 123 137, 134 143 C124 152, 111 155, 97 151 Z" fill="url(#green-tea-leaf-small)" stroke="#331f15" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M100 148 C111 146, 121 144, 129 143" fill="none" stroke="#331f15" stroke-width="1.2" opacity="0.55" stroke-linecap="round" />
   </g>
 
-  <!-- Left serrated glossy tea leaf -->
+  
   <g>
-    <path d="M95 129
-             C82 126, 65 119, 52 106
-             L49 107 L46 100 L42 100 L40 93 L36 92 L35 85 L31 83 L32 76 L28 73 L31 67
-             C36 62, 43 60, 50 61
-             L54 58 L60 61 L65 59 L70 63 L76 62 L80 68 L85 69 L88 76
-             C94 90, 97 109, 95 129 Z"
-          fill="url(#green-tea-leaf-left)" stroke="#3D2E24" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-    <!-- Lower blade shading -->
-    <path d="M94 127 C80 123, 62 114, 48 98 C40 89, 34 79, 31 69 C45 78, 63 91, 79 108 C86 115, 91 121, 94 127 Z"
-          fill="#2B5224" opacity="0.24"/>
-    <!-- Glossy sunlit highlight on upper half -->
-    <path d="M39 67 C50 64, 65 69, 77 81 C83 88, 86 96, 87 104 C79 92, 67 81, 52 74 C46 71, 42 69, 39 67 Z"
-          fill="url(#green-tea-shine)"/>
-    <!-- Midrib & delicate looping lateral veins -->
-    <path d="M94 126 C79 112, 62 94, 34 70"
-          fill="none" stroke="#3D2E24" stroke-width="1.5" opacity="0.65" stroke-linecap="round"/>
-    <path d="M81 113 C79 102, 78 92, 74 82" fill="none" stroke="#3D2E24" stroke-width="1.15" opacity="0.48" stroke-linecap="round"/>
-    <path d="M70 103 C68 91, 66 81, 59 71" fill="none" stroke="#3D2E24" stroke-width="1.15" opacity="0.48" stroke-linecap="round"/>
-    <path d="M58 92 C55 83, 52 75, 45 68" fill="none" stroke="#3D2E24" stroke-width="1.1" opacity="0.45" stroke-linecap="round"/>
-    <path d="M76 110 C65 109, 55 105, 47 97" fill="none" stroke="#3D2E24" stroke-width="1.15" opacity="0.48" stroke-linecap="round"/>
-    <path d="M63 98 C53 96, 45 92, 39 84" fill="none" stroke="#3D2E24" stroke-width="1.1" opacity="0.45" stroke-linecap="round"/>
+    <path d="M95 129              C82 126, 65 119, 52 106              L49 107 L46 100 L42 100 L40 93 L36 92 L35 85 L31 83 L32 76 L28 73 L31 67              C36 62, 43 60, 50 61              L54 58 L60 61 L65 59 L70 63 L76 62 L80 68 L85 69 L88 76              C94 90, 97 109, 95 129 Z" fill="url(#green-tea-leaf-left)" stroke="#331f15" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+    
+    <path d="M94 127 C80 123, 62 114, 48 98 C40 89, 34 79, 31 69 C45 78, 63 91, 79 108 C86 115, 91 121, 94 127 Z" fill="#331f15" opacity="0.24" />
+    
+    <path d="M39 67 C50 64, 65 69, 77 81 C83 88, 86 96, 87 104 C79 92, 67 81, 52 74 C46 71, 42 69, 39 67 Z" fill="url(#green-tea-shine)" />
+    
+    <path d="M94 126 C79 112, 62 94, 34 70" fill="none" stroke="#331f15" stroke-width="1.5" opacity="0.65" stroke-linecap="round" />
+    <path d="M81 113 C79 102, 78 92, 74 82" fill="none" stroke="#331f15" stroke-width="1.15" opacity="0.48" stroke-linecap="round" />
+    <path d="M70 103 C68 91, 66 81, 59 71" fill="none" stroke="#331f15" stroke-width="1.15" opacity="0.48" stroke-linecap="round" />
+    <path d="M58 92 C55 83, 52 75, 45 68" fill="none" stroke="#331f15" stroke-width="1.1" opacity="0.45" stroke-linecap="round" />
+    <path d="M76 110 C65 109, 55 105, 47 97" fill="none" stroke="#331f15" stroke-width="1.15" opacity="0.48" stroke-linecap="round" />
+    <path d="M63 98 C53 96, 45 92, 39 84" fill="none" stroke="#331f15" stroke-width="1.1" opacity="0.45" stroke-linecap="round" />
   </g>
 
-  <!-- Right larger unfurling serrated tea leaf -->
+  
   <g>
-    <path d="M101 124
-             C102 106, 108 87, 121 74
-             L124 68 L130 67 L134 62 L140 62 L145 58 L151 60 L157 57 L162 61 L168 60 L172 64
-             C174 71, 173 78, 169 84
-             L171 89 L166 94 L167 99 L161 103 L161 109 L154 112 L152 117 L145 119
-             C131 126, 114 128, 101 124 Z"
-          fill="url(#green-tea-leaf-right)" stroke="#3D2E24" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-    <!-- Shaded lower half of blade -->
-    <path d="M103 123 C121 111, 142 94, 170 66 C172 78, 166 95, 154 109 C140 122, 118 126, 103 123 Z"
-          fill="#264B20" opacity="0.23"/>
-    <!-- Glossy sunlit leaf highlight -->
-    <path d="M113 106 C116 90, 126 76, 141 68 C149 64, 157 63, 163 64 C150 70, 136 80, 125 94 C120 99, 116 103, 113 106 Z"
-          fill="url(#green-tea-shine)"/>
-    <!-- Midrib & curving veins -->
-    <path d="M102 123 C120 107, 141 88, 169 65"
-          fill="none" stroke="#3D2E24" stroke-width="1.55" opacity="0.65" stroke-linecap="round"/>
-    <path d="M116 110 C118 98, 121 87, 129 77" fill="none" stroke="#3D2E24" stroke-width="1.15" opacity="0.5" stroke-linecap="round"/>
-    <path d="M129 98 C132 87, 136 77, 145 69" fill="none" stroke="#3D2E24" stroke-width="1.15" opacity="0.5" stroke-linecap="round"/>
-    <path d="M143 86 C146 78, 151 71, 158 66" fill="none" stroke="#3D2E24" stroke-width="1.1" opacity="0.45" stroke-linecap="round"/>
-    <path d="M121 107 C132 110, 143 109, 153 104" fill="none" stroke="#3D2E24" stroke-width="1.15" opacity="0.5" stroke-linecap="round"/>
-    <path d="M135 95 C145 96, 154 94, 163 88" fill="none" stroke="#3D2E24" stroke-width="1.1" opacity="0.48" stroke-linecap="round"/>
-    <path d="M148 84 C155 83, 162 80, 167 75" fill="none" stroke="#3D2E24" stroke-width="1.1" opacity="0.45" stroke-linecap="round"/>
+    <path d="M101 124              C102 106, 108 87, 121 74              L124 68 L130 67 L134 62 L140 62 L145 58 L151 60 L157 57 L162 61 L168 60 L172 64              C174 71, 173 78, 169 84              L171 89 L166 94 L167 99 L161 103 L161 109 L154 112 L152 117 L145 119              C131 126, 114 128, 101 124 Z" fill="url(#green-tea-leaf-right)" stroke="#331f15" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+    
+    <path d="M103 123 C121 111, 142 94, 170 66 C172 78, 166 95, 154 109 C140 122, 118 126, 103 123 Z" fill="#331f15" opacity="0.23" />
+    
+    <path d="M113 106 C116 90, 126 76, 141 68 C149 64, 157 63, 163 64 C150 70, 136 80, 125 94 C120 99, 116 103, 113 106 Z" fill="url(#green-tea-shine)" />
+    
+    <path d="M102 123 C120 107, 141 88, 169 65" fill="none" stroke="#331f15" stroke-width="1.55" opacity="0.65" stroke-linecap="round" />
+    <path d="M116 110 C118 98, 121 87, 129 77" fill="none" stroke="#331f15" stroke-width="1.15" opacity="0.5" stroke-linecap="round" />
+    <path d="M129 98 C132 87, 136 77, 145 69" fill="none" stroke="#331f15" stroke-width="1.15" opacity="0.5" stroke-linecap="round" />
+    <path d="M143 86 C146 78, 151 71, 158 66" fill="none" stroke="#331f15" stroke-width="1.1" opacity="0.45" stroke-linecap="round" />
+    <path d="M121 107 C132 110, 143 109, 153 104" fill="none" stroke="#331f15" stroke-width="1.15" opacity="0.5" stroke-linecap="round" />
+    <path d="M135 95 C145 96, 154 94, 163 88" fill="none" stroke="#331f15" stroke-width="1.1" opacity="0.48" stroke-linecap="round" />
+    <path d="M148 84 C155 83, 162 80, 167 75" fill="none" stroke="#331f15" stroke-width="1.1" opacity="0.45" stroke-linecap="round" />
   </g>
 
-  <!-- Graceful main tender stem -->
-  <path d="M89 170 C90 154, 94 140, 97 123 C99 112, 100 104, 101 97"
-        fill="none" stroke="#3D2E24" stroke-width="7.2" stroke-linecap="round"/>
-  <path d="M89 170 C90 154, 94 140, 97 123 C99 112, 100 104, 101 97"
-        fill="none" stroke="url(#green-tea-stem)" stroke-width="3.4" stroke-linecap="round"/>
+  
+  <path d="M89 170 C90 154, 94 140, 97 123 C99 112, 100 104, 101 97" fill="none" stroke="#331f15" stroke-width="7.2" stroke-linecap="round" />
+  <path d="M89 170 C90 154, 94 140, 97 123 C99 112, 100 104, 101 97" fill="none" stroke="url(#green-tea-stem)" stroke-width="3.4" stroke-linecap="round" />
 
-  <!-- Tender upright apical tip bud (일창) -->
+  
   <g>
-    <path d="M98 112
-             C89 96, 87 74, 95 50
-             C98 40, 103 31, 109 26
-             C111 35, 113 46, 112 58
-             C111 78, 107 96, 102 112 Z"
-          fill="url(#green-tea-bud)" stroke="#3D2E24" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-    <!-- Furled inner leaf crease of the young bud -->
-    <path d="M99 109 C95 88, 97 64, 107 34"
-          fill="none" stroke="#3D2E24" stroke-width="1.4" opacity="0.58" stroke-linecap="round"/>
-    <path d="M101 95 C105 82, 108 68, 109 53"
-          fill="none" stroke="#3D2E24" stroke-width="1.15" opacity="0.42" stroke-linecap="round"/>
-    <!-- Dewy soft cream highlight on young bud -->
-    <path d="M94 82 C93 66, 97 50, 104 37 C101 52, 98 67, 98 83 Z"
-          fill="#FFFDF7" opacity="0.55"/>
-    <!-- Tiny fresh dewdrop accent on right leaf -->
-    <ellipse cx="141" cy="79" rx="2.7" ry="1.9" transform="rotate(-24 141 79)" fill="#FFFDF7" opacity="0.72"/>
+    <path d="M98 112              C89 96, 87 74, 95 50              C98 40, 103 31, 109 26              C111 35, 113 46, 112 58              C111 78, 107 96, 102 112 Z" fill="url(#green-tea-bud)" stroke="#331f15" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+    
+    <path d="M99 109 C95 88, 97 64, 107 34" fill="none" stroke="#331f15" stroke-width="1.4" opacity="0.58" stroke-linecap="round" />
+    <path d="M101 95 C105 82, 108 68, 109 53" fill="none" stroke="#331f15" stroke-width="1.15" opacity="0.42" stroke-linecap="round" />
+    
+    <path d="M94 82 C93 66, 97 50, 104 37 C101 52, 98 67, 98 83 Z" fill="#fffcf5" opacity="0.55" />
+    
+    <ellipse cx="141" cy="79" rx="2.7" ry="1.9" transform="rotate(-24 141 79)" fill="#fffcf5" opacity="0.72" />
   </g>
 </svg>

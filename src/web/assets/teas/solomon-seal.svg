@@ -2,144 +2,118 @@
   <title>둥굴레 (Solomon's Seal / Dunggulle Rhizome)</title>
   <defs>
     <linearGradient id="solomon-seal-rhizome" x1="15%" y1="10%" x2="85%" y2="90%">
-      <stop offset="0%" stop-color="#F7E8C3"/>
-      <stop offset="50%" stop-color="#E3C48A"/>
-      <stop offset="100%" stop-color="#B99155"/>
+      <stop offset="0%" stop-color="#f8e9c3" />
+      <stop offset="50%" stop-color="#e6c68b" />
+      <stop offset="100%" stop-color="#bf9555" />
     </linearGradient>
     <linearGradient id="solomon-seal-scar" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#D4AF72"/>
-      <stop offset="100%" stop-color="#A67E44"/>
+      <stop offset="0%" stop-color="#d8b273" />
+      <stop offset="100%" stop-color="#ac8244" />
     </linearGradient>
     <linearGradient id="solomon-seal-leaf-1" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#A3BF7C"/>
-      <stop offset="100%" stop-color="#648547"/>
+      <stop offset="0%" stop-color="#a7c47c" />
+      <stop offset="100%" stop-color="#678b47" />
     </linearGradient>
     <linearGradient id="solomon-seal-leaf-2" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#89A863"/>
-      <stop offset="100%" stop-color="#4F6E37"/>
+      <stop offset="0%" stop-color="#8dae62" />
+      <stop offset="100%" stop-color="#527337" />
     </linearGradient>
     <linearGradient id="solomon-seal-bell" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#FFFDF5"/>
-      <stop offset="68%" stop-color="#EFF3DC"/>
-      <stop offset="100%" stop-color="#9EBC78"/>
+      <stop offset="0%" stop-color="#fffcf3" />
+      <stop offset="68%" stop-color="#f0f3db" />
+      <stop offset="100%" stop-color="#a2c178" />
     </linearGradient>
   </defs>
 
-  <!-- Subtle ground shadow -->
-  <ellipse cx="102" cy="171" rx="58" ry="7.5" fill="#3D2E24" opacity="0.08"/>
+  
+  <ellipse cx="102" cy="171" rx="58" ry="7.5" fill="#331f15" opacity="0.08" />
 
-  <!-- Arching Solomon's seal stem rising from right end of rhizome -->
-  <g stroke="#3D2E24" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M144,126 C146,102 142,76 124,57 C106,38 78,35 50,48"
-          fill="none" stroke-width="2.5"/>
+  
+  <g stroke="#331f15" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M144,126 C146,102 142,76 124,57 C106,38 78,35 50,48" fill="none" stroke-width="2.5" />
 
-    <!-- Alternating ribbed oval leaves along upper arch -->
-    <!-- Back-most top leaf -->
-    <path d="M114,50 C119,35 130,26 144,24 C143,38 134,49 120,54 Z"
-          fill="url(#solomon-seal-leaf-2)" stroke-width="2.1"/>
-    <path d="M118,50 C125,41 132,34 140,28" fill="none" stroke-width="1.1" opacity="0.5"/>
+    
+    
+    <path d="M114,50 C119,35 130,26 144,24 C143,38 134,49 120,54 Z" fill="url(#solomon-seal-leaf-2)" stroke-width="2.1" />
+    <path d="M118,50 C125,41 132,34 140,28" fill="none" stroke-width="1.1" opacity="0.5" />
 
-    <!-- Mid-upper leaf -->
-    <path d="M93,43 C97,29 109,22 123,23 C121,35 111,44 97,46 Z"
-          fill="url(#solomon-seal-leaf-1)" stroke-width="2.2"/>
-    <path d="M97,43 C104,35 112,29 119,26" fill="none" stroke-width="1.1" opacity="0.5"/>
+    
+    <path d="M93,43 C97,29 109,22 123,23 C121,35 111,44 97,46 Z" fill="url(#solomon-seal-leaf-1)" stroke-width="2.2" />
+    <path d="M97,43 C104,35 112,29 119,26" fill="none" stroke-width="1.1" opacity="0.5" />
 
-    <!-- Left-upper leaf -->
-    <path d="M72,42 C72,30 81,23 94,25 C93,35 85,43 74,45 Z"
-          fill="url(#solomon-seal-leaf-2)" stroke-width="2.1"/>
-    <path d="M75,42 C80,35 85,30 91,27" fill="none" stroke-width="1.0" opacity="0.48"/>
+    
+    <path d="M72,42 C72,30 81,23 94,25 C93,35 85,43 74,45 Z" fill="url(#solomon-seal-leaf-2)" stroke-width="2.1" />
+    <path d="M75,42 C80,35 85,30 91,27" fill="none" stroke-width="1.0" opacity="0.48" />
 
-    <!-- Tip leaf at far left -->
-    <path d="M51,48 C42,40 32,38 24,42 C28,51 39,55 51,51 Z"
-          fill="url(#solomon-seal-leaf-1)" stroke-width="2.1"/>
-    <path d="M48,49 C41,46 34,44 28,43" fill="none" stroke-width="1.0" opacity="0.48"/>
+    
+    <path d="M51,48 C42,40 32,38 24,42 C28,51 39,55 51,51 Z" fill="url(#solomon-seal-leaf-1)" stroke-width="2.1" />
+    <path d="M48,49 C41,46 34,44 28,43" fill="none" stroke-width="1.0" opacity="0.48" />
 
-    <!-- Lower-right leaf along ascending stem -->
-    <path d="M137,78 C148,66 162,62 174,66 C168,79 154,87 139,85 Z"
-          fill="url(#solomon-seal-leaf-1)" stroke-width="2.2"/>
-    <path d="M141,81 C151,75 161,71 170,68" fill="none" stroke-width="1.1" opacity="0.52"/>
-    <path d="M144,77 C152,72 160,69 167,67" fill="none" stroke-width="0.9" opacity="0.35"/>
+    
+    <path d="M137,78 C148,66 162,62 174,66 C168,79 154,87 139,85 Z" fill="url(#solomon-seal-leaf-1)" stroke-width="2.2" />
+    <path d="M141,81 C151,75 161,71 170,68" fill="none" stroke-width="1.1" opacity="0.52" />
+    <path d="M144,77 C152,72 160,69 167,67" fill="none" stroke-width="0.9" opacity="0.35" />
 
-    <!-- Signature hanging tubular white-green bell flowers beneath arching stem -->
-    <!-- Bell pair 1 (left) -->
-    <path d="M73,44 C71,50 69,54 67,58" fill="none" stroke-width="1.4"/>
-    <path d="M67,57 C63,59 61,66 61,73 C64,75 68,75 72,73 C72,66 71,59 67,57 Z"
-          fill="url(#solomon-seal-bell)" stroke-width="1.9"/>
-    <path d="M64,72 L64,75 M67,73 L67,76 M70,72 L70,75" fill="none" stroke-width="1.1" opacity="0.65"/>
+    
+    
+    <path d="M73,44 C71,50 69,54 67,58" fill="none" stroke-width="1.4" />
+    <path d="M67,57 C63,59 61,66 61,73 C64,75 68,75 72,73 C72,66 71,59 67,57 Z" fill="url(#solomon-seal-bell)" stroke-width="1.9" />
+    <path d="M64,72 L64,75 M67,73 L67,76 M70,72 L70,75" fill="none" stroke-width="1.1" opacity="0.65" />
 
-    <!-- Bell pair 2 (center-left) -->
-    <path d="M97,46 C95,52 93,57 91,62" fill="none" stroke-width="1.4"/>
-    <path d="M97,46 C100,52 102,57 103,63" fill="none" stroke-width="1.4"/>
-    <path d="M91,61 C86,63 84,71 84,79 C88,81 92,81 96,79 C96,71 95,63 91,61 Z"
-          fill="url(#solomon-seal-bell)" stroke-width="2.0"/>
-    <path d="M103,62 C99,65 98,73 99,80 C103,82 107,82 110,79 C110,72 108,64 103,62 Z"
-          fill="url(#solomon-seal-bell)" stroke-width="2.0"/>
+    
+    <path d="M97,46 C95,52 93,57 91,62" fill="none" stroke-width="1.4" />
+    <path d="M97,46 C100,52 102,57 103,63" fill="none" stroke-width="1.4" />
+    <path d="M91,61 C86,63 84,71 84,79 C88,81 92,81 96,79 C96,71 95,63 91,61 Z" fill="url(#solomon-seal-bell)" stroke-width="2.0" />
+    <path d="M103,62 C99,65 98,73 99,80 C103,82 107,82 110,79 C110,72 108,64 103,62 Z" fill="url(#solomon-seal-bell)" stroke-width="2.0" />
 
-    <!-- Bell 3 (center-right) -->
-    <path d="M122,56 C121,63 119,69 118,74" fill="none" stroke-width="1.4"/>
-    <path d="M118,73 C114,76 112,83 113,91 C117,93 121,92 125,90 C125,83 123,75 118,73 Z"
-          fill="url(#solomon-seal-bell)" stroke-width="2.0"/>
+    
+    <path d="M122,56 C121,63 119,69 118,74" fill="none" stroke-width="1.4" />
+    <path d="M118,73 C114,76 112,83 113,91 C117,93 121,92 125,90 C125,83 123,75 118,73 Z" fill="url(#solomon-seal-bell)" stroke-width="2.0" />
   </g>
 
-  <!-- Delicate fibrous roots hanging below horizontal rhizome -->
-  <g fill="none" stroke="#3D2E24" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M47,147 C43,156 38,164 33,170" stroke-width="1.5" opacity="0.7"/>
-    <path d="M58,150 C57,159 54,167 51,174" stroke-width="1.5" opacity="0.7"/>
-    <path d="M77,153 C75,162 73,169 70,175" stroke-width="1.6" opacity="0.72"/>
-    <path d="M87,153 C89,161 90,168 92,174" stroke-width="1.4" opacity="0.65"/>
-    <path d="M107,152 C106,161 105,168 103,175" stroke-width="1.5" opacity="0.7"/>
-    <path d="M122,150 C124,159 127,166 131,173" stroke-width="1.6" opacity="0.72"/>
-    <path d="M138,147 C142,155 147,162 153,168" stroke-width="1.5" opacity="0.68"/>
-    <path d="M150,143 C156,149 162,154 167,159" stroke-width="1.3" opacity="0.6"/>
+  
+  <g fill="none" stroke="#331f15" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M47,147 C43,156 38,164 33,170" stroke-width="1.5" opacity="0.7" />
+    <path d="M58,150 C57,159 54,167 51,174" stroke-width="1.5" opacity="0.7" />
+    <path d="M77,153 C75,162 73,169 70,175" stroke-width="1.6" opacity="0.72" />
+    <path d="M87,153 C89,161 90,168 92,174" stroke-width="1.4" opacity="0.65" />
+    <path d="M107,152 C106,161 105,168 103,175" stroke-width="1.5" opacity="0.7" />
+    <path d="M122,150 C124,159 127,166 131,173" stroke-width="1.6" opacity="0.72" />
+    <path d="M138,147 C142,155 147,162 153,168" stroke-width="1.5" opacity="0.68" />
+    <path d="M150,143 C156,149 162,154 167,159" stroke-width="1.3" opacity="0.6" />
   </g>
 
-  <!-- Iconic horizontal jointed Solomon's Seal rhizome (둥굴레 뿌리줄기) -->
-  <path d="M27,139
-           C27,131 35,126 44,127
-           C51,128 55,131 61,130
-           C67,129 73,123 82,123
-           C90,123 95,128 102,127
-           C109,126 115,121 124,121
-           C133,121 139,125 146,125
-           C154,125 162,128 164,135
-           C166,142 159,147 151,148
-           C143,149 138,147 132,149
-           C125,152 117,153 109,151
-           C102,149 97,151 90,153
-           C81,155 72,154 65,150
-           C59,147 54,150 47,150
-           C37,150 27,146 27,139 Z"
-        fill="url(#solomon-seal-rhizome)" stroke="#3D2E24" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
+  
+  <path d="M27,139            C27,131 35,126 44,127            C51,128 55,131 61,130            C67,129 73,123 82,123            C90,123 95,128 102,127            C109,126 115,121 124,121            C133,121 139,125 146,125            C154,125 162,128 164,135            C166,142 159,147 151,148            C143,149 138,147 132,149            C125,152 117,153 109,151            C102,149 97,151 90,153            C81,155 72,154 65,150            C59,147 54,150 47,150            C37,150 27,146 27,139 Z" fill="url(#solomon-seal-rhizome)" stroke="#331f15" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" />
 
-  <!-- Soft bottom underside shading along rhizome -->
-  <path d="M31,143 C42,148 53,146 65,147 C77,151 91,151 104,148 C118,150 133,148 147,145 C156,144 162,140 163,136 C162,143 156,147 147,148 C134,151 119,153 106,151 C92,154 78,154 65,150 C52,151 38,149 31,143 Z"
-        fill="#8A6331" opacity="0.3"/>
+  
+  <path d="M31,143 C42,148 53,146 65,147 C77,151 91,151 104,148 C118,150 133,148 147,145 C156,144 162,140 163,136 C162,143 156,147 147,148 C134,151 119,153 106,151 C92,154 78,154 65,150 C52,151 38,149 31,143 Z" fill="#8f6632" opacity="0.3" />
 
-  <!-- Cream specular highlights on upper swollen joints -->
-  <path d="M36,133 C42,130 49,131 54,133" fill="none" stroke="#FFFDF7" stroke-width="2.4" stroke-linecap="round" opacity="0.58"/>
-  <path d="M74,128 C80,126 87,127 92,129" fill="none" stroke="#FFFDF7" stroke-width="2.5" stroke-linecap="round" opacity="0.6"/>
-  <path d="M115,126 C122,124 130,125 136,127" fill="none" stroke="#FFFDF7" stroke-width="2.5" stroke-linecap="round" opacity="0.58"/>
+  
+  <path d="M36,133 C42,130 49,131 54,133" fill="none" stroke="#fffcf6" stroke-width="2.4" stroke-linecap="round" opacity="0.58" />
+  <path d="M74,128 C80,126 87,127 92,129" fill="none" stroke="#fffcf6" stroke-width="2.5" stroke-linecap="round" opacity="0.6" />
+  <path d="M115,126 C122,124 130,125 136,127" fill="none" stroke="#fffcf6" stroke-width="2.5" stroke-linecap="round" opacity="0.58" />
 
-  <!-- Distinctive round "Solomon's seal" stem-scar rings & transverse joint rings -->
-  <g stroke="#3D2E24" stroke-linecap="round" stroke-linejoin="round">
-    <!-- Seal scar 1 -->
-    <ellipse cx="45" cy="136" rx="7" ry="4.3" fill="url(#solomon-seal-scar)" stroke-width="1.6" opacity="0.85"/>
-    <ellipse cx="45" cy="136" rx="3.2" ry="1.8" fill="none" stroke-width="1.1" opacity="0.6"/>
+  
+  <g stroke="#331f15" stroke-linecap="round" stroke-linejoin="round">
+    
+    <ellipse cx="45" cy="136" rx="7" ry="4.3" fill="url(#solomon-seal-scar)" stroke-width="1.6" opacity="0.85" />
+    <ellipse cx="45" cy="136" rx="3.2" ry="1.8" fill="none" stroke-width="1.1" opacity="0.6" />
 
-    <!-- Seal scar 2 (prominent central seal) -->
-    <ellipse cx="83" cy="134" rx="8.2" ry="5" fill="url(#solomon-seal-scar)" stroke-width="1.7" opacity="0.88"/>
-    <ellipse cx="83" cy="134" rx="3.8" ry="2.2" fill="none" stroke-width="1.1" opacity="0.6"/>
+    
+    <ellipse cx="83" cy="134" rx="8.2" ry="5" fill="url(#solomon-seal-scar)" stroke-width="1.7" opacity="0.88" />
+    <ellipse cx="83" cy="134" rx="3.8" ry="2.2" fill="none" stroke-width="1.1" opacity="0.6" />
 
-    <!-- Seal scar 3 -->
-    <ellipse cx="122" cy="133" rx="7.8" ry="4.8" fill="url(#solomon-seal-scar)" stroke-width="1.7" opacity="0.88"/>
-    <ellipse cx="122" cy="133" rx="3.5" ry="2.0" fill="none" stroke-width="1.1" opacity="0.6"/>
+    
+    <ellipse cx="122" cy="133" rx="7.8" ry="4.8" fill="url(#solomon-seal-scar)" stroke-width="1.7" opacity="0.88" />
+    <ellipse cx="122" cy="133" rx="3.5" ry="2.0" fill="none" stroke-width="1.1" opacity="0.6" />
 
-    <!-- Transverse papery joint creases between segments -->
-    <path d="M61,130 C59,136 60,143 63,148" fill="none" stroke-width="1.5" opacity="0.58"/>
-    <path d="M66,131 C65,137 65,143 67,148" fill="none" stroke-width="1.1" opacity="0.4"/>
-    <path d="M101,128 C99,135 100,143 103,149" fill="none" stroke-width="1.5" opacity="0.58"/>
-    <path d="M106,129 C105,136 105,143 107,149" fill="none" stroke-width="1.1" opacity="0.4"/>
-    <path d="M140,126 C138,133 139,141 142,147" fill="none" stroke-width="1.4" opacity="0.55"/>
-    <path d="M150,128 C149,134 150,140 152,145" fill="none" stroke-width="1.2" opacity="0.45"/>
+    
+    <path d="M61,130 C59,136 60,143 63,148" fill="none" stroke-width="1.5" opacity="0.58" />
+    <path d="M66,131 C65,137 65,143 67,148" fill="none" stroke-width="1.1" opacity="0.4" />
+    <path d="M101,128 C99,135 100,143 103,149" fill="none" stroke-width="1.5" opacity="0.58" />
+    <path d="M106,129 C105,136 105,143 107,149" fill="none" stroke-width="1.1" opacity="0.4" />
+    <path d="M140,126 C138,133 139,141 142,147" fill="none" stroke-width="1.4" opacity="0.55" />
+    <path d="M150,128 C149,134 150,140 152,145" fill="none" stroke-width="1.2" opacity="0.45" />
   </g>
 </svg>

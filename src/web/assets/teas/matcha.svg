@@ -2,115 +2,92 @@
   <title>말차 — Matcha Green Tea Powder &amp; Bamboo Chashaku</title>
   <defs>
     <radialGradient id="matcha-mound-grad" cx="38%" cy="30%" r="68%">
-      <stop offset="0%" stop-color="#96C95F"/>
-      <stop offset="42%" stop-color="#6AA642"/>
-      <stop offset="80%" stop-color="#4A812E"/>
-      <stop offset="100%" stop-color="#386622"/>
+      <stop offset="0%" stop-color="#9acd60" />
+      <stop offset="42%" stop-color="#6dab42" />
+      <stop offset="80%" stop-color="#4d862f" />
+      <stop offset="100%" stop-color="#3a6a23" />
     </radialGradient>
     <linearGradient id="matcha-leaf-back" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#6CA44A"/>
-      <stop offset="100%" stop-color="#3E6E2F"/>
+      <stop offset="0%" stop-color="#6faa4a" />
+      <stop offset="100%" stop-color="#40732f" />
     </linearGradient>
     <linearGradient id="matcha-leaf-front" x1="10%" y1="10%" x2="90%" y2="90%">
-      <stop offset="0%" stop-color="#87BC57"/>
-      <stop offset="100%" stop-color="#4B8036"/>
+      <stop offset="0%" stop-color="#8bc157" />
+      <stop offset="100%" stop-color="#4d8536" />
     </linearGradient>
     <linearGradient id="matcha-bamboo" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#F1D9A6"/>
-      <stop offset="48%" stop-color="#D7B270"/>
-      <stop offset="100%" stop-color="#B0874B"/>
+      <stop offset="0%" stop-color="#f3daa7" />
+      <stop offset="48%" stop-color="#dbb571" />
+      <stop offset="100%" stop-color="#b68b4b" />
     </linearGradient>
     <linearGradient id="matcha-scoop-powder" x1="20%" y1="0%" x2="80%" y2="100%">
-      <stop offset="0%" stop-color="#9BCF64"/>
-      <stop offset="100%" stop-color="#538D34"/>
+      <stop offset="0%" stop-color="#9fd365" />
+      <stop offset="100%" stop-color="#569235" />
     </linearGradient>
   </defs>
 
-  <!-- Soft grounded shadow -->
-  <ellipse cx="96" cy="153" rx="64" ry="13" fill="#3D2E24" opacity="0.09"/>
+  
+  <ellipse cx="96" cy="153" rx="64" ry="13" fill="#331f15" opacity="0.09" />
 
-  <!-- Two fresh tea leaves tucked behind left side of matcha mound -->
+  
   <g>
-    <path d="M62 128 C44 118, 30 100, 27 77 C45 77, 63 87, 74 105 C77 112, 77 120, 72 127 Z"
-          fill="url(#matcha-leaf-back)" stroke="#3D2E24" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-    <path d="M68 123 C55 110, 42 96, 30 80" fill="none" stroke="#3D2E24" stroke-width="1.3" opacity="0.58" stroke-linecap="round"/>
-    <path d="M56 111 C53 101, 52 93, 48 86" fill="none" stroke="#3D2E24" stroke-width="1.1" opacity="0.45" stroke-linecap="round"/>
-    <path d="M47 102 C39 101, 34 97, 31 92" fill="none" stroke="#3D2E24" stroke-width="1.1" opacity="0.45" stroke-linecap="round"/>
+    <path d="M62 128 C44 118, 30 100, 27 77 C45 77, 63 87, 74 105 C77 112, 77 120, 72 127 Z" fill="url(#matcha-leaf-back)" stroke="#331f15" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M68 123 C55 110, 42 96, 30 80" fill="none" stroke="#331f15" stroke-width="1.3" opacity="0.58" stroke-linecap="round" />
+    <path d="M56 111 C53 101, 52 93, 48 86" fill="none" stroke="#331f15" stroke-width="1.1" opacity="0.45" stroke-linecap="round" />
+    <path d="M47 102 C39 101, 34 97, 31 92" fill="none" stroke="#331f15" stroke-width="1.1" opacity="0.45" stroke-linecap="round" />
 
-    <path d="M65 135 C52 135, 36 130, 26 118 C39 110, 56 110, 69 120 C73 124, 73 130, 65 135 Z"
-          fill="url(#matcha-leaf-front)" stroke="#3D2E24" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-    <path d="M66 130 C54 127, 42 124, 29 119" fill="none" stroke="#3D2E24" stroke-width="1.25" opacity="0.55" stroke-linecap="round"/>
-    <path d="M44 115 C52 115, 59 118, 64 122" fill="none" stroke="#FFFDF7" stroke-width="1.4" opacity="0.45" stroke-linecap="round"/>
+    <path d="M65 135 C52 135, 36 130, 26 118 C39 110, 56 110, 69 120 C73 124, 73 130, 65 135 Z" fill="url(#matcha-leaf-front)" stroke="#331f15" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M66 130 C54 127, 42 124, 29 119" fill="none" stroke="#331f15" stroke-width="1.25" opacity="0.55" stroke-linecap="round" />
+    <path d="M44 115 C52 115, 59 118, 64 122" fill="none" stroke="#fffcf6" stroke-width="1.4" opacity="0.45" stroke-linecap="round" />
   </g>
 
-  <!-- Velvety conical mound of finely ground matcha powder -->
+  
   <g>
-    <path d="M36 146
-             C40 135, 52 124, 62 110
-             C71 97, 81 80, 92 75
-             C99 72, 105 76, 111 85
-             C121 99, 134 114, 146 127
-             C152 134, 158 140, 158 146
-             C158 153, 136 158, 97 158
-             C58 158, 35 153, 36 146 Z"
-          fill="url(#matcha-mound-grad)" stroke="#3D2E24" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M36 146              C40 135, 52 124, 62 110              C71 97, 81 80, 92 75              C99 72, 105 76, 111 85              C121 99, 134 114, 146 127              C152 134, 158 140, 158 146              C158 153, 136 158, 97 158              C58 158, 35 153, 36 146 Z" fill="url(#matcha-mound-grad)" stroke="#331f15" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
 
-    <!-- Shaded right slope for rich 3D volume -->
-    <path d="M97 76 C108 88, 118 106, 129 126 C135 136, 144 144, 155 147 C145 154, 123 157, 98 157 C113 149, 119 135, 115 118 C111 102, 103 87, 97 76 Z"
-          fill="#284C19" opacity="0.28"/>
+    
+    <path d="M97 76 C108 88, 118 106, 129 126 C135 136, 144 144, 155 147 C145 154, 123 157, 98 157 C113 149, 119 135, 115 118 C111 102, 103 87, 97 76 Z" fill="#331f15" opacity="0.28" />
 
-    <!-- Soft artisanal sifted powder ridges & gentle swirl -->
-    <path d="M62 134 C76 127, 92 126, 108 131" fill="none" stroke="#3D2E24" stroke-width="1.25" opacity="0.34" stroke-linecap="round"/>
-    <path d="M72 117 C85 111, 99 111, 112 117" fill="none" stroke="#3D2E24" stroke-width="1.2" opacity="0.34" stroke-linecap="round"/>
-    <path d="M81 101 C90 96, 101 97, 108 102" fill="none" stroke="#3D2E24" stroke-width="1.15" opacity="0.32" stroke-linecap="round"/>
-    <path d="M51 144 C70 139, 92 138, 116 143" fill="none" stroke="#2B4E1C" stroke-width="1.2" opacity="0.3" stroke-linecap="round"/>
+    
+    <path d="M62 134 C76 127, 92 126, 108 131" fill="none" stroke="#331f15" stroke-width="1.25" opacity="0.34" stroke-linecap="round" />
+    <path d="M72 117 C85 111, 99 111, 112 117" fill="none" stroke="#331f15" stroke-width="1.2" opacity="0.34" stroke-linecap="round" />
+    <path d="M81 101 C90 96, 101 97, 108 102" fill="none" stroke="#331f15" stroke-width="1.15" opacity="0.32" stroke-linecap="round" />
+    <path d="M51 144 C70 139, 92 138, 116 143" fill="none" stroke="#331f15" stroke-width="1.2" opacity="0.3" stroke-linecap="round" />
 
-    <!-- Soft velvety highlight on sunlit left slope -->
-    <path d="M91 80 C82 91, 74 104, 64 118 C59 125, 53 131, 48 136 C61 128, 72 116, 82 100 C86 93, 90 86, 91 80 Z"
-          fill="#FFFDF7" opacity="0.34"/>
-    <ellipse cx="92" cy="83" rx="6" ry="3.2" transform="rotate(-14 92 83)" fill="#FFFDF7" opacity="0.4"/>
+    
+    <path d="M91 80 C82 91, 74 104, 64 118 C59 125, 53 131, 48 136 C61 128, 72 116, 82 100 C86 93, 90 86, 91 80 Z" fill="#fffcf5" opacity="0.34" />
+    <ellipse cx="92" cy="83" rx="6" ry="3.2" transform="rotate(-14 92 83)" fill="#fffcf5" opacity="0.4" />
 
-    <!-- Fine sifted matcha speckles around base -->
-    <circle cx="43" cy="161" r="2.1" fill="#639E3E" stroke="#3D2E24" stroke-width="1"/>
-    <circle cx="52" cy="164" r="1.4" fill="#7FB852"/>
-    <circle cx="148" cy="160" r="2.2" fill="#5A9437" stroke="#3D2E24" stroke-width="1"/>
-    <circle cx="158" cy="156" r="1.5" fill="#77B14C"/>
-    <circle cx="137" cy="164" r="1.4" fill="#4E852F"/>
-    <circle cx="72" cy="147" r="1.3" fill="#FFFDF7" opacity="0.5"/>
-    <circle cx="88" cy="124" r="1.4" fill="#FFFDF7" opacity="0.45"/>
-    <circle cx="104" cy="138" r="1.3" fill="#2A4D1A" opacity="0.38"/>
+    
+    <circle cx="43" cy="161" r="2.1" fill="#66a33e" stroke="#331f15" stroke-width="1" />
+    <circle cx="52" cy="164" r="1.4" fill="#82bd52" />
+    <circle cx="148" cy="160" r="2.2" fill="#5d9937" stroke="#331f15" stroke-width="1" />
+    <circle cx="158" cy="156" r="1.5" fill="#7ab74c" />
+    <circle cx="137" cy="164" r="1.4" fill="#518a30" />
+    <circle cx="72" cy="147" r="1.3" fill="#fffcf5" opacity="0.5" />
+    <circle cx="88" cy="124" r="1.4" fill="#fffcf5" opacity="0.45" />
+    <circle cx="104" cy="138" r="1.3" fill="#331f15" opacity="0.38" />
   </g>
 
-  <!-- Traditional curved bamboo chashaku tea scoop resting diagonally -->
+  
   <g>
-    <!-- Soft shadow cast by scoop onto powder -->
-    <path d="M107 109 C125 99, 146 84, 169 68"
-          fill="none" stroke="#3D2E24" stroke-width="6.5" opacity="0.13" stroke-linecap="round"/>
+    
+    <path d="M107 109 C125 99, 146 84, 169 68" fill="none" stroke="#331f15" stroke-width="6.5" opacity="0.13" stroke-linecap="round" />
 
-    <!-- Main bamboo shaft & curved bent scoop tip -->
-    <path d="M173 45
-             C176 48, 176 52, 172 56
-             L119 102
-             C113 107, 108 111, 101 112
-             C94 113, 88 109, 86 104
-             C85 100, 88 96, 93 95
-             C98 95, 102 98, 106 96
-             L166 44
-             C169 42, 171 43, 173 45 Z"
-          fill="url(#matcha-bamboo)" stroke="#3D2E24" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+    
+    <path d="M173 45              C176 48, 176 52, 172 56              L119 102              C113 107, 108 111, 101 112              C94 113, 88 109, 86 104              C85 100, 88 96, 93 95              C98 95, 102 98, 106 96              L166 44              C169 42, 171 43, 173 45 Z" fill="url(#matcha-bamboo)" stroke="#331f15" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
 
-    <!-- Signature bamboo node (fushi) midway along shaft -->
-    <path d="M137 69 C140 72, 143 76, 145 80" fill="none" stroke="#3D2E24" stroke-width="2" stroke-linecap="round"/>
-    <path d="M139 67 C142 70, 145 74, 147 78" fill="none" stroke="#FFFDF7" stroke-width="1.2" opacity="0.55" stroke-linecap="round"/>
+    
+    <path d="M137 69 C140 72, 143 76, 145 80" fill="none" stroke="#331f15" stroke-width="2" stroke-linecap="round" />
+    <path d="M139 67 C142 70, 145 74, 147 78" fill="none" stroke="#fffcf6" stroke-width="1.2" opacity="0.55" stroke-linecap="round" />
 
-    <!-- Delicate bamboo grain lines & sheen -->
-    <path d="M148 64 L167 48" fill="none" stroke="#8C6432" stroke-width="1.1" opacity="0.45" stroke-linecap="round"/>
-    <path d="M115 93 L135 76" fill="none" stroke="#8C6432" stroke-width="1.1" opacity="0.45" stroke-linecap="round"/>
-    <path d="M147 61 L164 46" fill="none" stroke="#FFFDF7" stroke-width="1.3" opacity="0.55" stroke-linecap="round"/>
+    
+    <path d="M148 64 L167 48" fill="none" stroke="#916732" stroke-width="1.1" opacity="0.45" stroke-linecap="round" />
+    <path d="M115 93 L135 76" fill="none" stroke="#916732" stroke-width="1.1" opacity="0.45" stroke-linecap="round" />
+    <path d="M147 61 L164 46" fill="none" stroke="#fffcf6" stroke-width="1.3" opacity="0.55" stroke-linecap="round" />
 
-    <!-- Little scooped mound of vivid matcha resting in the curved tip -->
-    <path d="M88 101 C90 92, 99 88, 107 93 C109 95, 109 99, 104 102 C98 105, 90 105, 88 101 Z"
-          fill="url(#matcha-scoop-powder)" stroke="#3D2E24" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
-    <path d="M93 96 C97 93, 101 93, 104 95" fill="none" stroke="#FFFDF7" stroke-width="1.3" opacity="0.55" stroke-linecap="round"/>
+    
+    <path d="M88 101 C90 92, 99 88, 107 93 C109 95, 109 99, 104 102 C98 105, 90 105, 88 101 Z" fill="url(#matcha-scoop-powder)" stroke="#331f15" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M93 96 C97 93, 101 93, 104 95" fill="none" stroke="#fffcf6" stroke-width="1.3" opacity="0.55" stroke-linecap="round" />
   </g>
 </svg>

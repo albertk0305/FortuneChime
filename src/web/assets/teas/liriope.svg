@@ -2,144 +2,117 @@
   <title>맥문동 (Liriope / Dwarf Lilyturf Tuber)</title>
   <defs>
     <linearGradient id="liriope-tuber-1" x1="20%" y1="15%" x2="85%" y2="85%">
-      <stop offset="0%" stop-color="#F6DC97"/>
-      <stop offset="48%" stop-color="#DFAA54"/>
-      <stop offset="100%" stop-color="#AE722A"/>
+      <stop offset="0%" stop-color="#f8dd98" />
+      <stop offset="48%" stop-color="#e3ad56" />
+      <stop offset="100%" stop-color="#b3752b" />
     </linearGradient>
     <linearGradient id="liriope-tuber-2" x1="15%" y1="10%" x2="85%" y2="90%">
-      <stop offset="0%" stop-color="#FBE5A9"/>
-      <stop offset="52%" stop-color="#E5B662"/>
-      <stop offset="100%" stop-color="#B97D32"/>
+      <stop offset="0%" stop-color="#fce6aa" />
+      <stop offset="52%" stop-color="#e8b964" />
+      <stop offset="100%" stop-color="#be8033" />
     </linearGradient>
     <linearGradient id="liriope-tuber-3" x1="20%" y1="20%" x2="80%" y2="85%">
-      <stop offset="0%" stop-color="#EECA7E"/>
-      <stop offset="55%" stop-color="#CE9440"/>
-      <stop offset="100%" stop-color="#9A6121"/>
+      <stop offset="0%" stop-color="#f0cc80" />
+      <stop offset="55%" stop-color="#d39741" />
+      <stop offset="100%" stop-color="#9e6422" />
     </linearGradient>
     <linearGradient id="liriope-leaf-1" x1="0%" y1="100%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#537742"/>
-      <stop offset="55%" stop-color="#759B59"/>
-      <stop offset="100%" stop-color="#9DC079"/>
+      <stop offset="0%" stop-color="#557d42" />
+      <stop offset="55%" stop-color="#78a158" />
+      <stop offset="100%" stop-color="#a1c579" />
     </linearGradient>
     <linearGradient id="liriope-leaf-2" x1="0%" y1="100%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#456636"/>
-      <stop offset="100%" stop-color="#789D5A"/>
+      <stop offset="0%" stop-color="#476b36" />
+      <stop offset="100%" stop-color="#7ba359" />
     </linearGradient>
   </defs>
 
-  <!-- Subtle ground shadow -->
-  <ellipse cx="101" cy="171" rx="56" ry="8" fill="#3D2E24" opacity="0.08"/>
+  
+  <ellipse cx="101" cy="171" rx="56" ry="8" fill="#331f15" opacity="0.08" />
 
-  <!-- Arching grassy liriope leaves rising from crown -->
-  <g stroke="#3D2E24" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M97,76 C88,58 74,40 53,27 C69,31 85,43 96,60 C99,65 100,71 97,76 Z"
-          fill="url(#liriope-leaf-2)" stroke-width="2.2"/>
-    <path d="M101,75 C98,54 103,36 116,23 C111,39 109,54 107,74 Z"
-          fill="url(#liriope-leaf-1)" stroke-width="2.2"/>
-    <path d="M104,76 C114,57 132,42 154,34 C138,48 123,60 110,77 Z"
-          fill="url(#liriope-leaf-1)" stroke-width="2.2"/>
-    <path d="M94,77 C81,66 64,60 45,60 C60,65 76,71 90,81 Z"
-          fill="url(#liriope-leaf-2)" stroke-width="2.1"/>
-    <path d="M107,78 C122,68 139,64 157,66 C141,70 126,74 111,83 Z"
-          fill="url(#liriope-leaf-2)" stroke-width="2.0"/>
-    <!-- Delicate parallel grass veins -->
-    <path d="M62,33 C76,43 88,56 95,70" fill="none" stroke-width="1.1" opacity="0.5"/>
-    <path d="M111,31 C106,45 104,58 103,72" fill="none" stroke-width="1.1" opacity="0.5"/>
-    <path d="M144,40 C130,50 118,61 108,74" fill="none" stroke-width="1.1" opacity="0.5"/>
+  
+  <g stroke="#331f15" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M97,76 C88,58 74,40 53,27 C69,31 85,43 96,60 C99,65 100,71 97,76 Z" fill="url(#liriope-leaf-2)" stroke-width="2.2" />
+    <path d="M101,75 C98,54 103,36 116,23 C111,39 109,54 107,74 Z" fill="url(#liriope-leaf-1)" stroke-width="2.2" />
+    <path d="M104,76 C114,57 132,42 154,34 C138,48 123,60 110,77 Z" fill="url(#liriope-leaf-1)" stroke-width="2.2" />
+    <path d="M94,77 C81,66 64,60 45,60 C60,65 76,71 90,81 Z" fill="url(#liriope-leaf-2)" stroke-width="2.1" />
+    <path d="M107,78 C122,68 139,64 157,66 C141,70 126,74 111,83 Z" fill="url(#liriope-leaf-2)" stroke-width="2.0" />
+    
+    <path d="M62,33 C76,43 88,56 95,70" fill="none" stroke-width="1.1" opacity="0.5" />
+    <path d="M111,31 C106,45 104,58 103,72" fill="none" stroke-width="1.1" opacity="0.5" />
+    <path d="M144,40 C130,50 118,61 108,74" fill="none" stroke-width="1.1" opacity="0.5" />
   </g>
 
-  <!-- Fibrous crown & slender connecting root strands -->
-  <g fill="none" stroke="#3D2E24" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M95,82 C85,93 74,104 65,114" stroke-width="2.2"/>
-    <path d="M65,114 C57,124 47,138 39,147" stroke-width="1.6" opacity="0.8"/>
-    <path d="M99,83 C95,97 92,108 90,118" stroke-width="2.2"/>
-    <path d="M90,118 C88,136 86,154 83,168" stroke-width="1.6" opacity="0.8"/>
-    <path d="M105,83 C112,96 119,108 126,119" stroke-width="2.2"/>
-    <path d="M126,119 C133,132 141,146 149,157" stroke-width="1.6" opacity="0.8"/>
-    <path d="M109,81 C124,87 137,95 148,104" stroke-width="2.0"/>
-    <path d="M148,104 C157,111 164,117 170,122" stroke-width="1.5" opacity="0.75"/>
-    <path d="M92,81 C78,84 64,90 52,98" stroke-width="1.9"/>
-    <path d="M52,98 C44,103 38,108 32,113" stroke-width="1.4" opacity="0.72"/>
-    <!-- Extra wispy root hairs -->
-    <path d="M102,84 C104,103 108,125 110,148 C111,156 112,163 114,170" stroke-width="1.5" opacity="0.7"/>
-    <path d="M84,96 C78,109 73,124 68,142" stroke-width="1.3" opacity="0.6"/>
+  
+  <g fill="none" stroke="#331f15" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M95,82 C85,93 74,104 65,114" stroke-width="2.2" />
+    <path d="M65,114 C57,124 47,138 39,147" stroke-width="1.6" opacity="0.8" />
+    <path d="M99,83 C95,97 92,108 90,118" stroke-width="2.2" />
+    <path d="M90,118 C88,136 86,154 83,168" stroke-width="1.6" opacity="0.8" />
+    <path d="M105,83 C112,96 119,108 126,119" stroke-width="2.2" />
+    <path d="M126,119 C133,132 141,146 149,157" stroke-width="1.6" opacity="0.8" />
+    <path d="M109,81 C124,87 137,95 148,104" stroke-width="2.0" />
+    <path d="M148,104 C157,111 164,117 170,122" stroke-width="1.5" opacity="0.75" />
+    <path d="M92,81 C78,84 64,90 52,98" stroke-width="1.9" />
+    <path d="M52,98 C44,103 38,108 32,113" stroke-width="1.4" opacity="0.72" />
+    
+    <path d="M102,84 C104,103 108,125 110,148 C111,156 112,163 114,170" stroke-width="1.5" opacity="0.7" />
+    <path d="M84,96 C78,109 73,124 68,142" stroke-width="1.3" opacity="0.6" />
   </g>
 
-  <!-- Crown collar sheath -->
-  <path d="M89,77 C95,72 108,72 114,77 C115,82 111,86 102,86 C93,86 88,82 89,77 Z"
-        fill="#B99766" stroke="#3D2E24" stroke-width="2.3" stroke-linejoin="round"/>
-  <path d="M93,80 C98,78 106,78 110,80" fill="none" stroke="#3D2E24" stroke-width="1.2" opacity="0.55" stroke-linecap="round"/>
+  
+  <path d="M89,77 C95,72 108,72 114,77 C115,82 111,86 102,86 C93,86 88,82 89,77 Z" fill="#bf9a66" stroke="#331f15" stroke-width="2.3" stroke-linejoin="round" />
+  <path d="M93,80 C98,78 106,78 110,80" fill="none" stroke="#331f15" stroke-width="1.2" opacity="0.55" stroke-linecap="round" />
 
-  <!-- Back-left smaller spindle tuber -->
-  <g stroke="#3D2E24" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M74,89 C66,88 56,92 48,98 C43,102 41,106 43,109 C46,112 54,111 63,106 C71,101 76,94 74,89 Z"
-          fill="url(#liriope-tuber-3)" stroke-width="2.3"/>
-    <path d="M68,93 C61,95 54,99 48,103" fill="none" stroke="#FFFDF7" stroke-width="1.9" opacity="0.5"/>
-    <path d="M64,102 C58,105 52,107 47,108" fill="none" stroke="#7A4814" stroke-width="1.3" opacity="0.4"/>
+  
+  <g stroke="#331f15" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M74,89 C66,88 56,92 48,98 C43,102 41,106 43,109 C46,112 54,111 63,106 C71,101 76,94 74,89 Z" fill="url(#liriope-tuber-3)" stroke-width="2.3" />
+    <path d="M68,93 C61,95 54,99 48,103" fill="none" stroke="#fffcf6" stroke-width="1.9" opacity="0.5" />
+    <path d="M64,102 C58,105 52,107 47,108" fill="none" stroke="#7d4a15" stroke-width="1.3" opacity="0.4" />
   </g>
 
-  <!-- Back-right plump spindle tuber -->
-  <g stroke="#3D2E24" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M126,90 C134,88 145,93 154,100 C161,106 164,112 161,116 C158,119 149,117 139,110 C130,104 123,95 126,90 Z"
-          fill="url(#liriope-tuber-1)" stroke-width="2.4"/>
-    <path d="M132,94 C140,96 148,101 155,107" fill="none" stroke="#FFFDF7" stroke-width="2.2" opacity="0.55"/>
-    <path d="M135,102 C142,106 149,110 155,112" fill="none" stroke="#3D2E24" stroke-width="1.1" opacity="0.4"/>
-    <path d="M140,95 C144,98 148,102 151,106" fill="none" stroke="#3D2E24" stroke-width="1.0" opacity="0.32"/>
+  
+  <g stroke="#331f15" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M126,90 C134,88 145,93 154,100 C161,106 164,112 161,116 C158,119 149,117 139,110 C130,104 123,95 126,90 Z" fill="url(#liriope-tuber-1)" stroke-width="2.4" />
+    <path d="M132,94 C140,96 148,101 155,107" fill="none" stroke="#fffcf6" stroke-width="2.2" opacity="0.55" />
+    <path d="M135,102 C142,106 149,110 155,112" fill="none" stroke="#331f15" stroke-width="1.1" opacity="0.4" />
+    <path d="M140,95 C144,98 148,102 151,106" fill="none" stroke="#331f15" stroke-width="1.0" opacity="0.32" />
   </g>
 
-  <!-- Lower-left prominent golden translucent liriope spindle tuber -->
-  <g stroke="#3D2E24" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M79,102
-             C74,101 65,107 57,118
-             C49,129 45,139 48,144
-             C52,148 62,143 71,132
-             C80,120 84,107 79,102 Z"
-          fill="url(#liriope-tuber-2)" stroke-width="2.6"/>
-    <!-- Warm translucent amber underside shade -->
-    <path d="M79,106 C80,113 75,123 68,132 C61,140 54,145 50,144 C56,143 64,136 71,126 C77,118 80,111 79,106 Z"
-          fill="#8E5418" opacity="0.28" stroke="none"/>
-    <!-- Glossy cream highlight -->
-    <path d="M71,109 C64,116 58,125 53,134" fill="none" stroke="#FFFDF7" stroke-width="2.8" opacity="0.62"/>
-    <!-- Subtle longitudinal wrinkles of dried/translucent liriope -->
-    <path d="M74,112 C69,120 63,128 57,136" fill="none" stroke="#3D2E24" stroke-width="1.2" opacity="0.42"/>
-    <path d="M76,118 C72,124 67,131 61,138" fill="none" stroke="#3D2E24" stroke-width="1.1" opacity="0.35"/>
+  
+  <g stroke="#331f15" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M79,102              C74,101 65,107 57,118              C49,129 45,139 48,144              C52,148 62,143 71,132              C80,120 84,107 79,102 Z" fill="url(#liriope-tuber-2)" stroke-width="2.6" />
+    
+    <path d="M79,106 C80,113 75,123 68,132 C61,140 54,145 50,144 C56,143 64,136 71,126 C77,118 80,111 79,106 Z" fill="#925719" opacity="0.28" stroke="none" />
+    
+    <path d="M71,109 C64,116 58,125 53,134" fill="none" stroke="#fffcf6" stroke-width="2.8" opacity="0.62" />
+    
+    <path d="M74,112 C69,120 63,128 57,136" fill="none" stroke="#331f15" stroke-width="1.2" opacity="0.42" />
+    <path d="M76,118 C72,124 67,131 61,138" fill="none" stroke="#331f15" stroke-width="1.1" opacity="0.35" />
   </g>
 
-  <!-- Center-bottom hero plump liriope spindle tuber -->
-  <g stroke="#3D2E24" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M94,109
-             C88,110 81,122 80,137
-             C79,151 82,163 87,165
-             C93,167 101,156 104,141
-             C106,126 101,110 94,109 Z"
-          fill="url(#liriope-tuber-1)" stroke-width="2.6"/>
-    <path d="M99,115 C103,125 103,139 99,151 C96,159 91,164 88,164 C94,159 98,148 99,136 C100,127 100,120 99,115 Z"
-          fill="#8C5116" opacity="0.28" stroke="none"/>
-    <path d="M89,119 C86,129 85,141 85,152" fill="none" stroke="#FFFDF7" stroke-width="2.8" opacity="0.62"/>
-    <path d="M94,121 C92,132 91,144 90,155" fill="none" stroke="#3D2E24" stroke-width="1.2" opacity="0.42"/>
-    <path d="M98,125 C97,135 95,145 94,153" fill="none" stroke="#3D2E24" stroke-width="1.1" opacity="0.35"/>
+  
+  <g stroke="#331f15" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M94,109              C88,110 81,122 80,137              C79,151 82,163 87,165              C93,167 101,156 104,141              C106,126 101,110 94,109 Z" fill="url(#liriope-tuber-1)" stroke-width="2.6" />
+    <path d="M99,115 C103,125 103,139 99,151 C96,159 91,164 88,164 C94,159 98,148 99,136 C100,127 100,120 99,115 Z" fill="#905417" opacity="0.28" stroke="none" />
+    <path d="M89,119 C86,129 85,141 85,152" fill="none" stroke="#fffcf6" stroke-width="2.8" opacity="0.62" />
+    <path d="M94,121 C92,132 91,144 90,155" fill="none" stroke="#331f15" stroke-width="1.2" opacity="0.42" />
+    <path d="M98,125 C97,135 95,145 94,153" fill="none" stroke="#331f15" stroke-width="1.1" opacity="0.35" />
   </g>
 
-  <!-- Right-bottom hero plump translucent spindle tuber -->
-  <g stroke="#3D2E24" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M118,108
-             C113,111 114,125 121,138
-             C128,151 138,159 144,156
-             C149,153 147,140 139,127
-             C132,114 123,105 118,108 Z"
-          fill="url(#liriope-tuber-2)" stroke-width="2.6"/>
-    <path d="M117,114 C117,123 122,134 128,144 C134,152 139,156 143,155 C137,153 130,144 124,133 C120,125 118,119 117,114 Z"
-          fill="#8C5116" opacity="0.26" stroke="none"/>
-    <path d="M125,115 C131,122 136,132 141,143" fill="none" stroke="#FFFDF7" stroke-width="2.7" opacity="0.64"/>
-    <path d="M123,120 C128,129 133,138 138,147" fill="none" stroke="#3D2E24" stroke-width="1.2" opacity="0.42"/>
-    <path d="M128,122 C132,130 137,138 140,145" fill="none" stroke="#3D2E24" stroke-width="1.1" opacity="0.34"/>
+  
+  <g stroke="#331f15" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M118,108              C113,111 114,125 121,138              C128,151 138,159 144,156              C149,153 147,140 139,127              C132,114 123,105 118,108 Z" fill="url(#liriope-tuber-2)" stroke-width="2.6" />
+    <path d="M117,114 C117,123 122,134 128,144 C134,152 139,156 143,155 C137,153 130,144 124,133 C120,125 118,119 117,114 Z" fill="#905417" opacity="0.26" stroke="none" />
+    <path d="M125,115 C131,122 136,132 141,143" fill="none" stroke="#fffcf6" stroke-width="2.7" opacity="0.64" />
+    <path d="M123,120 C128,129 133,138 138,147" fill="none" stroke="#331f15" stroke-width="1.2" opacity="0.42" />
+    <path d="M128,122 C132,130 137,138 140,145" fill="none" stroke="#331f15" stroke-width="1.1" opacity="0.34" />
   </g>
 
-  <!-- Loose single dried translucent amber tuber resting in foreground for botanical clarity -->
-  <g stroke="#3D2E24" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M107,155 C103,158 105,165 113,168 C122,172 132,171 135,167 C137,163 131,158 122,155 C115,153 109,153 107,155 Z"
-          fill="url(#liriope-tuber-1)" stroke-width="2.3"/>
-    <path d="M111,157 C117,157 124,159 130,162" fill="none" stroke="#FFFDF7" stroke-width="2.0" opacity="0.58"/>
-    <path d="M112,162 C118,164 125,165 130,165" fill="none" stroke="#3D2E24" stroke-width="1.1" opacity="0.45"/>
+  
+  <g stroke="#331f15" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M107,155 C103,158 105,165 113,168 C122,172 132,171 135,167 C137,163 131,158 122,155 C115,153 109,153 107,155 Z" fill="url(#liriope-tuber-1)" stroke-width="2.3" />
+    <path d="M111,157 C117,157 124,159 130,162" fill="none" stroke="#fffcf6" stroke-width="2.0" opacity="0.58" />
+    <path d="M112,162 C118,164 125,165 130,165" fill="none" stroke="#331f15" stroke-width="1.1" opacity="0.45" />
   </g>
 </svg>

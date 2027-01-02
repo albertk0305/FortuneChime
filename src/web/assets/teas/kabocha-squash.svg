@@ -2,76 +2,76 @@
   <title>단호박 (Kabocha Squash / Danhobak)</title>
   <defs>
     <radialGradient id="kabocha-squash-skin" cx="35%" cy="28%" r="74%">
-      <stop offset="0%" stop-color="#5B7E47"/>
-      <stop offset="50%" stop-color="#385B31"/>
-      <stop offset="100%" stop-color="#223B20"/>
+      <stop offset="0%" stop-color="#5e8447" />
+      <stop offset="50%" stop-color="#3a6031" />
+      <stop offset="100%" stop-color="#2f2618" />
     </radialGradient>
     <linearGradient id="kabocha-squash-flesh" x1="15%" y1="10%" x2="85%" y2="90%">
-      <stop offset="0%" stop-color="#F7C252"/>
-      <stop offset="50%" stop-color="#E8942E"/>
-      <stop offset="100%" stop-color="#C86D1A"/>
+      <stop offset="0%" stop-color="#f8c456" />
+      <stop offset="50%" stop-color="#eb9731" />
+      <stop offset="100%" stop-color="#cc701c" />
     </linearGradient>
     <linearGradient id="kabocha-squash-stem" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#B09064"/>
-      <stop offset="100%" stop-color="#6F5535"/>
+      <stop offset="0%" stop-color="#b69464" />
+      <stop offset="100%" stop-color="#745835" />
     </linearGradient>
     <linearGradient id="kabocha-squash-cavity" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#D47420"/>
-      <stop offset="100%" stop-color="#9E4A11"/>
+      <stop offset="0%" stop-color="#d87722" />
+      <stop offset="100%" stop-color="#a24d13" />
     </linearGradient>
   </defs>
 
-  <!-- Soft ground shadow -->
-  <ellipse cx="101" cy="161" rx="68" ry="10.5" fill="#3D2E24" opacity="0.08"/>
+  
+  <ellipse cx="101" cy="161" rx="68" ry="10.5" fill="#331f15" opacity="0.08" />
 
-  <!-- Whole ribbed deep forest-green kabocha squash -->
+  
   <g>
-    <!-- Corky flared woody stem -->
-    <path d="M 79 65 C 77 51, 80 41, 89 37 C 94 35, 98 40, 96 44 C 92 48, 91 55, 93 65 C 88 68, 83 68, 79 65 Z" fill="url(#kabocha-squash-stem)" stroke="#3D2E24" stroke-width="2.4" stroke-linejoin="round"/>
-    <path d="M 85 45 L 85 62 M 89 47 L 89 63" fill="none" stroke="#3D2E24" stroke-width="1.2" stroke-linecap="round" opacity="0.5"/>
+    
+    <path d="M 79 65 C 77 51, 80 41, 89 37 C 94 35, 98 40, 96 44 C 92 48, 91 55, 93 65 C 88 68, 83 68, 79 65 Z" fill="url(#kabocha-squash-stem)" stroke="#331f15" stroke-width="2.4" stroke-linejoin="round" />
+    <path d="M 85 45 L 85 62 M 89 47 L 89 63" fill="none" stroke="#331f15" stroke-width="1.2" stroke-linecap="round" opacity="0.5" />
 
-    <!-- Squat rounded kabocha silhouette with soft lobes -->
-    <path d="M 86 64 C 102 60, 120 64, 132 75 C 145 87, 149 109, 141 127 C 133 145, 114 155, 88 155 C 61 155, 40 144, 33 125 C 26 105, 32 82, 47 72 C 58 64, 72 61, 86 64 Z" fill="url(#kabocha-squash-skin)" stroke="#3D2E24" stroke-width="2.6" stroke-linejoin="round"/>
+    
+    <path d="M 86 64 C 102 60, 120 64, 132 75 C 145 87, 149 109, 141 127 C 133 145, 114 155, 88 155 C 61 155, 40 144, 33 125 C 26 105, 32 82, 47 72 C 58 64, 72 61, 86 64 Z" fill="url(#kabocha-squash-skin)" stroke="#331f15" stroke-width="2.6" stroke-linejoin="round" />
 
-    <!-- Characteristic kabocha pale celadon mottled streaks along ribs -->
-    <g fill="#9EB47A" opacity="0.45">
-      <path d="M 65 69 C 52 84, 48 110, 56 135 C 52 135, 43 116, 48 92 C 51 80, 58 72, 65 69 Z"/>
-      <path d="M 90 67 C 92 86, 91 114, 86 140 C 82 136, 82 110, 84 86 C 85 77, 87 70, 90 67 Z"/>
-      <path d="M 116 70 C 127 83, 132 104, 127 124 C 123 114, 122 92, 112 75 Z"/>
-      <ellipse cx="42" cy="108" rx="3" ry="5" transform="rotate(-14 42 108)"/>
-      <ellipse cx="70" cy="102" rx="3.2" ry="6" transform="rotate(-5 70 102)"/>
-      <ellipse cx="105" cy="95" rx="3" ry="5.5" transform="rotate(8 105 95)"/>
-      <ellipse cx="64" cy="134" rx="2.6" ry="4"/>
+    
+    <g fill="#a2b979" opacity="0.45">
+      <path d="M 65 69 C 52 84, 48 110, 56 135 C 52 135, 43 116, 48 92 C 51 80, 58 72, 65 69 Z" />
+      <path d="M 90 67 C 92 86, 91 114, 86 140 C 82 136, 82 110, 84 86 C 85 77, 87 70, 90 67 Z" />
+      <path d="M 116 70 C 127 83, 132 104, 127 124 C 123 114, 122 92, 112 75 Z" />
+      <ellipse cx="42" cy="108" rx="3" ry="5" transform="rotate(-14 42 108)" />
+      <ellipse cx="70" cy="102" rx="3.2" ry="6" transform="rotate(-5 70 102)" />
+      <ellipse cx="105" cy="95" rx="3" ry="5.5" transform="rotate(8 105 95)" />
+      <ellipse cx="64" cy="134" rx="2.6" ry="4" />
     </g>
 
-    <!-- Rib crease grooves -->
-    <g fill="none" stroke="#3D2E24" stroke-width="1.6" stroke-linecap="round" opacity="0.58">
-      <path d="M 79 66 C 58 76, 47 104, 57 137 C 61 146, 68 151, 75 153"/>
-      <path d="M 86 67 C 81 88, 79 118, 84 146 C 85 150, 86 153, 87 154"/>
-      <path d="M 93 66 C 110 77, 119 102, 113 132"/>
-      <path d="M 104 66 C 126 74, 138 96, 135 120"/>
+    
+    <g fill="none" stroke="#331f15" stroke-width="1.6" stroke-linecap="round" opacity="0.58">
+      <path d="M 79 66 C 58 76, 47 104, 57 137 C 61 146, 68 151, 75 153" />
+      <path d="M 86 67 C 81 88, 79 118, 84 146 C 85 150, 86 153, 87 154" />
+      <path d="M 93 66 C 110 77, 119 102, 113 132" />
+      <path d="M 104 66 C 126 74, 138 96, 135 120" />
     </g>
 
-    <!-- Soft cream highlights on upper ribs -->
-    <path d="M 55 82 C 47 93, 45 108, 48 120" fill="none" stroke="#FFFDF7" stroke-width="3.2" stroke-linecap="round" opacity="0.32"/>
-    <path d="M 75 76 C 71 88, 70 102, 71 114" fill="none" stroke="#FFFDF7" stroke-width="2.6" stroke-linecap="round" opacity="0.28"/>
+    
+    <path d="M 55 82 C 47 93, 45 108, 48 120" fill="none" stroke="#fffcf6" stroke-width="3.2" stroke-linecap="round" opacity="0.32" />
+    <path d="M 75 76 C 71 88, 70 102, 71 114" fill="none" stroke="#fffcf6" stroke-width="2.6" stroke-linecap="round" opacity="0.28" />
   </g>
 
-  <!-- Rich golden-orange cut kabocha wedge (foreground right) -->
+  
   <g transform="translate(132, 134) rotate(-14)">
-    <!-- Outer dark forest-green rind arc -->
-    <path d="M -42 -12 C -32 24, 12 36, 42 12 C 46 8, 46 2, 42 -2 C 18 16, -18 12, -36 -18 C -40 -20, -43 -16, -42 -12 Z" fill="url(#kabocha-squash-skin)" stroke="#3D2E24" stroke-width="2.5" stroke-linejoin="round"/>
-    <!-- Thick golden-orange sweet kabocha flesh -->
-    <path d="M -37 -14 C -24 14, 14 22, 41 -2 C 30 -16, 14 -24, 2 -26 C -14 -28, -28 -23, -37 -14 Z" fill="url(#kabocha-squash-flesh)" stroke="#3D2E24" stroke-width="2.5" stroke-linejoin="round"/>
-    <!-- Recessed inner seed cavity -->
-    <path d="M -18 -16 C -10 -4, 8 -2, 22 -10 C 14 -19, 2 -23, -18 -16 Z" fill="url(#kabocha-squash-cavity)" stroke="#3D2E24" stroke-width="1.4" stroke-linejoin="round" opacity="0.82"/>
-    <!-- Creamy oval pumpkin seeds nestled in cavity -->
-    <g fill="#F8EBD0" stroke="#3D2E24" stroke-width="1.3">
-      <ellipse cx="-6" cy="-14" rx="3.4" ry="5.5" transform="rotate(-38 -6 -14)"/>
-      <ellipse cx="4" cy="-11" rx="3.3" ry="5.4" transform="rotate(8 4 -11)"/>
-      <ellipse cx="14" cy="-13" rx="3.2" ry="5.2" transform="rotate(42 14 -13)"/>
+    
+    <path d="M -42 -12 C -32 24, 12 36, 42 12 C 46 8, 46 2, 42 -2 C 18 16, -18 12, -36 -18 C -40 -20, -43 -16, -42 -12 Z" fill="url(#kabocha-squash-skin)" stroke="#331f15" stroke-width="2.5" stroke-linejoin="round" />
+    
+    <path d="M -37 -14 C -24 14, 14 22, 41 -2 C 30 -16, 14 -24, 2 -26 C -14 -28, -28 -23, -37 -14 Z" fill="url(#kabocha-squash-flesh)" stroke="#331f15" stroke-width="2.5" stroke-linejoin="round" />
+    
+    <path d="M -18 -16 C -10 -4, 8 -2, 22 -10 C 14 -19, 2 -23, -18 -16 Z" fill="url(#kabocha-squash-cavity)" stroke="#331f15" stroke-width="1.4" stroke-linejoin="round" opacity="0.82" />
+    
+    <g fill="#f9ebcf" stroke="#331f15" stroke-width="1.3">
+      <ellipse cx="-6" cy="-14" rx="3.4" ry="5.5" transform="rotate(-38 -6 -14)" />
+      <ellipse cx="4" cy="-11" rx="3.3" ry="5.4" transform="rotate(8 4 -11)" />
+      <ellipse cx="14" cy="-13" rx="3.2" ry="5.2" transform="rotate(42 14 -13)" />
     </g>
-    <!-- Soft highlight on golden flesh -->
-    <path d="M -25 -5 C -12 8, 10 10, 27 0" fill="none" stroke="#FFFDF7" stroke-width="2.2" stroke-linecap="round" opacity="0.48"/>
+    
+    <path d="M -25 -5 C -12 8, 10 10, 27 0" fill="none" stroke="#fffcf6" stroke-width="2.2" stroke-linecap="round" opacity="0.48" />
   </g>
 </svg>

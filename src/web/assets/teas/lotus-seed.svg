@@ -2,145 +2,135 @@
   <title>연자육 (Lotus Seed)</title>
   <defs>
     <linearGradient id="lotus-seed-pod-body" x1="15%" y1="10%" x2="85%" y2="90%">
-      <stop offset="0%" stop-color="#A8BD74"/>
-      <stop offset="52%" stop-color="#7D9852"/>
-      <stop offset="100%" stop-color="#536B36"/>
+      <stop offset="0%" stop-color="#acc274" />
+      <stop offset="52%" stop-color="#819e51" />
+      <stop offset="100%" stop-color="#567036" />
     </linearGradient>
     <radialGradient id="lotus-seed-pod-top" cx="42%" cy="38%" r="65%">
-      <stop offset="0%" stop-color="#C8D793"/>
-      <stop offset="65%" stop-color="#94AD63"/>
-      <stop offset="100%" stop-color="#6F8A47"/>
+      <stop offset="0%" stop-color="#cbda93" />
+      <stop offset="65%" stop-color="#99b362" />
+      <stop offset="100%" stop-color="#739047" />
     </radialGradient>
     <radialGradient id="lotus-seed-socket" cx="45%" cy="45%" r="55%">
-      <stop offset="0%" stop-color="#3E4F28"/>
-      <stop offset="100%" stop-color="#5D743B"/>
+      <stop offset="0%" stop-color="#415328" />
+      <stop offset="100%" stop-color="#61793b" />
     </radialGradient>
     <radialGradient id="lotus-seed-ivory" cx="34%" cy="28%" r="72%">
-      <stop offset="0%" stop-color="#FFFDF8"/>
-      <stop offset="52%" stop-color="#F5E8CE"/>
-      <stop offset="100%" stop-color="#D7BE94"/>
+      <stop offset="0%" stop-color="#fffcf6" />
+      <stop offset="52%" stop-color="#f6e9cd" />
+      <stop offset="100%" stop-color="#dbc194" />
     </radialGradient>
     <radialGradient id="lotus-seed-ivory-warm" cx="36%" cy="30%" r="70%">
-      <stop offset="0%" stop-color="#FCF6E8"/>
-      <stop offset="55%" stop-color="#EBD9B7"/>
-      <stop offset="100%" stop-color="#C9AC7E"/>
+      <stop offset="0%" stop-color="#fcf6e6" />
+      <stop offset="55%" stop-color="#eddab7" />
+      <stop offset="100%" stop-color="#ceaf7e" />
     </radialGradient>
     <radialGradient id="lotus-seed-green-tip" cx="35%" cy="35%" r="65%">
-      <stop offset="0%" stop-color="#DCE8B4"/>
-      <stop offset="100%" stop-color="#8FA862"/>
+      <stop offset="0%" stop-color="#deeab4" />
+      <stop offset="100%" stop-color="#93ae61" />
     </radialGradient>
   </defs>
 
-  <!-- Soft ground shadow -->
-  <ellipse cx="108" cy="167" rx="60" ry="10" fill="#3D2E24" opacity="0.09"/>
+  
+  <ellipse cx="108" cy="167" rx="60" ry="10" fill="#331f15" opacity="0.09" />
 
-  <!-- Slender curved lotus pod stem extending to lower-left -->
-  <path d="M 62 118 C 52 136, 44 152, 36 170"
-        fill="none" stroke="#6E8747" stroke-width="6.2" stroke-linecap="round"/>
-  <path d="M 62 118 C 52 136, 44 152, 36 170"
-        fill="none" stroke="#3D2E24" stroke-width="2.5" stroke-linecap="round"/>
-  <!-- Small botanical stem prickles/bumps typical of lotus stem -->
-  <g fill="#3D2E24" opacity="0.55">
-    <circle cx="53" cy="136" r="1.2"/>
-    <circle cx="46" cy="147" r="1.2"/>
-    <circle cx="42" cy="160" r="1.2"/>
+  
+  <path d="M 62 118 C 52 136, 44 152, 36 170" fill="none" stroke="#718c46" stroke-width="6.2" stroke-linecap="round" />
+  <path d="M 62 118 C 52 136, 44 152, 36 170" fill="none" stroke="#331f15" stroke-width="2.5" stroke-linecap="round" />
+  
+  <g fill="#331f15" opacity="0.55">
+    <circle cx="53" cy="136" r="1.2" />
+    <circle cx="46" cy="147" r="1.2" />
+    <circle cx="42" cy="160" r="1.2" />
   </g>
 
-  <!-- CONICAL GREEN-OLIVE LOTUS SEEDPOD (연밥) tilted gracefully forward-right -->
+  
   <g>
-    <!-- Conical ribbed funnel body of the lotus pod -->
-    <path d="M 42 54
-             C 37 82, 47 108, 60 124
-             C 65 129, 71 129, 77 125
-             C 98 112, 121 98, 134 77
-             C 122 60, 74 44, 42 54 Z"
-          fill="url(#lotus-seed-pod-body)" stroke="#3D2E24" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
-    <!-- Vertical sculptural ribs & natural wrinkles on the conical exterior -->
-    <g fill="none" stroke="#3D2E24" stroke-width="1.35" stroke-linecap="round" opacity="0.45">
-      <path d="M 52 74 C 52 94, 57 110, 64 123"/>
-      <path d="M 70 86 C 68 102, 68 114, 70 125"/>
-      <path d="M 92 92 C 86 105, 80 115, 75 124"/>
-      <path d="M 113 89 C 103 102, 93 111, 83 120"/>
+    
+    <path d="M 42 54              C 37 82, 47 108, 60 124              C 65 129, 71 129, 77 125              C 98 112, 121 98, 134 77              C 122 60, 74 44, 42 54 Z" fill="url(#lotus-seed-pod-body)" stroke="#331f15" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+    
+    <g fill="none" stroke="#331f15" stroke-width="1.35" stroke-linecap="round" opacity="0.45">
+      <path d="M 52 74 C 52 94, 57 110, 64 123" />
+      <path d="M 70 86 C 68 102, 68 114, 70 125" />
+      <path d="M 92 92 C 86 105, 80 115, 75 124" />
+      <path d="M 113 89 C 103 102, 93 111, 83 120" />
     </g>
-    <!-- Subtle sunlit highlight along left conical curve -->
-    <path d="M 46 72 C 46 90, 51 106, 59 118" fill="none" stroke="#FFFDF7" stroke-width="1.8" stroke-linecap="round" opacity="0.34"/>
+    
+    <path d="M 46 72 C 46 90, 51 106, 59 118" fill="none" stroke="#fffcf6" stroke-width="1.8" stroke-linecap="round" opacity="0.34" />
 
-    <!-- Tilted circular top receptacle face showing recessed seed sockets -->
-    <ellipse cx="90" cy="61" rx="49" ry="26" transform="rotate(14 90 61)"
-             fill="url(#lotus-seed-pod-top)" stroke="#3D2E24" stroke-width="2.6"/>
-    <!-- Inner subtle scalloped rim highlight -->
-    <ellipse cx="90" cy="61" rx="44.5" ry="22.5" transform="rotate(14 90 61)"
-             fill="none" stroke="#FFFDF7" stroke-width="1.3" opacity="0.35"/>
+    
+    <ellipse cx="90" cy="61" rx="49" ry="26" transform="rotate(14 90 61)" fill="url(#lotus-seed-pod-top)" stroke="#331f15" stroke-width="2.6" />
+    
+    <ellipse cx="90" cy="61" rx="44.5" ry="22.5" transform="rotate(14 90 61)" fill="none" stroke="#fffcf6" stroke-width="1.3" opacity="0.35" />
 
-    <!-- Recessed round sockets on the lotus pod face (some cradling green-ivory seeds!) -->
-    <!-- Center socket with peeking seed -->
-    <ellipse cx="90" cy="61" rx="8.2" ry="5.5" transform="rotate(14 90 61)" fill="url(#lotus-seed-socket)" stroke="#3D2E24" stroke-width="1.6"/>
-    <ellipse cx="90.5" cy="59.8" rx="5.5" ry="4" transform="rotate(14 90.5 59.8)" fill="url(#lotus-seed-green-tip)" stroke="#3D2E24" stroke-width="1.3"/>
-    <circle cx="88.5" cy="58.5" r="1.4" fill="#FFFDF7" opacity="0.55"/>
+    
+    
+    <ellipse cx="90" cy="61" rx="8.2" ry="5.5" transform="rotate(14 90 61)" fill="url(#lotus-seed-socket)" stroke="#331f15" stroke-width="1.6" />
+    <ellipse cx="90.5" cy="59.8" rx="5.5" ry="4" transform="rotate(14 90.5 59.8)" fill="url(#lotus-seed-green-tip)" stroke="#331f15" stroke-width="1.3" />
+    <circle cx="88.5" cy="58.5" r="1.4" fill="#fffcf5" opacity="0.55" />
 
-    <!-- Top-left socket with peeking seed -->
-    <ellipse cx="69" cy="48" rx="7.2" ry="4.6" transform="rotate(12 69 48)" fill="url(#lotus-seed-socket)" stroke="#3D2E24" stroke-width="1.5"/>
-    <ellipse cx="69.5" cy="47.2" rx="4.6" ry="3.2" transform="rotate(12 69.5 47.2)" fill="url(#lotus-seed-ivory)" stroke="#3D2E24" stroke-width="1.2"/>
+    
+    <ellipse cx="69" cy="48" rx="7.2" ry="4.6" transform="rotate(12 69 48)" fill="url(#lotus-seed-socket)" stroke="#331f15" stroke-width="1.5" />
+    <ellipse cx="69.5" cy="47.2" rx="4.6" ry="3.2" transform="rotate(12 69.5 47.2)" fill="url(#lotus-seed-ivory)" stroke="#331f15" stroke-width="1.2" />
 
-    <!-- Top-center-right socket (empty dark cavity for authenticity) -->
-    <ellipse cx="97" cy="46" rx="7" ry="4.4" transform="rotate(14 97 46)" fill="url(#lotus-seed-socket)" stroke="#3D2E24" stroke-width="1.5"/>
+    
+    <ellipse cx="97" cy="46" rx="7" ry="4.4" transform="rotate(14 97 46)" fill="url(#lotus-seed-socket)" stroke="#331f15" stroke-width="1.5" />
 
-    <!-- Far-right socket with peeking seed -->
-    <ellipse cx="120" cy="57" rx="7.2" ry="4.6" transform="rotate(16 120 57)" fill="url(#lotus-seed-socket)" stroke="#3D2E24" stroke-width="1.5"/>
-    <ellipse cx="120.4" cy="56" rx="4.6" ry="3.3" transform="rotate(16 120.4 56)" fill="url(#lotus-seed-green-tip)" stroke="#3D2E24" stroke-width="1.2"/>
+    
+    <ellipse cx="120" cy="57" rx="7.2" ry="4.6" transform="rotate(16 120 57)" fill="url(#lotus-seed-socket)" stroke="#331f15" stroke-width="1.5" />
+    <ellipse cx="120.4" cy="56" rx="4.6" ry="3.3" transform="rotate(16 120.4 56)" fill="url(#lotus-seed-green-tip)" stroke="#331f15" stroke-width="1.2" />
 
-    <!-- Lower-right socket -->
-    <ellipse cx="109" cy="73" rx="7.4" ry="4.8" transform="rotate(14 109 73)" fill="url(#lotus-seed-socket)" stroke="#3D2E24" stroke-width="1.5"/>
-    <ellipse cx="109.2" cy="72" rx="4.8" ry="3.4" transform="rotate(14 109.2 72)" fill="url(#lotus-seed-ivory)" stroke="#3D2E24" stroke-width="1.2"/>
+    
+    <ellipse cx="109" cy="73" rx="7.4" ry="4.8" transform="rotate(14 109 73)" fill="url(#lotus-seed-socket)" stroke="#331f15" stroke-width="1.5" />
+    <ellipse cx="109.2" cy="72" rx="4.8" ry="3.4" transform="rotate(14 109.2 72)" fill="url(#lotus-seed-ivory)" stroke="#331f15" stroke-width="1.2" />
 
-    <!-- Lower-left socket (empty cavity) -->
-    <ellipse cx="77" cy="73" rx="7.2" ry="4.6" transform="rotate(14 77 73)" fill="url(#lotus-seed-socket)" stroke="#3D2E24" stroke-width="1.5"/>
+    
+    <ellipse cx="77" cy="73" rx="7.2" ry="4.6" transform="rotate(14 77 73)" fill="url(#lotus-seed-socket)" stroke="#331f15" stroke-width="1.5" />
 
-    <!-- Far-left socket with peeking seed -->
-    <ellipse cx="56" cy="59" rx="6.8" ry="4.4" transform="rotate(12 56 59)" fill="url(#lotus-seed-socket)" stroke="#3D2E24" stroke-width="1.5"/>
-    <ellipse cx="56.4" cy="58" rx="4.4" ry="3.1" transform="rotate(12 56.4 58)" fill="url(#lotus-seed-green-tip)" stroke="#3D2E24" stroke-width="1.2"/>
+    
+    <ellipse cx="56" cy="59" rx="6.8" ry="4.4" transform="rotate(12 56 59)" fill="url(#lotus-seed-socket)" stroke="#331f15" stroke-width="1.5" />
+    <ellipse cx="56.4" cy="58" rx="4.4" ry="3.1" transform="rotate(12 56.4 58)" fill="url(#lotus-seed-green-tip)" stroke="#331f15" stroke-width="1.2" />
   </g>
 
-  <!-- FOUR SMOOTH PLUMP CREAMY-IVORY PEELED LOTUS SEEDS (연자육) IN FOREGROUND -->
+  
 
-  <!-- Seed 1 (upper-right resting beside pod) -->
+  
   <g transform="translate(152 108) rotate(22)">
-    <ellipse cx="0" cy="0" rx="13.5" ry="17.5" fill="url(#lotus-seed-ivory)" stroke="#3D2E24" stroke-width="2.4"/>
-    <!-- Subtle warm tan apical dimple characteristic of peeled lotus seed -->
-    <ellipse cx="0" cy="-14.5" rx="3.2" ry="1.8" fill="#B58D5D" stroke="#3D2E24" stroke-width="1.1"/>
-    <!-- Delicate pale suture line -->
-    <path d="M 1 -11 C 2 -3, 2 5, 0 13" fill="none" stroke="#C4A67C" stroke-width="1.15" opacity="0.55" stroke-linecap="round"/>
-    <ellipse cx="-5" cy="-4" rx="4.2" ry="7.2" transform="rotate(-10 -5 -4)" fill="#FFFDF7" opacity="0.62"/>
+    <ellipse cx="0" cy="0" rx="13.5" ry="17.5" fill="url(#lotus-seed-ivory)" stroke="#331f15" stroke-width="2.4" />
+    
+    <ellipse cx="0" cy="-14.5" rx="3.2" ry="1.8" fill="#bb905d" stroke="#331f15" stroke-width="1.1" />
+    
+    <path d="M 1 -11 C 2 -3, 2 5, 0 13" fill="none" stroke="#c9a97b" stroke-width="1.15" opacity="0.55" stroke-linecap="round" />
+    <ellipse cx="-5" cy="-4" rx="4.2" ry="7.2" transform="rotate(-10 -5 -4)" fill="#fffcf5" opacity="0.62" />
   </g>
 
-  <!-- Seed 2 (lower-left foreground plump seed) -->
+  
   <g transform="translate(96 150) rotate(-32)">
-    <ellipse cx="0" cy="0" rx="14.5" ry="19" fill="url(#lotus-seed-ivory-warm)" stroke="#3D2E24" stroke-width="2.5"/>
-    <ellipse cx="0" cy="-16" rx="3.5" ry="2" fill="#B38958" stroke="#3D2E24" stroke-width="1.2"/>
-    <path d="M 0 -13 C 1.8 -4, 1.8 5, 0 14" fill="none" stroke="#BE9E72" stroke-width="1.2" opacity="0.52" stroke-linecap="round"/>
-    <ellipse cx="-5.5" cy="-4.5" rx="4.6" ry="8" transform="rotate(-10 -5.5 -4.5)" fill="#FFFDF7" opacity="0.58"/>
+    <ellipse cx="0" cy="0" rx="14.5" ry="19" fill="url(#lotus-seed-ivory-warm)" stroke="#331f15" stroke-width="2.5" />
+    <ellipse cx="0" cy="-16" rx="3.5" ry="2" fill="#b98c58" stroke="#331f15" stroke-width="1.2" />
+    <path d="M 0 -13 C 1.8 -4, 1.8 5, 0 14" fill="none" stroke="#c3a171" stroke-width="1.2" opacity="0.52" stroke-linecap="round" />
+    <ellipse cx="-5.5" cy="-4.5" rx="4.6" ry="8" transform="rotate(-10 -5.5 -4.5)" fill="#fffcf5" opacity="0.58" />
   </g>
 
-  <!-- Seed 3 (center-right hero peeled lotus seed) -->
+  
   <g transform="translate(131 151) rotate(16)">
-    <ellipse cx="0" cy="0" rx="15" ry="19.5" fill="url(#lotus-seed-ivory)" stroke="#3D2E24" stroke-width="2.5"/>
-    <!-- Soft lower shadow -->
-    <path d="M -10 12 C -4 18, 6 18, 11 11 C 7 17, -4 19, -10 12 Z" fill="#A6875D" opacity="0.28"/>
-    <ellipse cx="0" cy="-16.5" rx="3.6" ry="2" fill="#B58D5D" stroke="#3D2E24" stroke-width="1.2"/>
-    <path d="M 0.5 -13 C 2 -4, 2 5, 0.5 14" fill="none" stroke="#C5A67A" stroke-width="1.2" opacity="0.55" stroke-linecap="round"/>
-    <ellipse cx="-5.8" cy="-4.5" rx="4.8" ry="8.2" transform="rotate(-10 -5.8 -4.5)" fill="#FFFDF7" opacity="0.65"/>
+    <ellipse cx="0" cy="0" rx="15" ry="19.5" fill="url(#lotus-seed-ivory)" stroke="#331f15" stroke-width="2.5" />
+    
+    <path d="M -10 12 C -4 18, 6 18, 11 11 C 7 17, -4 19, -10 12 Z" fill="#ad8b5c" opacity="0.28" />
+    <ellipse cx="0" cy="-16.5" rx="3.6" ry="2" fill="#bb905d" stroke="#331f15" stroke-width="1.2" />
+    <path d="M 0.5 -13 C 2 -4, 2 5, 0.5 14" fill="none" stroke="#caa97a" stroke-width="1.2" opacity="0.55" stroke-linecap="round" />
+    <ellipse cx="-5.8" cy="-4.5" rx="4.8" ry="8.2" transform="rotate(-10 -5.8 -4.5)" fill="#fffcf5" opacity="0.65" />
   </g>
 
-  <!-- Seed 4 (right foreground halved lotus seed revealing the tiny emerald-green lotus germ / 연자심!) -->
+  
   <g transform="translate(162 145) rotate(-18)">
-    <!-- Outer creamy rim -->
-    <ellipse cx="1.5" cy="1.5" rx="13" ry="17" fill="#E3CEAA" stroke="#3D2E24" stroke-width="2.4"/>
-    <!-- Flat cut ivory face -->
-    <ellipse cx="0" cy="0" rx="11.2" ry="15.2" fill="#FBF5E8" stroke="#3D2E24" stroke-width="1.6"/>
-    <!-- Central cavity with tiny emerald-green lotus embryo (연자심) -->
-    <ellipse cx="0" cy="0" rx="4.2" ry="8.5" fill="#E6D8BC"/>
-    <path d="M 0 6.5 L 0 -5.5 C -2.2 -3.5, -2.5 -1, -1 1 M 0 -5.5 C 2.2 -3.5, 2.5 -1, 1 1"
-          fill="none" stroke="#5F8740" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-    <ellipse cx="-5.2" cy="-4" rx="2.6" ry="5.5" fill="#FFFDF7" opacity="0.6"/>
+    
+    <ellipse cx="1.5" cy="1.5" rx="13" ry="17" fill="#e6d0aa" stroke="#331f15" stroke-width="2.4" />
+    
+    <ellipse cx="0" cy="0" rx="11.2" ry="15.2" fill="#fcf5e6" stroke="#331f15" stroke-width="1.6" />
+    
+    <ellipse cx="0" cy="0" rx="4.2" ry="8.5" fill="#e8d9bc" />
+    <path d="M 0 6.5 L 0 -5.5 C -2.2 -3.5, -2.5 -1, -1 1 M 0 -5.5 C 2.2 -3.5, 2.5 -1, 1 1" fill="none" stroke="#618c3f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+    <ellipse cx="-5.2" cy="-4" rx="2.6" ry="5.5" fill="#fffcf5" opacity="0.6" />
   </g>
 </svg>

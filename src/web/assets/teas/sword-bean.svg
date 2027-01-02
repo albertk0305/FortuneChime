@@ -2,141 +2,114 @@
   <title>작두콩 (Sword Bean)</title>
   <defs>
     <linearGradient id="sword-bean-pod-outer" x1="15%" y1="10%" x2="85%" y2="90%">
-      <stop offset="0%" stop-color="#D4E2A8"/>
-      <stop offset="48%" stop-color="#A8C47E"/>
-      <stop offset="100%" stop-color="#769553"/>
+      <stop offset="0%" stop-color="#d7e4a8" />
+      <stop offset="48%" stop-color="#acc87e" />
+      <stop offset="100%" stop-color="#7a9b52" />
     </linearGradient>
     <linearGradient id="sword-bean-pod-ridge" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#E6EFC4"/>
-      <stop offset="100%" stop-color="#9EB973"/>
+      <stop offset="0%" stop-color="#e8f0c4" />
+      <stop offset="100%" stop-color="#a2be73" />
     </linearGradient>
     <linearGradient id="sword-bean-pod-inner" x1="20%" y1="0%" x2="80%" y2="100%">
-      <stop offset="0%" stop-color="#FAF3DF"/>
-      <stop offset="60%" stop-color="#EFE2C1"/>
-      <stop offset="100%" stop-color="#DECBA0"/>
+      <stop offset="0%" stop-color="#fbf3de" />
+      <stop offset="60%" stop-color="#f1e3c1" />
+      <stop offset="100%" stop-color="#e1cda0" />
     </linearGradient>
     <linearGradient id="sword-bean-pod-lip" x1="0%" y1="0%" x2="100%" y2="80%">
-      <stop offset="0%" stop-color="#BBD38F"/>
-      <stop offset="100%" stop-color="#6F8C4E"/>
+      <stop offset="0%" stop-color="#bed68f" />
+      <stop offset="100%" stop-color="#73924e" />
     </linearGradient>
     <radialGradient id="sword-bean-seed-rose" cx="35%" cy="30%" r="70%">
-      <stop offset="0%" stop-color="#F1B7A9"/>
-      <stop offset="50%" stop-color="#D97E6E"/>
-      <stop offset="100%" stop-color="#A64E43"/>
+      <stop offset="0%" stop-color="#f3b9aa" />
+      <stop offset="50%" stop-color="#dd7f6f" />
+      <stop offset="100%" stop-color="#ac4f43" />
     </radialGradient>
     <radialGradient id="sword-bean-seed-cream" cx="35%" cy="30%" r="70%">
-      <stop offset="0%" stop-color="#FCF3E4"/>
-      <stop offset="55%" stop-color="#ECC7B6"/>
-      <stop offset="100%" stop-color="#C88B7A"/>
+      <stop offset="0%" stop-color="#fcf3e3" />
+      <stop offset="55%" stop-color="#eec8b6" />
+      <stop offset="100%" stop-color="#cd8d7a" />
     </radialGradient>
     <linearGradient id="sword-bean-stem" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#8FA660"/>
-      <stop offset="100%" stop-color="#5B703D"/>
+      <stop offset="0%" stop-color="#94ac5f" />
+      <stop offset="100%" stop-color="#5f753d" />
     </linearGradient>
   </defs>
 
-  <!-- Soft grounded shadow -->
-  <ellipse cx="105" cy="168" rx="64" ry="9" fill="#3D2E24" opacity="0.09"/>
+  
+  <ellipse cx="105" cy="168" rx="64" ry="9" fill="#331f15" opacity="0.09" />
 
-  <!-- Curved calyx & stem on left -->
-  <path d="M 27 116 C 24 108, 29 100, 38 98 C 43 97, 46 100, 48 105 C 44 111, 38 117, 32 119 Z"
-        fill="url(#sword-bean-stem)" stroke="#3D2E24" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M 38 98 C 45 91, 52 93, 55 101 L 47 109 C 42 106, 39 102, 38 98 Z"
-        fill="#7E9858" stroke="#3D2E24" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  
+  <path d="M 27 116 C 24 108, 29 100, 38 98 C 43 97, 46 100, 48 105 C 44 111, 38 117, 32 119 Z" fill="url(#sword-bean-stem)" stroke="#331f15" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M 38 98 C 45 91, 52 93, 55 101 L 47 109 C 42 106, 39 102, 38 98 Z" fill="#829e57" stroke="#331f15" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
 
-  <!-- Main broad sabre-shaped sword bean pod (back upper shell) -->
-  <path d="M 46 104
-           C 56 76, 86 48, 125 36
-           C 146 30, 164 32, 173 39
-           C 177 42, 177 46, 172 48
-           C 167 50, 163 55, 160 64
-           C 150 93, 121 124, 83 134
-           C 62 139, 46 128, 44 114
-           C 43 110, 44 107, 46 104 Z"
-        fill="url(#sword-bean-pod-outer)" stroke="#3D2E24" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  
+  <path d="M 46 104            C 56 76, 86 48, 125 36            C 146 30, 164 32, 173 39            C 177 42, 177 46, 172 48            C 167 50, 163 55, 160 64            C 150 93, 121 124, 83 134            C 62 139, 46 128, 44 114            C 43 110, 44 107, 46 104 Z" fill="url(#sword-bean-pod-outer)" stroke="#331f15" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
 
-  <!-- Characteristic sword-bean longitudinal upper dorsal ridge -->
-  <path d="M 52 101 C 68 75, 97 52, 134 42 C 150 38, 162 39, 171 42"
-        fill="none" stroke="url(#sword-bean-pod-ridge)" stroke-width="4.5" stroke-linecap="round" opacity="0.7"/>
-  <path d="M 54 98 C 70 72, 99 50, 136 40 C 151 36, 162 38, 170 41"
-        fill="none" stroke="#3D2E24" stroke-width="1.4" stroke-linecap="round" opacity="0.5"/>
-  <!-- Subtle pod contour shading & veins -->
-  <path d="M 75 76 C 80 79, 86 80, 92 78 M 102 60 C 108 63, 115 64, 122 61 M 131 48 C 137 51, 144 52, 150 50"
-        fill="none" stroke="#3D2E24" stroke-width="1.2" stroke-linecap="round" opacity="0.35"/>
+  
+  <path d="M 52 101 C 68 75, 97 52, 134 42 C 150 38, 162 39, 171 42" fill="none" stroke="url(#sword-bean-pod-ridge)" stroke-width="4.5" stroke-linecap="round" opacity="0.7" />
+  <path d="M 54 98 C 70 72, 99 50, 136 40 C 151 36, 162 38, 170 41" fill="none" stroke="#331f15" stroke-width="1.4" stroke-linecap="round" opacity="0.5" />
+  
+  <path d="M 75 76 C 80 79, 86 80, 92 78 M 102 60 C 108 63, 115 64, 122 61 M 131 48 C 137 51, 144 52, 150 50" fill="none" stroke="#331f15" stroke-width="1.2" stroke-linecap="round" opacity="0.35" />
 
-  <!-- Creamy velvet inner cavity revealed by split lower side -->
-  <path d="M 60 118
-           C 72 95, 100 72, 133 61
-           C 145 57, 154 58, 156 64
-           C 146 92, 119 119, 84 128
-           C 71 131, 61 126, 60 118 Z"
-        fill="url(#sword-bean-pod-inner)" stroke="#3D2E24" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+  
+  <path d="M 60 118            C 72 95, 100 72, 133 61            C 145 57, 154 58, 156 64            C 146 92, 119 119, 84 128            C 71 131, 61 126, 60 118 Z" fill="url(#sword-bean-pod-inner)" stroke="#331f15" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" />
 
-  <!-- Soft interior partition shadows -->
-  <path d="M 92 94 C 96 101, 99 108, 100 117 M 122 76 C 127 83, 130 91, 130 98"
-        fill="none" stroke="#A68C64" stroke-width="1.4" stroke-linecap="round" opacity="0.5"/>
+  
+  <path d="M 92 94 C 96 101, 99 108, 100 117 M 122 76 C 127 83, 130 91, 130 98" fill="none" stroke="#ac8f62" stroke-width="1.4" stroke-linecap="round" opacity="0.5" />
 
-  <!-- Three plump oval sword beans nestled inside pod -->
-  <!-- Bean 1 (upper-right inside) -->
+  
+  
   <g transform="translate(136 76) rotate(-26)">
-    <ellipse cx="0" cy="0" rx="14.5" ry="10.2" fill="url(#sword-bean-seed-cream)" stroke="#3D2E24" stroke-width="2.2"/>
-    <path d="M -7 -7.8 C -2 -9.5, 5 -9.2, 9 -6.8" fill="none" stroke="#FFFDF7" stroke-width="2.2" stroke-linecap="round"/>
-    <path d="M -6 -8.4 C -1 -9.8, 5 -9.4, 8.5 -7.2" fill="none" stroke="#3D2E24" stroke-width="1.1" stroke-linecap="round" opacity="0.65"/>
-    <ellipse cx="-3.5" cy="-2" rx="5.5" ry="2.6" fill="#FFFDF7" opacity="0.45"/>
+    <ellipse cx="0" cy="0" rx="14.5" ry="10.2" fill="url(#sword-bean-seed-cream)" stroke="#331f15" stroke-width="2.2" />
+    <path d="M -7 -7.8 C -2 -9.5, 5 -9.2, 9 -6.8" fill="none" stroke="#fffcf6" stroke-width="2.2" stroke-linecap="round" />
+    <path d="M -6 -8.4 C -1 -9.8, 5 -9.4, 8.5 -7.2" fill="none" stroke="#331f15" stroke-width="1.1" stroke-linecap="round" opacity="0.65" />
+    <ellipse cx="-3.5" cy="-2" rx="5.5" ry="2.6" fill="#fffcf5" opacity="0.45" />
   </g>
 
-  <!-- Bean 2 (center inside) -->
+  
   <g transform="translate(109 94) rotate(-22)">
-    <ellipse cx="0" cy="0" rx="16" ry="11.5" fill="url(#sword-bean-seed-rose)" stroke="#3D2E24" stroke-width="2.3"/>
-    <path d="M -8 -8.8 C -2 -10.6, 6 -10.2, 10 -7.5" fill="none" stroke="#FFFDF7" stroke-width="2.5" stroke-linecap="round"/>
-    <path d="M -7.5 -9.3 C -1.5 -10.8, 5.5 -10.5, 9.5 -8" fill="none" stroke="#3D2E24" stroke-width="1.2" stroke-linecap="round" opacity="0.7"/>
-    <ellipse cx="-4" cy="-2.2" rx="6.2" ry="3" fill="#FFFDF7" opacity="0.42"/>
+    <ellipse cx="0" cy="0" rx="16" ry="11.5" fill="url(#sword-bean-seed-rose)" stroke="#331f15" stroke-width="2.3" />
+    <path d="M -8 -8.8 C -2 -10.6, 6 -10.2, 10 -7.5" fill="none" stroke="#fffcf6" stroke-width="2.5" stroke-linecap="round" />
+    <path d="M -7.5 -9.3 C -1.5 -10.8, 5.5 -10.5, 9.5 -8" fill="none" stroke="#331f15" stroke-width="1.2" stroke-linecap="round" opacity="0.7" />
+    <ellipse cx="-4" cy="-2.2" rx="6.2" ry="3" fill="#fffcf5" opacity="0.42" />
   </g>
 
-  <!-- Bean 3 (lower-left inside) -->
+  
   <g transform="translate(80 110) rotate(-18)">
-    <ellipse cx="0" cy="0" rx="15" ry="10.8" fill="url(#sword-bean-seed-rose)" stroke="#3D2E24" stroke-width="2.3"/>
-    <path d="M -7.5 -8.2 C -1.5 -10, 5.5 -9.6, 9.5 -7" fill="none" stroke="#FFFDF7" stroke-width="2.3" stroke-linecap="round"/>
-    <path d="M -7 -8.7 C -1 -10.2, 5 -9.8, 9 -7.4" fill="none" stroke="#3D2E24" stroke-width="1.1" stroke-linecap="round" opacity="0.68"/>
-    <ellipse cx="-3.5" cy="-2" rx="5.5" ry="2.7" fill="#FFFDF7" opacity="0.4"/>
+    <ellipse cx="0" cy="0" rx="15" ry="10.8" fill="url(#sword-bean-seed-rose)" stroke="#331f15" stroke-width="2.3" />
+    <path d="M -7.5 -8.2 C -1.5 -10, 5.5 -9.6, 9.5 -7" fill="none" stroke="#fffcf6" stroke-width="2.3" stroke-linecap="round" />
+    <path d="M -7 -8.7 C -1 -10.2, 5 -9.8, 9 -7.4" fill="none" stroke="#331f15" stroke-width="1.1" stroke-linecap="round" opacity="0.68" />
+    <ellipse cx="-3.5" cy="-2" rx="5.5" ry="2.7" fill="#fffcf5" opacity="0.4" />
   </g>
 
-  <!-- Front lower curling green pod lip hugging the exposed beans -->
-  <path d="M 48 117
-           C 62 128, 86 127, 111 114
-           C 134 102, 151 82, 160 64
-           C 155 86, 134 114, 102 129
-           C 76 141, 52 136, 45 121
-           C 44 119, 46 116, 48 117 Z"
-        fill="url(#sword-bean-pod-lip)" stroke="#3D2E24" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-  <!-- Soft highlight on pod lip -->
-  <path d="M 74 128 C 96 123, 121 110, 141 90" fill="none" stroke="#FFFDF7" stroke-width="1.8" stroke-linecap="round" opacity="0.38"/>
+  
+  <path d="M 48 117            C 62 128, 86 127, 111 114            C 134 102, 151 82, 160 64            C 155 86, 134 114, 102 129            C 76 141, 52 136, 45 121            C 44 119, 46 116, 48 117 Z" fill="url(#sword-bean-pod-lip)" stroke="#331f15" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+  
+  <path d="M 74 128 C 96 123, 121 110, 141 90" fill="none" stroke="#fffcf6" stroke-width="1.8" stroke-linecap="round" opacity="0.38" />
 
-  <!-- Loose Foreground Bean 1 (larger rose-terracotta) -->
+  
   <g transform="translate(115 153) rotate(-12)">
-    <ellipse cx="2" cy="11" rx="17" ry="4.5" fill="#3D2E24" opacity="0.14"/>
-    <path d="M -18 1 C -19 -9, -9 -14, 2 -14 C 13 -14, 20 -7, 19 2 C 18 11, 9 15, -2 14 C -12 13, -17 8, -18 1 Z"
-          fill="url(#sword-bean-seed-rose)" stroke="#3D2E24" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-    <!-- Shadow underside -->
-    <path d="M -14 7 C -6 13, 8 13, 16 5 C 12 11, 0 14, -10 11 Z" fill="#6F2B24" opacity="0.28"/>
-    <!-- Prominent white hilum stripe along upper edge -->
-    <path d="M -9 -11.8 C -2 -13.8, 7 -13.2, 12 -9.8" fill="none" stroke="#FFFDF7" stroke-width="3.2" stroke-linecap="round"/>
-    <path d="M -8.5 -12 C -2 -13.7, 6.5 -13.2, 11.5 -10" fill="none" stroke="#3D2E24" stroke-width="1.3" stroke-linecap="round" opacity="0.72"/>
-    <!-- Glossy highlight -->
-    <ellipse cx="-5" cy="-3.5" rx="7.2" ry="3.2" transform="rotate(-10 -5 -3.5)" fill="#FFFDF7" opacity="0.48"/>
+    <ellipse cx="2" cy="11" rx="17" ry="4.5" fill="#331f15" opacity="0.14" />
+    <path d="M -18 1 C -19 -9, -9 -14, 2 -14 C 13 -14, 20 -7, 19 2 C 18 11, 9 15, -2 14 C -12 13, -17 8, -18 1 Z" fill="url(#sword-bean-seed-rose)" stroke="#331f15" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+    
+    <path d="M -14 7 C -6 13, 8 13, 16 5 C 12 11, 0 14, -10 11 Z" fill="#732d25" opacity="0.28" />
+    
+    <path d="M -9 -11.8 C -2 -13.8, 7 -13.2, 12 -9.8" fill="none" stroke="#fffcf6" stroke-width="3.2" stroke-linecap="round" />
+    <path d="M -8.5 -12 C -2 -13.7, 6.5 -13.2, 11.5 -10" fill="none" stroke="#331f15" stroke-width="1.3" stroke-linecap="round" opacity="0.72" />
+    
+    <ellipse cx="-5" cy="-3.5" rx="7.2" ry="3.2" transform="rotate(-10 -5 -3.5)" fill="#fffcf5" opacity="0.48" />
   </g>
 
-  <!-- Loose Foreground Bean 2 (creamy-blush smaller bean) -->
+  
   <g transform="translate(154 146) rotate(24)">
-    <ellipse cx="1" cy="10" rx="14" ry="4" fill="#3D2E24" opacity="0.14"/>
-    <path d="M -15 0 C -15 -8, -7 -12.5, 2 -12 C 11 -11.5, 16 -5.5, 15.5 2 C 15 9.5, 7 13, -2 12 C -10 11.2, -15 6.5, -15 0 Z"
-          fill="url(#sword-bean-seed-cream)" stroke="#3D2E24" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-    <!-- Shadow underside -->
-    <path d="M -11 6 C -4 11, 7 11, 13 4 C 10 9.5, -1 12, -8 9.5 Z" fill="#9E5E4F" opacity="0.25"/>
-    <!-- Signature white hilum -->
-    <path d="M -7.5 -10 C -1 -11.8, 6 -11, 10 -8.2" fill="none" stroke="#FFFDF7" stroke-width="2.8" stroke-linecap="round"/>
-    <path d="M -7 -10.3 C -1 -11.9, 5.5 -11.2, 9.5 -8.5" fill="none" stroke="#3D2E24" stroke-width="1.2" stroke-linecap="round" opacity="0.7"/>
-    <!-- Highlight -->
-    <ellipse cx="-3.5" cy="-3" rx="5.8" ry="2.6" transform="rotate(-8 -3.5 -3)" fill="#FFFDF7" opacity="0.52"/>
+    <ellipse cx="1" cy="10" rx="14" ry="4" fill="#331f15" opacity="0.14" />
+    <path d="M -15 0 C -15 -8, -7 -12.5, 2 -12 C 11 -11.5, 16 -5.5, 15.5 2 C 15 9.5, 7 13, -2 12 C -10 11.2, -15 6.5, -15 0 Z" fill="url(#sword-bean-seed-cream)" stroke="#331f15" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+    
+    <path d="M -11 6 C -4 11, 7 11, 13 4 C 10 9.5, -1 12, -8 9.5 Z" fill="#a4604f" opacity="0.25" />
+    
+    <path d="M -7.5 -10 C -1 -11.8, 6 -11, 10 -8.2" fill="none" stroke="#fffcf6" stroke-width="2.8" stroke-linecap="round" />
+    <path d="M -7 -10.3 C -1 -11.9, 5.5 -11.2, 9.5 -8.5" fill="none" stroke="#331f15" stroke-width="1.2" stroke-linecap="round" opacity="0.7" />
+    
+    <ellipse cx="-3.5" cy="-3" rx="5.8" ry="2.6" transform="rotate(-8 -3.5 -3)" fill="#fffcf5" opacity="0.52" />
   </g>
 </svg>
