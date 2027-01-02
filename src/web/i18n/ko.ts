@@ -182,7 +182,7 @@ export const ko = {
   },
   privacy: "개인정보처리방침",
   privacyUrl: "/privacy.html",
-  credits: "출처",
+  credits: "크레딧",
   creditsUrl: "/credits.html",
   toMain: "메인으로",
   goDraw: "운세 뽑으러 가기",
