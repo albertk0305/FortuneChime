@@ -6,6 +6,7 @@ import { CategoryIcon } from "../Icons.tsx";
 import { pickLanguage, useLanguage, useMessages } from "../i18n/index.ts";
 import { LoadError } from "../LoadError.tsx";
 import { RecordNotice, type RecordNoticeProps } from "../RecordNotice.tsx";
+import { ScreenHead } from "../ScreenHead.tsx";
 import { useLoad } from "../useLoad.ts";
 
 const NUMBERS = Array.from({ length: FORTUNES_PER_CATEGORY }, (_, index) => index + 1);
@@ -42,9 +43,7 @@ export function CollectionScreen({
 
   return (
     <main className="screen collection" aria-busy={!data && !error}>
-      <h1 ref={heading} tabIndex={-1} className="screen-title">
-        {t.collection.title}
-      </h1>
+      <ScreenHead title={t.collection.title} headingRef={heading} onMain={onMain} />
       {error && <LoadError code={error} onRetry={() => void reload()} />}
       {data && (
         <>
@@ -132,7 +131,7 @@ export function CollectionScreen({
         </>
       )}
       <RecordNotice {...record} guest={t.collection.notice} />
-      <button type="button" className="button" onClick={onMain}>
+      <button type="button" className="button back-bottom" onClick={onMain}>
         {t.toMain}
       </button>
     </main>

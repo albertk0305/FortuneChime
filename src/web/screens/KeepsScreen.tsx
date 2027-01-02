@@ -7,6 +7,7 @@ import { KeepSlots } from "../KeepSlots.tsx";
 import { LoadError } from "../LoadError.tsx";
 import { ShareDialog } from "../share/ShareDialog.tsx";
 import { RecordNotice, type RecordNoticeProps } from "../RecordNotice.tsx";
+import { ScreenHead } from "../ScreenHead.tsx";
 import { useLoad } from "../useLoad.ts";
 
 export function KeepsScreen({
@@ -23,9 +24,7 @@ export function KeepsScreen({
 
   return (
     <main className="screen keeps" aria-busy={!data && !error}>
-      <h1 ref={heading} tabIndex={-1} className="screen-title">
-        {t.keeps.title}
-      </h1>
+      <ScreenHead title={t.keeps.title} headingRef={heading} onMain={onMain} />
       {data && <KeepSlots keeps={data} onSelect={setSelected} />}
       {error && <LoadError code={error} onRetry={() => void reload()} />}
       {data?.items.length === 0 && (
@@ -37,7 +36,7 @@ export function KeepsScreen({
         </div>
       )}
       <RecordNotice {...record} guest={t.keeps.notice} />
-      <button type="button" className="button" onClick={onMain}>
+      <button type="button" className="button back-bottom" onClick={onMain}>
         {t.toMain}
       </button>
       {selected && (

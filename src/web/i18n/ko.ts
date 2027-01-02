@@ -188,6 +188,8 @@ export const ko = {
   credits: "크레딧",
   creditsUrl: "/credits.html",
   toMain: "메인으로",
+  /** 제목 옆 좁은 자리에 쓴다. */
+  toMainShort: "메인으로",
   goDraw: "운세 뽑으러 가기",
   closeDialog: "닫기",
   retry: "다시 시도",

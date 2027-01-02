@@ -199,6 +199,7 @@ export const en: Messages = {
   credits: "Credits",
   creditsUrl: "/credits-en.html",
   toMain: "Back to main",
+  toMainShort: "Main",
   goDraw: "Draw a fortune",
   closeDialog: "Close",
   retry: "Try again",

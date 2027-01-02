@@ -5,6 +5,7 @@ import { Knot, Rope } from "../Art.tsx";
 import { FortuneDialog } from "../FortuneDialog.tsx";
 import { useMessages } from "../i18n/index.ts";
 import { LoadError } from "../LoadError.tsx";
+import { ScreenHead } from "../ScreenHead.tsx";
 import { useLoad } from "../useLoad.ts";
 
 const ROPES = 4;
@@ -27,9 +28,7 @@ export function TiedScreen({ justTiedId, onMain }: Props) {
 
   return (
     <main className="screen tied" aria-busy={!data && !error}>
-      <h1 ref={heading} tabIndex={-1} className="screen-title">
-        {t.tied.title}
-      </h1>
+      <ScreenHead title={t.tied.title} headingRef={heading} onMain={onMain} />
 
       <div className="ropes">
         {Array.from({ length: ROPES }, (_, rope) => (
@@ -69,7 +68,7 @@ export function TiedScreen({ justTiedId, onMain }: Props) {
       )}
 
       <div className="tied-footer">
-        <button type="button" className="button" onClick={onMain}>
+        <button type="button" className="button back-bottom" onClick={onMain}>
           {t.toMain}
         </button>
         {data && <p className="tied-count">{t.tied.weeklyCount(data.weeklyCount)}</p>}
