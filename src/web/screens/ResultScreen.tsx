@@ -54,7 +54,7 @@ export function ResultScreen({ draw, onChoose }: Props) {
         <div className={`face ${mascotClass}`}>
           <Mascot expression={draw.grade === "daikichi" ? "surprised" : expressions[mood]} />
         </div>
-        <p className="bubble comment-bubble">{pick(t.mascot.comments[mood])}</p>
+        <p className="bubble comment-bubble">{pick(t.mascot.comments[draw.grade])}</p>
       </div>
       <footer className="actions">
         <div className="actions-top">

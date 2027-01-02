@@ -10,6 +10,8 @@ function localTime(at: number): string {
   return ` (${time} your time)`;
 }
 
+const goodComments = ["Wow, what a lovely fortune! Why not keep it?", "Congratulations! Something nice is on its way."];
+
 /** 빠진 글자가 있으면 타입 검사에서 실패한다. */
 export const en: Messages = {
   categories: {
@@ -55,9 +57,16 @@ export const en: Messages = {
       (category: string) => `What story awaits in your ${category} fortune?`,
     ],
     comments: {
-      good: ["Wow, what a lovely fortune! Why not keep it?", "Congratulations! Something nice is on its way."],
-      normal: ["A calm and gentle fortune.", "Take it slow and it will work out."],
-      bad: ["It's all right. You can tie it here and leave it behind.", "Don't worry. Tie the bad luck here and walk on."],
+      daikichi: [
+        "Oh my, Great Luck! Even I rarely see one.",
+        "Goodness, it's Great Luck! Do keep this one.",
+      ],
+      kichi: goodComments,
+      chukichi: goodComments,
+      shokichi: ["A little luck has quietly come your way."],
+      suekichi: ["Some flowers simply take their time to bloom."],
+      kyo: ["I'm sad about it too. Leave the bad luck here with me."],
+      daikyo: ["Please don't take it to heart. Tie it here, and tomorrow will be kinder."],
     },
     allDrawn: "You've drawn every fortune for today. See you tomorrow!",
   },
