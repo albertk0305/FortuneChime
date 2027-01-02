@@ -1880,9 +1880,10 @@ button {
 }
 
 .face.original .art {
-  width: 232%;
-  margin-left: -53%;
-  margin-top: 2%;
+  /* 859px 너비 그림에서 머리 중심(377, 180)을 가운데로 둔 지름 400px 원 */
+  width: 214.75%;
+  margin-left: -44.25%;
+  margin-top: 5%;
 }
 
 /* 결과 하단 고정 선택 바 */
@@ -3334,11 +3335,11 @@ button.cell:hover {
   /* 결과: 왼쪽에 운세지, 오른쪽에 코멘트와 선택 버튼 */
   .result {
     display: grid;
-    grid-template-columns: 26rem 22rem;
+    grid-template-columns: 26rem 25rem;
     gap: 1.2rem 1.6rem;
     align-content: center;
     justify-content: center;
-    max-width: 52rem;
+    max-width: 55rem;
   }
 
   .paper {
@@ -3376,8 +3377,8 @@ button.cell:hover {
   }
 
   .face {
-    width: 6rem;
-    height: 6rem;
+    width: 8.75rem;
+    height: 8.75rem;
   }
 
   .actions {
