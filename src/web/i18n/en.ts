@@ -78,6 +78,7 @@ export const en: Messages = {
   drawing: {
     shaking: "Shaking the fortune box",
     skip: "Tap anywhere to skip",
+    open: "Tap anywhere to see your fortune",
   },
   intro: {
     label: "Ringing the shrine bell to enter",

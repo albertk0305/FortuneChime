@@ -19,36 +19,44 @@ export function DrawingScreen({ draw, onReveal, onFinish }: Props) {
   const [shaken, setShaken] = useState(
     () => window.matchMedia("(prefers-reduced-motion: reduce)").matches,
   );
-  const [skipped, setSkipped] = useState(false);
+  const [instantStick, setInstantStick] = useState(false);
   const showStick = draw !== undefined && shaken;
 
   useEffect(() => {
+    if (shaken) return;
     const timer = setTimeout(() => setShaken(true), SHAKE_MS);
     return () => clearTimeout(timer);
-  }, []);
+  }, [shaken]);
 
   useEffect(() => () => stopTubeRattleSound(), []);
 
   useEffect(() => {
-    if (!showStick || skipped) return;
+    if (!showStick) return;
+    stopTubeRattleSound();
     onReveal?.();
     // onReveal은 그릴 때마다 새로 만들어지므로 showStick이 바뀔 때만 울린다.
-  }, [showStick, skipped]);
+  }, [showStick]);
 
   useEffect(() => {
-    if (!draw) return;
-    if (skipped) {
-      onFinish(draw);
-      return;
-    }
     if (!showStick) return;
     const timer = setTimeout(() => onFinish(draw), STICK_MS);
     return () => clearTimeout(timer);
     // onFinish는 그릴 때마다 새로 만들어지므로 넣으면 시간이 다시 시작된다.
-  }, [draw, skipped, showStick]);
+  }, [draw, showStick]);
+
+  function handleClick() {
+    if (!showStick) {
+      // 첫 번째 클릭에서는 흔들기만 건너뛰고 막대와 번호가 보이는 상태로 멈춘다.
+      setInstantStick(true);
+      setShaken(true);
+      return;
+    }
+    // 막대와 번호가 보이는 상태에서 한 번 더 누르면 운세 결과 화면으로 넘어간다.
+    onFinish(draw);
+  }
 
   return (
-    <button type="button" className="screen drawing" autoFocus onClick={() => setSkipped(true)}>
+    <button type="button" className="screen drawing" autoFocus onClick={handleClick}>
       <span className="visually-hidden" role="status">
         {showStick ? t.number(draw.number) : t.drawing.shaking}
       </span>
@@ -65,13 +73,13 @@ export function DrawingScreen({ draw, onReveal, onFinish }: Props) {
         </span>
         {showStick && (
           <span className="stick-slot">
-            <span className="stick">
+            <span className={instantStick ? "stick instant" : "stick"}>
               <Stick number={draw.number} />
             </span>
           </span>
         )}
       </span>
-      <span className="skip">{t.drawing.skip}</span>
+      <span className="skip">{showStick ? t.drawing.open : t.drawing.skip}</span>
     </button>
   );
 }

@@ -1065,9 +1065,10 @@ button {
 }
 
 .mascot.original {
+  height: clamp(450px, 65dvh, 580px);
   aspect-ratio: 859 / 1180;
   /* 몸의 중심이 임시 그림과 같은 자리에 오게 꼬리 쪽을 바깥으로 민다. */
-  margin-right: -26px;
+  margin-right: -36px;
 }
 
 .mascot .art {
@@ -1548,6 +1549,12 @@ button {
   aspect-ratio: 60 / 300;
   filter: drop-shadow(0 4px 10px rgb(0 0 0 / 0.32));
   animation: rise 0.55s cubic-bezier(0.2, 0.9, 0.3, 1.15) both;
+}
+
+.stick.instant {
+  animation: none;
+  transform: translateY(18%);
+  opacity: 1;
 }
 
 .stick-art {
@@ -3230,9 +3237,10 @@ button.cell:hover {
     height: clamp(460px, 73dvh, 760px);
   }
 
-  /* 말풍선이 고양이 귀를 가리지 않게 조금 낮춘다. */
+  /* 말풍선 바로 아래에 자연스럽게 자리하도록 높이와 가로 중심을 맞춘다. */
   .mascot.original {
-    height: clamp(440px, 70dvh, 730px);
+    height: clamp(460px, 71dvh, 880px);
+    margin-right: -46px;
   }
 
   .main .places,
@@ -3560,6 +3568,10 @@ button.cell:hover {
 
   .main .mascot {
     height: clamp(320px, 60dvh, 420px);
+  }
+
+  .main .mascot.original {
+    height: clamp(360px, 66dvh, 465px);
   }
 
   .result {

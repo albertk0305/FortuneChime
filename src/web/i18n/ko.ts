@@ -73,6 +73,7 @@ export const ko = {
   drawing: {
     shaking: "운세통을 흔드는 중",
     skip: "화면을 누르면 건너뛰어요",
+    open: "화면을 누르면 운세를 봐요",
   },
   intro: {
     label: "신사 종을 울리며 입장하는 중",
