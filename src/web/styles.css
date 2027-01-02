@@ -3628,11 +3628,23 @@ button.cell:hover {
   text-wrap: pretty;
 }
 
+/* 이동 버튼: 글자가 긴 쪽에 자리를 더 주어 모두 한 줄에 담는다. */
+:lang(en) .places {
+  grid-template-columns: repeat(3, auto);
+  gap: 6px;
+}
+
+:lang(en) .place-button {
+  gap: 5px;
+  padding-inline: 4px;
+  font-size: clamp(0.68rem, 3.5vw, 0.95rem);
+  white-space: nowrap;
+}
+
 @media (max-width: 899px) {
-  :lang(en) .category,
-  :lang(en) .place-button {
+  :lang(en) .category {
     padding-inline: 4px;
-    font-size: clamp(0.78rem, 3.7vw, 1rem);
+    font-size: clamp(0.68rem, 3.3vw, 1rem);
     overflow-wrap: normal;
   }
 
