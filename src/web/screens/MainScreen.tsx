@@ -249,7 +249,7 @@ export function MainScreen({
 
         <div className={inReadyStep ? "stage-right ready" : "stage-right"}>
           <div className={`mascot ${mascotClass}`}>
-            <Mascot expression="default" />
+            <Mascot expression={inReadyStep ? "happy" : "default"} />
           </div>
         </div>
       </section>

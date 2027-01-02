@@ -52,7 +52,7 @@ export const en: Messages = {
     ready: [
       (category: string) => `${category} fortune! I wonder what will come out?`,
       (category: string) => `How exciting! Give the ${category} box a shake.`,
-      (category: string) => `What story awaits in your ${category} fortune? Let's see!`,
+      (category: string) => `What story awaits in your ${category} fortune?`,
     ],
     comments: {
       good: ["Wow, what a lovely fortune! Why not keep it?", "Congratulations! Something nice is on its way."],

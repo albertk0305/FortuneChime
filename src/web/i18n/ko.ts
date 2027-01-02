@@ -41,7 +41,7 @@ export const ko = {
     ready: [
       (category: string) => `${category} 운세군요! 과연 어떤 운세가 나올까요?`,
       (category: string) => `두근두근하네요. ${category} 운세통을 흔들어 보세요!`,
-      (category: string) => `${category} 운세에는 어떤 이야기가 담겨 있을까요? 궁금해요!`,
+      (category: string) => `${category} 운세에는 어떤 이야기가 담겨 있을까요?`,
     ],
     comments: {
       good: [
