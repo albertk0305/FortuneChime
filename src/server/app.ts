@@ -41,7 +41,7 @@ import {
 
 interface Options {
   config: Pick<Config, "publicOrigin" | "cookieSecure" | "languages" | "newYear"> &
-    Partial<Pick<Config, "maxRequestsPerSecond">>;
+    Partial<Pick<Config, "maxRequestsPerSecond" | "kakaoJavascriptKey">>;
   db: Db;
   fortunes: Fortunes;
   luckyItems: readonly LuckyItem[];
@@ -207,6 +207,7 @@ export function createApp({
       luckyItem: luckyItemFor(c, account?.luckySeed ?? tokenHash, time),
       stats: store.stats(time),
       login: { providers: enabledProviders, linked: account?.providers ?? [] },
+      kakaoJavascriptKey: config.kakaoJavascriptKey,
     } satisfies StateResponse);
   });
 

@@ -24,3 +24,10 @@ it("로그인은 서비스마다 두 값을 모두 적어야 켜지고, 비우�
   expect(loadConfig({ ...env, ...keys }).google).toBeUndefined();
   expect(() => loadConfig({ ...env, GOOGLE_CLIENT_ID: "id" })).toThrow("GOOGLE_CLIENT_SECRET");
 });
+
+it("카카오톡 공유는 JavaScript 키를 적어야 켜지고, 로그인과 따로 켤 수 있다", () => {
+  expect(loadConfig({ ...env, KAKAO_JAVASCRIPT_KEY: "" }).kakaoJavascriptKey).toBeUndefined();
+  const config = loadConfig({ ...env, KAKAO_JAVASCRIPT_KEY: " key " });
+  expect(config.kakaoJavascriptKey).toBe("key");
+  expect(config.kakao).toBeUndefined();
+});

@@ -25,11 +25,12 @@ const moods: Record<Grade, Mood> = {
 const expressions: Record<Mood, Expression> = { good: "happy", normal: "default", bad: "comfort" };
 
 interface Props extends DrawResponse {
+  kakaoKey?: string;
   /** 저장에 실패하면 이유를 돌려준다. 이 화면에 남아 다시 고를 수 있다. */
   onChoose: (choice: Choice) => Promise<ApiErrorCode | undefined>;
 }
 
-export function ResultScreen({ draw, onChoose }: Props) {
+export function ResultScreen({ draw, kakaoKey, onChoose }: Props) {
   const t = useMessages();
   const pick = useRandomPick();
   const [saving, setSaving] = useState(false);
@@ -83,6 +84,7 @@ export function ResultScreen({ draw, onChoose }: Props) {
         <ShareDialog
           draw={draw}
           notice={t.share.notice}
+          kakaoKey={kakaoKey}
           onClose={() => setSharing(false)}
         />
       )}

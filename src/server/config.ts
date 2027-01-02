@@ -27,6 +27,8 @@ const envSchema = z
     KAKAO_CLIENT_SECRET: z.string().trim().optional(),
     GOOGLE_CLIENT_ID: z.string().trim().optional(),
     GOOGLE_CLIENT_SECRET: z.string().trim().optional(),
+    /** 카카오톡 공유. 화면에 그대로 보내는 공개용 키다. 비워 두면 공유 버튼을 보여주지 않는다. */
+    KAKAO_JAVASCRIPT_KEY: z.string().trim().optional(),
     NEW_YEAR_START: z.iso.date().default("2027-01-01"),
     NEW_YEAR_END: z.iso.date().default("2027-02-28"),
   })
@@ -67,6 +69,7 @@ export function loadConfig(env: Record<string, string | undefined>) {
     maxRequestsPerSecond: values.MAX_REQUESTS_PER_SECOND,
     kakao: keysOf(values.KAKAO_REST_API_KEY, values.KAKAO_CLIENT_SECRET),
     google: keysOf(values.GOOGLE_CLIENT_ID, values.GOOGLE_CLIENT_SECRET),
+    kakaoJavascriptKey: values.KAKAO_JAVASCRIPT_KEY || undefined,
     /** 새해 첫 운세 기간. 한국 시간 날짜이고 양 끝을 포함한다. */
     newYear: { start: values.NEW_YEAR_START, end: values.NEW_YEAR_END },
   };

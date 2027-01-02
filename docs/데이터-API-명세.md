@@ -238,13 +238,16 @@ WHERE choice = 'tie' AND chosen_at > :since;
   "languages": ["ko", "en"],
   "luckyItem": { "ko": "우산", "en": "Umbrella", "image": "lucky/umbrella" },
   "stats": { "today": 128, "lastWeekTopCategory": "love" },
-  "login": { "providers": ["kakao", "google"], "linked": ["kakao"] }
+  "login": { "providers": ["kakao", "google"], "linked": ["kakao"] },
+  "kakaoJavascriptKey": "…"
 }
 ```
 
 `stats`는 모두가 뽑은 기록의 통계다. 지난주에 뽑힌 운세가 없으면 `lastWeekTopCategory`가 없다.
 
 `login.providers`는 켜 둔 로그인 방법이고, 비어 있으면 로그인을 보여주지 않는다. `login.linked`는 이 계정에 연결한 방법이고, 비회원이면 비어 있다.
+
+`kakaoJavascriptKey`는 카카오톡 공유에 쓰는 공개용 키다. 카카오톡 공유를 껐으면 없다.
 
 `luckyItem`은 오늘의 행운 아이템이다. 뽑기 전에도 주고, 같은 브라우저에서는 로그인 상태가 바뀌어도 자정까지 같다. `image`는 그림의 이름이다.
 

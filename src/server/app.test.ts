@@ -27,6 +27,7 @@ function setup({
   number = 7,
   maxRequestsPerSecond = undefined as number | undefined,
   publicOrigin = ORIGIN as string | undefined,
+  kakaoJavascriptKey = undefined as string | undefined,
 } = {}) {
   const clock = { now: kst(at) };
   const db = openTestDb();
@@ -37,6 +38,7 @@ function setup({
       languages: ["ko"],
       newYear: { start: "2027-01-01", end: "2027-02-28" },
       maxRequestsPerSecond,
+      kakaoJavascriptKey,
     },
     db,
     fortunes: loadFortunes("content/fortunes", ["ko"]),
@@ -106,6 +108,13 @@ describe("GET /api/state", () => {
       login: { providers: [], linked: [] },
     });
     expect(count("users")).toBe(0);
+  });
+
+  it("카카오톡 공유를 켰을 때만 공개용 키를 준다", async () => {
+    const state = async (key?: string) =>
+      (await (await setup({ kakaoJavascriptKey: key }).app.request("/api/state")).json()) as StateResponse;
+    expect((await state("js-key")).kakaoJavascriptKey).toBe("js-key");
+    expect(await state()).not.toHaveProperty("kakaoJavascriptKey");
   });
 
   it("이미 있는 쿠키는 바꾸지 않고 기간만 늘린다", async () => {

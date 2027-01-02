@@ -11,9 +11,10 @@ import { ScreenHead } from "../ScreenHead.tsx";
 import { useLoad } from "../useLoad.ts";
 
 export function KeepsScreen({
+  kakaoKey,
   onMain,
   ...record
-}: { onMain: () => void } & RecordNoticeProps) {
+}: { kakaoKey?: string; onMain: () => void } & RecordNoticeProps) {
   const t = useMessages();
   const { data, error, reload } = useLoad(fetchKeeps);
   const [selected, setSelected] = useState<Draw>();
@@ -46,7 +47,9 @@ export function KeepsScreen({
           </button>
         </FortuneDialog>
       )}
-      {sharing && <ShareDialog draw={sharing} onClose={() => setSharing(undefined)} />}
+      {sharing && (
+        <ShareDialog draw={sharing} kakaoKey={kakaoKey} onClose={() => setSharing(undefined)} />
+      )}
     </main>
   );
 }

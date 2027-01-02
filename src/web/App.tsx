@@ -244,7 +244,13 @@ export function App() {
     }
     if (screen.name === "result") {
       const { drawn } = screen;
-      return <ResultScreen {...drawn} onChoose={(choice) => choose(drawn, choice)} />;
+      return (
+        <ResultScreen
+          {...drawn}
+          kakaoKey={today?.kakaoJavascriptKey}
+          onChoose={(choice) => choose(drawn, choice)}
+        />
+      );
     }
     if (screen.name === "replace") {
       return (
@@ -258,7 +264,13 @@ export function App() {
       return <TiedScreen justTiedId={screen.justTiedId} onMain={() => history.back()} />;
     }
     if (screen.name === "keeps") {
-      return <KeepsScreen onMain={() => history.back()} {...record} />;
+      return (
+        <KeepsScreen
+          kakaoKey={today?.kakaoJavascriptKey}
+          onMain={() => history.back()}
+          {...record}
+        />
+      );
     }
     if (screen.name === "collection") {
       return <CollectionScreen onMain={() => history.back()} {...record} />;

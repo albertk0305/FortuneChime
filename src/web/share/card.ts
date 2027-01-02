@@ -22,8 +22,8 @@ export interface CardContent {
 }
 
 // 인스타그램 피드에서 잘리지 않는 가장 긴 비율(4:5).
-const WIDTH = 1080;
-const HEIGHT = 1350;
+export const CARD_WIDTH = 1080;
+export const CARD_HEIGHT = 1350;
 const PAPER = { x: 92, y: 84, width: 896, height: 1106 };
 const TEXT_WIDTH = 708;
 
@@ -124,30 +124,30 @@ function blocksOf(content: CardContent): Block[] {
 }
 
 function drawBackground(c: CanvasRenderingContext2D) {
-  const sky = c.createLinearGradient(0, 0, 0, HEIGHT);
+  const sky = c.createLinearGradient(0, 0, 0, CARD_HEIGHT);
   sky.addColorStop(0, "#c9d9eb");
   sky.addColorStop(0.32, "#e8dce4");
   sky.addColorStop(0.7, "#f8e1da");
   sky.addColorStop(1, "#ecd3c0");
   c.fillStyle = sky;
-  c.fillRect(0, 0, WIDTH, HEIGHT);
+  c.fillRect(0, 0, CARD_WIDTH, CARD_HEIGHT);
 
   // 은은한 아침 햇살 원
-  const sun = c.createRadialGradient(WIDTH / 2, 240, 20, WIDTH / 2, 240, 520);
+  const sun = c.createRadialGradient(CARD_WIDTH / 2, 240, 20, CARD_WIDTH / 2, 240, 520);
   sun.addColorStop(0, "rgb(255 252 244 / 0.88)");
   sun.addColorStop(1, "rgb(255 252 244 / 0)");
   c.fillStyle = sun;
-  c.fillRect(0, 0, WIDTH, HEIGHT);
+  c.fillRect(0, 0, CARD_WIDTH, CARD_HEIGHT);
 
   // 양 모서리의 서정적인 벚꽃 구름 실루엣
   c.save();
   const blossoms: [number, number, number, string][] = [
     [60, 70, 150, "rgb(243 193 209 / 0.55)"],
     [175, 40, 105, "rgb(253 228 236 / 0.65)"],
-    [WIDTH - 60, 80, 155, "rgb(243 193 209 / 0.55)"],
-    [WIDTH - 180, 45, 105, "rgb(253 228 236 / 0.65)"],
-    [70, HEIGHT - 70, 120, "rgb(243 193 209 / 0.42)"],
-    [WIDTH - 75, HEIGHT - 80, 125, "rgb(243 193 209 / 0.42)"],
+    [CARD_WIDTH - 60, 80, 155, "rgb(243 193 209 / 0.55)"],
+    [CARD_WIDTH - 180, 45, 105, "rgb(253 228 236 / 0.65)"],
+    [70, CARD_HEIGHT - 70, 120, "rgb(243 193 209 / 0.42)"],
+    [CARD_WIDTH - 75, CARD_HEIGHT - 80, 125, "rgb(243 193 209 / 0.42)"],
   ];
   for (const [bx, by, r, color] of blossoms) {
     c.fillStyle = color;
@@ -285,7 +285,7 @@ function drawText(c: CanvasRenderingContext2D, blocks: Block[], flower?: HTMLIma
   // 글이 종이보다 길어지면 전체를 줄여서 넣는다.
   const scale = Math.min(1, (PAPER.height - 130) / total);
   c.save();
-  c.translate(WIDTH / 2, PAPER.y + (PAPER.height - total * scale) / 2);
+  c.translate(CARD_WIDTH / 2, PAPER.y + (PAPER.height - total * scale) / 2);
   c.scale(scale, scale);
   c.textAlign = "center";
   c.textBaseline = "middle";
@@ -344,8 +344,8 @@ export async function drawCard(content: CardContent): Promise<Blob> {
   ]);
 
   const canvas = document.createElement("canvas");
-  canvas.width = WIDTH;
-  canvas.height = HEIGHT;
+  canvas.width = CARD_WIDTH;
+  canvas.height = CARD_HEIGHT;
   const c = canvas.getContext("2d");
   if (!c) throw new Error("이미지를 그릴 수 없습니다.");
 
@@ -356,7 +356,7 @@ export async function drawCard(content: CardContent): Promise<Blob> {
   c.fillStyle = site.color;
   c.textAlign = "center";
   c.textBaseline = "middle";
-  c.fillText(site.text, WIDTH / 2, (PAPER.y + PAPER.height + HEIGHT) / 2);
+  c.fillText(site.text, CARD_WIDTH / 2, (PAPER.y + PAPER.height + CARD_HEIGHT) / 2);
 
   return new Promise((resolve, reject) => {
     canvas.toBlob(

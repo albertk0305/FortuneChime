@@ -2621,6 +2621,13 @@ button.cell:hover {
   width: 100%;
 }
 
+.share-kakao {
+  width: 100%;
+  border-color: #c9b400;
+  background: #fee500;
+  color: rgb(0 0 0 / 0.85);
+}
+
 .share-actions {
   display: flex;
   gap: 8px;

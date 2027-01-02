@@ -1,10 +1,12 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import type { Draw } from "../../shared/api.ts";
 import { useFortuneText } from "../concept.ts";
 import { Dialog } from "../Dialog.tsx";
+import { KakaoMark } from "../Icons.tsx";
 import { useLanguage, useMessages } from "../i18n/index.ts";
-import { drawCard } from "./card.ts";
-import { isInAppBrowser } from "./in-app.ts";
+import { CARD_HEIGHT, CARD_WIDTH, drawCard } from "./card.ts";
+import { isInAppBrowser, isKakaoTalk } from "./in-app.ts";
+import { sendToKakao, uploadToKakao } from "./kakao.ts";
 
 interface Card {
   file: File;
@@ -16,6 +18,8 @@ interface Props {
   draw: Draw;
   /** 카드가 준비된 뒤 보여줄 안내 */
   notice?: string;
+  /** 카카오톡 공유를 켰을 때만 있다. */
+  kakaoKey?: string;
   onClose: () => void;
 }
 
@@ -40,15 +44,19 @@ function canCopyImage(): boolean {
   );
 }
 
-export function ShareDialog({ draw, notice, onClose }: Props) {
+export function ShareDialog({ draw, notice, kakaoKey, onClose }: Props) {
   const t = useMessages();
   const language = useLanguage();
   const text = useFortuneText(draw.text);
   const [card, setCard] = useState<Card>();
   const [message, setMessage] = useState<string>();
   const [failed, setFailed] = useState(false);
+  const [sending, setSending] = useState(false);
+  /** 카카오에 이미 올린 그림. 다시 눌러도 또 올리지 않는다. */
+  const uploaded = useRef<{ file: File; url: string }>(undefined);
   const inApp = isInAppBrowser(navigator.userAgent);
   const canCopy = !inApp && canCopyImage();
+  const shareKey = isKakaoTalk(navigator.userAgent) ? kakaoKey : undefined;
   const canShare = card !== undefined && navigator.canShare?.({ files: [card.file] }) === true;
 
   const content = useMemo(
@@ -91,6 +99,30 @@ export function ShareDialog({ draw, notice, onClose }: Props) {
       if (!(error instanceof DOMException && error.name === "AbortError")) {
         setMessage(t.share.failed);
       }
+    }
+  }
+
+  async function shareToKakao(key: string, file: File) {
+    setMessage(t.share.sending);
+    setSending(true);
+    try {
+      if (uploaded.current?.file !== file) {
+        uploaded.current = { file, url: await uploadToKakao(key, file) };
+      }
+      await sendToKakao(key, {
+        title: [content.newYear, content.kind, content.gradeName].filter(Boolean).join(" · "),
+        description: [content.summary, content.meaning].filter(Boolean).join(" · "),
+        imageUrl: uploaded.current.url,
+        width: CARD_WIDTH,
+        height: CARD_HEIGHT,
+        button: t.share.visit,
+      });
+      setMessage(undefined);
+    } catch (error) {
+      console.error(error);
+      setMessage(t.share.kakaoFailed);
+    } finally {
+      setSending(false);
     }
   }
 
@@ -140,7 +172,18 @@ export function ShareDialog({ draw, notice, onClose }: Props) {
           {t.share.copyImage}
         </button>
       )}
-      {card && canShare && !canCopy && (
+      {card && shareKey && (
+        <button
+          type="button"
+          className="button share-kakao"
+          disabled={sending}
+          onClick={() => void shareToKakao(shareKey, card.file)}
+        >
+          <KakaoMark />
+          {t.share.kakao}
+        </button>
+      )}
+      {card && canShare && !canCopy && !shareKey && (
         <button type="button" className="button primary" onClick={() => void share(card.file)}>
           {t.share.send}
         </button>

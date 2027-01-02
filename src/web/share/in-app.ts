@@ -5,3 +5,7 @@
 export function isInAppBrowser(userAgent: string): boolean {
   return /KAKAOTALK|NAVER\(inapp|Instagram|FBAN|FBAV|\bLine\/|; wv\)/i.test(userAgent);
 }
+
+export function isKakaoTalk(userAgent: string): boolean {
+  return /KAKAOTALK/i.test(userAgent);
+}

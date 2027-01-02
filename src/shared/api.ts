@@ -55,6 +55,8 @@ export interface StateResponse {
   luckyItem: LuckyItem;
   stats: Stats;
   login: LoginState;
+  /** 카카오톡 공유에 쓰는 공개용 키. 카카오톡 공유를 껐으면 없다. */
+  kakaoJavascriptKey?: string;
 }
 
 export interface DrawRequest {
