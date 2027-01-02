@@ -1461,7 +1461,7 @@ button {
 .stage {
   position: relative;
   height: min(42dvh, 380px);
-  aspect-ratio: 309 / 640;
+  aspect-ratio: 301 / 640;
   margin-top: 18dvh;
 }
 
@@ -1517,13 +1517,13 @@ button {
   animation: shake 0.28s ease-in-out infinite;
 }
 
-/* 운세통 윗면 구멍(cx 50%, y 6.7%~9.4%)에서 막대기가 자연스럽게 솟아오르도록 앞쪽 턱을 클리핑한다. */
+/* 운세통 윗면 구멍(cx 49.8%, y 5.6%~8.3%)에서 막대기가 자연스럽게 솟아오르도록 앞쪽 턱을 클리핑한다. */
 .stick-slot {
   position: absolute;
-  left: 38%;
+  left: 38.5%;
   top: -48%;
-  bottom: 90.7%;
-  width: 24%;
+  bottom: 91.8%;
+  width: 23%;
   overflow: hidden;
   border-radius: 0 0 50% 50% / 0 0 6px 6px;
   pointer-events: none;

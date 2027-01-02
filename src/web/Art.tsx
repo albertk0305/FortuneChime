@@ -132,9 +132,9 @@ export function Stick({ number }: { number: number }) {
                 <stop offset="1" stopColor="#d6ad72" />
               </linearGradient>
               <linearGradient id="tip-red-wc" x1="0" y1="0" x2="1" y2="0">
-                <stop offset="0" stopColor="#c41212" />
-                <stop offset="0.45" stopColor="#e22424" />
-                <stop offset="1" stopColor="#a80e0e" />
+                <stop offset="0" stopColor="#a9251e" />
+                <stop offset="0.45" stopColor="#cf382c" />
+                <stop offset="1" stopColor="#8b1c17" />
               </linearGradient>
             </defs>
             <rect
@@ -144,11 +144,11 @@ export function Stick({ number }: { number: number }) {
               height="292"
               rx="7"
               fill="url(#bamboo-wc)"
-              stroke="#2a2426"
+              stroke="#3a2418"
               strokeWidth="1.6"
             />
-            <path d="M7 12 Q7 4 15 4 H45 Q53 4 53 12 V32 H7 Z" fill="url(#tip-red-wc)" stroke="#2a2426" strokeWidth="1.6" />
-            <rect x="7" y="32" width="46" height="5.5" fill="#ebd07a" stroke="#2a2426" strokeWidth="1.2" />
+            <path d="M7 12 Q7 4 15 4 H45 Q53 4 53 12 V32 H7 Z" fill="url(#tip-red-wc)" stroke="#3a2418" strokeWidth="1.6" />
+            <rect x="7" y="32" width="46" height="5.5" fill="#e6c46a" stroke="#3a2418" strokeWidth="1.2" />
             <g stroke="#b89056" strokeWidth="0.9" opacity="0.34">
               <line x1="17" y1="44" x2="17" y2="288" />
               <line x1="25" y1="78" x2="25" y2="270" />
@@ -245,13 +245,13 @@ export function Knot({ variant = 0 }: { variant?: number }) {
         <svg className="art" viewBox="0 0 96 100" preserveAspectRatio="xMidYMin meet" aria-hidden="true">
           <defs>
             <linearGradient id={`omikuji-paper-${kind}`} x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" stopColor="#ffffff" />
-              <stop offset="0.65" stopColor="#faf7f2" />
-              <stop offset="1" stopColor="#ede8e1" />
+              <stop offset="0" stopColor="#fffdf8" />
+              <stop offset="0.65" stopColor="#faf4e8" />
+              <stop offset="1" stopColor="#ebe0ce" />
             </linearGradient>
             <linearGradient id={`omikuji-shadow-${kind}`} x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stopColor="#d8d2ca" />
-              <stop offset="1" stopColor="#eeeae3" />
+              <stop offset="0" stopColor="#ddd2c1" />
+              <stop offset="1" stopColor="#efe7d8" />
             </linearGradient>
           </defs>
 
@@ -465,7 +465,7 @@ export function Rope() {
           <path
             d="M0 7 Q210 14 420 7 L420 14 Q210 21 0 14 Z"
             fill="url(#hemp-cord-wc)"
-            stroke="#2a2426"
+            stroke="#3a2418"
             strokeWidth="1.2"
           />
           {/* 꼬임 결선 */}
@@ -477,8 +477,8 @@ export function Rope() {
             opacity="0.58"
           />
           {/* 양끝 기둥에 감긴 매듭 */}
-          <rect x="0" y="5" width="9" height="11" rx="2" fill="#cfa96e" stroke="#2a2426" strokeWidth="1.15" />
-          <rect x="411" y="5" width="9" height="11" rx="2" fill="#cfa96e" stroke="#2a2426" strokeWidth="1.15" />
+          <rect x="0" y="5" width="9" height="11" rx="2" fill="#cfa96e" stroke="#3a2418" strokeWidth="1.15" />
+          <rect x="411" y="5" width="9" height="11" rx="2" fill="#cfa96e" stroke="#3a2418" strokeWidth="1.15" />
         </svg>
       }
     />
